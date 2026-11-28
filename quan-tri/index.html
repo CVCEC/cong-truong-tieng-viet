@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bảng theo dõi CVCEC · Trường Tiếng Việt Của Em</title>
+<meta name="description" content="Bảng theo dõi tổng hợp dành riêng cho quản trị viên CVCEC.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/trang-tri/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
+<link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
+<link rel="stylesheet" href="/chung/cong.css?v=10">
+<style>
+  .qt-luoi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .qt-o { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 14px 16px; }
+  .qt-o b { display: block; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ttv-chu); }
+  .qt-o span { color: var(--ttv-chu-phu); font-weight: 700; font-size: .92rem; }
+  .qt-h2 { font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.4rem; margin: 28px 0 8px; color: var(--ttv-chu); }
+  .qt-mo-ta { margin: 0 0 12px; color: var(--ttv-chu-phu); font-size: .95rem; }
+  .qt-hai-cot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .qt-the { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 16px 18px; }
+  .qt-the h3 { margin: 0 0 10px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.1rem; color: var(--ttv-chu); }
+  .qt-thanh-ds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .qt-thanh-ds li { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; align-items: center; gap: 10px; font-size: .95rem; }
+  .qt-thanh-ds .ten { color: var(--ttv-chu); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qt-thanh { height: 12px; border-radius: 999px; background: var(--ttv-vien); overflow: hidden; }
+  .qt-thanh i { display: block; height: 100%; background: var(--ttv-lua-dam); border-radius: 999px; }
+  .qt-thanh-ds .so { font-weight: 800; color: var(--ttv-chu); min-width: 2.5em; text-align: right; }
+  .qt-cot { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding: 10px 4px 0; }
+  .qt-cot div { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .qt-cot i { display: block; width: 72%; max-width: 36px; background: var(--ttv-lua); border-radius: 8px 8px 0 0; min-height: 2px; }
+  .qt-cot b { font-size: .8rem; margin-bottom: 3px; }
+  .qt-cot small { display: block; padding: 6px 0 4px; font-size: .72rem; color: var(--ttv-chu-phu); font-weight: 700; white-space: nowrap; }
+  .qt-cuon { overflow-x: auto; border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); background: var(--ttv-the); }
+  .qt-bang { border-collapse: collapse; width: 100%; min-width: 720px; font-size: .92rem; }
+  .qt-bang th, .qt-bang td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--ttv-vien); }
+  .qt-bang th { font-weight: 800; color: var(--ttv-chu); background: var(--ttv-nen); position: sticky; top: 0; }
+  .qt-bang th button { all: unset; cursor: pointer; }
+  .qt-bang th button:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
+  .qt-bang td.so { text-align: right; font-variant-numeric: tabular-nums; }
+  .qt-cong-cu { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+  .qt-cong-cu input, .qt-cong-cu select { min-height: 44px; padding: 0 12px; border: 2px solid var(--ttv-vien); border-radius: 12px; font: inherit; background: var(--ttv-the); color: var(--ttv-chu); }
+  .qt-uid { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  .qt-uid code { padding: 8px 12px; background: var(--ttv-nen); border: 2px solid var(--ttv-vien); border-radius: 10px; font-size: .95rem; word-break: break-all; }
+  .qt-buoc { margin: 8px 0 0; padding-left: 22px; }
+  .qt-buoc li { margin: 6px 0; }
+  .qt-ghi-chu { margin: 28px 0 0; font-size: .9rem; color: var(--ttv-chu-phu); }
+  @media (max-width: 900px) { .qt-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qt-hai-cot { grid-template-columns: 1fr; } }
+</style>
+<script>window.CONG_CHU = {
+ "vi": { "tieuDe": "Bảng theo dõi CVCEC" },
+ "en": { "tieuDe": "CVCEC dashboard" }
+};</script>
+<script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
+<script src="/chung/canh.js?v=7" defer></script>
+<script src="/chung/cong.js?v=10" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=9"></script>
+</head>
+<body class="cong" data-ttv-khong-thanh data-trang="quan-tri" data-tieu-de="tieuDe">
+  <header class="cong-dau" data-cong-dau></header>
+  <main>
+    <section class="trang-dau co-canh" data-canh="lang-que" aria-labelledby="tieu-de-trang">
+      <div class="cong-ruot">
+        <h1 id="tieu-de-trang">Bảng theo dõi CVCEC</h1>
+        <p class="trang-phu-de">Số liệu tổng hợp về người học, chỉ dành cho quản trị viên CVCEC.</p>
+      </div>
+    </section>
+    <section class="cong-phan trang-than">
+      <div class="cong-ruot" id="noi-dung" aria-live="polite">
+        <div class="bm-the"><p>Đang kiểm tra đăng nhập…</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="cong-chan" data-cong-chan><div data-ttv-chan></div></footer>
+
+<script type="module">
+// Bảng theo dõi CVCEC (29-11-2026). Chỉ tài khoản có trong admins/{uid} đọc được dữ liệu (rules bản 3: laQuanTri()).
+// Quy tắc riêng tư: KHÔNG hiện họ tên, email, tên gọi; chỉ biệt danh, mã rút gọn và số liệu học tập.
+// Chỉ đọc, không ghi gì vào Firestore. Mỗi lần tải: 1 lượt đọc danh sách users + 2 lượt đọc cho mỗi người học.
+import { db } from "/js/firebase-cvcec.js";
+import { collection, getDocs, getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { theoDoi } from "/js/tai-khoan.js?v=9";
+
+const $ = (id) => document.getElementById(id);
+const noiDung = $("noi-dung");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const so = (n) => Number(n || 0).toLocaleString("vi-VN");
+
+const NHOM_TUOI = { "duoi-6": "Dưới 6", "6-9": "6–9", "10-12": "10–12", "13-17": "13–17", "18-34": "18–34", "35-54": "35–54", "55+": "55+" };
+const DOI_TUONG = { "con-em-kieu-bao": "Con em kiều bào", "nguoi-viet-o-nuoc-ngoai": "Người Việt ở nước ngoài", "hoc-sinh-viet-nam": "Học sinh Việt Nam", "nguoi-nuoc-ngoai": "Người nước ngoài", "khac": "Khác" };
+const VAI_TRO = { "nguoi-hoc": "Người học", "phu-huynh": "Phụ huynh", "giao-vien": "Giáo viên" };
+const tenNuoc = (() => { try { const dn = new Intl.DisplayNames(["vi"], { type: "region" }); return (m) => { try { return dn.of(String(m).toUpperCase()) || m; } catch (e) { return m; } }; } catch (e) { return (m) => m; } })();
+const tenGoc = (id) => { const g = (window.TTV_DANH_SACH || []).find((x) => x.id === id); return g ? g.ten_vi : id; };
+
+function ngayTu(v) { if (!v) return null; if (v.toDate) return v.toDate(); const d = new Date(v); return isNaN(d) ? null : d; }
+function ngayISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function truNgay(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }
+function gioPhut(giay) { const p = Math.round((giay || 0) / 60); const g = Math.floor(p / 60); return g ? `${so(g)} giờ ${p % 60} phút` : `${p} phút`; }
+function maRutGon(uid) { return uid.slice(0, 6); }
+
+function the(html) { noiDung.innerHTML = html; }
+
+function chuaDangNhap() {
+  the(`<div class="bm-the"><p>Trang này dành cho quản trị viên CVCEC. Bạn đăng nhập bằng tài khoản quản trị nhé.</p>
+    <p><a class="ttv-nut" href="/dang-nhap/?ve=${encodeURIComponent("/quan-tri/")}">Đăng nhập</a></p></div>`);
+}
+
+function chuaCoQuyen(uid) {
+  the(`<div class="bm-the">
+    <h2 class="qt-h2" style="margin-top:0">Bạn chưa có quyền quản trị</h2>
+    <p>Tài khoản này chưa có trong danh sách quản trị viên (<code>admins</code>) trên Firebase. Thêm một lần như sau (khoảng 2 phút):</p>
+    <div class="qt-uid"><span>UID của bạn:</span> <code id="uid">${esc(uid)}</code>
+      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="chep">Chép UID</button></div>
+    <ol class="qt-buoc">
+      <li>Mở <a href="https://console.firebase.google.com/project/truong-tieng-viet-cvcec/firestore/data" target="_blank" rel="noopener">Firebase Console → Firestore Database → Data</a> (đăng nhập bằng tài khoản Owner của dự án).</li>
+      <li>Nếu chưa có bộ sưu tập <code>admins</code>: bấm <strong>Start collection</strong>, đặt Collection ID là <code>admins</code>. Nếu đã có: mở <code>admins</code> rồi bấm <strong>Add document</strong>.</li>
+      <li>Document ID: dán UID ở trên. Thêm trường <code>ten</code> (string), ví dụ tên của bạn. Bấm <strong>Save</strong>.</li>
+      <li>Quay lại trang này và tải lại.</li>
+    </ol></div>`);
+  $("chep").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(uid); $("chep").textContent = "Đã chép"; } catch (e) { $("chep").textContent = "Chép tay giúp mình nhé"; }
+  });
+}
+
+async function laQuanTri(uid) {
+  try { return (await getDoc(doc(db, "admins", uid))).exists(); } catch (e) { return false; }
+}
+
+async function taiDuLieu() {
+  const ds = await getDocs(collection(db, "users"));
+  const nguoi = [];
+  const viec = ds.docs.map(async (d) => {
+    const tk = d.data();
+    const [hs, th] = await Promise.all([
+      getDoc(doc(db, "users", d.id, "hoSo", "chinh")).catch(() => null),
+      getDoc(doc(db, "users", d.id, "hoSo", "chinh", "tongHop", "tatCa")).catch(() => null)
+    ]);
+    const h = hs && hs.exists() ? hs.data() : null;
+    const t = th && th.exists() ? th.data() : null;
+    // Chỉ giữ những ô cần cho bảng theo dõi; KHÔNG giữ hoTen, email, tenGoi.
+    nguoi.push({
+      uid: d.id,
+      ngayTao: ngayTu(tk.ngayTao),
+      vaiTro: tk.vaiTro || "",
+      nuoc: (h && h.nuoc) || tk.nuoc || "",
+      coHoSo: !!h,
+      bietDanh: h ? h.bietDanh : "",
+      nhomTuoi: h ? h.nhomTuoi : "",
+      doiTuong: h ? h.doiTuong : "",
+      soBaiXong: t ? t.soBaiXong || 0 : 0,
+      tongSao: t ? t.tongSao || 0 : 0,
+      tongGiay: t ? t.tongGiay || 0 : 0,
+      soHoatDong: t ? t.soHoatDong || 0 : 0,
+      ngayHocCuoi: t ? t.ngayHocCuoi || "" : "",
+      theoChuongTrinh: (t && t.theoChuongTrinh) || {}
+    });
+  });
+  await Promise.all(viec);
+  return nguoi;
+}
+
+function demTheo(ds, khoa, nhan) {
+  const m = new Map();
+  ds.forEach((x) => { const k = x[khoa] || "(chưa có)"; m.set(k, (m.get(k) || 0) + 1); });
+  return [...m.entries()].map(([k, v]) => [nhan ? nhan(k) : k, v]).sort((a, b) => b[1] - a[1]);
+}
+
+function veThanh(tieuDe, cap, toiDa = 10) {
+  const top = cap.slice(0, toiDa);
+  const max = Math.max(1, ...top.map((x) => x[1]));
+  return `<div class="qt-the"><h3>${esc(tieuDe)}</h3>${top.length ? `<ul class="qt-thanh-ds">${top.map(([k, v]) =>
+    `<li><span class="ten" title="${esc(k)}">${esc(k)}</span><span class="qt-thanh"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="so">${so(v)}</span></li>`).join("")}</ul>` : "<p class=\"qt-mo-ta\">Chưa có số liệu.</p>"}</div>`;
+}
+
+function veCot(tieuDe, cot) {
+  const max = Math.max(1, ...cot.map((x) => x[1]));
+  return `<div class="qt-the"><h3>${esc(tieuDe)}</h3><div class="qt-cot" role="img" aria-label="${esc(tieuDe)}">${cot.map(([nhan, v]) =>
+    `<div><b>${v || ""}</b><i style="height:${(v / max * 100).toFixed(1)}%"></i><small>${esc(nhan)}</small></div>`).join("")}</div></div>`;
+}
+
+function dangKyTheoTuan(ds, soTuan = 12) {
+  const cot = [];
+  const dauTuan = truNgay((new Date().getDay() + 6) % 7); // thứ Hai tuần này
+  for (let i = soTuan - 1; i >= 0; i--) {
+    const tu = new Date(dauTuan); tu.setDate(tu.getDate() - i * 7);
+    const den = new Date(tu); den.setDate(den.getDate() + 7);
+    const n = ds.filter((x) => x.ngayTao && x.ngayTao >= tu && x.ngayTao < den).length;
+    cot.push([`${tu.getDate()}/${tu.getMonth() + 1}`, n]);
+  }
+  return cot;
+}
+
+let duLieu = [], sapXep = { khoa: "ngayHocCuoi", giam: true };
+
+function veBang() {
+  const loc = ($("loc") && $("loc").value.trim().toLowerCase()) || "";
+  const nhom = ($("loc-nhom") && $("loc-nhom").value) || "";
+  let ds = duLieu.filter((x) => x.coHoSo)
+    .filter((x) => !loc || (x.bietDanh || "").toLowerCase().includes(loc) || x.uid.toLowerCase().startsWith(loc))
+    .filter((x) => !nhom || x.nhomTuoi === nhom);
+  const k = sapXep.khoa;
+  ds.sort((a, b) => { const va = a[k] ?? "", vb = b[k] ?? ""; const r = typeof va === "number" ? va - vb : String(va).localeCompare(String(vb)); return sapXep.giam ? -r : r; });
+  $("than-bang").innerHTML = ds.map((x) => `<tr>
+    <td><code>${esc(maRutGon(x.uid))}</code></td><td>${esc(x.bietDanh)}</td><td>${esc(NHOM_TUOI[x.nhomTuoi] || x.nhomTuoi)}</td>
+    <td>${esc(x.nuoc ? tenNuoc(x.nuoc) : "")}</td><td>${esc(x.ngayTao ? ngayISO(x.ngayTao) : "")}</td><td>${esc(x.ngayHocCuoi)}</td>
+    <td class="so">${so(x.soBaiXong)}</td><td class="so">${so(x.tongSao)}</td><td class="so">${so(x.soHoatDong)}</td><td class="so">${gioPhut(x.tongGiay)}</td></tr>`).join("")
+    || `<tr><td colspan="10">Không có người học phù hợp.</td></tr>`;
+  $("so-dong").textContent = `${so(ds.length)} người học`;
+}
+
+function xuatCSV() {
+  // Chỉ xuất số liệu TỔNG HỢP (không có biệt danh, không có mã người học). Khi công bố, bỏ nhóm dưới 10 người.
+  const dong = [["muc", "nhom", "so_nguoi"]];
+  const hs = duLieu.filter((x) => x.coHoSo);
+  demTheo(hs, "nhomTuoi", (k) => NHOM_TUOI[k] || k).forEach(([k, v]) => dong.push(["nhom_tuoi", k, v]));
+  demTheo(hs, "doiTuong", (k) => DOI_TUONG[k] || k).forEach(([k, v]) => dong.push(["doi_tuong", k, v]));
+  demTheo(hs, "nuoc", (k) => tenNuoc(k)).forEach(([k, v]) => dong.push(["nuoc", k, v]));
+  const csv = dong.map((r) => r.map((o) => `"${String(o).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `cvcec-tong-hop-${ngayISO(new Date())}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function veTrang() {
+  const ds = duLieu, hs = ds.filter((x) => x.coHoSo);
+  const n7 = ngayISO(truNgay(6)), n30 = ngayISO(truNgay(29));
+  const hoc7 = hs.filter((x) => x.ngayHocCuoi >= n7).length;
+  const hoc30 = hs.filter((x) => x.ngayHocCuoi >= n30).length;
+  const moi7 = ds.filter((x) => x.ngayTao && x.ngayTao >= truNgay(6)).length;
+  const tongGiay = hs.reduce((s, x) => s + x.tongGiay, 0);
+  const tongBai = hs.reduce((s, x) => s + x.soBaiXong, 0);
+  const tongLuot = hs.reduce((s, x) => s + x.soHoatDong, 0);
+  const daHoc = hs.filter((x) => x.soHoatDong > 0).length;
+
+  const goc = new Map();
+  hs.forEach((x) => Object.entries(x.theoChuongTrinh).forEach(([id, g]) => {
+    const c = goc.get(id) || { nguoi: 0, luot: 0, bai: 0 };
+    c.nguoi += 1; c.luot += g.soHoatDong || 0; c.bai += g.soBaiXong || 0; goc.set(id, c);
+  }));
+  const gocNguoi = [...goc.entries()].map(([id, c]) => [tenGoc(id), c.nguoi]).sort((a, b) => b[1] - a[1]);
+  const gocLuot = [...goc.entries()].map(([id, c]) => [tenGoc(id), c.luot]).sort((a, b) => b[1] - a[1]);
+
+  the(`
+    <div class="qt-cong-cu">
+      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="tai-lai"><span data-ttv-bt="lam-lai"></span>Tải lại số liệu</button>
+      <button class="ttv-nut-nhe ttv-nut-nho" type="button" id="xuat">Tải bảng tổng hợp (CSV)</button>
+      <span class="qt-mo-ta" style="margin:0">Cập nhật lúc ${new Date().toLocaleString("vi-VN")}</span>
+    </div>
+    <div class="qt-luoi">
+      <div class="qt-o"><b>${so(ds.length)}</b><span>tài khoản</span></div>
+      <div class="qt-o"><b>${so(hs.length)}</b><span>hồ sơ người học</span></div>
+      <div class="qt-o"><b>${so(hoc7)}</b><span>học trong 7 ngày</span></div>
+      <div class="qt-o"><b>${so(hoc30)}</b><span>học trong 30 ngày</span></div>
+      <div class="qt-o"><b>${so(moi7)}</b><span>đăng ký mới trong 7 ngày</span></div>
+      <div class="qt-o"><b>${so(daHoc)}</b><span>đã chơi ít nhất 1 trò</span></div>
+      <div class="qt-o"><b>${so(tongBai)}</b><span>bài đã xong (${so(tongLuot)} lượt chơi)</span></div>
+      <div class="qt-o"><b>${gioPhut(tongGiay)}</b><span>tổng thời gian học</span></div>
+    </div>
+    <h2 class="qt-h2">Đăng ký theo tuần</h2>
+    ${veCot("Số tài khoản mới, 12 tuần gần đây (tính từ thứ Hai)", dangKyTheoTuan(ds))}
+    <h2 class="qt-h2">Người học là ai</h2>
+    <div class="qt-hai-cot">
+      ${veThanh("Theo nhóm tuổi", demTheo(hs, "nhomTuoi", (k) => NHOM_TUOI[k] || k))}
+      ${veThanh("Theo đối tượng", demTheo(hs, "doiTuong", (k) => DOI_TUONG[k] || k))}
+      ${veThanh("Theo nước (10 nước nhiều nhất)", demTheo(hs, "nuoc", (k) => tenNuoc(k)))}
+      ${veThanh("Theo vai trò người đăng ký", demTheo(ds, "vaiTro", (k) => VAI_TRO[k] || k))}
+    </div>
+    <h2 class="qt-h2">Góc học</h2>
+    <div class="qt-hai-cot">
+      ${veThanh("Số người đã học ở mỗi góc", gocNguoi, 20)}
+      ${veThanh("Số lượt chơi ở mỗi góc", gocLuot, 20)}
+    </div>
+    <h2 class="qt-h2">Danh sách người học</h2>
+    <p class="qt-mo-ta">Chỉ hiện biệt danh và 6 ký tự đầu của mã tài khoản (để tra trong Firebase khi cần hỗ trợ). Không hiện họ tên, email hay tên gọi.</p>
+    <div class="qt-cong-cu">
+      <label>Tìm <input id="loc" type="search" placeholder="biệt danh hoặc mã"></label>
+      <label>Nhóm tuổi <select id="loc-nhom"><option value="">Tất cả</option>${Object.entries(NHOM_TUOI).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
+      <span id="so-dong" class="qt-mo-ta" style="margin:0"></span>
+    </div>
+    <div class="qt-cuon"><table class="qt-bang">
+      <thead><tr>${[["uid", "Mã"], ["bietDanh", "Biệt danh"], ["nhomTuoi", "Nhóm tuổi"], ["nuoc", "Nước"], ["ngayTao", "Đăng ký"], ["ngayHocCuoi", "Học gần nhất"], ["soBaiXong", "Bài xong"], ["tongSao", "Sao"], ["soHoatDong", "Lượt chơi"], ["tongGiay", "Thời gian"]]
+        .map(([k, t]) => `<th scope="col"><button type="button" data-khoa="${k}">${t}</button></th>`).join("")}</tr></thead>
+      <tbody id="than-bang"></tbody></table></div>
+    <p class="qt-ghi-chu">Theo Chính sách bảo mật: quản trị viên chỉ xem để hỗ trợ học viên và vận hành chương trình. Khi công bố báo cáo (ví dụ cho nhà tài trợ), chỉ dùng số liệu gộp và không công bố nhóm nào dưới 10 người. Trang này chỉ đọc, không sửa dữ liệu.</p>`);
+  if (window.TTV && TTV.ganBieuTuong) TTV.ganBieuTuong(noiDung);
+  $("tai-lai").addEventListener("click", () => moBang(true));
+  $("xuat").addEventListener("click", xuatCSV);
+  $("loc").addEventListener("input", veBang);
+  $("loc-nhom").addEventListener("change", veBang);
+  noiDung.querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => {
+    const k = b.getAttribute("data-khoa");
+    sapXep = { khoa: k, giam: sapXep.khoa === k ? !sapXep.giam : true };
+    veBang();
+  }));
+  veBang();
+}
+
+let dangMo = false;
+async function moBang() {
+  if (dangMo) return; dangMo = true;
+  the(`<div class="bm-the"><p>Đang tải số liệu…</p></div>`);
+  try { duLieu = await taiDuLieu(); veTrang(); }
+  catch (e) {
+    console.error(e);
+    the(`<div class="bm-the"><p>Chưa tải được số liệu (${esc(e.code || e.message || "lỗi")}). Bạn kiểm tra mạng rồi tải lại trang nhé. Nếu báo "permission-denied", kiểm tra lại mục <code>admins</code> trên Firebase.</p></div>`);
+  } finally { dangMo = false; }
+}
+
+let uidDaKiem = null;
+theoDoi(async (tt) => {
+  if (!tt.daBiet) return;
+  if (!tt.user) { uidDaKiem = null; chuaDangNhap(); return; }
+  if (uidDaKiem === tt.user.uid) return;
+  uidDaKiem = tt.user.uid;
+  if (await laQuanTri(tt.user.uid)) moBang();
+  else chuaCoQuyen(tt.user.uid);
+});
+</script>
+</body>
+</html>

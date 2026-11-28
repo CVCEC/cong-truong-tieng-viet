@@ -59,6 +59,7 @@
 - Góc học không tự ghi vào Firebase. Khi người học chơi xong một trò, góc học gọi `TTV.ghiKetQua({bai, hoatDong, soTroChoi, diem, diemToiDa, sao, thoiGianGiay})`; cổng ghi vào tài khoản.
 - Không thu ngày sinh, địa chỉ, số điện thoại, ảnh, giọng nói, vị trí. Luyện nói chỉ chạy trên máy. Không hiện tên thật.
 - Chỉ dùng dữ liệu cho nghiên cứu khi Chính sách bảo mật đã ghi mục đích này và người học (hoặc cha mẹ) đã đồng ý.
+- NGOẠI LỆ (CVCEC duyệt 29-11-2026): "Bảng theo dõi CVCEC" tại vietclass.cvcec.org/quan-tri/ chỉ mở cho tài khoản có trong admins/{uid}. Chỉ đọc; chỉ hiện số liệu tổng hợp, biệt danh và 6 ký tự đầu của mã tài khoản; KHÔNG hiện họ tên, email, tên gọi. Đây không phải bảng theo dõi cho giáo viên hay phụ huynh. Khi công bố, chỉ dùng số liệu gộp, bỏ nhóm dưới 10 người.
 
 ## Game bài học
 HTML/CSS/JS thuần; dữ liệu bài trong const BAI_HOC đầu script; chạm/kéo bằng Pointer Events; phản hồi "Đúng rồi!" / "Thử lại nhé"; xong một trò thì gọi `TTV.ghiKetQua(...)`.
