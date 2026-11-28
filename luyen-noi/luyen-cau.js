@@ -43,6 +43,7 @@
       ghiChuCham: "Điểm chỉ để tham khảo",
       ghiChuChamNd: "Máy có thể nghe nhầm, nhất là khi phòng ồn. Thầy cô vẫn là người nghe giỏi nhất.",
       khongHoTro: "Trình duyệt này chưa nghe và chấm được câu. Các bạn dùng Chrome, Edge hoặc Safari nhé. Các bạn vẫn nghe mẫu và tự đọc theo được.",
+      tatDuoi13: "Với các bạn dưới 13 tuổi, phần nghe và chấm câu bằng micro được tắt, để giọng nói không gửi ra ngoài máy. Các bạn nghe mẫu, đọc theo, và luyện thanh ở thẻ Luyện thanh nhé.",
       mayNghe: "Máy nghe được:", khongNghe: "(chưa nghe thấy gì)",
       chuGiai: { dung: "Đúng", "sai-thanh": "Sai dấu", sai: "Chưa đúng", thieu: "Chưa đọc" },
       luyenThanh: function (t) { return "Luyện thanh “" + t + "”"; },
@@ -82,6 +83,7 @@
       ghiChuCham: "Scores are for reference only",
       ghiChuChamNd: "The computer can mishear, especially in a noisy room. Your teacher is still the best listener.",
       khongHoTro: "This browser can't listen and score yet. Please use Chrome, Edge or Safari. You can still listen and read along.",
+      tatDuoi13: "For learners under 13, listening and scoring with the microphone is turned off so that no voice leaves the device. You can still listen, read along, and practise tones on the Tone card.",
       mayNghe: "The computer heard:", khongNghe: "(nothing heard yet)",
       chuGiai: { dung: "Correct", "sai-thanh": "Wrong tone", sai: "Not quite", thieu: "Not read" },
       luyenThanh: function (t) { return "Practise the tone of “" + t + "”"; },
@@ -188,12 +190,25 @@
   /* =====================================================================
      NHẬN DẠNG GIỌNG NÓI
      ===================================================================== */
-  var NhanDang = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var NhanDangMay = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // Từ 29-11-2026: hồ sơ dưới 13 tuổi không dùng nhận dạng giọng nói (trình duyệt gửi giọng tới Google/Apple).
+  function duoi13() {
+    try {
+      var tt = window.CVCEC_TK && window.CVCEC_TK.trangThai;
+      var n = tt && tt.tomTat && tt.tomTat.nhomTuoi;
+      return n === "duoi-6" || n === "6-9" || n === "10-12";
+    } catch (e) { return false; }
+  }
+  var NhanDang = NhanDangMay;
+  function capNhatNhanDang() { NhanDang = duoi13() ? null : NhanDangMay; }
+  capNhatNhanDang();
+  document.addEventListener("cvcec-tk", capNhatNhanDang);
   var dangChay = null;
 
   /** Nghe một lần. moiLuc(chuTamThoi) cho chữ đang nghe. Trả về Promise<[các cách máy nghe]>. */
   function nghe(soTieng, moiLuc) {
-    if (!NhanDang) return Promise.reject({ ma: "khong-ho-tro" });
+    capNhatNhanDang();
+    if (!NhanDang) return Promise.reject({ ma: duoi13() ? "tat-duoi-13" : "khong-ho-tro" });
     return new Promise(function (xong, loi) {
       var r;
       try { r = new NhanDang(); } catch (e) { loi({ ma: "chung" }); return; }
@@ -233,6 +248,7 @@
 
   function loiNghe(e) {
     var bang = T("loi");
+    if (e && e.ma === "tat-duoi-13") return T("tatDuoi13");
     if (e && e.ma === "khong-ho-tro") return T("khongHoTro");
     return (e && bang[e.ma]) || bang.chung;
   }
@@ -334,7 +350,8 @@
       gc.appendChild(p);
     });
     hop.appendChild(gc);
-    if (!NhanDang) { var kh = tao("p", "ln-tin ln-tin-sai ln-khong-ho-tro", T("khongHoTro")); kh.setAttribute("role", "note"); hop.appendChild(kh); }
+    capNhatNhanDang();
+    if (!NhanDang) { var kh = tao("p", "ln-tin ln-tin-sai ln-khong-ho-tro", T(duoi13() ? "tatDuoi13" : "khongHoTro")); kh.setAttribute("role", "note"); hop.appendChild(kh); }
 
     var the = tao("section", "ln-the ln-chu-de");
     // Chọn mức

@@ -12,7 +12,7 @@ import {
   doc, getDoc, getDocs, setDoc, collection, writeBatch, serverTimestamp, query, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
-export const PHIEN_BAN_DIEU_KHOAN = "2026-11-17";
+export const PHIEN_BAN_DIEU_KHOAN = "2026-11-29";
 const KHOA_TAM = "cvcec-tk-tam"; // sessionStorage: tóm tắt hồ sơ để đỡ đọc lại mỗi trang
 
 /* ================= Danh mục ================= */
@@ -115,7 +115,7 @@ export async function docHoSo(uid) {
 }
 export function taiKhoanDu(tk) { return !!tk && TAI_KHOAN_DU.every((k) => tk[k] != null) && tk.phienBanDieuKhoan === PHIEN_BAN_DIEU_KHOAN; }
 export function luuTam(uid, hs) {
-  try { sessionStorage.setItem(KHOA_TAM, JSON.stringify(hs ? { uid, bietDanh: hs.bietDanh, conVat: hs.conVat } : { uid, chuaXong: true })); } catch (e) {}
+  try { sessionStorage.setItem(KHOA_TAM, JSON.stringify(hs ? { uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null } : { uid, chuaXong: true })); } catch (e) {}
 }
 export function xoaTam() { try { sessionStorage.removeItem(KHOA_TAM); } catch (e) {} }
 function docTam(uid) {
@@ -123,7 +123,8 @@ function docTam(uid) {
 }
 
 /* Trạng thái đăng nhập cho các trang: goi(trangThai) mỗi khi đổi.
-   trangThai = { user, tomTat: {bietDanh, conVat} | {chuaXong:true} | null } */
+   trangThai = { user, tomTat: {bietDanh, conVat, nhomTuoi} | {chuaXong:true} | null }
+   nhomTuoi (từ 29-11-2026) để Luyện nói tắt micro cho hồ sơ dưới 13 tuổi. */
 const nghe = [];
 let trangThai = { daBiet: false, user: null, tomTat: null };
 export function theoDoi(fn) { nghe.push(fn); if (trangThai.daBiet) fn(trangThai); }
@@ -136,10 +137,11 @@ function bao() {
 onAuthStateChanged(auth, async (user) => {
   if (!user) { xoaTam(); trangThai = { daBiet: true, user: null, tomTat: null }; bao(); return; }
   let tomTat = docTam(user.uid);
+  if (tomTat && !tomTat.chuaXong && !("nhomTuoi" in tomTat)) tomTat = null; // bản lưu tạm cũ chưa có nhóm tuổi
   if (!tomTat) {
     try {
       const [tk, hs] = await Promise.all([docTaiKhoan(user.uid), docHoSo(user.uid)]);
-      tomTat = taiKhoanDu(tk) && hs ? { uid: user.uid, bietDanh: hs.bietDanh, conVat: hs.conVat } : { uid: user.uid, chuaXong: true };
+      tomTat = taiKhoanDu(tk) && hs ? { uid: user.uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null } : { uid: user.uid, chuaXong: true };
       if (!tomTat.chuaXong) luuTam(user.uid, hs);
     } catch (e) { tomTat = { uid: user.uid, chuaXong: true }; }
   }
