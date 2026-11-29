@@ -456,20 +456,21 @@
   }
   function dungCanh() {
     var BO_LOC_SAP = '<defs>' +
+      // Lớp màu: lem nhẹ ra ngoài viền, tô kín (không hở giấy), thêm hạt sáp sẫm rất nhẹ như lực tay đậm nhạt
       '<filter id="ttv-sap-to" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="lem"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="lem" scale="10" xChannelSelector="R" yChannelSelector="G" result="mau"/>' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.09 0.6" numOctaves="2" seed="11" result="hat"/>' +
-      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="hatA"/>' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="1" seed="21" result="luc"/>' +
-      '<feColorMatrix in="luc" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 0.2" result="lucA"/>' +
-      '<feComposite in="hatA" in2="lucA" operator="arithmetic" k1="0.8" k2="0.45" k3="0.2" k4="0" result="mask"/>' +
-      '<feComposite in="mau" in2="mask" operator="in"/></filter>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="lem"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="lem" scale="6" xChannelSelector="R" yChannelSelector="G" result="mau"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.06 0.45" numOctaves="3" seed="11" result="hat"/>' +
+      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -0.45" result="hatA"/>' +
+      '<feComposite in="hatA" in2="mau" operator="in" result="dom"/>' +
+      '<feComponentTransfer in="dom" result="domNhe"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>' +
+      '<feMerge><feMergeNode in="mau"/><feMergeNode in="domNhe"/></feMerge></filter>' +
+      // Lớp viền: nét sáp run tay, hơi đứt quãng
       '<filter id="ttv-sap-vien" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="run"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="run" scale="4" xChannelSelector="R" yChannelSelector="G" result="net"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="run" scale="3" xChannelSelector="R" yChannelSelector="G" result="net"/>' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="hat"/>' +
-      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.9"/>' +
+      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.6"/>' +
       '<feComposite in="net" operator="in"/></filter></defs>';
     var CANH = window.CONG_CANH || {};
     var ds = document.querySelectorAll("[data-canh]");
@@ -482,7 +483,7 @@
       tam.innerHTML = '<svg class="vn-hero-canh canh-trang-svg canh-sap" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
         BO_LOC_SAP + '<rect class="giay" x="0" y="0" width="1200" height="300"/>' +
         '<g class="sap-to" filter="url(#ttv-sap-to)">' + c.svg + '</g>' +
-        (c.be ? '<g class="sap-vien" filter="url(#ttv-sap-vien)" transform="translate(3 -2)">' + c.svg + '</g>' : '') + '</svg>';
+        (c.be ? '<g class="sap-vien" filter="url(#ttv-sap-vien)" transform="translate(2 -1.5)">' + c.svg + '</g>' : '') + '</svg>';
       ds[i].insertBefore(tam.firstChild, ds[i].firstChild);
       themNhanCanh(ds[i], c.ten);
     }

@@ -604,7 +604,7 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 
 /* ---------- Tranh sáp màu kiểu bé vẽ (29-11-2026) ---------- */
 .canh-sap .giay { fill: var(--ttv-the); }
-.canh-sap .sap-vien * { fill: none !important; stroke: var(--ttv-chu); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.canh-sap .sap-vien * { fill: none !important; stroke: color-mix(in srgb, var(--ttv-chu) 70%, var(--ttv-the)); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .canh-sap .sap-vien .troi, .canh-sap .sap-vien .tia, .canh-sap .sap-vien .soi, .canh-sap .sap-vien .nguoi,
 .canh-sap .sap-vien .song-sang, .canh-sap .sap-vien .bo-ruong, .canh-sap .sap-vien .co, .canh-sap .sap-vien .net-vang,
 .canh-sap .sap-vien .ma-hong, .canh-sap .sap-vien [class*="net-"], .canh-sap .sap-vien .mong { stroke: none; }
@@ -621,3 +621,4 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 .vn-hero-canh .nuoc-be { fill: color-mix(in srgb, var(--ttv-chu) 22%, var(--ttv-troi)); }
 .vn-hero-canh .net-chim { stroke: var(--ttv-chu); stroke-width: 3; stroke-linecap: round; fill: none; }
 .vn-hero-canh .net-ma { stroke: var(--ttv-lua-dam); stroke-width: 3; stroke-linecap: round; fill: none; }
+.trang-dau.co-canh:has(.canh-sap) h1 { text-shadow: 0 0 2px var(--ttv-the), 0 0 6px var(--ttv-the), 0 0 12px var(--ttv-the), 0 2px 0 var(--ttv-the), 0 -2px 0 var(--ttv-the), 2px 0 0 var(--ttv-the), -2px 0 0 var(--ttv-the); }
