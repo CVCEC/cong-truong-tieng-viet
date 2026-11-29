@@ -1,128 +1,13 @@
-0.00  mờ  |  MÔ
-0.00  nờ  |  No
-0.00  ô  |  Ồ
-1.00  ơ  |  Ơ
-0.00  u  |  Ư
-1.00  ư  |  Ư
-0.00  ia  |  Ừa
-1.00  ua  |  Ua
-0.00  ưa  |  Ua
-1.00  bà  |  Bà!
-0.00  cá  |  Gá
-0.00  kẹo  |  kéo.
-0.00  chó  |  Chào!
-0.00  dê  |  ZÊ
-0.00  đỏ  |  Đò
-1.00  gà  |  Gà
-0.00  ghế  |  Vây!
-0.00  giỏ  |  DÔ
-0.00  hoa  |  Hóa
-0.00  khế  |  Hi
-Lô 20 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-Lô 20 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-0.00  lá  |  LÀ
-0.00  mẹ  |  MÊ
-0.00  nơ  |  No
-0.00  ngựa  |  ngỡ
-0.00  nghé  |  Ngày
-0.00  nhà  |  NHA
-0.00  phở  |  4
-0.00  quà  |  Qua
-0.00  rổ  |  Zô
-0.00  sẻ  |  Sẵn sàng.
-0.00  tô  |  Đô
-0.00  thỏ  |  TÀ
-0.00  tre  |  Tạm biệt!
-0.00  voi  |  VÀ Y
-1.00  xe  |  xe
-0.00  ba  |  Bà!
-0.00  ăn  |  Ấn
-0.00  cân  |  Cần
-0.00  bi  |  BÌ
-0.00  ý  |  Ê?
-0.00  bò  |  BÔ
-0.00  cô  |  Cứu
-0.00  thu  |  TÔ
-0.00  thư  |  Thôi
-0.00  mía  |  Mìa?
-0.00  tiên  |  Tiến
-1.00  cua  |  Cua
-1.00  chuông  |  Chuông
-0.00  mưa  |  BƯƠ
-0.00  vườn  |  Vươn
-0.00  thuỷ  |  Tuỳ
-1.00  đẹp  |  Đẹp
-0.00  mặt  |  Mát
-1.00  học  |  Học
-0.00  sách  |  Sạch
-0.00  bàn  |  Bán
-1.00  vàng  |  Vàng
-0.00  xanh  |  Sinh
-0.00  tai  |  Đại
-0.00  tay  |  Thầy
-Lô 20 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-Lô 20 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-0.00  cao  |  Cáu
-0.00  rau  |  Chào!
-1.00  thanh ngang  |  thanh ngang
-0.00  ma  |  Má
-1.00  thanh huyền  |  Thanh huyền
-1.00  huyền  |  huyền
-1.00  mà  |  mà
-0.50  thanh ngã  |  Thành ngã.
-0.00  ngã  |  Nga á
-0.00  mã  |  Má à
-0.00  thanh hỏi  |  TÀNG HỘI
-0.00  hỏi  |  HÀI
-0.00  mả  |  Má
-1.00  thanh sắc  |  thanh sắc
-1.00  sắc  |  sắc
-1.00  má  |  Má?
-1.00  thanh nặng  |  thanh nặng
-0.00  nặng  |  Nâng
-0.00  mạ  |  Mà...
-0.00  ai  |  Ây
 Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.00  ay  |  Ấy
-0.00  ao  |  Ấu
-0.00  au  |  Ấu
-0.00  ac  |  Ơ?
-0.00  ach  |  Ấy
-0.00  am  |  Ơm
-0.00  an  |  Ấn
-0.00  ang  |  Ấn
-1.00  anh  |  Anh
-0.00  ap  |  Ấp
-Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 5 câu – Gemini không trả tiếng: 400: {
+Lô 10 câu – Gemini không trả tiếng: 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+
+Lô 10 câu – Gemini không trả tiếng: 400: {
   "error": {
     "code": 400,
     "message": "Request contains an invalid argument.",
@@ -138,45 +23,8 @@ Lô 5 câu – Gemini không trả tiếng: 400: {
   }
 }
 
-Lô 2 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
-Lô 2 câu không cắt được, chia đôi để đọc lại
-Lô 1 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-Lô 1 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-0.00  ăc  |  A G Ấc Ấc
-0.00  ăm  |  Ấm
-0.00  ăng  |  Ấn
-0.00  ăp  |  Ấp
-0.00  ăt  |  Ất
-0.00  ây  |  Ấy
-0.00  âu  |  Ơ
-0.00  âc  |  Ơ
-0.00  âm  |  Ơm
-Lô 20 câu – Gemini không trả tiếng: 400: {
-  "error": {
-    "code": 400,
-    "message": "Request contains an invalid argument.",
-    "status": "INVALID_ARGUMENT"
-  }
-}
-
-Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-0.00  ân  |  Ơn
-0.00  âng  |  Ơng
-0.00  âp  |  Ấp
-0.00  ât  |  Ất
-0.00  eo  |  Ấu
+0.00  at  |  Ê tử ếp
+0.00  ec  |  E, C, Ấy
+0.50  em  |  e mờ em
+0.00  en  |  E-N-N
+0.00  eng  |  e ngử en
