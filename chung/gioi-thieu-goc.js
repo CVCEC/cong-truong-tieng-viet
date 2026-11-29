@@ -101,7 +101,7 @@ window.CONG_GT = {
     thu: { url: "https://vietnam.cvcec.org/", duong: ["/"], baiThu: "lung-cu", ten: { vi: "Trạm 1: Cột cờ Lũng Cú", en: "Stop 1: Lũng Cú flag tower" } }
   },
   venhaem: {
-    gioiThieu: { vi: "Về Nhà Em: gặp nhau ở buổi cà phê tại Canada, học nói tiếng Việt qua 8 bài nấu món Việt, rồi 5 người học giỏi nhất được tài trợ về Việt Nam (ngày đi đang được thống nhất với các đối tác).", en: "Về Nhà Em: meet us at a coffee talk in Canada, learn to speak Vietnamese through 8 cooking lessons, and the five top learners win a sponsored trip to Vietnam (dates are being finalised with our partners)." },
+    gioiThieu: { vi: "Ẩm thực Việt: học tiếng Việt qua 8 món ăn. Nghe giới thiệu món, học từ, vào bếp nấu từng bước cùng Trâu Con rồi chơi trò ôn từ.", en: "Vietnamese Food: learn Vietnamese through 8 dishes. Hear about each dish, learn its words, cook step by step with Trâu Con, then play word games." },
     buoc: [
       { e: "👂", vi: "Nghe giới thiệu món ăn", en: "Listen to the dish's introduction" },
       { e: "🔤", vi: "Học từ của món", en: "Learn the dish's words" },
@@ -116,7 +116,7 @@ window.CONG_GT = {
       { vi: "Nem rán · Bún mọc · Phở gà · Cơm gà Hội An", en: "Nem rán · Bún mọc · Phở gà · Cơm gà Hội An" },
       { vi: "Phở cuốn · Bò lá lốt · Mâm cơm chay · Bánh xèo chay", en: "Phở cuốn · Bò lá lốt · Mâm cơm chay · Bánh xèo chay" }
     ],
-    vaoThang: true, // trang Về Nhà Em đã có "Bắt đầu ở đây": chương trình + hướng dẫn học
+    vaoThang: true, // 29-11-2026: góc Ẩm thực Việt của Làng; trang chủ là phần học qua món ăn
     thu: { url: "https://venhaem.cvcec.org/", duong: ["/", "/vao-bep/"], baiThu: "nem", ten: { vi: "Món 1: Nem rán", en: "Dish 1: Nem rán (crispy fried spring rolls)" } }
   },
   khobau: {
