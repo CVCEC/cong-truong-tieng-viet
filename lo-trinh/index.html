@@ -40,6 +40,28 @@
   .lt-bai img { width: 36px; height: auto; }
   .lt-bai small { font-weight: 700; color: var(--ttv-chu-phu); }
   .lt-xay { margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--ttv-nen); border: 2px dashed var(--ttv-vien); color: var(--ttv-chu-phu); font-weight: 700; }
+  /* Biểu đồ lộ trình (29-11-2026): một màu, ghi số trên cột; đăng nhập thì phần đậm là bài đã xong */
+  .lt-bd { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; margin: 0 0 26px; }
+  .lt-bd-the { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 16px 18px; }
+  .lt-bd-the h2 { margin: 0 0 2px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.15rem; color: var(--ttv-chu); }
+  .lt-bd-the .phu { margin: 0 0 10px; font-size: .88rem; color: var(--ttv-chu-phu); }
+  .lt-cot { display: flex; align-items: flex-end; gap: 10px; height: 190px; border-bottom: 2px solid var(--ttv-vien); padding: 0 4px; }
+  .lt-cot > div { position: relative; flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+  .lt-cot .so { font-weight: 800; font-size: .9rem; color: var(--ttv-chu); margin-bottom: 4px; white-space: nowrap; }
+  .lt-cot .ray { width: 70%; max-width: 54px; border-radius: 4px 4px 0 0; background: var(--ttv-vien); display: flex; align-items: flex-end; overflow: hidden; min-height: 3px; }
+  .lt-cot .ray i { display: block; width: 100%; background: var(--ttv-lua-dam); border-radius: 4px 4px 0 0; }
+  .lt-cot .xay { position: absolute; bottom: 6px; font-size: .72rem; font-weight: 700; color: var(--ttv-chu-phu); text-align: center; line-height: 1.2; }
+  .lt-truc { display: flex; gap: 10px; padding: 6px 4px 0; }
+  .lt-truc span { flex: 1 1 0; text-align: center; font-size: .82rem; font-weight: 800; color: var(--ttv-chu); min-width: 0; }
+  .lt-thanh { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .lt-thanh li { display: grid; grid-template-columns: 4.5em 1fr auto; align-items: center; gap: 10px; font-weight: 800; color: var(--ttv-chu); }
+  .lt-thanh .ray { height: 16px; border-radius: 0 4px 4px 0; background: var(--ttv-vien); overflow: hidden; }
+  .lt-thanh .ray i { display: block; height: 100%; background: var(--ttv-lua-dam); }
+  .lt-thanh .so { font-size: .9rem; white-space: nowrap; }
+  .lt-chu-giai { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: .85rem; color: var(--ttv-chu-phu); }
+  .lt-chu-giai b { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+  .lt-cot > div:hover .ray, .lt-thanh li:hover .ray { outline: 2px solid var(--ttv-chu); outline-offset: 1px; }
+  @media (max-width: 800px) { .lt-bd { grid-template-columns: 1fr; } .lt-cot { gap: 6px; } }
   @media (max-width: 700px) { .lt-ky-nang { grid-template-columns: 1fr; } .lt-bac { padding: 16px; } }
 </style>
 <script>window.CONG_CHU = {
@@ -55,7 +77,16 @@
     "chuanBi": "Chuẩn bị: luyện 6 thanh và bảng âm",
     "soBai": "{n} bài",
     "xemTienDo": "Xem tiến độ của bạn trong Góc học tập",
-    "bac": "Bậc {so}"
+    "bac": "Bậc {so}",
+    "bdBac": "Số bài theo bậc",
+    "bdBacPhu": "Bài của Vui học tiếng Việt và Về Nhà Em ở từng bậc.",
+    "bdKn": "Số bài luyện mỗi kỹ năng",
+    "bdKnPhu": "Một bài có thể luyện nhiều kỹ năng.",
+    "bdXay": "đang xây dựng",
+    "bdTong": "Tổng số bài",
+    "bdXong": "Bạn đã xong",
+    "bdKhach": "Đăng nhập để thấy phần bạn đã học xong trên biểu đồ.",
+    "bdNhan": "{bac}: {xong} bài xong trên {tong} bài"
   },
   "en": {
     "tieuDe": "Proficiency-based learning path",
@@ -69,7 +100,16 @@
     "chuanBi": "Get ready: the 6 tones and the sound chart",
     "soBai": "{n} lessons",
     "xemTienDo": "See your progress in My learning corner",
-    "bac": "Level {so}"
+    "bac": "Level {so}",
+    "bdBac": "Lessons by level",
+    "bdBacPhu": "Lessons from Vui học tiếng Việt and Về Nhà Em at each level.",
+    "bdKn": "Lessons that practise each skill",
+    "bdKnPhu": "One lesson can practise several skills.",
+    "bdXay": "in progress",
+    "bdTong": "Total lessons",
+    "bdXong": "You have finished",
+    "bdKhach": "Sign in to see the lessons you have finished on the chart.",
+    "bdNhan": "{bac}: {xong} of {tong} lessons finished"
   }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
@@ -94,6 +134,7 @@
           <p data-chu="gt2"></p>
           <p class="lt-nguon" data-chu="nguon"></p>
         </div>
+        <div class="lt-bd" id="bieu-do" aria-live="polite"></div>
         <ol class="lt-bac-ds" id="ds-bac"></ol>
         <p style="margin-top:22px"><a class="ttv-nut-phu" href="/goc-hoc-tap/" data-chu="xemTienDo">Xem tiến độ của bạn trong Góc học tập</a></p>
       </div>
@@ -117,12 +158,76 @@
     "vuihoc|tc-b01": ["Nâng cao · Bài 1: Tết ở nhà em (bài mẫu)", "Advanced · Lesson 1: Tết at home (sample)"]
   };
   var tao = function (t, l, c) { var e = document.createElement(t); if (l) e.className = l; if (c != null) e.textContent = c; return e; };
+  /* ---------- Biểu đồ (29-11-2026) ---------- */
+  function veBieuDo(L, C, en, goc15) {
+    var hop = document.getElementById("bieu-do"); if (!hop) return;
+    var X = window.LT_XONG || null;   // { bac: {0: n…}, kn: {nghe: n…} } khi đã đăng nhập (module bên dưới điền)
+    var tongBac = {}, tongKn = {};
+    L.bac.forEach(function (b) { tongBac[b.bac] = 0; });
+    L.kyNang.forEach(function (k) { tongKn[k.id] = 0; });
+    goc15.forEach(function (g) {
+      (L.nhanBai[g.id] || []).forEach(function (luat) {
+        var n = luat.so_bai || 0;
+        tongBac[luat.bac] = (tongBac[luat.bac] || 0) + n;
+        (luat.ky_nang || []).forEach(function (k) { tongKn[k] = (tongKn[k] || 0) + n; });
+      });
+    });
+    hop.textContent = "";
+    var maxB = Math.max.apply(null, L.bac.map(function (b) { return tongBac[b.bac]; }).concat([1]));
+    var t1 = tao("section", "lt-bd-the"); t1.appendChild(tao("h2", "", C.bdBac)); t1.appendChild(tao("p", "phu", C.bdBacPhu));
+    var cot = tao("div", "lt-cot"), truc = tao("div", "lt-truc");
+    cot.setAttribute("role", "list");
+    L.bac.forEach(function (b) {
+      var tong = tongBac[b.bac], xong = X ? Math.min(tong, X.bac[b.bac] || 0) : tong;
+      var tenBac = C.bac.replace("{so}", b.bac);
+      var d = tao("div"); d.setAttribute("role", "listitem");
+      var nhan = X ? C.bdNhan.replace("{bac}", tenBac).replace("{xong}", xong).replace("{tong}", tong) : tenBac + ": " + C.soBai.replace("{n}", tong);
+      d.setAttribute("aria-label", nhan); d.title = nhan;
+      if (tong) {
+        d.appendChild(tao("span", "so", X ? xong + "/" + tong : String(tong)));
+        var ray = tao("span", "ray"); ray.style.height = (tong / maxB * 150).toFixed(1) + "px";
+        var i = tao("i"); i.style.height = (tong ? xong / tong * 100 : 0).toFixed(1) + "%"; ray.appendChild(i);
+        d.appendChild(ray);
+      } else {
+        d.appendChild(tao("span", "xay", b.bac === 0 ? (en ? "Tones & sounds" : "Luyện thanh, bảng âm") : C.bdXay));
+      }
+      cot.appendChild(d);
+      truc.appendChild(tao("span", "", tenBac));
+    });
+    t1.appendChild(cot); t1.appendChild(truc);
+    var cg = tao("p", "lt-chu-giai");
+    if (X) {
+      var a1 = tao("span"); var b1 = tao("b"); b1.style.background = "var(--ttv-lua-dam)"; a1.appendChild(b1); a1.appendChild(document.createTextNode(C.bdXong)); cg.appendChild(a1);
+      var a2 = tao("span"); var b2 = tao("b"); b2.style.background = "var(--ttv-vien)"; a2.appendChild(b2); a2.appendChild(document.createTextNode(C.bdTong)); cg.appendChild(a2);
+    } else cg.appendChild(document.createTextNode(C.bdKhach));
+    t1.appendChild(cg);
+    hop.appendChild(t1);
+
+    var t2 = tao("section", "lt-bd-the"); t2.appendChild(tao("h2", "", C.bdKn)); t2.appendChild(tao("p", "phu", C.bdKnPhu));
+    var maxK = Math.max.apply(null, L.kyNang.map(function (k) { return tongKn[k.id]; }).concat([1]));
+    var ul = tao("ul", "lt-thanh");
+    L.kyNang.forEach(function (k) {
+      var tong = tongKn[k.id], xong = X ? Math.min(tong, X.kn[k.id] || 0) : tong;
+      var li = tao("li"); li.title = (en ? k.en : k.vi) + ": " + (X ? xong + "/" + tong : tong);
+      li.appendChild(tao("span", "", en ? k.en : k.vi));
+      var ray = tao("span", "ray"); var w = tao("span"); w.style.display = "block"; w.style.height = "100%"; w.style.width = (tong / maxK * 100).toFixed(1) + "%"; w.style.background = "var(--ttv-vien)";
+      var i = tao("i"); i.style.width = (tong ? xong / tong * 100 : 0).toFixed(1) + "%"; w.appendChild(i); ray.appendChild(w); ray.style.background = "transparent";
+      li.appendChild(ray);
+      li.appendChild(tao("span", "so", X ? xong + "/" + tong : String(tong)));
+      ul.appendChild(li);
+    });
+    t2.appendChild(ul);
+    hop.appendChild(t2);
+  }
+  window.LT_VE_BIEU_DO = function () { ve(); };
+
   function ve() {
     var L = window.TTV_LO_TRINH, C = window.CONG && window.CONG.chu(), T = window.TTV;
     if (!L || !C) return;
     var en = window.CONG.ngonNgu() === "en", ul = document.getElementById("ds-bac");
     ul.textContent = "";
     var goc15 = (window.CONG.danhSach() || []).filter(function (m) { return m.nhom === "lo-trinh"; });
+    veBieuDo(L, C, en, goc15);
     L.bac.forEach(function (b) {
       var li = tao("li", "lt-bac");
       var dau = tao("div", "lt-bac-dau");
@@ -172,6 +277,36 @@
   document.addEventListener("DOMContentLoaded", function () { if (window.CONG) window.CONG.khiDoiChu(ve); ve(); });
   window.addEventListener("load", ve);
 })();
+</script>
+<script type="module">
+// Đã đăng nhập: đếm bài Lộ trình đã xong theo bậc và kỹ năng (chỉ đọc dữ liệu của chính người học), rồi vẽ lại biểu đồ.
+import { db } from "/js/firebase-cvcec.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { theoDoi } from "/js/tai-khoan.js?v=9";
+let uidCu = null;
+theoDoi(async (tt) => {
+  if (!tt.daBiet) return;
+  const uid = tt.user && tt.tomTat && !tt.tomTat.chuaXong ? tt.user.uid : null;
+  if (uid === uidCu) return; uidCu = uid;
+  if (!uid) { window.LT_XONG = null; if (window.LT_VE_BIEU_DO) window.LT_VE_BIEU_DO(); return; }
+  try {
+    if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
+    const bai = await getDocs(collection(db, `users/${uid}/hoSo/chinh/bai`));
+    const L = window.TTV_LO_TRINH, ds = (window.CONG && window.CONG.danhSach()) || [];
+    const la15 = new Set(ds.filter((m) => m.nhom === "lo-trinh").map((m) => m.id));
+    const X = { bac: {}, kn: {} };
+    bai.docs.forEach((d) => {
+      const b = d.data();
+      if (!b.xong || !L || !la15.has(b.chuongTrinh)) return;
+      const nh = L.nhanCuaBai(b.chuongTrinh, b.bai);
+      if (!nh) return;
+      X.bac[nh.bac] = (X.bac[nh.bac] || 0) + 1;
+      (nh.ky_nang || []).forEach((k) => { X.kn[k] = (X.kn[k] || 0) + 1; });
+    });
+    window.LT_XONG = X;
+    if (window.LT_VE_BIEU_DO) window.LT_VE_BIEU_DO();
+  } catch (e) { console.error(e); }
+});
 </script>
 </body>
 </html>
