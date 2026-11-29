@@ -149,21 +149,19 @@
   // Làng quê – tranh bé vẽ, phối cảnh trải phẳng: đường làng nhìn từ trên xuống, cây và nhà hai bên ngả ra hai phía
   var LANG_QUE_BE =
     '<rect class="troi" x="0" y="0" width="1200" height="300"/>' +
-    matTroiBe(1080, 58, 32) + mayBe(150, 34) + mayBe(430, 22, .8) + mayBe(780, 40, .9) +
-    chimBe(300, 64) + chimBe(330, 50) + chimBe(620, 38) + chimBe(650, 54) +
-    // nền cỏ
-    '<path class="lua-sang" d="M0 150 C150 140 300 156 450 146 C620 136 800 154 960 144 C1060 138 1140 146 1200 142 V300 H0 Z"/>' +
-    // đường làng nhìn từ trên xuống: một dải ngang lượn
-    '<path class="duong-be" d="M0 190 C200 180 380 198 600 188 C820 178 1000 196 1200 186 V216 C1000 226 820 208 600 218 C380 228 200 210 0 220 Z"/>' +
-    '<path class="soi" d="M60 204 h10 M210 200 h8 M420 210 h10 M700 200 h8 M880 206 h10 M1100 202 h8"/>' +
-    // phía trên đường: cây, nhà, người đứng thẳng
-    cayBe(60, 186, 40) + nhaBe(120, 186, 84) + cayBe(255, 183, 46) + nguoiBe(320, 186, "mai") +
-    nhaBe(380, 190, 100) + cayBe(525, 188, 36) + hoaBe(556, 188, "mai") + hoaBe(578, 187, "vang-dam") +
-    nhaBe(640, 186, 90) + nguoiBe(770, 182, "ao-xanh") + cayBe(830, 180, 50) + nhaBe(880, 182, 80) + cayBe(1010, 186, 42) + cayBe(1150, 184, 38) +
-    // phía dưới đường: ngả ngược xuống (bé gập tranh)
-    cayBe(80, 220, 24, true) + nguoiBe(190, 214, "vang-dam", true) + ruongBe(250, 240, 150, 40, 2) + cayBe(450, 222, 22, true) +
-    '<ellipse class="nuoc-be" cx="600" cy="262" rx="78" ry="24"/>' + vitBe(578, 264, 1) + vitBe(630, 260, -1) +
-    cayBe(730, 216, 24, true) + nhaBe(800, 214, 58, true) + ruongBe(910, 238, 140, 40, 2) + cayBe(1110, 220, 24, true);
+    // trời để trống ở giữa cho tiêu đề; mặt trời, mây, chim ở hai góc
+    matTroiBe(1110, 54, 30) + mayBe(60, 36, .9) + mayBe(930, 70, .7) + chimBe(200, 92) + chimBe(228, 80) +
+    '<path class="lua-sang" d="M0 166 C200 158 400 170 600 162 C800 154 1000 168 1200 160 V300 H0 Z"/>' +
+    // đường làng nhìn từ trên xuống
+    '<path class="duong-be" d="M0 204 C220 196 420 212 600 204 C800 196 1000 210 1200 202 V230 C1000 238 800 224 600 232 C420 240 220 224 0 232 Z"/>' +
+    // phía trên đường: cao ở hai bên, thấp ở giữa (không che chữ)
+    cayBe(70, 200, 46) + nhaBe(130, 202, 92) + cayBe(275, 202, 40) +
+    nguoiBe(380, 204, "mai") + hoaBe(450, 205, "mai") + hoaBe(480, 204, "vang-dam") + hoaBe(720, 203, "mai") + hoaBe(750, 202, "vang-dam") + nguoiBe(820, 202, "ao-xanh") +
+    cayBe(920, 200, 40) + nhaBe(975, 200, 88) + cayBe(1130, 200, 46) +
+    // phía dưới đường: vài thứ ngả ngược xuống (bé gập tranh)
+    cayBe(110, 234, 20, true) + ruongBe(220, 252, 160, 38, 2) +
+    '<ellipse class="nuoc-be" cx="600" cy="268" rx="74" ry="22"/>' + vitBe(580, 270, 1) + vitBe(628, 266, -1) +
+    ruongBe(820, 252, 160, 38, 2) + cayBe(1090, 234, 20, true);
 
   var CANH = {
     /* Chợ nổi Cái Răng, Cần Thơ (miền Nam) */
