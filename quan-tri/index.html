@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=16">
+<link rel="stylesheet" href="/chung/cong.css?v=17">
 <style>
   .qt-luoi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
   .qt-o { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 14px 16px; }
@@ -49,8 +49,8 @@
   @media (max-width: 900px) { .qt-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qt-hai-cot { grid-template-columns: 1fr; } }
 </style>
 <script>window.CONG_CHU = {
- "vi": { "tieuDe": "Bảng theo dõi CVCEC" },
- "en": { "tieuDe": "CVCEC dashboard" }
+ "vi": { "tieuDe": "Bảng theo dõi CVCEC", "qtPhuDe": "Số liệu tổng hợp về người học, chỉ dành cho quản trị viên CVCEC.", "qtDangKiem": "Đang kiểm tra đăng nhập…" },
+ "en": { "tieuDe": "CVCEC dashboard", "qtPhuDe": "Summary figures about learners, for CVCEC administrators only.", "qtDangKiem": "Checking sign-in…" }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
@@ -62,13 +62,13 @@
   <main>
     <section class="trang-dau co-canh" data-canh="lang-que" aria-labelledby="tieu-de-trang">
       <div class="cong-ruot">
-        <h1 id="tieu-de-trang">Bảng theo dõi CVCEC</h1>
-        <p class="trang-phu-de">Số liệu tổng hợp về người học, chỉ dành cho quản trị viên CVCEC.</p>
+        <h1 id="tieu-de-trang" data-chu="tieuDe">Bảng theo dõi CVCEC</h1>
+        <p class="trang-phu-de" data-chu="qtPhuDe">Số liệu tổng hợp về người học, chỉ dành cho quản trị viên CVCEC.</p>
       </div>
     </section>
     <section class="cong-phan trang-than">
       <div class="cong-ruot" id="noi-dung" aria-live="polite">
-        <div class="bm-the"><p>Đang kiểm tra đăng nhập…</p></div>
+        <div class="bm-the"><p data-chu="qtDangKiem">Đang kiểm tra đăng nhập…</p></div>
       </div>
     </section>
   </main>
@@ -85,41 +85,51 @@ import { theoDoi } from "/js/tai-khoan.js?v=10";
 const $ = (id) => document.getElementById(id);
 const noiDung = $("noi-dung");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-const so = (n) => Number(n || 0).toLocaleString("vi-VN");
+// Song ngữ (S4, 29-11-2026): theo ngôn ngữ của cổng (CONG.ngonNgu), đổi VI/EN thì vẽ lại.
+const laEn = () => !!(window.CONG && window.CONG.ngonNgu() === "en");
+const T = (vi, en) => (laEn() ? en : vi);
+const locale = () => (laEn() ? "en-CA" : "vi-VN");
+const so = (n) => Number(n || 0).toLocaleString(locale());
 
-const NHOM_TUOI = { "duoi-6": "Dưới 6", "6-9": "6–9", "10-12": "10–12", "13-17": "13–17", "18-34": "18–34", "35-54": "35–54", "55+": "55+" };
-const DOI_TUONG = { "con-em-kieu-bao": "Con em kiều bào", "nguoi-viet-o-nuoc-ngoai": "Người Việt ở nước ngoài", "hoc-sinh-viet-nam": "Học sinh Việt Nam", "nguoi-nuoc-ngoai": "Người nước ngoài", "khac": "Khác" };
-const VAI_TRO = { "nguoi-hoc": "Người học", "phu-huynh": "Phụ huynh", "giao-vien": "Giáo viên" };
-const tenNuoc = (() => { try { const dn = new Intl.DisplayNames(["vi"], { type: "region" }); return (m) => { try { return dn.of(String(m).toUpperCase()) || m; } catch (e) { return m; } }; } catch (e) { return (m) => m; } })();
-const tenGoc = (id) => { const g = (window.TTV_DANH_SACH || []).find((x) => x.id === id); return g ? g.ten_vi : id; };
+const NHOM_TUOI = { "duoi-6": ["Dưới 6", "Under 6"], "6-9": "6–9", "10-12": "10–12", "13-17": "13–17", "18-34": "18–34", "35-54": "35–54", "55+": "55+" };
+const DOI_TUONG = { "con-em-kieu-bao": ["Con em kiều bào", "Children of overseas Vietnamese"], "nguoi-viet-o-nuoc-ngoai": ["Người Việt ở nước ngoài", "Vietnamese living abroad"], "hoc-sinh-viet-nam": ["Học sinh Việt Nam", "Students in Vietnam"], "nguoi-nuoc-ngoai": ["Người nước ngoài", "Non-Vietnamese learners"], "khac": ["Khác", "Other"] };
+const VAI_TRO = { "nguoi-hoc": ["Người học", "Learner"], "phu-huynh": ["Phụ huynh", "Parent"], "giao-vien": ["Giáo viên", "Teacher"] };
+const nhan = (bang, k) => { const v = bang[k]; if (v == null) return k === CHUA_CO ? T("(chưa có)", "(not set)") : k; return Array.isArray(v) ? T(v[0], v[1]) : v; };
+const CHUA_CO = "\u0000chua-co";
+const tenNuoc = (m) => { if (m === CHUA_CO) return T("(chưa có)", "(not set)"); try { return new Intl.DisplayNames([laEn() ? "en" : "vi"], { type: "region" }).of(String(m).toUpperCase()) || m; } catch (e) { return m; } };
+const tenGoc = (id) => { const g = (window.TTV_DANH_SACH || []).find((x) => x.id === id); return g ? (laEn() ? g.ten_en : g.ten_vi) : id; };
 
 function ngayTu(v) { if (!v) return null; if (v.toDate) return v.toDate(); const d = new Date(v); return isNaN(d) ? null : d; }
 function ngayISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function truNgay(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }
-function gioPhut(giay) { const p = Math.round((giay || 0) / 60); const g = Math.floor(p / 60); return g ? `${so(g)} giờ ${p % 60} phút` : `${p} phút`; }
+function gioPhut(giay) { const p = Math.round((giay || 0) / 60); const g = Math.floor(p / 60); return g ? T(`${so(g)} giờ ${p % 60} phút`, `${so(g)} h ${p % 60} min`) : T(`${p} phút`, `${p} min`); }
 function maRutGon(uid) { return uid.slice(0, 6); }
 
 function the(html) { noiDung.innerHTML = html; }
 
+// Màn đang hiện; đổi VI/EN thì gọi lại để vẽ bằng ngôn ngữ mới.
+let veLai = null;
+function hien(fn) { veLai = fn; fn(); }
+
 function chuaDangNhap() {
-  the(`<div class="bm-the"><p>Trang này dành cho quản trị viên CVCEC. Bạn đăng nhập bằng tài khoản quản trị nhé.</p>
-    <p><a class="ttv-nut" href="/dang-nhap/?ve=${encodeURIComponent("/quan-tri/")}">Đăng nhập</a></p></div>`);
+  the(`<div class="bm-the"><p>${T("Trang này dành cho quản trị viên CVCEC. Bạn đăng nhập bằng tài khoản quản trị nhé.", "This page is for CVCEC administrators. Please sign in with an administrator account.")}</p>
+    <p><a class="ttv-nut" href="/dang-nhap/?ve=${encodeURIComponent("/quan-tri/")}">${T("Đăng nhập", "Sign in")}</a></p></div>`);
 }
 
 function chuaCoQuyen(uid) {
   the(`<div class="bm-the">
-    <h2 class="qt-h2" style="margin-top:0">Bạn chưa có quyền quản trị</h2>
-    <p>Tài khoản này chưa có trong danh sách quản trị viên (<code>admins</code>) trên Firebase. Thêm một lần như sau (khoảng 2 phút):</p>
-    <div class="qt-uid"><span>UID của bạn:</span> <code id="uid">${esc(uid)}</code>
-      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="chep">Chép UID</button></div>
+    <h2 class="qt-h2" style="margin-top:0">${T("Bạn chưa có quyền quản trị", "You do not have administrator access yet")}</h2>
+    <p>${T("Tài khoản này chưa có trong danh sách quản trị viên (<code>admins</code>) trên Firebase. Thêm một lần như sau (khoảng 2 phút):", "This account is not in the administrator list (<code>admins</code>) on Firebase yet. Add it once as follows (about 2 minutes):")}</p>
+    <div class="qt-uid"><span>${T("UID của bạn:", "Your UID:")}</span> <code id="uid">${esc(uid)}</code>
+      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="chep">${T("Chép UID", "Copy UID")}</button></div>
     <ol class="qt-buoc">
-      <li>Mở <a href="https://console.firebase.google.com/project/truong-tieng-viet-cvcec/firestore/data" target="_blank" rel="noopener">Firebase Console → Firestore Database → Data</a> (đăng nhập bằng tài khoản Owner của dự án).</li>
-      <li>Nếu chưa có bộ sưu tập <code>admins</code>: bấm <strong>Start collection</strong>, đặt Collection ID là <code>admins</code>. Nếu đã có: mở <code>admins</code> rồi bấm <strong>Add document</strong>.</li>
-      <li>Document ID: dán UID ở trên. Thêm trường <code>ten</code> (string), ví dụ tên của bạn. Bấm <strong>Save</strong>.</li>
-      <li>Quay lại trang này và tải lại.</li>
+      <li>${T("Mở", "Open")} <a href="https://console.firebase.google.com/project/truong-tieng-viet-cvcec/firestore/data" target="_blank" rel="noopener">Firebase Console → Firestore Database → Data</a> ${T("(đăng nhập bằng tài khoản Owner của dự án).", "(sign in with the project's Owner account).")}</li>
+      <li>${T("Nếu chưa có bộ sưu tập <code>admins</code>: bấm <strong>Start collection</strong>, đặt Collection ID là <code>admins</code>. Nếu đã có: mở <code>admins</code> rồi bấm <strong>Add document</strong>.", "If there is no <code>admins</code> collection: click <strong>Start collection</strong> and set the Collection ID to <code>admins</code>. If it exists: open <code>admins</code> and click <strong>Add document</strong>.")}</li>
+      <li>${T("Document ID: dán UID ở trên. Thêm trường <code>ten</code> (string), ví dụ tên của bạn. Bấm <strong>Save</strong>.", "Document ID: paste the UID above. Add a field <code>ten</code> (string), for example your name. Click <strong>Save</strong>.")}</li>
+      <li>${T("Quay lại trang này và tải lại.", "Come back to this page and reload it.")}</li>
     </ol></div>`);
   $("chep").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(uid); $("chep").textContent = "Đã chép"; } catch (e) { $("chep").textContent = "Chép tay giúp mình nhé"; }
+    try { await navigator.clipboard.writeText(uid); $("chep").textContent = T("Đã chép", "Copied"); } catch (e) { $("chep").textContent = T("Chép tay giúp mình nhé", "Please copy it by hand"); }
   });
 }
 
@@ -162,7 +172,7 @@ async function taiDuLieu() {
 
 function demTheo(ds, khoa, nhan) {
   const m = new Map();
-  ds.forEach((x) => { const k = x[khoa] || "(chưa có)"; m.set(k, (m.get(k) || 0) + 1); });
+  ds.forEach((x) => { const k = x[khoa] || CHUA_CO; m.set(k, (m.get(k) || 0) + 1); });
   return [...m.entries()].map(([k, v]) => [nhan ? nhan(k) : k, v]).sort((a, b) => b[1] - a[1]);
 }
 
@@ -170,7 +180,7 @@ function veThanh(tieuDe, cap, toiDa = 10) {
   const top = cap.slice(0, toiDa);
   const max = Math.max(1, ...top.map((x) => x[1]));
   return `<div class="qt-the"><h3>${esc(tieuDe)}</h3>${top.length ? `<ul class="qt-thanh-ds">${top.map(([k, v]) =>
-    `<li><span class="ten" title="${esc(k)}">${esc(k)}</span><span class="qt-thanh"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="so">${so(v)}</span></li>`).join("")}</ul>` : "<p class=\"qt-mo-ta\">Chưa có số liệu.</p>"}</div>`;
+    `<li><span class="ten" title="${esc(k)}">${esc(k)}</span><span class="qt-thanh"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="so">${so(v)}</span></li>`).join("")}</ul>` : `<p class="qt-mo-ta">${T("Chưa có số liệu.", "No data yet.")}</p>`}</div>`;
 }
 
 function veCot(tieuDe, cot) {
@@ -186,7 +196,7 @@ function dangKyTheoTuan(ds, soTuan = 12) {
     const tu = new Date(dauTuan); tu.setDate(tu.getDate() - i * 7);
     const den = new Date(tu); den.setDate(den.getDate() + 7);
     const n = ds.filter((x) => x.ngayTao && x.ngayTao >= tu && x.ngayTao < den).length;
-    cot.push([`${tu.getDate()}/${tu.getMonth() + 1}`, n]);
+    cot.push([laEn() ? tu.toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : `${tu.getDate()}/${tu.getMonth() + 1}`, n]);
   }
   return cot;
 }
@@ -202,19 +212,19 @@ function veBang() {
   const k = sapXep.khoa;
   ds.sort((a, b) => { const va = a[k] ?? "", vb = b[k] ?? ""; const r = typeof va === "number" ? va - vb : String(va).localeCompare(String(vb)); return sapXep.giam ? -r : r; });
   $("than-bang").innerHTML = ds.map((x) => `<tr>
-    <td><code>${esc(maRutGon(x.uid))}</code></td><td>${esc(x.bietDanh)}</td><td>${esc(NHOM_TUOI[x.nhomTuoi] || x.nhomTuoi)}</td>
+    <td><code>${esc(maRutGon(x.uid))}</code></td><td>${esc(x.bietDanh)}</td><td>${esc(x.nhomTuoi ? nhan(NHOM_TUOI, x.nhomTuoi) : "")}</td>
     <td>${esc(x.nuoc ? tenNuoc(x.nuoc) : "")}</td><td>${esc(x.ngayTao ? ngayISO(x.ngayTao) : "")}</td><td>${esc(x.ngayHocCuoi)}</td>
     <td class="so">${so(x.soBaiXong)}</td><td class="so">${so(x.tongSao)}</td><td class="so">${so(x.soHoatDong)}</td><td class="so">${gioPhut(x.tongGiay)}</td></tr>`).join("")
-    || `<tr><td colspan="10">Không có người học phù hợp.</td></tr>`;
-  $("so-dong").textContent = `${so(ds.length)} người học`;
+    || `<tr><td colspan="10">${T("Không có người học phù hợp.", "No matching learners.")}</td></tr>`;
+  $("so-dong").textContent = T(`${so(ds.length)} người học`, `${so(ds.length)} learner${ds.length === 1 ? "" : "s"}`);
 }
 
 function xuatCSV() {
   // Chỉ xuất số liệu TỔNG HỢP (không có biệt danh, không có mã người học). Khi công bố, bỏ nhóm dưới 10 người.
   const dong = [["muc", "nhom", "so_nguoi"]];
   const hs = duLieu.filter((x) => x.coHoSo);
-  demTheo(hs, "nhomTuoi", (k) => NHOM_TUOI[k] || k).forEach(([k, v]) => dong.push(["nhom_tuoi", k, v]));
-  demTheo(hs, "doiTuong", (k) => DOI_TUONG[k] || k).forEach(([k, v]) => dong.push(["doi_tuong", k, v]));
+  demTheo(hs, "nhomTuoi", (k) => nhan(NHOM_TUOI, k)).forEach(([k, v]) => dong.push(["nhom_tuoi", k, v]));
+  demTheo(hs, "doiTuong", (k) => nhan(DOI_TUONG, k)).forEach(([k, v]) => dong.push(["doi_tuong", k, v]));
   demTheo(hs, "nuoc", (k) => tenNuoc(k)).forEach(([k, v]) => dong.push(["nuoc", k, v]));
   const csv = dong.map((r) => r.map((o) => `"${String(o).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
@@ -224,7 +234,9 @@ function xuatCSV() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+let capNhatLuc = null;
 function veTrang() {
+  const locCu = ($("loc") && $("loc").value) || "", nhomCu = ($("loc-nhom") && $("loc-nhom").value) || "";
   const ds = duLieu, hs = ds.filter((x) => x.coHoSo);
   const n7 = ngayISO(truNgay(6)), n30 = ngayISO(truNgay(29));
   const hoc7 = hs.filter((x) => x.ngayHocCuoi >= n7).length;
@@ -245,46 +257,46 @@ function veTrang() {
 
   the(`
     <div class="qt-cong-cu">
-      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="tai-lai"><span data-ttv-bt="lam-lai"></span>Tải lại số liệu</button>
-      <button class="ttv-nut-nhe ttv-nut-nho" type="button" id="xuat">Tải bảng tổng hợp (CSV)</button>
-      <span class="qt-mo-ta" style="margin:0">Cập nhật lúc ${new Date().toLocaleString("vi-VN")}</span>
+      <button class="ttv-nut-phu ttv-nut-nho" type="button" id="tai-lai"><span data-ttv-bt="lam-lai"></span>${T("Tải lại số liệu", "Reload data")}</button>
+      <button class="ttv-nut-nhe ttv-nut-nho" type="button" id="xuat">${T("Tải bảng tổng hợp (CSV)", "Download summary (CSV)")}</button>
+      <span class="qt-mo-ta" style="margin:0">${T("Cập nhật lúc", "Updated")} ${(capNhatLuc || new Date()).toLocaleString(locale())}</span>
     </div>
     <div class="qt-luoi">
-      <div class="qt-o"><b>${so(ds.length)}</b><span>tài khoản</span></div>
-      <div class="qt-o"><b>${so(hs.length)}</b><span>hồ sơ người học</span></div>
-      <div class="qt-o"><b>${so(hoc7)}</b><span>học trong 7 ngày</span></div>
-      <div class="qt-o"><b>${so(hoc30)}</b><span>học trong 30 ngày</span></div>
-      <div class="qt-o"><b>${so(moi7)}</b><span>đăng ký mới trong 7 ngày</span></div>
-      <div class="qt-o"><b>${so(daHoc)}</b><span>đã chơi ít nhất 1 trò</span></div>
-      <div class="qt-o"><b>${so(tongBai)}</b><span>bài đã xong (${so(tongLuot)} lượt chơi)</span></div>
-      <div class="qt-o"><b>${gioPhut(tongGiay)}</b><span>tổng thời gian học</span></div>
+      <div class="qt-o"><b>${so(ds.length)}</b><span>${T("tài khoản", "accounts")}</span></div>
+      <div class="qt-o"><b>${so(hs.length)}</b><span>${T("hồ sơ người học", "learner profiles")}</span></div>
+      <div class="qt-o"><b>${so(hoc7)}</b><span>${T("học trong 7 ngày", "active in the last 7 days")}</span></div>
+      <div class="qt-o"><b>${so(hoc30)}</b><span>${T("học trong 30 ngày", "active in the last 30 days")}</span></div>
+      <div class="qt-o"><b>${so(moi7)}</b><span>${T("đăng ký mới trong 7 ngày", "new sign-ups in 7 days")}</span></div>
+      <div class="qt-o"><b>${so(daHoc)}</b><span>${T("đã chơi ít nhất 1 trò", "played at least 1 activity")}</span></div>
+      <div class="qt-o"><b>${so(tongBai)}</b><span>${T(`bài đã xong (${so(tongLuot)} lượt chơi)`, `lessons completed (${so(tongLuot)} plays)`)}</span></div>
+      <div class="qt-o"><b>${gioPhut(tongGiay)}</b><span>${T("tổng thời gian học", "total learning time")}</span></div>
     </div>
-    <h2 class="qt-h2">Đăng ký theo tuần</h2>
-    ${veCot("Số tài khoản mới, 12 tuần gần đây (tính từ thứ Hai)", dangKyTheoTuan(ds))}
-    <h2 class="qt-h2">Người học là ai</h2>
+    <h2 class="qt-h2">${T("Đăng ký theo tuần", "Sign-ups by week")}</h2>
+    ${veCot(T("Số tài khoản mới, 12 tuần gần đây (tính từ thứ Hai)", "New accounts, last 12 weeks (weeks start on Monday)"), dangKyTheoTuan(ds))}
+    <h2 class="qt-h2">${T("Người học là ai", "Who the learners are")}</h2>
     <div class="qt-hai-cot">
-      ${veThanh("Theo nhóm tuổi", demTheo(hs, "nhomTuoi", (k) => NHOM_TUOI[k] || k))}
-      ${veThanh("Theo đối tượng", demTheo(hs, "doiTuong", (k) => DOI_TUONG[k] || k))}
-      ${veThanh("Theo nước (10 nước nhiều nhất)", demTheo(hs, "nuoc", (k) => tenNuoc(k)))}
-      ${veThanh("Theo vai trò người đăng ký", demTheo(ds, "vaiTro", (k) => VAI_TRO[k] || k))}
+      ${veThanh(T("Theo nhóm tuổi", "By age group"), demTheo(hs, "nhomTuoi", (k) => nhan(NHOM_TUOI, k)))}
+      ${veThanh(T("Theo đối tượng", "By learner type"), demTheo(hs, "doiTuong", (k) => nhan(DOI_TUONG, k)))}
+      ${veThanh(T("Theo nước (10 nước nhiều nhất)", "By country (top 10)"), demTheo(hs, "nuoc", (k) => tenNuoc(k)))}
+      ${veThanh(T("Theo vai trò người đăng ký", "By role of the person who signed up"), demTheo(ds, "vaiTro", (k) => nhan(VAI_TRO, k)))}
     </div>
-    <h2 class="qt-h2">Góc học</h2>
+    <h2 class="qt-h2">${T("Góc học", "Learning corners")}</h2>
     <div class="qt-hai-cot">
-      ${veThanh("Số người đã học ở mỗi góc", gocNguoi, 20)}
-      ${veThanh("Số lượt chơi ở mỗi góc", gocLuot, 20)}
+      ${veThanh(T("Số người đã học ở mỗi góc", "Learners in each corner"), gocNguoi, 20)}
+      ${veThanh(T("Số lượt chơi ở mỗi góc", "Plays in each corner"), gocLuot, 20)}
     </div>
-    <h2 class="qt-h2">Danh sách người học</h2>
-    <p class="qt-mo-ta">Chỉ hiện biệt danh và 6 ký tự đầu của mã tài khoản (để tra trong Firebase khi cần hỗ trợ). Không hiện họ tên, email hay tên gọi.</p>
+    <h2 class="qt-h2">${T("Danh sách người học", "Learner list")}</h2>
+    <p class="qt-mo-ta">${T("Chỉ hiện biệt danh và 6 ký tự đầu của mã tài khoản (để tra trong Firebase khi cần hỗ trợ). Không hiện họ tên, email hay tên gọi.", "Only nicknames and the first 6 characters of the account ID are shown (to look up in Firebase when support is needed). No full names, emails or preferred names.")}</p>
     <div class="qt-cong-cu">
-      <label>Tìm <input id="loc" type="search" placeholder="biệt danh hoặc mã"></label>
-      <label>Nhóm tuổi <select id="loc-nhom"><option value="">Tất cả</option>${Object.entries(NHOM_TUOI).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
+      <label>${T("Tìm", "Search")} <input id="loc" type="search" placeholder="${T("biệt danh hoặc mã", "nickname or ID")}" value="${esc(locCu)}"></label>
+      <label>${T("Nhóm tuổi", "Age group")} <select id="loc-nhom"><option value="">${T("Tất cả", "All")}</option>${Object.keys(NHOM_TUOI).map((k) => `<option value="${k}"${k === nhomCu ? " selected" : ""}>${nhan(NHOM_TUOI, k)}</option>`).join("")}</select></label>
       <span id="so-dong" class="qt-mo-ta" style="margin:0"></span>
     </div>
     <div class="qt-cuon"><table class="qt-bang">
-      <thead><tr>${[["uid", "Mã"], ["bietDanh", "Biệt danh"], ["nhomTuoi", "Nhóm tuổi"], ["nuoc", "Nước"], ["ngayTao", "Đăng ký"], ["ngayHocCuoi", "Học gần nhất"], ["soBaiXong", "Bài xong"], ["tongSao", "Sao"], ["soHoatDong", "Lượt chơi"], ["tongGiay", "Thời gian"]]
+      <thead><tr>${[["uid", T("Mã", "ID")], ["bietDanh", T("Biệt danh", "Nickname")], ["nhomTuoi", T("Nhóm tuổi", "Age group")], ["nuoc", T("Nước", "Country")], ["ngayTao", T("Đăng ký", "Signed up")], ["ngayHocCuoi", T("Học gần nhất", "Last active")], ["soBaiXong", T("Bài xong", "Lessons done")], ["tongSao", T("Sao", "Stars")], ["soHoatDong", T("Lượt chơi", "Plays")], ["tongGiay", T("Thời gian", "Time")]]
         .map(([k, t]) => `<th scope="col"><button type="button" data-khoa="${k}">${t}</button></th>`).join("")}</tr></thead>
       <tbody id="than-bang"></tbody></table></div>
-    <p class="qt-ghi-chu">Theo Chính sách bảo mật: quản trị viên chỉ xem để hỗ trợ học viên và vận hành chương trình. Khi công bố báo cáo (ví dụ cho nhà tài trợ), chỉ dùng số liệu gộp và không công bố nhóm nào dưới 10 người. Trang này chỉ đọc, không sửa dữ liệu.</p>`);
+    <p class="qt-ghi-chu">${T("Theo Chính sách bảo mật: quản trị viên chỉ xem để hỗ trợ học viên và vận hành chương trình. Khi công bố báo cáo (ví dụ cho nhà tài trợ), chỉ dùng số liệu gộp và không công bố nhóm nào dưới 10 người. Trang này chỉ đọc, không sửa dữ liệu.", "Under the Privacy Policy, administrators view this only to support learners and run the program. When publishing reports (for example to funders), use only aggregated figures and never publish any group of fewer than 10 people. This page is read-only and does not change any data.")}</p>`);
   if (window.TTV && TTV.ganBieuTuong) TTV.ganBieuTuong(noiDung);
   $("tai-lai").addEventListener("click", () => moBang(true));
   $("xuat").addEventListener("click", xuatCSV);
@@ -301,23 +313,25 @@ function veTrang() {
 let dangMo = false;
 async function moBang() {
   if (dangMo) return; dangMo = true;
-  the(`<div class="bm-the"><p>Đang tải số liệu…</p></div>`);
-  try { duLieu = await taiDuLieu(); veTrang(); }
+  the(`<div class="bm-the"><p>${T("Đang tải số liệu…", "Loading data…")}</p></div>`);
+  try { duLieu = await taiDuLieu(); capNhatLuc = new Date(); hien(veTrang); }
   catch (e) {
     console.error(e);
-    the(`<div class="bm-the"><p>Chưa tải được số liệu (${esc(e.code || e.message || "lỗi")}). Bạn kiểm tra mạng rồi tải lại trang nhé. Nếu báo "permission-denied", kiểm tra lại mục <code>admins</code> trên Firebase.</p></div>`);
+    const ma = esc(e.code || e.message || T("lỗi", "error"));
+    hien(() => the(`<div class="bm-the"><p>${T(`Chưa tải được số liệu (${ma}). Bạn kiểm tra mạng rồi tải lại trang nhé. Nếu báo "permission-denied", kiểm tra lại mục <code>admins</code> trên Firebase.`, `Could not load the data (${ma}). Please check your connection and reload the page. If it says "permission-denied", check the <code>admins</code> collection on Firebase.`)}</p></div>`));
   } finally { dangMo = false; }
 }
 
 let uidDaKiem = null;
 theoDoi(async (tt) => {
   if (!tt.daBiet) return;
-  if (!tt.user) { uidDaKiem = null; chuaDangNhap(); return; }
+  if (!tt.user) { uidDaKiem = null; hien(chuaDangNhap); return; }
   if (uidDaKiem === tt.user.uid) return;
   uidDaKiem = tt.user.uid;
   if (await laQuanTri(tt.user.uid)) moBang();
-  else chuaCoQuyen(tt.user.uid);
+  else { const u = tt.user.uid; hien(() => chuaCoQuyen(u)); }
 });
+if (window.CONG && window.CONG.khiDoiChu) window.CONG.khiDoiChu(() => { if (veLai && !dangMo) veLai(); });
 </script>
 </body>
 </html>

@@ -175,7 +175,7 @@ button:disabled.ttv-nut, button:disabled.ttv-nut-phu, label.ln-nut-file:has(inpu
 .ln-chu-de-nut[aria-pressed="true"] { border-color: var(--ttv-chu); background: var(--ttv-nen); box-shadow: inset 0 -5px 0 var(--ttv-chu); }
 .ln-chu-de-nut:focus-visible { outline: 3px solid var(--ttv-chinh); outline-offset: 2px; }
 .ln-chu-de-nut:disabled { cursor: default; opacity: .6; }
-.ln-hien-anh { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.ln-hien-anh { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px 0 11px; margin-left: -11px; border-radius: 12px; font-weight: 700; cursor: pointer; } /* S5: cả nhãn là vùng chạm ≥ 44px */
 .ln-hien-anh input { width: 22px; height: 22px; accent-color: var(--ttv-chu); }
 .ln-an-tieng-anh .ln-cau-en, .ln-an-tieng-anh .ln-chu-de-en { display: none; }
 .ln-khong-ho-tro { margin: 0 0 24px; }
