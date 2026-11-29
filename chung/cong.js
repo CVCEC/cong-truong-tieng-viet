@@ -28,6 +28,15 @@
     { id: "giao-vien", href: "/giao-vien/", chu: "navGiaoVien" }
   ];
 
+  // N1 (29-11-2026, CVCEC duyệt): menu người học gọn – 3 mục chính có biểu tượng + "Thêm".
+  // Các trang khác nằm trong "Thêm" và chân trang (TRANG giữ nguyên cho chân trang).
+  var MENU_CHINH = [
+    { id: "hoc-tap", href: "/hoc-tap/", chu: "menuHoc", bt: "sach" },
+    { id: "lo-trinh", href: "/lo-trinh/", chu: "menuLoTrinh", bt: "ban-do" },
+    { id: "goc-hoc-tap", href: "/goc-hoc-tap/", chu: "menuCuaEm", bt: "sao" }
+  ];
+  var MENU_THEM = ["trang-chu", "hoat-dong", "tin-tuc", "gioi-thieu", "trien-lam", "chung-tay", "giao-vien"];
+
   // Góc trong TTV_DANH_SACH được tách thành trang riêng của cổng (không nằm trong "Học tập").
   // Vẫn giữ trong TTV_DANH_SACH để có màu và ảnh Trâu Con; địa chỉ cũ /#id tự chuyển sang trang riêng.
   var GOC_TACH_RIENG = { trienlam: "/trien-lam/" };
@@ -35,6 +44,7 @@
 
   var CHU = {
     vi: {
+      menuHoc: "Học", menuLoTrinh: "Lộ trình", menuCuaEm: "Của em", menuThem: "Thêm",
       navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên",
       navChao: "Điều hướng chính", ngonNgu: "Ngôn ngữ", veCong: "Về trang chủ Trường Tiếng Việt Của Em",
       chanCau: "Nền tảng học tiếng Việt dành cho mọi đối tượng yêu tiếng Việt.",
@@ -48,6 +58,7 @@
       canhHaLong: "Vịnh Hạ Long", canhDinhLang: "Đình làng và cây đa", canhHue: "Cầu Trường Tiền – sông Hương, Huế", canhChoNoi: "Chợ nổi Cái Răng, Cần Thơ", canhLangQue: "Cánh đồng lúa và làng quê"
     },
     en: {
+      menuHoc: "Learn", menuLoTrinh: "Path", menuCuaEm: "My progress", menuThem: "More",
       navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers",
       navChao: "Main navigation", ngonNgu: "Language", veCong: "Back to the Trường Tiếng Việt Của Em home page",
       chanCau: "A Vietnamese learning platform for everyone who loves the Vietnamese language.",
@@ -107,16 +118,36 @@
 
     var nav = tao("nav", "cong-dau-nav");
     nav.setAttribute("data-nhan", "navChao");
-    var ul = tao("ul");
-    TRANG.forEach(function (t) {
+    var ul = tao("ul", "cong-menu");
+    function oBt(ten) { var sp = tao("span", "cong-menu-bt"); sp.setAttribute("aria-hidden", "true"); sp.setAttribute("data-ttv-bt", ten); return sp; }
+    var trangHocTap = ["hoc-tap"];
+    MENU_CHINH.forEach(function (t) {
       var li = tao("li"), a = tao("a");
       a.href = t.href;
-      a.setAttribute("data-chu", t.chu);
-      a.textContent = CHU.vi[t.chu];
-      if (t.id === trangNay) a.setAttribute("aria-current", "page");
-      if (t.id === "trang-chu") a.setAttribute("data-ve-chao", ""); // trên trang chủ: thoát chế độ đang học
+      a.appendChild(oBt(t.bt));
+      var chu = tao("span", "cong-menu-chu", CHU.vi[t.chu]); chu.setAttribute("data-chu", t.chu); a.appendChild(chu);
+      if (t.id === trangNay || (t.id === "hoc-tap" && trangHocTap.indexOf(trangNay) >= 0)) a.setAttribute("aria-current", "page");
       li.appendChild(a); ul.appendChild(li);
     });
+    // "Thêm": các trang còn lại
+    var liThem = tao("li", "cong-them-li"), them = tao("details", "cong-them"), tom = tao("summary");
+    var bt3 = tao("span", "cong-menu-bt"); bt3.setAttribute("aria-hidden", "true");
+    bt3.innerHTML = '<svg class="ttv-bt" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+    tom.appendChild(bt3);
+    var chuThem = tao("span", "cong-menu-chu", CHU.vi.menuThem); chuThem.setAttribute("data-chu", "menuThem"); tom.appendChild(chuThem);
+    them.appendChild(tom);
+    var ulThem = tao("ul", "cong-them-ds");
+    TRANG.filter(function (t) { return MENU_THEM.indexOf(t.id) >= 0; }).forEach(function (t) {
+      var li = tao("li"), a = tao("a");
+      a.href = t.href; a.setAttribute("data-chu", t.chu); a.textContent = CHU.vi[t.chu];
+      if (t.id === trangNay) { a.setAttribute("aria-current", "page"); tom.setAttribute("data-co-trang", ""); }
+      if (t.id === "trang-chu") a.setAttribute("data-ve-chao", "");
+      li.appendChild(a); ulThem.appendChild(li);
+    });
+    them.appendChild(ulThem); liThem.appendChild(them); ul.appendChild(liThem);
+    document.addEventListener("click", function (e) { if (them.open && !them.contains(e.target)) them.open = false; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && them.open) { them.open = false; tom.focus(); } });
+    if (window.TTV && window.TTV.ganBieuTuong) setTimeout(function () { window.TTV.ganBieuTuong(dau); }, 0);
     nav.appendChild(ul);
     // Chỗ cho nút Đăng nhập / tài khoản (do /js/tai-khoan.js dựng)
     var tk = tao("div", "cong-tk");
