@@ -455,13 +455,34 @@
     noi.appendChild(nhan);
   }
   function dungCanh() {
+    var BO_LOC_SAP = '<defs>' +
+      '<filter id="ttv-sap-to" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="lem"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="lem" scale="10" xChannelSelector="R" yChannelSelector="G" result="mau"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.09 0.6" numOctaves="2" seed="11" result="hat"/>' +
+      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="hatA"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="1" seed="21" result="luc"/>' +
+      '<feColorMatrix in="luc" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 0.2" result="lucA"/>' +
+      '<feComposite in="hatA" in2="lucA" operator="arithmetic" k1="0.8" k2="0.45" k3="0.2" k4="0" result="mask"/>' +
+      '<feComposite in="mau" in2="mask" operator="in"/></filter>' +
+      '<filter id="ttv-sap-vien" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="run"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="run" scale="4" xChannelSelector="R" yChannelSelector="G" result="net"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="hat"/>' +
+      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.9"/>' +
+      '<feComposite in="net" operator="in"/></filter></defs>';
     var CANH = window.CONG_CANH || {};
     var ds = document.querySelectorAll("[data-canh]");
     for (var i = 0; i < ds.length; i++) {
       var c = CANH[ds[i].getAttribute("data-canh")];
       if (!c || ds[i].querySelector(".canh-trang-svg")) continue;
       var tam = document.createElement("div");
-      tam.innerHTML = '<svg class="vn-hero-canh canh-trang-svg" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' + c.svg + '</svg>';
+      // Tranh sáp màu (29-11-2026, CVCEC duyệt): lớp màu tô lem ra ngoài viền, chỗ đậm chỗ nhạt, sần giấy;
+      // lớp viền sáp vẽ lệch nhẹ so với lớp màu. Bộ lọc SVG chạy trong trình duyệt, không cần ảnh.
+      tam.innerHTML = '<svg class="vn-hero-canh canh-trang-svg canh-sap" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+        BO_LOC_SAP + '<rect class="giay" x="0" y="0" width="1200" height="300"/>' +
+        '<g class="sap-to" filter="url(#ttv-sap-to)">' + c.svg + '</g>' +
+        (c.be ? '<g class="sap-vien" filter="url(#ttv-sap-vien)" transform="translate(3 -2)">' + c.svg + '</g>' : '') + '</svg>';
       ds[i].insertBefore(tam.firstChild, ds[i].firstChild);
       themNhanCanh(ds[i], c.ten);
     }

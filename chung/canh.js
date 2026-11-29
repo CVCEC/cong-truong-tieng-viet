@@ -71,6 +71,100 @@
     return s;
   }
 
+  /* =====================================================================
+     TRANH BÉ VẼ (29-11-2026, CVCEC chọn): phối cảnh trải phẳng (fold-over) của trẻ 6–8 tuổi,
+     tô sáp màu (lớp sáp và lem viền do cong.js thêm bằng bộ lọc), bố cục ngẫu hứng, nét ngộ nghĩnh.
+     Hàm có "lat" = true thì vẽ ngả xuống phía dưới đường (kiểu bé gập tranh).
+     ===================================================================== */
+  function latQuanh(y, lat, s) {
+    return lat ? '<g transform="translate(0 ' + (2 * y) + ') scale(1 -1)">' + s + '</g>' : s;
+  }
+  // Mặt trời bé vẽ: tròn, tia, mặt cười
+  function matTroiBe(x, y, r) {
+    var s = '<g class="tia">';
+    for (var i = 0; i < 12; i++) {
+      var g = i * Math.PI / 6 + 0.13, d1 = r + 10, d2 = r + (i % 2 ? 26 : 36);
+      s += '<path d="M' + (x + Math.cos(g) * d1).toFixed(1) + ' ' + (y + Math.sin(g) * d1).toFixed(1) + ' L' + (x + Math.cos(g) * d2).toFixed(1) + ' ' + (y + Math.sin(g) * d2).toFixed(1) + '"/>';
+    }
+    s += '</g><circle class="mat-troi-be" cx="' + x + '" cy="' + y + '" r="' + r + '"/>';
+    s += '<circle class="nguoi" cx="' + (x - r * .35) + '" cy="' + (y - r * .15) + '" r="4"/><circle class="nguoi" cx="' + (x + r * .35) + '" cy="' + (y - r * .15) + '" r="4"/>';
+    s += '<path class="net-day" d="M' + (x - r * .4) + ' ' + (y + r * .2) + ' Q' + x + ' ' + (y + r * .6) + ' ' + (x + r * .4) + ' ' + (y + r * .2) + '"/>';
+    s += '<circle class="ma-hong" cx="' + (x - r * .55) + '" cy="' + (y + r * .2) + '" r="6"/><circle class="ma-hong" cx="' + (x + r * .55) + '" cy="' + (y + r * .2) + '" r="6"/>';
+    return s;
+  }
+  // Mây viền sóng
+  function mayBe(x, y, k) {
+    k = k || 1;
+    return '<path class="may" transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 30 C-14 30 -14 8 2 8 C4 -8 26 -12 34 0 C42 -14 68 -12 70 4 C88 0 96 26 78 30 Z"/>';
+  }
+  function chimBe(x, y) {
+    return '<path class="net-chim" d="M' + x + ' ' + y + ' q7 -8 14 0 q7 -8 14 0"/>';
+  }
+  // Cây kẹo mút: thân nâu, tán tròn xanh; lat = ngả xuống
+  function cayBe(x, y, cao, lat) {
+    var s = '<rect class="go" x="' + (x - 6) + '" y="' + (y - cao) + '" width="12" height="' + cao + '" rx="4"/>';
+    s += '<circle class="tre-la" cx="' + x + '" cy="' + (y - cao - 16) + '" r="30"/>';
+    s += '<circle class="lua-dam" cx="' + (x - 12) + '" cy="' + (y - cao - 22) + '" r="5"/><circle class="mai" cx="' + (x + 10) + '" cy="' + (y - cao - 8) + '" r="5"/><circle class="mai" cx="' + (x + 2) + '" cy="' + (y - cao - 30) + '" r="5"/>';
+    return latQuanh(y, lat, s);
+  }
+  // Nhà bé vẽ: tường vuông, mái tam giác đỏ, cửa, cửa sổ chữ thập, ống khói
+  function nhaBe(x, y, w, lat) {
+    var h = w * .7, m = w * .55;
+    var s = '<rect class="tuong-be" x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '"/>';
+    s += '<path class="mai" d="M' + (x - 12) + ' ' + (y - h) + ' L' + (x + w / 2) + ' ' + (y - h - m) + ' L' + (x + w + 12) + ' ' + (y - h) + ' Z"/>';
+    s += '<rect class="go" x="' + (x + w * .58) + '" y="' + (y - h * .62) + '" width="' + (w * .24) + '" height="' + (h * .62) + '" rx="3"/>';
+    s += '<rect class="cua-so" x="' + (x + w * .14) + '" y="' + (y - h * .7) + '" width="' + (w * .26) + '" height="' + (w * .22) + '"/>';
+    s += '<path class="net-day" d="M' + (x + w * .27) + ' ' + (y - h * .7) + ' v' + (w * .22) + ' M' + (x + w * .14) + ' ' + (y - h * .7 + w * .11) + ' h' + (w * .26) + '"/>';
+    return latQuanh(y, lat, s);
+  }
+  // Người bé vẽ: đầu tròn, nón lá to, váy tam giác, tay chân que
+  function nguoiBe(x, y, mauAo, lat) {
+    var s = '<path class="net-nguoi" d="M' + (x - 6) + ' ' + y + ' l2 -18 M' + (x + 6) + ' ' + y + ' l-2 -18 M' + (x - 10) + ' ' + (y - 34) + ' l-14 10 M' + (x + 10) + ' ' + (y - 34) + ' l14 -8"/>';
+    s += '<path class="' + mauAo + '" d="M' + x + ' ' + (y - 46) + ' L' + (x + 15) + ' ' + (y - 16) + ' L' + (x - 15) + ' ' + (y - 16) + ' Z"/>';
+    s += '<circle class="mat-be" cx="' + x + '" cy="' + (y - 54) + '" r="10"/>';
+    s += '<circle class="nguoi" cx="' + (x - 3.5) + '" cy="' + (y - 55) + '" r="1.8"/><circle class="nguoi" cx="' + (x + 3.5) + '" cy="' + (y - 55) + '" r="1.8"/>';
+    s += '<path class="net-day" d="M' + (x - 3) + ' ' + (y - 50) + ' q3 3 6 0"/>';
+    s += '<path class="non" d="M' + (x - 22) + ' ' + (y - 58) + ' L' + x + ' ' + (y - 80) + ' L' + (x + 22) + ' ' + (y - 58) + ' Z"/>';
+    return latQuanh(y, lat, s);
+  }
+  function vitBe(x, y, huong) {
+    var h = huong || 1;
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + h + ' 1)"><ellipse class="may" cx="0" cy="0" rx="16" ry="10"/><circle class="may" cx="12" cy="-12" r="7"/><path class="vang" d="M18 -13 l9 2 l-9 3 Z"/><circle class="nguoi" cx="13" cy="-14" r="1.5"/></g>';
+  }
+  function hoaBe(x, y, mau) {
+    var s = '<path class="tre-than" d="M' + x + ' ' + y + ' v-16"/>';
+    [[0, -8], [7, -2], [4, 6], [-4, 6], [-7, -2]].forEach(function (p) { s += '<circle class="' + mau + '" cx="' + (x + p[0]) + '" cy="' + (y - 22 + p[1]) + '" r="5"/>'; });
+    return s + '<circle class="vang" cx="' + x + '" cy="' + (y - 22) + '" r="4"/>';
+  }
+  // Ruộng lúa nhìn từ trên xuống: các hàng mạ chữ v
+  function ruongBe(x, y, w, h, hang) {
+    var s = '<rect class="lua" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/><path class="net-ma" d="';
+    for (var r = 0; r < hang; r++) {
+      var yy = y + 12 + r * (h - 18) / Math.max(1, hang - 1);
+      for (var c = x + 14; c < x + w - 8; c += 22) s += 'M' + c + ' ' + yy.toFixed(0) + ' l4 -8 M' + (c + 4) + ' ' + yy.toFixed(0) + ' l4 -8 ';
+    }
+    return s + '"/>';
+  }
+
+  // Làng quê – tranh bé vẽ, phối cảnh trải phẳng: đường làng nhìn từ trên xuống, cây và nhà hai bên ngả ra hai phía
+  var LANG_QUE_BE =
+    '<rect class="troi" x="0" y="0" width="1200" height="300"/>' +
+    matTroiBe(1080, 58, 32) + mayBe(150, 34) + mayBe(430, 22, .8) + mayBe(780, 40, .9) +
+    chimBe(300, 64) + chimBe(330, 50) + chimBe(620, 38) + chimBe(650, 54) +
+    // nền cỏ
+    '<path class="lua-sang" d="M0 150 C150 140 300 156 450 146 C620 136 800 154 960 144 C1060 138 1140 146 1200 142 V300 H0 Z"/>' +
+    // đường làng nhìn từ trên xuống: một dải ngang lượn
+    '<path class="duong-be" d="M0 190 C200 180 380 198 600 188 C820 178 1000 196 1200 186 V216 C1000 226 820 208 600 218 C380 228 200 210 0 220 Z"/>' +
+    '<path class="soi" d="M60 204 h10 M210 200 h8 M420 210 h10 M700 200 h8 M880 206 h10 M1100 202 h8"/>' +
+    // phía trên đường: cây, nhà, người đứng thẳng
+    cayBe(60, 186, 40) + nhaBe(120, 186, 84) + cayBe(255, 183, 46) + nguoiBe(320, 186, "mai") +
+    nhaBe(380, 190, 100) + cayBe(525, 188, 36) + hoaBe(556, 188, "mai") + hoaBe(578, 187, "vang-dam") +
+    nhaBe(640, 186, 90) + nguoiBe(770, 182, "ao-xanh") + cayBe(830, 180, 50) + nhaBe(880, 182, 80) + cayBe(1010, 186, 42) + cayBe(1150, 184, 38) +
+    // phía dưới đường: ngả ngược xuống (bé gập tranh)
+    cayBe(80, 220, 24, true) + nguoiBe(190, 214, "vang-dam", true) + ruongBe(250, 240, 150, 40, 2) + cayBe(450, 222, 22, true) +
+    '<ellipse class="nuoc-be" cx="600" cy="262" rx="78" ry="24"/>' + vitBe(578, 264, 1) + vitBe(630, 260, -1) +
+    cayBe(730, 216, 24, true) + nhaBe(800, 214, 58, true) + ruongBe(910, 238, 140, 40, 2) + cayBe(1110, 220, 24, true);
+
   var CANH = {
     /* Chợ nổi Cái Răng, Cần Thơ (miền Nam) */
     "cho-noi": {
@@ -91,24 +185,9 @@
     /* Cánh đồng lúa và làng quê */
     "lang-que": {
       ten: "canhLangQue",
-      svg: TROI + MAT_TROI + may(140, 46) + may(860, 60, .8) +
-        co(280, 128, 1) + co(330, 110, .8) + co(960, 120, .9) +
-        // lũy tre và mái nhà làng sau cánh đồng
-        '<g class="tre-la"><ellipse cx="60" cy="182" rx="80" ry="34"/><ellipse cx="200" cy="176" rx="90" ry="40"/><ellipse cx="350" cy="184" rx="70" ry="28"/><ellipse cx="860" cy="182" rx="80" ry="32"/><ellipse cx="1010" cy="176" rx="90" ry="40"/><ellipse cx="1150" cy="182" rx="80" ry="34"/></g>' +
-        '<g class="lua-dam"><ellipse cx="130" cy="196" rx="60" ry="18"/><ellipse cx="940" cy="196" rx="60" ry="18"/></g>' +
-        nhaTranh(470, 206, 90) + nhaTranh(600, 204, 110) + nhaTranh(745, 206, 84) +
-        '<path class="lua-dam" d="M0 204 C300 198 900 198 1200 204 V214 H0 Z"/>' +
-        // ruộng lúa nhiều thửa
-        '<path class="lua-sang" d="M0 212 H1200 V300 H0 Z"/>' +
-        '<path class="lua" d="M0 236 C200 230 400 240 560 236 L600 300 H0 Z M640 236 C800 232 1000 240 1200 234 V300 H680 Z"/>' +
-        '<path class="lua-dam" d="M0 270 C200 262 380 272 540 268 L560 300 H0 Z M700 268 C860 264 1040 272 1200 266 V300 H720 Z"/>' +
-        '<path class="bo-ruong" d="M0 236 C200 230 400 240 560 236 M640 236 C800 232 1000 240 1200 234 M0 270 C200 262 380 272 540 268 M700 268 C860 264 1040 272 1200 266"/>' +
-        // đường làng
-        '<path class="duong-lang" d="M560 300 C580 270 590 240 600 214 C610 240 640 270 700 300 Z"/>' +
-        // người đội nón lá trên đồng
-        nguoiNon(300, 258) + nguoiNon(360, 262) + nguoiNon(900, 256)
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: LANG_QUE_BE
     },
-
     /* Phố cổ Hội An – Chùa Cầu */
     "hoi-an": {
       ten: "canhHoiAn",
