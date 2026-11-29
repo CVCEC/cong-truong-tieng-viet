@@ -601,3 +601,23 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 .usp-chot { max-width: 44em; margin: 0 auto 18px; font-weight: 700; }
 .usp .cong-nut-nhom { justify-content: center; }
 @media (max-width: 760px) { .usp-the { grid-template-columns: 1fr; } .usp-bac { gap: 5px; } .usp-bac li { padding: 8px 2px; } .usp-bac b { font-size: .95rem; } .usp-bac small { font-size: .7rem; } }
+
+/* ---------- Tranh sáp màu kiểu bé vẽ (29-11-2026) ---------- */
+.canh-sap .giay { fill: var(--ttv-the); }
+.canh-sap .sap-vien * { fill: none !important; stroke: var(--ttv-chu); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.canh-sap .sap-vien .troi, .canh-sap .sap-vien .tia, .canh-sap .sap-vien .soi, .canh-sap .sap-vien .nguoi,
+.canh-sap .sap-vien .song-sang, .canh-sap .sap-vien .bo-ruong, .canh-sap .sap-vien .co, .canh-sap .sap-vien .net-vang,
+.canh-sap .sap-vien .ma-hong, .canh-sap .sap-vien [class*="net-"], .canh-sap .sap-vien .mong { stroke: none; }
+.vn-hero-canh .mat-troi-be { fill: var(--ttv-sao); }
+.vn-hero-canh .tia { stroke: var(--ttv-sao); stroke-width: 6; stroke-linecap: round; fill: none; }
+.vn-hero-canh .ma-hong { fill: color-mix(in srgb, var(--ttv-chinh) 35%, var(--ttv-the)); }
+.vn-hero-canh .duong-be { fill: var(--ttv-kem-rom); }
+.vn-hero-canh .soi { stroke: var(--ttv-chinh-dam); stroke-width: 3; stroke-linecap: round; fill: none; }
+.vn-hero-canh .tuong-be { fill: color-mix(in srgb, var(--ttv-sao) 40%, var(--ttv-the)); }
+.vn-hero-canh .cua-so { fill: var(--ttv-troi); }
+.vn-hero-canh .net-nguoi { stroke: var(--ttv-chu); stroke-width: 3; stroke-linecap: round; fill: none; }
+.vn-hero-canh .ao-xanh { fill: color-mix(in srgb, var(--ttv-chu) 55%, var(--ttv-the)); }
+.vn-hero-canh .mat-be { fill: color-mix(in srgb, var(--ttv-sao) 28%, var(--ttv-the)); }
+.vn-hero-canh .nuoc-be { fill: color-mix(in srgb, var(--ttv-chu) 22%, var(--ttv-troi)); }
+.vn-hero-canh .net-chim { stroke: var(--ttv-chu); stroke-width: 3; stroke-linecap: round; fill: none; }
+.vn-hero-canh .net-ma { stroke: var(--ttv-lua-dam); stroke-width: 3; stroke-linecap: round; fill: none; }
