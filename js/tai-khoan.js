@@ -47,6 +47,12 @@ const MA_NUOC = ("AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG
 
 export function nn() { return window.CONG ? window.CONG.ngonNgu() : "vi"; }
 export function nhan(muc) { return muc ? (nn() === "en" ? muc.en : muc.vi) : ""; }
+// Biệt danh không bắt buộc (CVCEC 29-11-2026): để trống thì tự đặt theo con vật đại diện, ví dụ "Bạn Trâu 482".
+// Không dùng tên gọi (có thể là tên thật) – quy tắc "không hiện tên thật".
+export function bietDanhTuDong(idConVat) {
+  const cv = CON_VAT.find((c) => c.id === idConVat) || CON_VAT[0];
+  return "Bạn " + cv.vi + " " + (100 + Math.floor(Math.random() * 900));
+}
 export function conVat(id) { return CON_VAT.find((c) => c.id === id) || CON_VAT[0]; }
 export function coNuoc(ma) {
   if (!/^[A-Z]{2}$/.test(ma || "")) return "";

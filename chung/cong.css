@@ -651,3 +651,27 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   .cong-dau-nav .cong-tk { order: 1; }
   .cong-dau-nav .ttv-thanh-ngon-ngu { order: 2; margin-left: 0; }
 }
+
+/* ================= N3 (29-11-2026): điện thoại – vào học ngay, ít chữ ================= */
+@media (max-width: 760px) {
+  /* banner trang con thấp lại để nội dung hiện ngay màn hình đầu */
+  .trang-dau.co-canh { padding: 18px 0 64px; }
+  .trang-dau h1 { font-size: 1.7rem; }
+  .trang-dau .trang-phu-de { font-size: .95rem; padding: 4px 14px; margin-top: 8px; }
+  /* lưới góc học: 2 cột, mỗi ô chỉ hình + tên */
+  .cong-luoi { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cong-luoi > li { min-width: 0; }
+  .cong-luoi .ttv-the-goc { flex-direction: column; align-items: center; text-align: center; padding: 10px 8px 12px; gap: 6px; height: 100%; }
+  .cong-luoi .ttv-the-goc-anh { width: 72px; height: 72px; }
+  .cong-luoi .ttv-the-goc-anh img { max-width: 72px; max-height: 72px; }
+  .cong-luoi .ttv-the-goc-mo-ta, .cong-luoi .ttv-the-goc-vao { display: none; }
+  .cong-luoi .ttv-the-goc-ten { font-size: 1rem; line-height: 1.25; }
+}
+@media (max-width: 760px) {
+  .cong-luoi .cong-the { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 8px 12px; height: 100%; }
+  .cong-luoi .cong-the-tren { flex: 0 0 auto; width: 72px; height: 72px; }
+  .cong-luoi .cong-the-duoi { align-items: center; }
+  .cong-luoi .cong-the-ten { font-size: 1rem; line-height: 1.25; }
+  .cong-luoi .cong-the-mo-ta, .cong-luoi .cong-the-mui { display: none; }
+  .cong-phan.trang-than { padding-top: 18px; }
+}

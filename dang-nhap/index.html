@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=15">
+<link rel="stylesheet" href="/chung/cong.css?v=16">
 <script>window.CONG_CHU = {
  "vi": {
   "tieuDe": "Đăng nhập",
@@ -48,7 +48,7 @@
   "tenGoi": "Tên gọi",
   "tenGoiGoiY": "Chỉ chủ tài khoản và CVCEC thấy tên này.",
   "bietDanh": "Biệt danh",
-  "bietDanhGoiY": "Tối đa 20 ký tự. Không ghi email, số điện thoại hay tên thật đầy đủ. Biệt danh hiện trên bảng xếp hạng nếu bạn cho phép.",
+  "bietDanhGoiY": "Có thể bỏ trống: Trâu Con sẽ đặt giúp theo con vật bạn chọn. Nếu tự đặt: tối đa 20 ký tự, không ghi email, số điện thoại hay tên thật đầy đủ.", "khongBatBuoc": "(không bắt buộc)",
   "conVat": "Chọn con vật đại diện",
   "nhomTuoi": "Nhóm tuổi của người học",
   "doiTuong": "Người học là",
@@ -141,7 +141,7 @@
   "tenGoi": "Name",
   "tenGoiGoiY": "Only the account holder and CVCEC can see this name.",
   "bietDanh": "Nickname",
-  "bietDanhGoiY": "Up to 20 characters. No email, phone number or full real name. The nickname appears on the leaderboard only if you allow it.",
+  "bietDanhGoiY": "You can leave it empty: Trâu Con will make one from the animal you choose. If you write one: up to 20 characters, no email, phone number or full real name.", "khongBatBuoc": "(optional)",
   "conVat": "Choose an animal",
   "nhomTuoi": "Learner's age group",
   "doiTuong": "The learner is",
@@ -202,7 +202,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=14" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=9"></script>
+<script type="module" src="/js/tai-khoan.js?v=10"></script>
 <style>
   .dn-tab { display: flex; gap: 8px; margin: 0 0 18px; }
   .dn-tab button { flex: 1; }
@@ -284,7 +284,7 @@
           <h2 data-chu="hsTieuDe">Hồ sơ học viên</h2>
           <p data-chu="hsMoTa"></p>
           <div class="bm-o"><label for="ten-goi"><span data-chu="tenGoi">Tên gọi</span> *</label><input type="text" id="ten-goi" maxlength="40" required><p class="bm-goi-y" data-chu="tenGoiGoiY"></p></div>
-          <div class="bm-o"><label for="biet-danh"><span data-chu="bietDanh">Biệt danh</span> *</label><input type="text" id="biet-danh" maxlength="20" required aria-describedby="loi-bd goi-y-bd"><p class="bm-loi-o" id="loi-bd" hidden></p><p class="bm-goi-y" id="goi-y-bd" data-chu="bietDanhGoiY"></p></div>
+          <div class="bm-o"><label for="biet-danh"><span data-chu="bietDanh">Biệt danh</span> <small data-chu="khongBatBuoc">(không bắt buộc)</small></label><input type="text" id="biet-danh" maxlength="20" aria-describedby="loi-bd goi-y-bd"><p class="bm-loi-o" id="loi-bd" hidden></p><p class="bm-goi-y" id="goi-y-bd" data-chu="bietDanhGoiY"></p></div>
           <fieldset class="bm-o"><legend><span data-chu="conVat">Chọn con vật đại diện</span> *</legend><div class="bm-chon bm-con-vat" id="chon-con-vat"></div></fieldset>
           <fieldset class="bm-o"><legend><span data-chu="nhomTuoi">Nhóm tuổi của người học</span> *</legend><div class="bm-chon" id="chon-nhom-tuoi"></div><p class="bm-loi-o" id="loi-nguoi-lon" data-chu="chiNguoiLon" hidden></p></fieldset>
           <fieldset class="bm-o"><legend><span data-chu="doiTuong">Người học là</span> *</legend><div class="bm-chon" id="chon-doi-tuong"></div></fieldset>
@@ -323,8 +323,7 @@ import {
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, PHIEN_BAN_DIEU_KHOAN, nhan, dsNuoc, doanNuoc,
-  kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu, luuHoSo, dangXuat, luuTam, luuDongYNghienCuu
-} from "/js/tai-khoan.js?v=9";
+  kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu, luuHoSo, dangXuat, luuTam, luuDongYNghienCuu, bietDanhTuDong } from "/js/tai-khoan.js?v=10";
 
 const $ = (id) => document.getElementById(id);
 const KHOA_TUOI = "cvcec-dk-tuoi";   // sessionStorage: nhóm tuổi chọn ở bước đăng ký
@@ -505,6 +504,7 @@ $("khung-hs").addEventListener("submit", (e) => {
       nuoc: $("nuoc-hs").value, choXepHang: $("cho-xep-hang").checked
     };
     if (!d.tenGoi || !d.conVat || !d.nhomTuoi || !d.doiTuong || !d.nuoc) { bao(c().canDien); return; }
+    if (!d.bietDanh) d.bietDanh = bietDanhTuDong(d.conVat);
     const loi = kiemTraBietDanh(d.bietDanh); if (loi) { bao(c()[loi]); $("biet-danh").focus(); return; }
     if (DUOI_13.includes(d.nhomTuoi)) {
       if (taiKhoan.nhomTuoi !== "18+") { bao(c().chiNguoiLon); return; }
