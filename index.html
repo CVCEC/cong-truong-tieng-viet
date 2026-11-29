@@ -26,7 +26,7 @@
   })();
 </script>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=15">
+<link rel="stylesheet" href="/chung/cong.css?v=16">
 <script>window.CONG_CHU = {
  "vi": {
   "tqTieuDe": "Học tiếng Việt, hiểu người Việt, <span class=\"cong-nhan-manh\">cảm mến văn hoá Việt</span>",
@@ -102,7 +102,12 @@
   "u1Bac1": "Bậc 1",
   "u1Bac2": "Bậc 2",
   "u1Bac3": "Bậc 3",
-  "u1Bac4": "Bậc 4"
+  "u1Bac4": "Bậc 4",
+  "hd3TieuDe": "Học cùng Trâu Con thật dễ",
+  "hd3B1": "Chạm loa để nghe",
+  "hd3B2": "Chạm để chọn",
+  "hd3B3": "Đúng thì nhận sao",
+  "hd3Nut": "Bắt đầu"
  },
  "en": {
   "tqTieuDe": "Learn Vietnamese, understand Vietnamese people, <span class=\"cong-nhan-manh\">love Vietnamese culture</span>",
@@ -178,14 +183,19 @@
   "u1Bac1": "Level 1",
   "u1Bac2": "Level 2",
   "u1Bac3": "Level 3",
-  "u1Bac4": "Level 4"
+  "u1Bac4": "Level 4",
+  "hd3TieuDe": "Learning with Trâu Con is easy",
+  "hd3B1": "Tap the speaker to listen",
+  "hd3B2": "Tap to choose",
+  "hd3B3": "Get it right, earn a star",
+  "hd3Nut": "Let's start"
  }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=29" defer></script>
 <script src="/chung/cong.js?v=14" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=9"></script>
+<script type="module" src="/js/tai-khoan.js?v=10"></script>
 <script type="module" src="/js/ghi-ket-qua.js?v=1"></script>
 <style>
   /* Trang chủ cổng + chế độ đang học (khung iframe cho các góc học, địa chỉ #id). */
@@ -277,6 +287,14 @@
     .gt-phan { padding: 18px 14px; }
     .cong-dai .ttv-nut, .cong-dai-nut .ttv-nut-phu { padding: 4px 10px; font-size: .85rem; }
   }
+  /* N5: hướng dẫn 3 bước lần đầu */
+  .hd3-nen { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 48, 96, .45); }
+  .hd3-the { width: min(420px, 100%); background: var(--ttv-the); border-radius: var(--ttv-bo-goc); padding: 22px 20px; text-align: center; }
+  .hd3-the h2 { margin: 0 0 14px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.4rem; color: var(--ttv-chu); }
+  .hd3-buoc { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; text-align: left; }
+  .hd3-buoc li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--ttv-nen); border-radius: 16px; font-weight: 800; color: var(--ttv-chu); font-size: 1.05rem; }
+  .hd3-buoc li > b { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ttv-chu); color: #FFFFFF; flex: 0 0 auto; }
+  .hd3-bt .ttv-bt { width: 30px; height: 30px; }
   /* N2 (29-11-2026) */
   .cong-bat-dau { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 18px 0 8px; position: relative; z-index: 2; }
   .cong-nut-lon { flex-direction: column; gap: 0; min-height: 64px; padding: 10px 40px; font-size: 1.45rem; }
@@ -765,6 +783,31 @@
     if (khung) khungBoc.replaceChild(moi, khung);
     else khungBoc.appendChild(moi);
     khung = moi;
+    hienHuongDan3Buoc();
+  }
+
+  // N5 (29-11-2026): lần đầu vào học, hướng dẫn 3 bước bằng hình (ai không biết tiếng Việt cũng hiểu). Chỉ hiện một lần.
+  var KHOA_HD3 = "cvcec-huong-dan-3-buoc";
+  function hienHuongDan3Buoc() {
+    try { if (localStorage.getItem(KHOA_HD3)) return; } catch (e) { return; }
+    if (document.getElementById("hd3")) return;
+    var C = chu(), bt = function (ten) { return window.TTV && TTV.bieuTuong ? TTV.bieuTuong(ten) : ""; };
+    var nen = document.createElement("div"); nen.id = "hd3"; nen.className = "hd3-nen";
+    nen.setAttribute("role", "dialog"); nen.setAttribute("aria-modal", "true"); nen.setAttribute("aria-labelledby", "hd3-tieu-de");
+    var the = document.createElement("div"); the.className = "hd3-the";
+    var h = document.createElement("h2"); h.id = "hd3-tieu-de"; h.textContent = C.hd3TieuDe; the.appendChild(h);
+    var ol = document.createElement("ol"); ol.className = "hd3-buoc";
+    [["loa", C.hd3B1], ["dung", C.hd3B2], ["sao", C.hd3B3]].forEach(function (b, i) {
+      var li = document.createElement("li");
+      var o = document.createElement("span"); o.className = "hd3-bt"; o.setAttribute("aria-hidden", "true"); o.innerHTML = bt(b[0]);
+      var so = document.createElement("b"); so.textContent = String(i + 1);
+      var t = document.createElement("span"); t.textContent = b[1];
+      li.appendChild(so); li.appendChild(o); li.appendChild(t); ol.appendChild(li);
+    });
+    the.appendChild(ol);
+    var nut = document.createElement("button"); nut.type = "button"; nut.className = "ttv-nut"; nut.textContent = C.hd3Nut;
+    nut.addEventListener("click", function () { try { localStorage.setItem(KHOA_HD3, "1"); } catch (e) {} nen.remove(); });
+    the.appendChild(nut); nen.appendChild(the); document.body.appendChild(nen); nut.focus();
   }
 
   // Địa chỉ cũ (#goc-hoc, #tin-tuc, #ho-tro…) chuyển sang trang riêng mới

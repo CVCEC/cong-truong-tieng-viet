@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=15">
+<link rel="stylesheet" href="/chung/cong.css?v=16">
 <style>
   .qt-luoi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
   .qt-o { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 14px 16px; }
@@ -55,7 +55,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=14" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=9"></script>
+<script type="module" src="/js/tai-khoan.js?v=10"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="quan-tri" data-tieu-de="tieuDe">
   <header class="cong-dau" data-cong-dau></header>
@@ -80,7 +80,7 @@
 // Chỉ đọc, không ghi gì vào Firestore. Mỗi lần tải: 1 lượt đọc danh sách users + 2 lượt đọc cho mỗi người học.
 import { db } from "/js/firebase-cvcec.js";
 import { collection, getDocs, getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { theoDoi } from "/js/tai-khoan.js?v=9";
+import { theoDoi } from "/js/tai-khoan.js?v=10";
 
 const $ = (id) => document.getElementById(id);
 const noiDung = $("noi-dung");
