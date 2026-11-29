@@ -824,6 +824,12 @@
 
   /* ---------- Tin nhắn từ trang con ---------- */
   var NGUON_HOP_LE = /^https:\/\/([a-z0-9-]+\.)+cvcec\.org$/i;
+  var khungNguon = null;   // nguồn (origin) của góc học đang mở, để báo khi người học đổi ngôn ngữ
+  function baoNgonNguChoKhung() {
+    if (!khung || !khungNguon || !window.CONG) return;
+    try { khung.contentWindow.postMessage({ loai: "cvcec-ngon-ngu", ngonNgu: window.CONG.ngonNgu() }, khungNguon); } catch (err) {}
+  }
+  document.addEventListener("DOMContentLoaded", function () { if (window.CONG && window.CONG.khiDoiChu) window.CONG.khiDoiChu(baoNgonNguChoKhung); });
   window.addEventListener("message", function (e) {
     if (!khung || e.source !== khung.contentWindow) return;
     if (typeof e.origin !== "string" || !NGUON_HOP_LE.test(e.origin)) return;
@@ -837,6 +843,9 @@
       var gg = gocDangMo ? gt(gocDangMo) : null;
       if (loaiTk() === "hoc" || (gg && gg.congKhai)) traLoi = { loai: "cvcec-cong-tra-loi", hopLe: true, cheDo: "hoc" };
       else if (gocDangMo && dangThu === gocDangMo && gg && gg.thu) traLoi = { loai: "cvcec-cong-tra-loi", hopLe: true, cheDo: "thu", duongThu: gg.thu.duong, baiThu: gg.thu.baiThu || null };
+      // Báo luôn ngôn ngữ đang chọn ở cổng để góc học hiện hướng dẫn cùng ngôn ngữ (29-11-2026)
+      traLoi.ngonNgu = window.CONG ? window.CONG.ngonNgu() : "vi";
+      khungNguon = e.origin;
       try { e.source.postMessage(traLoi, e.origin); } catch (err) {}
       return;
     }
