@@ -47,6 +47,7 @@ img { max-width: 100%; }
   border-radius: var(--ttv-bo-nut);
   color: var(--ttv-chu); text-decoration: none;
   font-weight: 800; font-size: 16px; white-space: nowrap;
+  min-width: 44px; justify-content: center; /* S5: chữ ngắn ("News") vẫn đủ vùng chạm 44px */
 }
 .cong-dau-nav .ttv-thanh-ngon-ngu { margin-left: 8px; }
 
