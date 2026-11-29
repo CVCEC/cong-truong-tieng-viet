@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="/chung/cong.css?v=12">
 <style>
-  .ght-luoi-so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
+  .ght-luoi-so { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 24px; }
   .ght-o-so { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-bottom: 6px solid var(--ttv-sao); border-radius: var(--ttv-bo-goc); padding: 14px 16px; }
   .ght-o-so b { display: block; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--ttv-chu); }
   .ght-o-so span { color: var(--ttv-chu-phu); font-weight: 700; font-size: .95rem; }
@@ -53,6 +53,31 @@
   .ght-huong { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
   .ght-huong button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ttv-vien); background: var(--ttv-the); color: var(--ttv-chu); font: inherit; font-weight: 800; cursor: pointer; }
   .ght-huong button[aria-pressed="true"] { background: var(--ttv-chu); border-color: var(--ttv-chu); color: #FFFFFF; }
+  /* K5 (29-11-2026): ôn lại, thành thạo, 4 kỹ năng, tự đánh giá, cơ sở nghiên cứu */
+  .ght-on { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .ght-on li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-left: 8px solid var(--ttv-goc, var(--ttv-sao)); border-radius: 18px; color: var(--ttv-chu); text-decoration: none; min-height: 44px; }
+  .ght-on li a:hover { background: var(--ttv-nen); }
+  .ght-on strong { font-weight: 800; }
+  .ght-on span { color: var(--ttv-chu-phu); font-size: .9rem; }
+  .ght-nhan { display: inline-block; margin-left: 6px; padding: 1px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; vertical-align: 1px; }
+  .ght-nhan.thanh-thao { background: var(--ttv-dung-nen); color: var(--ttv-dung); }
+  .ght-nhan.on-them { background: var(--ttv-nen); color: var(--ttv-chu-phu); border: 1px solid var(--ttv-vien); }
+  .ght-kn { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 12px; max-width: 640px; }
+  .ght-kn li { display: grid; grid-template-columns: 4.5em 1fr auto; align-items: center; gap: 10px; font-weight: 800; color: var(--ttv-chu); }
+  .ght-kn .ray { height: 16px; border-radius: 0 4px 4px 0; background: var(--ttv-vien); overflow: hidden; }
+  .ght-kn .ray i { display: block; height: 100%; background: var(--ttv-lua-dam); }
+  .ght-kn .so { font-size: .9rem; white-space: nowrap; }
+  .ght-kn small { grid-column: 2 / 4; margin-top: -6px; font-weight: 700; color: var(--ttv-chu-phu); }
+  .ght-tdg { display: inline-flex; gap: 4px; margin: 4px 0 2px; flex-wrap: wrap; }
+  .ght-tdg button { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 2px solid var(--ttv-vien); background: var(--ttv-the); color: var(--ttv-chu); font: inherit; font-size: .85rem; font-weight: 800; cursor: pointer; }
+  .ght-tdg button[aria-pressed="true"] { background: var(--ttv-chu); border-color: var(--ttv-chu); color: #FFFFFF; }
+  .ght-lam-duoc li { margin: 8px 0 10px; }
+  .ght-vi-sao { margin: 32px 0 0; background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 4px 18px; }
+  .ght-vi-sao summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.15rem; color: var(--ttv-chu); }
+  .ght-vi-sao h3 { margin: 14px 0 4px; font-size: 1rem; font-weight: 800; color: var(--ttv-chu); }
+  .ght-vi-sao p { margin: 0 0 6px; }
+  .ght-vi-sao .nguon { font-size: .88rem; color: var(--ttv-chu-phu); }
+  .ght-vi-sao ol { padding-left: 20px; font-size: .88rem; color: var(--ttv-chu-phu); }
   @media (max-width: 900px) {
     .ght-duong { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ght-lam-duoc { grid-template-columns: 1fr; }
@@ -99,7 +124,31 @@
   "xong": "Đã xong",
   "dangHoc": "Đang học",
   "ghiChu": "Chỉ bạn (và quản trị viên CVCEC) xem được trang này. Tải về hoặc xoá dữ liệu ở trang Hồ sơ.",
-  "vaoHoc": "Vào học"
+  "vaoHoc": "Vào học",
+  "thanhThao": "bài thành thạo",
+  "nhanThanhThao": "Thành thạo",
+  "nhanOnThem": "Ôn thêm",
+  "onTitle": "Ôn lại hôm nay",
+  "onMoTa": "Trâu Con chọn những bài nên ôn hôm nay: ôn cách quãng sau 1, 3, 7 và 21 ngày giúp nhớ lâu hơn học dồn một lần.",
+  "onTrong": "Hôm nay chưa có bài cần ôn. Học bài mới thôi!",
+  "onLyDo": "Học lần cuối {n} ngày trước",
+  "onLyDoYeu": "Lần gần nhất chưa đạt 80%",
+  "knTitle": "Tiến độ theo 4 kỹ năng",
+  "knMoTa": "Số bài đã xong có luyện từng kỹ năng (một bài có thể luyện nhiều kỹ năng).",
+  "knTdg": "Tự đánh giá: {n}/{t} câu “làm được”",
+  "tdgMoTa": "Bạn tự đánh giá từng câu. Tự đánh giá giúp bạn biết mình đang ở đâu và chọn bài để học tiếp. Kết quả chỉ lưu trên máy này.",
+  "tdg0": "Chưa", "tdg1": "Đang tập", "tdg2": "Làm được",
+  "viSao": "Vì sao Trâu Con đánh giá như vậy?",
+  "vs": [
+    ["Mục tiêu rõ ràng theo khung năng lực", "Câu “Mình làm được…” diễn giải Khung năng lực tiếng Việt dùng cho người nước ngoài (Thông tư 17/2015/TT-BGDĐT) và cách mô tả năng lực theo CEFR. Biết rõ mình cần làm được gì thì học có hướng hơn.", "Bộ GD&ĐT (2015); Council of Europe (2020)"],
+    ["Tự đánh giá", "Bạn tự đánh dấu “chưa / đang tập / làm được”. Nghiên cứu cho thấy tự đánh giá theo tiêu chí rõ ràng giúp người học tự điều chỉnh việc học.", "Zimmerman (2002); Andrade & Valtcheva (2009)"],
+    ["Học đến khi thành thạo", "Một bài được gắn nhãn “Thành thạo” khi lần chơi gần nhất của mọi trò đạt từ 80% trở lên. Chưa đạt thì Trâu Con gợi ý ôn thêm, thay vì chuyển ngay sang bài mới. Theo mô hình học thành thạo, ngưỡng thường đặt ở 80–90%; CVCEC chọn 80%.", "Bloom (1968); Guskey (2007)"],
+    ["Ôn cách quãng", "Ôn lại sau 1, 3, 7 và 21 ngày giúp nhớ lâu hơn so với học dồn. Mỗi lần ôn cũng là một lần tự kiểm tra, giúp nhớ chắc hơn.", "Cepeda và cộng sự (2006, 2008); Roediger & Karpicke (2006)"],
+    ["Phản hồi về bài làm, không về con người", "Trâu Con nói cụ thể chỗ cần sửa (ví dụ “chú ý dấu thanh”) và không so sánh bạn với người khác. Phản hồi cụ thể theo nhiệm vụ giúp học tốt hơn lời khen chung chung.", "Black & Wiliam (1998); Hattie & Timperley (2007); Shute (2008)"],
+    ["Sao để vui, không để xếp hạng", "Sao ghi nhận cố gắng của bạn. Bảng xếp hạng chỉ hiện khi bạn tự bật. Phần thưởng chỉ hữu ích khi giữ được niềm vui tự học.", "Ryan & Deci (2000); Hamari và cộng sự (2014)"]
+  ],
+  "vsGhiChu": "Đây là lộ trình học tham chiếu khung năng lực, không phải chứng chỉ. Ngưỡng 80% và lịch ôn do CVCEC chọn dựa trên các nghiên cứu trên.",
+  "vsTaiLieu": "Tài liệu tham khảo"
  },
  "en": {
   "tieuDe": "My learning corner",
@@ -136,7 +185,31 @@
   "xong": "Finished",
   "dangHoc": "In progress",
   "ghiChu": "Only you (and CVCEC administrators) can see this page. Download or delete your data on the Profile page.",
-  "vaoHoc": "Start learning"
+  "vaoHoc": "Start learning",
+  "thanhThao": "lessons mastered",
+  "nhanThanhThao": "Mastered",
+  "nhanOnThem": "Review",
+  "onTitle": "Review today",
+  "onMoTa": "Trâu Con picks lessons worth reviewing today: reviewing after 1, 3, 7 and 21 days helps you remember longer than cramming once.",
+  "onTrong": "Nothing to review today. Time for a new lesson!",
+  "onLyDo": "Last studied {n} days ago",
+  "onLyDoYeu": "Last try was below 80%",
+  "knTitle": "Progress in the 4 skills",
+  "knMoTa": "Finished lessons that practise each skill (one lesson can practise several skills).",
+  "knTdg": "Self-assessment: {n}/{t} “I can”",
+  "tdgMoTa": "Rate each statement yourself. Self-assessment helps you see where you are and choose what to learn next. Your ratings are saved on this device only.",
+  "tdg0": "Not yet", "tdg1": "Practising", "tdg2": "I can",
+  "viSao": "Why does Trâu Con assess this way?",
+  "vs": [
+    ["Clear goals based on a proficiency framework", "The “I can…” statements interpret Vietnam's Vietnamese Language Proficiency Framework for foreigners (Circular 17/2015/TT-BGDĐT) and the CEFR way of describing ability. Knowing exactly what to aim for makes learning more focused.", "MOET (2015); Council of Europe (2020)"],
+    ["Self-assessment", "You mark each statement “not yet / practising / I can”. Research shows that self-assessment against clear criteria helps learners regulate their own learning.", "Zimmerman (2002); Andrade & Valtcheva (2009)"],
+    ["Learning to mastery", "A lesson is marked “Mastered” when your latest try at every game scores 80% or more. If not yet, Trâu Con suggests a review instead of rushing on. In mastery learning the threshold is usually set at 80–90%; CVCEC chose 80%.", "Bloom (1968); Guskey (2007)"],
+    ["Spaced review", "Reviewing after 1, 3, 7 and 21 days helps you remember longer than cramming. Each review is also a self-test, which strengthens memory.", "Cepeda et al. (2006, 2008); Roediger & Karpicke (2006)"],
+    ["Feedback on the task, not the person", "Trâu Con points to what to fix (for example “watch the tone mark”) and never compares you with others. Specific, task-focused feedback helps more than general praise.", "Black & Wiliam (1998); Hattie & Timperley (2007); Shute (2008)"],
+    ["Stars for fun, not for ranking", "Stars recognise your effort. The leaderboard appears only if you turn it on. Rewards help only when they keep the joy of learning.", "Ryan & Deci (2000); Hamari et al. (2014)"]
+  ],
+  "vsGhiChu": "This is a learning path that refers to a proficiency framework, not a certificate. The 80% threshold and the review schedule were chosen by CVCEC based on the research above.",
+  "vsTaiLieu": "References"
  }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
@@ -165,11 +238,27 @@
     <div data-ttv-chan></div>
   </footer>
 
+<script>window.CVCEC_TAI_LIEU = [
+ "Andrade, H., & Valtcheva, A. (2009). Promoting learning and achievement through self-assessment. Theory Into Practice, 48(1), 12–19.",
+ "Black, P., & Wiliam, D. (1998). Assessment and classroom learning. Assessment in Education: Principles, Policy & Practice, 5(1), 7–74.",
+ "Bloom, B. S. (1968). Learning for mastery. Evaluation Comment, 1(2), 1–12.",
+ "Bộ Giáo dục và Đào tạo. (2015). Thông tư số 17/2015/TT-BGDĐT ban hành Khung năng lực tiếng Việt dùng cho người nước ngoài.",
+ "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380.",
+ "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102.",
+ "Council of Europe. (2020). Common European Framework of Reference for Languages: Learning, teaching, assessment – Companion volume.",
+ "Guskey, T. R. (2007). Closing achievement gaps: Revisiting Benjamin S. Bloom's “Learning for Mastery.” Journal of Advanced Academics, 19(1), 8–31.",
+ "Hamari, J., Koivisto, J., & Sarsa, H. (2014). Does gamification work? A literature review of empirical studies on gamification. Proceedings of HICSS-47, 3025–3034.",
+ "Hattie, J., & Timperley, H. (2007). The power of feedback. Review of Educational Research, 77(1), 81–112.",
+ "Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
+ "Ryan, R. M., & Deci, E. L. (2000). Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. American Psychologist, 55(1), 68–78.",
+ "Shute, V. J. (2008). Focus on formative feedback. Review of Educational Research, 78(1), 153–189.",
+ "Zimmerman, B. J. (2002). Becoming a self-regulated learner: An overview. Theory Into Practice, 41(2), 64–70."
+];</script>
 <script type="module">
 // Góc học tập của em: chỉ chủ tài khoản xem (rules: users/{uid}/… chỉ chính chủ đọc).
 // Bậc của từng bài lấy từ TTV_LO_TRINH (mau.cvcec.org/v1/ttv-lo-trinh.js).
 import { db } from "/js/firebase-cvcec.js";
-import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { theoDoi, docHoSo, DUOI_13 } from "/js/tai-khoan.js?v=9";
 
 const $ = (id) => document.getElementById(id);
@@ -183,18 +272,22 @@ let duLieu = null;      // { hoSo, tongHop, bai: [], thang: [] }
 
 async function taiDuLieu(uid) {
   const goc = `users/${uid}/hoSo/chinh`;
-  const [hoSo, th, bai, thang] = await Promise.all([
+  const [hoSo, th, bai, thang, ls] = await Promise.all([
     docHoSo(uid),
     getDocs(collection(db, `${goc}/tongHop`)),
     getDocs(collection(db, `${goc}/bai`)),
-    getDocs(collection(db, `${goc}/thang`))
+    getDocs(collection(db, `${goc}/thang`)),
+    // Lần chơi gần đây (để biết lần gần nhất của mỗi trò đạt bao nhiêu %) – chỉ đọc dữ liệu của chính mình
+    getDocs(query(collection(db, `${goc}/lichSu`), orderBy("thoiDiem", "desc"), limit(400))).catch(() => ({ docs: [] }))
   ]);
   const tongHop = th.docs.find((d) => d.id === "tatCa");
   return {
     hoSo,
     tongHop: tongHop ? tongHop.data() : { soBaiXong: 0, tongSao: 0, tongGiay: 0, soHoatDong: 0, chuoiNgay: 0, theoChuongTrinh: {} },
     bai: bai.docs.map((d) => d.data()),
-    thang: thang.docs.map((d) => ({ id: d.id, ...d.data() }))
+    thang: thang.docs.map((d) => ({ id: d.id, ...d.data() })),
+    lichSu: ls.docs.map((d) => d.data()),
+    uid
   };
 }
 
@@ -224,6 +317,45 @@ function huongCua(hoSo) {
   return { huong: "lo-trinh", chon: false };
 }
 
+/* ---------- K5 (29-11-2026): thành thạo, ôn cách quãng, tự đánh giá ---------- */
+const NGUONG_THANH_THAO = 0.8;          // học thành thạo (Bloom 1968; Guskey 2007): ngưỡng thường 80–90%, CVCEC chọn 80%
+const MOC_ON = [1, 3, 7, 21];           // ngày – Cepeda và cộng sự (2006, 2008)
+// Lần gần nhất của mỗi trò → bài "thành thạo" khi đã xong và mọi trò có điểm đạt ≥ 80% ở lần gần nhất
+function thanhThaoTheoBai(bai, lichSu) {
+  const ganNhat = {};               // "ct__bai" → { hoatDong: tỉ lệ }
+  lichSu.forEach((l) => {           // lichSu đã xếp mới nhất trước
+    if (!l.diemToiDa) return;
+    const k = l.chuongTrinh + "__" + l.bai;
+    const m = ganNhat[k] || (ganNhat[k] = {});
+    if (!(l.hoatDong in m)) m[l.hoatDong] = l.diem / l.diemToiDa;
+  });
+  const kq = {};
+  bai.forEach((b) => {
+    const k = b.chuongTrinh + "__" + b.bai, m = ganNhat[k];
+    if (!b.xong || !m) { kq[k] = null; return; }   // chưa đủ dữ liệu
+    const ds = Object.values(m);
+    kq[k] = ds.length > 0 && ds.every((x) => x >= NGUONG_THANH_THAO);
+  });
+  return kq;
+}
+function soNgayTu(ts) { if (!ts || !ts.toMillis) return null; return Math.floor((Date.now() - ts.toMillis()) / 86400000); }
+// Bài nên ôn hôm nay: đã học, lần cuối cách đây đúng một mốc ôn (1–2, 3–6, 7–20, ≥21 ngày), hoặc lần gần nhất chưa đạt 80%
+function baiCanOn(bai, tt, hop) {
+  const ra = [];
+  bai.forEach((b) => {
+    if (!hop(b.chuongTrinh)) return;
+    const n = soNgayTu(b.lanCuoi); if (n == null || n < 1) return;
+    const k = b.chuongTrinh + "__" + b.bai, yeu = tt[k] === false;
+    const dungMoc = MOC_ON.some((m, i) => n >= m && n < (MOC_ON[i + 1] || 9999) && (n - m) <= Math.max(1, Math.floor(m / 3)));
+    if (yeu || (b.xong && dungMoc)) ra.push({ b, n, yeu });
+  });
+  return ra.sort((x, y) => (y.yeu - x.yeu) || (y.n - x.n)).slice(0, 6);
+}
+// Tự đánh giá: chỉ lưu trên máy (khoá mới, không đụng khoá cũ – quy tắc 3)
+const khoaTdg = (uid) => "cvcec-tu-danh-gia:" + uid;
+function docTdg(uid) { try { return JSON.parse(localStorage.getItem(khoaTdg(uid)) || "{}") || {}; } catch (e) { return {}; } }
+function ghiTdg(uid, v) { try { localStorage.setItem(khoaTdg(uid), JSON.stringify(v)); } catch (e) {} }
+
 // (trong ve() có biến cục bộ cũng tên "ve" là đường dẫn đăng nhập, nên nút gọi qua veLai)
 const veLai = () => ve();
 
@@ -238,7 +370,8 @@ function ve() {
   if (trangThai !== "co" || !duLieu) return;
 
   const L = window.TTV_LO_TRINH, TTV = window.TTV, en = nn() === "en";
-  const { hoSo, tongHop, bai, thang } = duLieu;
+  const { hoSo, tongHop, bai, thang, lichSu, uid } = duLieu;
+  const thanhThao = thanhThaoTheoBai(bai, lichSu || []);
   $("chao").textContent = dien(C.chao, { ten: hoSo.bietDanh }); $("chao").hidden = false;
   const o = $("noi-dung"); o.textContent = "";
   const { huong, chon } = huongCua(hoSo);
@@ -256,9 +389,27 @@ function ve() {
 
   // 1. Số liệu chính
   const luoi = tao("div", "ght-luoi-so");
-  [[tongHop.tongSao, C.tongSao], [tongHop.soBaiXong, C.baiXong], [tongHop.chuoiNgay, C.chuoiNgay], [thoiGian(tongHop.tongGiay), C.thoiGian]]
+  const soThanhThao = bai.filter((b) => hop(b.chuongTrinh) && thanhThao[b.chuongTrinh + "__" + b.bai] === true).length;
+  [[tongHop.tongSao, C.tongSao], [tongHop.soBaiXong, C.baiXong], [soThanhThao, C.thanhThao], [tongHop.chuoiNgay, C.chuoiNgay], [thoiGian(tongHop.tongGiay), C.thoiGian]]
     .forEach(([so, nhan]) => { const d = tao("div", "ght-o-so"); d.append(tao("b", "", String(so)), tao("span", "", nhan)); luoi.append(d); });
   o.append(luoi);
+
+  // Ôn lại hôm nay (ôn cách quãng)
+  o.append(tao("h2", "ght-h2", C.onTitle), tao("p", "ght-mo-ta", C.onMoTa));
+  const canOn = baiCanOn(bai, thanhThao, hop);
+  if (!canOn.length) o.append(tao("p", "ght-mo-ta", C.onTrong));
+  else {
+    const ul = tao("ul", "ght-on");
+    canOn.forEach(({ b, n, yeu }) => {
+      const g = TTV && TTV.goc(b.chuongTrinh), li = tao("li"), a = tao("a");
+      a.href = "/#" + b.chuongTrinh;
+      if (g) a.style.setProperty("--ttv-goc", g.mau);
+      a.append(tao("strong", "", (g ? (en ? g.ten_en : g.ten_vi) : b.chuongTrinh) + " · " + b.bai.replace(/-/g, " ")));
+      a.append(tao("span", "", yeu ? C.onLyDoYeu : dien(C.onLyDo, { n })));
+      li.append(a); ul.append(li);
+    });
+    o.append(ul);
+  }
 
   // 2. Đường làng: số bài đã xong theo bậc.
   // Chặng đang đi = bậc gặp nhiều nhất trong 10 bài xong gần đây nhất (bằng nhau thì lấy bậc cao hơn).
@@ -300,14 +451,52 @@ function ve() {
     // 3. "Mình làm được…" của chặng đang đi
     const b = L.timBac(bacHienTai);
     o.append(tao("h2", "ght-h2", dien(C.lamDuoc, { chang: en ? b.chang_en : b.chang_vi })), tao("p", "ght-mo-ta", C.lamDuocMoTa));
+    o.append(tao("p", "ght-mo-ta", C.tdgMoTa));
+    const tdg = docTdg(uid);
     const ld = tao("div", "ght-lam-duoc");
     L.kyNang.forEach((kn) => {
       const ds = (b.lam_duoc || {})[kn.id] || [];
       if (!ds.length) return;
       const the = tao("div", "ttv-the"); the.append(tao("h3", "", en ? kn.en : kn.vi));
-      const u = tao("ul"); ds.forEach((cau) => u.append(tao("li", "", en ? cau[1] : cau[0]))); the.append(u); ld.append(the);
+      const u = tao("ul");
+      ds.forEach((cau, idx) => {
+        const li = tao("li"), ma = "b" + b.bac + "-" + kn.id + "-" + idx;
+        li.append(tao("span", "", en ? cau[1] : cau[0]));
+        const nhom = tao("div", "ght-tdg"); nhom.setAttribute("role", "group"); nhom.setAttribute("aria-label", en ? cau[1] : cau[0]);
+        [0, 1, 2].forEach((muc) => {
+          const bt = tao("button", "", C["tdg" + muc]); bt.type = "button";
+          bt.setAttribute("aria-pressed", String(tdg[ma] === muc));
+          bt.addEventListener("click", () => { const v = docTdg(uid); v[ma] = muc; ghiTdg(uid, v); veLai(); });
+          nhom.append(bt);
+        });
+        li.append(document.createElement("br"), nhom); u.append(li);
+      });
+      the.append(u); ld.append(the);
     });
     o.append(ld);
+
+    // Tiến độ theo 4 kỹ năng (bài đã xong có luyện kỹ năng đó) + tự đánh giá
+    const tongKn = {}, xongKn = {};
+    (window.CONG.danhSach() || []).filter((m) => m.nhom === "lo-trinh").forEach((m) => {
+      (L.nhanBai[m.id] || []).forEach((luat) => (luat.ky_nang || []).forEach((k) => { tongKn[k] = (tongKn[k] || 0) + (luat.so_bai || 0); }));
+    });
+    bai.forEach((x) => {
+      if (!x.xong || !la15(x.chuongTrinh)) return;
+      const nh = L.nhanCuaBai(x.chuongTrinh, x.bai); if (!nh) return;
+      (nh.ky_nang || []).forEach((k) => { xongKn[k] = (xongKn[k] || 0) + 1; });
+    });
+    o.append(tao("h2", "ght-h2", C.knTitle), tao("p", "ght-mo-ta", C.knMoTa));
+    const ulKn = tao("ul", "ght-kn");
+    L.kyNang.forEach((kn) => {
+      const t = tongKn[kn.id] || 0, x = Math.min(t, xongKn[kn.id] || 0);
+      const li = tao("li"); li.append(tao("span", "", en ? kn.en : kn.vi));
+      const ray = tao("span", "ray"), i = tao("i"); i.style.width = (t ? x / t * 100 : 0).toFixed(1) + "%"; ray.append(i); ray.setAttribute("aria-hidden", "true");
+      li.append(ray, tao("span", "so", x + "/" + t));
+      let nT = 0, nL = 0; L.bac.forEach((bb) => ((bb.lam_duoc || {})[kn.id] || []).forEach((_, idx) => { const v = tdg["b" + bb.bac + "-" + kn.id + "-" + idx]; if (v != null) { nT++; if (v === 2) nL++; } }));
+      if (nT) li.append(tao("small", "", dien(C.knTdg, { n: nL, t: nT })));
+      ulKn.append(li);
+    });
+    o.append(ulKn);
   }
 
   // 4. Theo góc học
@@ -356,6 +545,9 @@ function ve() {
       const trai = tao("div");
       trai.append(tao("strong", "", (g ? (en ? g.ten_en : g.ten_vi) : b.chuongTrinh) + " · " + b.bai.replace(/-/g, " ")));
       trai.append(document.createElement("br"), tao("span", "phu", (b.xong ? C.xong : C.dangHoc) + (nh ? " · " + tenBac(nh.bac) : "")));
+      const tt = thanhThao[b.chuongTrinh + "__" + b.bai];
+      if (tt === true) trai.append(tao("span", "ght-nhan thanh-thao", C.nhanThanhThao));
+      else if (tt === false) trai.append(tao("span", "ght-nhan on-them", C.nhanOnThem));
       const sao = tao("span", "sao"), toiDa = 3 * (b.soTroChoi || 1), soSao = Math.round(3 * (b.tongSao || 0) / toiDa);
       sao.setAttribute("role", "img"); sao.setAttribute("aria-label", soSao + "/3");
       for (let k = 0; k < 3; k++) sao.append(tao("span", "ttv-sao" + (k < soSao ? "" : " ttv-sao-tat")));
@@ -363,6 +555,15 @@ function ve() {
     });
     o.append(ul);
   }
+  // Vì sao Trâu Con đánh giá như vậy? (cơ sở nghiên cứu – xem docs/co-so-danh-gia.md)
+  const vs = tao("details", "ght-vi-sao"); vs.append(tao("summary", "", C.viSao));
+  (C.vs || []).forEach(([tieuDe, noiDung, nguon]) => { vs.append(tao("h3", "", tieuDe), tao("p", "", noiDung), tao("p", "nguon", nguon)); });
+  vs.append(tao("p", "nguon", C.vsGhiChu));
+  if (window.CVCEC_TAI_LIEU && window.CVCEC_TAI_LIEU.length) {
+    vs.append(tao("h3", "", C.vsTaiLieu));
+    const ol = tao("ol"); window.CVCEC_TAI_LIEU.forEach((t) => ol.append(tao("li", "", t))); vs.append(ol);
+  }
+  o.append(vs);
   o.append(tao("p", "ght-ghi-chu", C.ghiChu));
 }
 
