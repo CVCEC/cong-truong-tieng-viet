@@ -163,21 +163,150 @@
     '<ellipse class="nuoc-be" cx="600" cy="268" rx="74" ry="22"/>' + vitBe(580, 270, 1) + vitBe(628, 266, -1) +
     ruongBe(820, 252, 160, 38, 2) + cayBe(1090, 234, 20, true);
 
+  /* ---------- Thêm hình bé vẽ cho 6 cảnh (29-11-2026) ---------- */
+  function troiBe() { return '<rect class="troi" x="0" y="0" width="1200" height="300"/>'; }
+  function goc2Ben(mayTrai, mayPhai) { // mặt trời góc phải, mây hai góc – giữa trời để trống cho tiêu đề
+    return matTroiBe(1110, 54, 30) + mayBe(50, mayTrai || 36, .9) + mayBe(940, mayPhai || 72, .7) + chimBe(200, 92) + chimBe(228, 80);
+  }
+  function cayDuaBe(x, y, cao, lat) {
+    var n = x % 2 ? 1 : -1, dx = 14 * n, s = '<path class="go" d="M' + (x - 6) + ' ' + y + ' Q' + (x + dx / 2) + ' ' + (y - cao / 2) + ' ' + (x + dx - 3) + ' ' + (y - cao) + ' L' + (x + dx + 3) + ' ' + (y - cao) + ' Q' + (x + dx / 2 + 8) + ' ' + (y - cao / 2) + ' ' + (x + 6) + ' ' + y + ' Z"/>';
+    var tx = x + dx, ty = y - cao;
+    [-60, -20, 20, 60, 160, 200].forEach(function (g) { s += '<ellipse class="tre-la" cx="' + tx + '" cy="' + ty + '" rx="30" ry="8" transform="rotate(' + g + ' ' + tx + ' ' + ty + ') translate(24 0)"/>'; });
+    s += '<circle class="vang-dam" cx="' + (tx - 4) + '" cy="' + (ty + 6) + '" r="5"/><circle class="vang-dam" cx="' + (tx + 5) + '" cy="' + (ty + 7) + '" r="5"/>';
+    return latQuanh(y, lat, s);
+  }
+  function thuyenBe(x, y, w, buom) {
+    var s = '<path class="go" d="M' + (x - w / 2) + ' ' + (y - 14) + ' L' + (x + w / 2) + ' ' + (y - 14) + ' L' + (x + w / 2 - 14) + ' ' + y + ' L' + (x - w / 2 + 14) + ' ' + y + ' Z"/>';
+    if (buom) s += '<path class="net-day" d="M' + x + ' ' + (y - 14) + ' V' + (y - 64) + '"/><path class="mai" d="M' + (x + 2) + ' ' + (y - 62) + ' Q' + (x + 30) + ' ' + (y - 44) + ' ' + (x + 26) + ' ' + (y - 18) + ' L' + (x + 2) + ' ' + (y - 18) + ' Z"/><path class="mai" d="M' + (x - 2) + ' ' + (y - 56) + ' Q' + (x - 26) + ' ' + (y - 40) + ' ' + (x - 22) + ' ' + (y - 18) + ' L' + (x - 2) + ' ' + (y - 18) + ' Z"/>';
+    return s;
+  }
+  function gheTraiCay(x, y, w) {
+    var s = thuyenBe(x, y, w, false);
+    ["vang-dam", "mai", "lua-dam", "vang", "mai"].forEach(function (m, i) { s += '<circle class="' + m + '" cx="' + (x - w / 2 + 22 + i * 13) + '" cy="' + (y - 20) + '" r="7"/>'; });
+    return s + nguoiBe(x + w / 2 - 24, y - 14, "ao-xanh");
+  }
+  function denLongBe(x, y, mau) {
+    return '<path class="net-day" d="M' + x + ' ' + (y - 10) + ' v6"/><ellipse class="' + mau + '" cx="' + x + '" cy="' + (y + 8) + '" rx="10" ry="13"/><rect class="vang" x="' + (x - 5) + '" y="' + (y - 6) + '" width="10" height="4"/><path class="net-day" d="M' + x + ' ' + (y + 21) + ' v7"/>';
+  }
+  function nhaPhoBe(x, y, w, lat) {
+    var h = w * .8;
+    var s = '<rect class="vang" x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '"/>';
+    s += '<path class="go" d="M' + (x - 8) + ' ' + (y - h) + ' L' + (x + 10) + ' ' + (y - h - 22) + ' H' + (x + w - 10) + ' L' + (x + w + 8) + ' ' + (y - h) + ' Z"/>';
+    s += '<rect class="go" x="' + (x + w * .38) + '" y="' + (y - h * .55) + '" width="' + (w * .24) + '" height="' + (h * .55) + '"/>';
+    s += '<rect class="cua-so" x="' + (x + w * .1) + '" y="' + (y - h * .8) + '" width="' + (w * .2) + '" height="' + (w * .18) + '"/><rect class="cua-so" x="' + (x + w * .7) + '" y="' + (y - h * .8) + '" width="' + (w * .2) + '" height="' + (w * .18) + '"/>';
+    return latQuanh(y, lat, s);
+  }
+  function denBe(x, y, w) { // đền / đình: tường, cột, mái cong vểnh hai đầu
+    var h = w * .42;
+    var s = '<rect class="tuong-be" x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '"/>';
+    for (var c = 1; c < 4; c++) s += '<rect class="mai" x="' + (x + c * w / 4 - 4) + '" y="' + (y - h) + '" width="8" height="' + h + '"/>';
+    s += '<path class="go" d="M' + (x - 26) + ' ' + (y - h - 14) + ' Q' + (x - 14) + ' ' + (y - h + 2) + ' ' + (x - 4) + ' ' + (y - h) + ' H' + (x + w + 4) + ' Q' + (x + w + 14) + ' ' + (y - h + 2) + ' ' + (x + w + 26) + ' ' + (y - h - 14) + ' L' + (x + w - 18) + ' ' + (y - h - 40) + ' H' + (x + 18) + ' Z"/>';
+    s += '<path class="vang" d="M' + (x + w / 2 - 14) + ' ' + (y - h - 44) + ' h28 l-6 6 h-16 Z"/>';
+    return s;
+  }
+  function thapRuaBe(x, y) {
+    var s = '<ellipse class="lua" cx="' + x + '" cy="' + (y + 4) + '" rx="56" ry="14"/>';
+    s += '<rect class="tuong-be" x="' + (x - 26) + '" y="' + (y - 40) + '" width="52" height="40"/><rect class="tuong-be" x="' + (x - 20) + '" y="' + (y - 66) + '" width="40" height="26"/><rect class="tuong-be" x="' + (x - 13) + '" y="' + (y - 86) + '" width="26" height="20"/>';
+    s += '<path class="go" d="M' + (x - 9) + ' ' + (y - 34) + ' a9 9 0 0 1 18 0 v34 h-18 Z"/><path class="go" d="M' + (x - 6) + ' ' + (y - 58) + ' a6 6 0 0 1 12 0 v10 h-12 Z"/>';
+    s += '<path class="mai" d="M' + (x - 18) + ' ' + (y - 86) + ' L' + x + ' ' + (y - 104) + ' L' + (x + 18) + ' ' + (y - 86) + ' Z"/>';
+    return s;
+  }
+  function cauCongBe(x1, x2, y, h) {
+    var m = (x1 + x2) / 2;
+    var s = '<path class="mai" d="M' + x1 + ' ' + y + ' Q' + m + ' ' + (y - h) + ' ' + x2 + ' ' + y + ' L' + x2 + ' ' + (y + 10) + ' Q' + m + ' ' + (y - h + 10) + ' ' + x1 + ' ' + (y + 10) + ' Z"/><path class="net-day" d="';
+    for (var i = 1; i < 10; i++) { var t = i / 10, px = x1 + (x2 - x1) * t, py = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * (y - h) + t * t * y; s += 'M' + px.toFixed(0) + ' ' + py.toFixed(0) + ' v-14 '; }
+    return s + '"/>';
+  }
+  function ruaBe(x, y) { return '<ellipse class="lua-dam" cx="' + x + '" cy="' + y + '" rx="20" ry="13"/><circle class="lua-dam" cx="' + (x + 24) + '" cy="' + (y - 3) + '" r="7"/><circle class="nguoi" cx="' + (x + 26) + '" cy="' + (y - 5) + '" r="1.5"/><path class="net-ma" d="M' + (x - 8) + ' ' + (y - 4) + ' l6 6 l6 -6"/>'; }
+  function nuiDaBe(x, y, w, h, lat) {
+    var s = '<path class="nui-gan" d="M' + (x - w / 2) + ' ' + y + ' C' + (x - w / 2) + ' ' + (y - h) + ' ' + (x - w / 6) + ' ' + (y - h * 1.05) + ' ' + x + ' ' + (y - h) + ' C' + (x + w / 6) + ' ' + (y - h * .95) + ' ' + (x + w / 2) + ' ' + (y - h * .9) + ' ' + (x + w / 2) + ' ' + y + ' Z"/>';
+    s += '<path class="tre-la" d="M' + (x - w / 3) + ' ' + (y - h * .8) + ' q' + (w / 6) + ' -' + (h * .18) + ' ' + (w / 3) + ' 0 q' + (w / 6) + ' -' + (h * .14) + ' ' + (w / 4) + ' 0"/>';
+    return latQuanh(y, lat, s);
+  }
+  function cauTruongTienBe(x1, y, nhip, rong) {
+    var s = '<path class="mat-cau-be" d="M' + (x1 - 10) + ' ' + y + ' H' + (x1 + nhip * rong + 10) + '"/><path class="vom-be" d="';
+    for (var i = 0; i < nhip; i++) { var a = x1 + i * rong; s += 'M' + a + ' ' + y + ' Q' + (a + rong / 2) + ' ' + (y - rong * .55) + ' ' + (a + rong) + ' ' + y + ' '; }
+    s += '"/>';
+    for (var j = 0; j <= nhip; j++) s += '<rect class="go" x="' + (x1 + j * rong - 5) + '" y="' + y + '" width="10" height="22"/>';
+    return s;
+  }
+  function cayDaBe(x, y) {
+    return '<path class="go" d="M' + (x - 14) + ' ' + y + ' L' + (x - 8) + ' ' + (y - 70) + ' H' + (x + 8) + ' L' + (x + 14) + ' ' + y + ' Z"/>' +
+      '<circle class="tre-la" cx="' + (x - 40) + '" cy="' + (y - 86) + '" r="34"/><circle class="tre-la" cx="' + (x + 38) + '" cy="' + (y - 90) + '" r="36"/><circle class="tre-la" cx="' + x + '" cy="' + (y - 116) + '" r="40"/>' +
+      '<path class="net-day" d="M' + (x - 30) + ' ' + (y - 70) + ' v30 M' + (x + 26) + ' ' + (y - 72) + ' v34"/>';
+  }
+  function songBe(y1, y2) {
+    return '<path class="nuoc-be" d="M0 ' + y1 + ' C300 ' + (y1 - 8) + ' 600 ' + (y1 + 8) + ' 900 ' + y1 + ' C1050 ' + (y1 - 4) + ' 1150 ' + (y1 + 4) + ' 1200 ' + y1 + ' V' + y2 + ' H0 Z"/>' +
+      '<path class="song-be" d="M80 ' + (y1 + 22) + ' q15 -8 30 0 q15 8 30 0 M420 ' + (y1 + 40) + ' q15 -8 30 0 q15 8 30 0 M760 ' + (y1 + 26) + ' q15 -8 30 0 q15 8 30 0 M1040 ' + (y1 + 44) + ' q15 -8 30 0"/>';
+  }
+  function coNen(y) { return '<path class="lua-sang" d="M0 ' + y + ' C200 ' + (y - 8) + ' 400 ' + (y + 4) + ' 600 ' + (y - 4) + ' C800 ' + (y - 12) + ' 1000 ' + (y + 2) + ' 1200 ' + (y - 6) + ' V300 H0 Z"/>'; }
+
+  var HO_GUOM_BE = troiBe() + goc2Ben() + coNen(160) +
+    // bờ hồ phía trên: cây đứng thẳng; đền Ngọc Sơn bên trái
+    cayBe(70, 186, 40) + cayBe(1130, 186, 44) + denBe(150, 190, 120) + cayBe(330, 186, 34) + cayBe(880, 184, 36) + cayBe(1000, 186, 40) +
+    // mặt hồ nhìn từ trên xuống
+    '<path class="nuoc-be" d="M0 196 C200 184 420 200 600 192 C800 184 1000 198 1200 190 V282 C1000 290 800 276 600 286 C400 294 200 280 0 288 Z"/>' +
+    '<path class="song-be" d="M420 230 q15 -8 30 0 q15 8 30 0 M560 262 q15 -8 30 0 q15 8 30 0 M980 250 q15 -8 30 0"/>' +
+    cauCongBe(230, 470, 214, 46) + thapRuaBe(760, 236) + ruaBe(620, 230) +
+    // bờ dưới: cây ngả xuống
+    cayBe(120, 288, 14, true) + cayBe(420, 290, 14, true) + cayBe(1060, 288, 14, true);
+
+  var HOI_AN_BE = troiBe() + goc2Ben() + coNen(160) +
+    // dây đèn lồng nối hai dãy phố (giữa để thấp, không che chữ)
+    '<path class="net-day" d="M0 128 Q300 150 600 136 Q900 122 1200 140"/>' +
+    denLongBe(120, 136, "mai") + denLongBe(230, 142, "vang-dam") + denLongBe(340, 145, "mai") + denLongBe(450, 142, "ao-xanh") + denLongBe(560, 138, "mai") + denLongBe(660, 134, "vang-dam") + denLongBe(770, 131, "mai") + denLongBe(880, 130, "ao-xanh") + denLongBe(990, 133, "mai") + denLongBe(1100, 137, "vang-dam") +
+    // phố cổ nhìn từ trên: nhà vàng đứng thẳng phía trên đường
+    nhaPhoBe(30, 200, 90) + nhaPhoBe(140, 202, 80) + nhaPhoBe(240, 200, 86) + nguoiBe(380, 204, "mai") + nhaPhoBe(450, 202, 78) + nhaPhoBe(660, 200, 82) + nguoiBe(820, 202, "ao-xanh") + nhaPhoBe(900, 200, 84) + nhaPhoBe(1000, 202, 80) + nhaPhoBe(1100, 200, 90) +
+    '<path class="duong-be" d="M0 202 C300 196 600 208 900 200 C1050 196 1150 202 1200 200 V224 C900 230 600 220 300 228 C150 232 50 226 0 228 Z"/>' +
+    // sông Hoài phía dưới: thuyền và hoa đăng
+    songBe(232, 300) + thuyenBe(300, 278, 110, false) + nguoiBe(320, 264, "vang-dam") + thuyenBe(860, 282, 100, false) +
+    denLongBe(520, 262, "mai") + denLongBe(600, 270, "vang-dam") + denLongBe(680, 260, "mai");
+
+  var HA_LONG_BE = troiBe() + goc2Ben() +
+    songBe(150, 300) +
+    // núi đá vôi: cao ở hai bên, thấp ở giữa
+    nuiDaBe(80, 196, 130, 110) + nuiDaBe(200, 190, 90, 70) + nuiDaBe(1000, 194, 110, 90) + nuiDaBe(1120, 196, 120, 120) + nuiDaBe(470, 178, 70, 36) + nuiDaBe(760, 176, 80, 40) +
+    // thuyền buồm đỏ
+    thuyenBe(360, 236, 100, true) + thuyenBe(640, 262, 120, true) + thuyenBe(880, 238, 90, true) +
+    // núi ngả xuống ở mép dưới (bé gập tranh)
+    nuiDaBe(160, 274, 90, 26, true) + nuiDaBe(1040, 276, 100, 22, true) +
+    '<path class="net-chim" d="M520 120 q7 -8 14 0 q7 -8 14 0 M700 108 q7 -8 14 0 q7 -8 14 0"/>';
+
+  var HUE_BE = troiBe() + goc2Ben() + coNen(160) +
+    // núi Ngự Bình bên phải, cây hai bên bờ
+    '<path class="nui-gan" d="M920 196 C960 130 1000 112 1040 112 C1080 112 1120 130 1160 196 Z"/>' +
+    cayBe(60, 192, 40) + cayBe(170, 190, 34) + cayBe(880, 192, 30) +
+    songBe(196, 300) +
+    // cầu Trường Tiền sáu nhịp
+    cauTruongTienBe(260, 214, 6, 110) +
+    // thuyền rồng
+    '<path class="mai" d="M420 270 C440 286 560 286 580 270 Z"/><path class="vang" d="M576 272 C586 256 598 254 602 262 C596 264 590 268 586 274 Z"/><rect class="vang" x="466" y="254" width="56" height="16" rx="3"/>' +
+    cayBe(110, 296, 14, true) + cayBe(1080, 296, 14, true);
+
+  var CHO_NOI_BE = troiBe() + goc2Ben() + coNen(160) +
+    // dừa bờ trên đứng thẳng (hai bên cao, giữa trống)
+    cayDuaBe(60, 192, 90) + cayDuaBe(170, 192, 70) + cayDuaBe(1030, 192, 72) + cayDuaBe(1140, 192, 92) +
+    songBe(190, 300) +
+    // ghe chở trái cây
+    gheTraiCay(330, 234, 140) + gheTraiCay(640, 268, 160) + gheTraiCay(900, 236, 130) +
+    // dừa bờ dưới ngả xuống
+    cayDuaBe(120, 300, 24, true) + cayDuaBe(1080, 300, 24, true);
+
+  var DINH_LANG_BE = troiBe() + goc2Ben() + coNen(160) +
+    // sân đình nhìn từ trên
+    '<path class="duong-be" d="M300 206 H900 L960 296 H240 Z"/>' +
+    cayDaBe(130, 214) + denBe(510, 218, 180) + cayBe(1010, 204, 44) + cayBe(1130, 202, 40) +
+    // giếng tròn và trẻ chơi trong sân
+    '<circle class="nuoc-be" cx="600" cy="258" r="20"/><circle class="tuong-be" cx="600" cy="258" r="20" fill-opacity="0" stroke-width="8"/>' +
+    nguoiBe(420, 268, "mai") + nguoiBe(780, 270, "ao-xanh") + nguoiBe(700, 288, "vang-dam") +
+    denLongBe(380, 150, "mai") + denLongBe(820, 150, "mai");
+
   var CANH = {
     /* Chợ nổi Cái Răng, Cần Thơ (miền Nam) */
     "cho-noi": {
       ten: "canhChoNoi",
-      svg: TROI + MAT_TROI + may(330, 50) + may(780, 36, .8) +
-        '<path class="lua-dam" d="M0 196 C200 186 400 192 600 188 C800 184 1000 190 1200 194 V206 H0 Z"/>' +
-        cayDua(60, 200, 150, 1) + cayDua(150, 200, 120, -1) + cayDua(230, 200, 140, 1) +
-        cayDua(980, 200, 130, -1) + cayDua(1070, 200, 150, 1) + cayDua(1150, 200, 118, -1) +
-        '<path class="song" d="M0 200 H1200 V300 H0 Z"/>' +
-        '<path class="song-sang" d="M40 236 h60 M260 286 h60 M520 280 h50 M860 290 h60 M1080 246 h60"/>' +
-        ghe(330, 236, 140, true) + trauVang(330, 222) +
-        ghe(600, 262, 190, true) + trauVang(560, 246) + trauVang(640, 246) + nguoiNon(600, 236) +
-        ghe(860, 238, 150, true) + trauVang(880, 224) +
-        ghe(470, 288, 110, false) + nguoiNon(480, 262) +
-        ghe(1010, 276, 120, false) + nguoiNon(1000, 252)
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: CHO_NOI_BE
     },
 
     /* Cánh đồng lúa và làng quê */
@@ -189,108 +318,36 @@
     /* Phố cổ Hội An – Chùa Cầu */
     "hoi-an": {
       ten: "canhHoiAn",
-      svg: TROI + MAT_TROI + may(110, 60) + may(880, 40, .8) +
-        '<path class="net-day" d="M0 28 C300 70 900 70 1200 28"/>' +
-        denLong(170, 44, "mai") + denLong(300, 56, "vang") + denLong(430, 62, "mai") + denLong(770, 62, "vang") + denLong(900, 56, "mai") + denLong(1030, 44, "vang") +
-        nhaHoiAn(40, 110, 80) + nhaHoiAn(170, 100, 110) + nhaHoiAn(290, 120, 76) +
-        nhaHoiAn(790, 120, 76) + nhaHoiAn(930, 100, 110) + nhaHoiAn(1050, 110, 80) +
-        '<path class="song" d="M0 246 H1200 V300 H0 Z"/>' +
-        '<path class="song-sang" d="M80 268 h50 M260 280 h40 M880 272 h60 M1060 284 h40"/>' +
-        // Chùa Cầu
-        '<rect class="gach" x="488" y="224" width="22" height="44"/><rect class="gach" x="690" y="224" width="22" height="44"/>' +
-        '<path class="go" d="M446 232 Q600 212 754 232 L754 242 Q600 222 446 242 Z"/>' +
-        '<rect class="mai" x="500" y="178" width="200" height="46"/>' +
-        '<path class="net-day" d="M530 180 v44 M565 180 v44 M600 180 v44 M635 180 v44 M670 180 v44"/>' +
-        '<path class="go" d="M476 182 C498 178 504 166 510 158 H690 C696 166 702 178 724 182 Z"/>' +
-        '<path class="go" d="M566 160 C578 150 590 144 600 140 C610 144 622 150 634 160 Z"/>' +
-        '<path class="net-vang" d="M476 182 C540 186 660 186 724 182"/>' +
-        '<path class="thuyen" d="M820 262 C836 274 900 274 916 262 Z"/><path class="non" d="M856 260 L868 246 L880 260 Z"/>'
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: HOI_AN_BE
     },
 
     /* Hồ Gươm – Tháp Rùa – cầu Thê Húc */
     "ho-guom": {
       ten: "canhHoGuom",
-      svg: TROI + MAT_TROI + may(140, 50) + may(860, 70, .8) +
-        // hàng cây ven hồ
-        '<g class="lua-dam"><ellipse cx="60" cy="200" rx="70" ry="34"/><ellipse cx="190" cy="196" rx="80" ry="38"/><ellipse cx="980" cy="198" rx="90" ry="36"/><ellipse cx="1130" cy="194" rx="90" ry="40"/><ellipse cx="420" cy="206" rx="70" ry="22"/><ellipse cx="870" cy="206" rx="60" ry="20"/></g>' +
-        '<path class="song" d="M0 208 H1200 V300 H0 Z"/>' +
-        '<path class="song-sang" d="M60 240 h60 M320 262 h50 M900 250 h70 M1080 272 h50"/>' +
-        // đền Ngọc Sơn và cầu Thê Húc
-        '<rect class="gach" x="120" y="196" width="80" height="34"/><path class="go" d="M108 198 C122 194 128 184 134 178 H186 C192 184 198 194 212 198 Z"/>' +
-        '<path class="mai" d="M200 228 C300 186 420 186 520 228 L520 236 C420 196 300 196 200 236 Z"/>' +
-        '<path class="net-day" d="M230 216 v-12 M270 204 v-12 M310 197 v-12 M350 194 v-12 M390 194 v-12 M430 197 v-12 M470 205 v-12 M500 214 v-10"/>' +
-        '<path class="net-day" d="M210 214 C300 176 420 176 516 218"/>' +
-        // Tháp Rùa trên gò nhỏ
-        '<ellipse class="lua" cx="760" cy="236" rx="96" ry="14"/>' +
-        '<g class="lua-dam"><circle cx="690" cy="222" r="16"/><circle cx="836" cy="222" r="18"/></g>' +
-        '<rect class="gach" x="720" y="176" width="80" height="54"/>' +
-        '<path class="go" d="M734 230 v-22 a8 8 0 0 1 16 0 v22 Z M752 230 v-26 a8 8 0 0 1 16 0 v26 Z M770 230 v-22 a8 8 0 0 1 16 0 v22 Z"/>' +
-        '<rect class="go" x="714" y="172" width="92" height="6"/>' +
-        '<rect class="gach" x="732" y="142" width="56" height="30"/>' +
-        '<path class="go" d="M742 172 v-16 a6 6 0 0 1 12 0 v16 Z M766 172 v-16 a6 6 0 0 1 12 0 v16 Z"/>' +
-        '<rect class="go" x="728" y="138" width="64" height="6"/>' +
-        '<rect class="gach" x="744" y="116" width="32" height="22"/><circle class="go" cx="760" cy="127" r="5"/>' +
-        '<path class="go" d="M738 118 L760 98 L782 118 Z"/>'
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: HO_GUOM_BE
     },
 
     /* Vịnh Hạ Long – núi đá trên biển, thuyền buồm */
     "ha-long": {
       ten: "canhHaLong",
-      svg: TROI + MAT_TROI + may(120, 46) + may(760, 36, .7) +
-        '<path class="nui-xa" d="M0 214 C10 150 40 140 52 200 C62 120 104 110 116 196 C130 160 150 158 160 214 Z M250 214 C262 170 280 164 290 214 Z M880 214 C890 140 930 132 944 204 C956 168 980 166 990 214 Z M1110 214 C1120 150 1160 140 1172 200 C1180 180 1196 180 1200 214 Z"/>' +
-        '<path class="nui-gan" d="M300 222 C306 130 350 104 372 150 C384 100 430 96 440 160 C450 140 470 142 478 222 Z M720 222 C726 150 760 120 780 160 C790 110 836 100 850 170 C858 150 874 152 880 222 Z M150 222 C156 186 176 178 184 222 Z M1000 222 C1008 180 1030 176 1038 222 Z"/>' +
-        '<path class="song" d="M0 214 H1200 V300 H0 Z"/>' +
-        '<path class="song-sang" d="M40 246 h70 M220 270 h50 M330 236 h60 M780 240 h60 M960 266 h70 M1100 248 h50"/>' +
-        // thuyền buồm nâu
-        '<path class="go" d="M512 242 L688 242 L710 222 L490 222 Z"/>' +
-        '<path class="net-day" d="M548 222 V138 M600 222 V120 M652 222 V140"/>' +
-        '<path class="buom" d="M550 214 V142 Q570 148 586 146 V214 Z"/><path class="buom" d="M602 214 V124 Q626 132 644 130 V214 Z"/><path class="buom" d="M654 214 V146 Q670 152 684 150 V214 Z"/>' +
-        '<path class="net-day" d="M550 168 h36 M550 192 h36 M602 150 h42 M602 176 h42 M602 200 h42 M654 172 h30 M654 196 h30"/>' +
-        '<path class="song-sang" d="M520 252 h160"/>' +
-        '<path class="net-day" d="M360 120 q8 -8 16 0 q8 -8 16 0 M400 100 q6 -6 12 0 q6 -6 12 0"/>'
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: HA_LONG_BE
     },
 
     /* Đình làng và cây đa */
     "dinh-lang": {
       ten: "canhDinhLang",
-      svg: TROI + MAT_TROI + may(150, 50) + may(880, 60, .8) +
-        '<path class="lua-sang" d="M0 236 C300 222 900 222 1200 236 V300 H0 Z"/>' +
-        '<path class="lua" d="M0 262 C300 252 900 252 1200 262 V300 H0 Z"/>' +
-        // cây đa
-        '<path class="go" d="M300 252 C306 214 302 186 312 160 L334 160 C344 186 340 214 348 252 Z"/>' +
-        '<path class="net-day" d="M290 170 v60 M356 172 v56 M270 168 v40"/>' +
-        '<g class="lua-dam"><ellipse cx="280" cy="150" rx="70" ry="40"/><ellipse cx="360" cy="146" rx="74" ry="44"/><ellipse cx="320" cy="116" rx="70" ry="40"/></g>' +
-        // đình làng mái cong
-        '<rect class="gach" x="468" y="234" width="264" height="16"/>' +
-        '<rect class="vang" x="496" y="198" width="208" height="36"/>' +
-        '<path class="mai" d="M500 198 h12 v36 h-12 Z M548 198 h12 v36 h-12 Z M594 198 h12 v36 h-12 Z M640 198 h12 v36 h-12 Z M688 198 h12 v36 h-12 Z"/>' +
-        '<path class="go" d="M434 204 C470 198 488 176 498 158 L702 158 C712 176 730 198 766 204 C700 210 500 210 434 204 Z"/>' +
-        '<path class="go" d="M520 160 L540 136 H660 L680 160 Z"/>' +
-        '<path class="net-vang" d="M434 204 C460 196 452 186 446 182 M766 204 C740 196 748 186 754 182 M540 136 C532 128 526 128 522 132 M660 136 C668 128 674 128 678 132"/>' +
-        '<circle class="vang" cx="600" cy="132" r="7"/>' +
-        // cờ hội
-        '<path class="net-day" d="M820 250 V150 M820 154 C880 170 960 170 1040 150 M1040 250 V146"/>' +
-        '<path class="mai" d="M836 160 l10 22 l10 -20 Z M884 166 l10 22 l10 -22 Z M936 166 l10 22 l10 -22 Z M988 160 l10 22 l10 -20 Z"/>' +
-        '<path class="vang" d="M860 164 l10 22 l10 -22 Z M910 168 l10 22 l10 -22 Z M962 164 l10 22 l10 -22 Z M1012 156 l10 22 l10 -20 Z"/>'
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: DINH_LANG_BE
     },
 
     /* Huế – cầu Trường Tiền, sông Hương, núi Ngự Bình */
     "hue": {
       ten: "canhHue",
-      svg: TROI + MAT_TROI + may(120, 56) + may(820, 40, .8) +
-        '<path class="nui-xa" d="M760 210 C790 168 820 150 860 148 H980 C1020 150 1050 168 1080 210 Z"/>' +
-        '<g class="lua-dam"><ellipse cx="80" cy="206" rx="90" ry="22"/><ellipse cx="300" cy="208" rx="80" ry="18"/><ellipse cx="1150" cy="206" rx="80" ry="22"/></g>' +
-        '<path class="song" d="M0 212 H1200 V300 H0 Z"/>' +
-        '<path class="song-sang" d="M40 270 h60 M300 282 h50 M820 276 h60 M1080 266 h50"/>' +
-        // cầu Trường Tiền: sáu nhịp vòm thép
-        '<g class="cau-thep">' +
-        '<path d="M180 222 Q250 170 320 222 M320 222 Q390 170 460 222 M460 222 Q530 170 600 222 M600 222 Q670 170 740 222 M740 222 Q810 170 880 222 M880 222 Q950 170 1020 222"/>' +
-        '<path class="mong" d="M215 222 v-27 M250 222 v-36 M285 222 v-27 M355 222 v-27 M390 222 v-36 M425 222 v-27 M495 222 v-27 M530 222 v-36 M565 222 v-27 M635 222 v-27 M670 222 v-36 M705 222 v-27 M775 222 v-27 M810 222 v-36 M845 222 v-27 M915 222 v-27 M950 222 v-36 M985 222 v-27"/>' +
-        '<path class="mat-cau" d="M170 222 H1030"/>' +
-        '</g>' +
-        '<path class="gach" d="M314 222 h12 v26 h-12 Z M454 222 h12 v26 h-12 Z M594 222 h12 v26 h-12 Z M734 222 h12 v26 h-12 Z M874 222 h12 v26 h-12 Z"/>' +
-        // thuyền rồng
-        '<path class="mai" d="M380 268 C400 282 500 282 520 268 Z"/><path class="vang" d="M516 270 C524 256 534 254 538 260 C532 262 528 266 524 272 Z"/><rect class="vang" x="420" y="254" width="50" height="14" rx="3"/>'
+      be: true,   // tranh bé vẽ (29-11-2026)
+      svg: HUE_BE
     }
   };
 

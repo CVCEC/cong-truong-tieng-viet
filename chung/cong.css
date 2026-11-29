@@ -622,3 +622,7 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 .vn-hero-canh .net-chim { stroke: var(--ttv-chu); stroke-width: 3; stroke-linecap: round; fill: none; }
 .vn-hero-canh .net-ma { stroke: var(--ttv-lua-dam); stroke-width: 3; stroke-linecap: round; fill: none; }
 .trang-dau.co-canh:has(.canh-sap) h1 { text-shadow: 0 0 2px var(--ttv-the), 0 0 6px var(--ttv-the), 0 0 12px var(--ttv-the), 0 2px 0 var(--ttv-the), 0 -2px 0 var(--ttv-the), 2px 0 0 var(--ttv-the), -2px 0 0 var(--ttv-the); }
+.vn-hero-canh .song-be { stroke: var(--ttv-may); stroke-width: 3; stroke-linecap: round; fill: none; opacity: .8; }
+.vn-hero-canh .mat-cau-be { stroke: var(--ttv-chu-phu); stroke-width: 8; stroke-linecap: round; fill: none; }
+.vn-hero-canh .vom-be { stroke: var(--ttv-chu-phu); stroke-width: 6; stroke-linecap: round; fill: none; }
+.canh-sap .sap-vien .song-be, .canh-sap .sap-vien .vom-be, .canh-sap .sap-vien .mat-cau-be { stroke: none; }
