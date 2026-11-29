@@ -381,3 +381,8 @@ button:disabled.ttv-nut, button:disabled.ttv-nut-phu, label.ln-nut-file:has(inpu
   .cd-nut-to { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .cd-chan-hien { animation: none; opacity: 1 !important; } }
+
+/* 29-11-2026: nhãn "đang thu âm" trên nút loa chưa có giọng; ghi chú âm cuối không bật hơi */
+.ba-loa.ba-chua-co, .ba-loa.ba-chua-co .ba-loa-chu { white-space: nowrap; }
+.ba-dang-thu { margin-left: .4em; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--ttv-chu-phu); }
+.ba-ghi-chu-cuoi { margin: 0 0 12px; padding: 10px 14px; background: var(--ttv-nen); border-radius: 12px; font-size: .95rem; color: var(--ttv-chu); }
