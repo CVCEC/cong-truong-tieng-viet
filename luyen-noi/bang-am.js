@@ -73,20 +73,20 @@
   ];
 
   var AM_DEM = [
-    { ma: "w", chu: "o · u", ipa: "w", vd: ["hoa", "thuỷ"], ghiChu: { vi: "o trước a, ă, e; u trước â, ê, y và sau q", en: "o before a, ă, e; u before â, ê, y and after q" } }
+    { ma: "w", mau: "oa", chu: "o · u", ipa: "w", vd: ["hoa", "thuỷ"], ghiChu: { vi: "o trước a, ă, e; u trước â, ê, y và sau q", en: "o before a, ă, e; u before â, ê, y and after q" } }
   ];
 
   var AM_CUOI = [
-    { ma: "p", chu: "p", ipa: "p̚", vd: ["đẹp"] },
-    { ma: "t", chu: "t", ipa: "t̚", vd: ["mặt"] },
-    { ma: "c", chu: "c", ipa: "k̚", vd: ["học"] },
-    { ma: "ch", chu: "ch", ipa: "c̚", vd: ["sách"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
-    { ma: "m", chu: "m", ipa: "m", vd: ["cơm"] },
-    { ma: "n", chu: "n", ipa: "n", sg: "ŋ (sau một số vần)", vd: ["bàn"] },
-    { ma: "ng", chu: "ng", ipa: "ŋ", vd: ["vàng"] },
-    { ma: "nh", chu: "nh", ipa: "ɲ", sg: "n", vd: ["xanh"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
-    { ma: "i", chu: "i · y", ipa: "j", vd: ["tai", "tay"] },
-    { ma: "u", chu: "o · u", ipa: "w", vd: ["cao", "rau"] }
+    { ma: "p", mau: "ap", chu: "p", ipa: "p̚", vd: ["đẹp"] },
+    { ma: "t", mau: "at", chu: "t", ipa: "t̚", vd: ["mặt"] },
+    { ma: "c", mau: "ac", chu: "c", ipa: "k̚", vd: ["học"] },
+    { ma: "ch", mau: "ach", chu: "ch", ipa: "c̚", vd: ["sách"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
+    { ma: "m", mau: "am", chu: "m", ipa: "m", vd: ["cơm"] },
+    { ma: "n", mau: "an", chu: "n", ipa: "n", sg: "ŋ (sau một số vần)", vd: ["bàn"] },
+    { ma: "ng", mau: "ang", chu: "ng", ipa: "ŋ", vd: ["vàng"] },
+    { ma: "nh", mau: "anh", chu: "nh", ipa: "ɲ", sg: "n", vd: ["xanh"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
+    { ma: "i", mau: "ai", chu: "i · y", ipa: "j", vd: ["tai", "tay"] },
+    { ma: "u", mau: "ao", chu: "o · u", ipa: "w", vd: ["cao", "rau"] }
   ];
   var CUOI_IPA = { "": "", p: "p̚", t: "t̚", c: "k̚", ch: "c̚", m: "m", n: "n", ng: "ŋ", nh: "ɲ", i: "j", y: "j", o: "w", u: "w" };
 
@@ -216,6 +216,7 @@
       ra.push({ ma: ma, chu: chu, loai: loai });
     }
     [AM_DAU, NGUYEN_AM, NGUYEN_AM_DOI].forEach(function (ds) { ds.forEach(function (a) { them(a.doc, "am"); }); });
+    [AM_CUOI, AM_DEM].forEach(function (ds) { ds.forEach(function (a) { them(a.mau, "van"); }); });
     [AM_DAU, NGUYEN_AM, NGUYEN_AM_DOI, AM_DEM, AM_CUOI].forEach(function (ds) {
       ds.forEach(function (a) { (a.vd || []).forEach(function (w) { them(w, "vi-du"); }); });
     });
@@ -250,6 +251,8 @@
       amCuoi: "Âm cuối", thanh: "Thanh điệu", bangVan: "Bảng vần", ghep: "Ghép âm vần",
       vanMo: "Vần không có âm cuối", vanCuoi: "Vần có âm cuối", vanDem: "Vần có âm đệm",
       sg: "Giọng Sài Gòn", nghe: "Nghe", viDu: "Ví dụ",
+      vanMau: "vần", dangThu: "đang thu âm",
+      khongBat: "Âm cuối p, t, c, ch: miệng hoặc lưỡi đóng lại rồi dừng, không bật hơi ra như tiếng Anh. Dấu nhỏ ở góc trên bên phải trong phiên âm (p̚, t̚, k̚) nghĩa là không bật hơi.",
       thanhCot: ["Thanh", "Dấu", "Ví dụ", "Hướng giọng", ""],
       luyenThanh: "Luyện thanh", khongDau: "không dấu",
       ghepHuongDan: "Chọn âm đầu, vần, âm cuối và thanh. Trâu Con ghép thành tiếng, ghi phiên âm và đánh vần cho các bạn.",
@@ -266,6 +269,8 @@
       amCuoi: "Final sounds", thanh: "Tones", bangVan: "Rhyme chart", ghep: "Blend sounds into a syllable",
       vanMo: "Rhymes without a final", vanCuoi: "Rhymes with a final", vanDem: "Rhymes with a glide",
       sg: "Sài Gòn accent", nghe: "Listen", viDu: "Example",
+      vanMau: "rhyme", dangThu: "recording soon",
+      khongBat: "Final p, t, c, ch: close your lips or tongue and stop, with no puff of air as in English. The small corner mark in the transcription (p̚, t̚, k̚) means \"unreleased\".",
       thanhCot: ["Tone", "Mark", "Example", "Voice goes", ""],
       luyenThanh: "Practise tone", khongDau: "no mark",
       ghepHuongDan: "Choose an initial, rhyme, final and tone. Trâu Con blends them into a syllable, writes the IPA and spells it out for you.",
@@ -324,7 +329,7 @@
       if (nhan) b.appendChild(tao("span", "ba-loa-chu", nhan));
       var co = coGiong(chu);
       b.setAttribute("aria-label", T("nghe") + ": " + chu);
-      if (!co) { b.disabled = true; b.classList.add("ba-chua-co"); b.title = T("chuaCoGiong"); }
+      if (!co) { b.disabled = true; b.classList.add("ba-chua-co"); b.title = T("chuaCoGiong"); b.appendChild(tao("span", "ba-dang-thu", T("dangThu"))); }
       b.addEventListener("click", function () {
         b.classList.add("ba-dang-phat");
         phat(chu).then(function () { b.classList.remove("ba-dang-phat"); });
@@ -342,8 +347,10 @@
       o.appendChild(dau);
       if (a.ghiChu) o.appendChild(tao("p", "ba-ghi-chu", chuNN(a.ghiChu)));
       var hang = tao("div", "ba-loa-hang");
+      // Từ 29-11-2026 (CVCEC): mỗi ô chỉ có chữ, phiên âm và MỘT nút đọc mẫu (bờ, cờ…; âm cuối, âm đệm đọc một vần mẫu).
+      // Không hiện từ ví dụ để người mới học không nhầm (dữ liệu vd vẫn giữ cho robot giọng đọc và phần Ghép âm vần).
       if (coDoc && a.doc) hang.appendChild(nutLoa(a.doc, a.doc));
-      (a.vd || []).forEach(function (w) { hang.appendChild(nutLoa(w, w)); });
+      else if (a.mau) hang.appendChild(nutLoa(a.mau, T("vanMau") + " " + a.mau));
       o.appendChild(hang);
       return o;
     }
@@ -527,6 +534,8 @@
       var l2 = tao("div", "ba-luoi"); NGUYEN_AM_DOI.forEach(function (a) { l2.appendChild(oAm(a, true)); }); na.appendChild(l2);
       hop.appendChild(na);
       var ac = phanLuoi(T("amCuoi"), AM_CUOI, false, "ba-cuoi");
+      // p, t, c, ch cuối tiếng: không bật hơi (p̚ t̚ k̚ c̚) – Kirby (2011)
+      ac.insertBefore(tao("p", "ba-ghi-chu ba-ghi-chu-cuoi", T("khongBat")), ac.querySelector(".ba-luoi"));
       ac.appendChild(tao("h3", "ln-nho", T("amDem")));
       var l3 = tao("div", "ba-luoi"); AM_DEM.forEach(function (a) { l3.appendChild(oAm(a, false)); }); ac.appendChild(l3);
       hop.appendChild(ac);
