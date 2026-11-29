@@ -675,3 +675,44 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   .cong-luoi .cong-the-mo-ta, .cong-luoi .cong-the-mui { display: none; }
   .cong-phan.trang-than { padding-top: 18px; }
 }
+
+/* ================= Đợt 1 (29-11-2026): menu 7 mục, thanh dưới điện thoại, 3 cửa học ================= */
+/* Chân trang: cột "Trang" có thêm các trang chuyển từ menu trên xuống */
+.cong-chan .chan-cot-trang ul { columns: 2; }
+.cong-chan .chan-cot a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+/* Menu trên 7 mục: màn vừa (iPad 1024px) hai hàng, hàng mục canh giữa, không cuộn ngang */
+@media (max-width: 1320px) and (min-width: 761px) {
+  .cong-dau-nav > ul { justify-content: center; }
+}
+/* Thanh dưới cố định: chỉ trên điện thoại */
+.cong-thanh-duoi { display: none; }
+@media (max-width: 760px) {
+  body.co-thanh-duoi { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .cong-thanh-duoi {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--ttv-the); border-top: 2px solid var(--ttv-vien);
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 16px rgba(0, 48, 96, .08);
+  }
+  .cong-thanh-duoi ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .cong-thanh-duoi a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 56px; padding: 4px 2px; box-sizing: border-box; border-radius: 16px;
+    color: var(--ttv-chu); text-decoration: none; font-weight: 800; font-size: 13px; line-height: 1.15; text-align: center;
+  }
+  .cong-thanh-duoi a[aria-current="page"] { background: var(--ttv-dung-nen); color: var(--ttv-dung); }
+  .cong-thanh-duoi-bt { display: flex; width: 26px; height: 26px; }
+  .cong-thanh-duoi-bt svg { width: 26px; height: 26px; }
+  /* Chế độ đang học của trang chủ: khung góc học chiếm cả màn hình, không có thanh dưới */
+  body[data-che-do="hoc"] .cong-thanh-duoi { display: none; }
+  body.co-thanh-duoi[data-che-do="hoc"] { padding-bottom: 0; }
+}
+/* Điện thoại hẹp (≤ 480px): thanh trên đủ logo, tài khoản, VI/EN và nút Mục lục (chỉ biểu tượng) trên một hàng, không cuộn ngang */
+@media (max-width: 480px) {
+  .cong-dau .cong-ruot { gap: 6px; }
+  .cong-dau .cong-logo img { height: 32px; }
+  .cong-dau-nav { gap: 4px; }
+  .cong-nut-menu { width: 44px; padding: 0; justify-content: center; }
+  .cong-nut-menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cong-dau-nav .ttv-thanh-ngon-ngu button { padding: 0 8px; }
+}
