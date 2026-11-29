@@ -16,16 +16,30 @@
   var KHOA_NGON_NGU = "ttv-ngon-ngu"; // khoá của bộ mẫu, không đổi
 
   // Các trang của cổng (thanh trên). Không phải góc học, không thuộc TTV_DANH_SACH.
+  // Đợt 1 (29-11-2026, CVCEC duyệt): menu trên gọn lại quanh 3 cửa học, Hoạt động, Triển lãm và Sổ tay (Guide book).
+  // Giới thiệu và Tin tức có phần tóm tắt trên trang chủ; trang riêng vẫn giữ, link ở chân trang.
   var TRANG = [
     { id: "trang-chu", href: "/", chu: "navTrangChu" },
-    { id: "hoc-tap", href: "/hoc-tap/", chu: "navHocTap" },
-    { id: "lo-trinh", href: "/lo-trinh/", chu: "navLoTrinh" },
+    { id: "hoc-tap", href: "/hoc-tap/", chu: "navChoiHoc" },
+    { id: "lo-trinh", href: "/lo-trinh/", chu: "navHocBac" },
+    { id: "van-hoa", href: "/van-hoa/", chu: "navVanHoa" },
     { id: "hoat-dong", href: "/hoat-dong/", chu: "navHoatDong" },
+    { id: "trien-lam", href: "/trien-lam/", chu: "navTrienLam" },
+    { id: "guide-book", href: "/guide-book/", chu: "navGuide" }
+  ];
+  // Các trang chỉ còn ở cột "Trang" của chân trang (vẫn đủ, không mất trang nào)
+  var TRANG_CHAN = [
     { id: "tin-tuc", href: "/tin-tuc/", chu: "navTinTuc" },
     { id: "gioi-thieu", href: "/gioi-thieu/", chu: "navGioiThieu" },
-    { id: "trien-lam", href: "/trien-lam/", chu: "navTrienLam" },
     { id: "chung-tay", href: "/chung-tay/", chu: "navChungTay" },
     { id: "giao-vien", href: "/giao-vien/", chu: "navGiaoVien" }
+  ];
+  // Thanh dưới cố định trên điện thoại: 3 cửa học và Sổ tay
+  var THANH_DUOI = [
+    { id: "hoc-tap", href: "/hoc-tap/", chu: "duoiChoiHoc", bt: "tro-choi" },
+    { id: "lo-trinh", href: "/lo-trinh/", chu: "duoiHocBac", bt: "sach" },
+    { id: "van-hoa", href: "/van-hoa/", chu: "duoiVanHoa", bt: "la-ban" },
+    { id: "guide-book", href: "/guide-book/", chu: "duoiGuide", bt: "goi-y" }
   ];
 
   // Góc trong TTV_DANH_SACH được tách thành trang riêng của cổng (không nằm trong "Học tập").
@@ -37,6 +51,8 @@
     vi: {
       menuMucLuc: "Mục lục",
       navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên",
+      navChoiHoc: "Chơi và học", navHocBac: "Học theo bậc", navVanHoa: "Văn hoá Việt", navGuide: "Sổ tay học tập",
+      duoiChoiHoc: "Chơi học", duoiHocBac: "Theo bậc", duoiVanHoa: "Văn hoá", duoiGuide: "Sổ tay", duoiNhan: "Lối vào nhanh",
       navChao: "Điều hướng chính", ngonNgu: "Ngôn ngữ", veCong: "Về trang chủ Trường Tiếng Việt Của Em",
       chanCau: "Nền tảng học tiếng Việt dành cho mọi đối tượng yêu tiếng Việt.",
       chanDong: "Một chương trình của Canada Vietnam Cultural & Educational Council (CVCEC)",
@@ -51,6 +67,8 @@
     en: {
       menuMucLuc: "Menu",
       navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers",
+      navChoiHoc: "Play & learn", navHocBac: "Learn by level", navVanHoa: "Vietnamese culture", navGuide: "Guide book",
+      duoiChoiHoc: "Play", duoiHocBac: "Levels", duoiVanHoa: "Culture", duoiGuide: "Guide", duoiNhan: "Quick links",
       navChao: "Main navigation", ngonNgu: "Language", veCong: "Back to the Trường Tiếng Việt Của Em home page",
       chanCau: "A Vietnamese learning platform for everyone who loves the Vietnamese language.",
       chanDong: "A program of the Canada Vietnam Cultural & Educational Council (CVCEC)",
@@ -109,7 +127,7 @@
 
     var nav = tao("nav", "cong-dau-nav");
     nav.setAttribute("data-nhan", "navChao");
-    // Menu đủ các tab như cũ (CVCEC 29-11-2026). Điện thoại: nút "Mục lục" mở lưới các tab.
+    // Menu trên: 7 mục (Đợt 1, 29-11-2026). Điện thoại: nút "Mục lục" mở lưới các mục.
     var ul = tao("ul");
     TRANG.forEach(function (t) {
       var li = tao("li"), a = tao("a");
@@ -125,6 +143,7 @@
     nutMenu.type = "button";
     nutMenu.setAttribute("aria-expanded", "false");
     nutMenu.setAttribute("aria-controls", "cong-muc-luc");
+    nutMenu.setAttribute("data-nhan", "menuMucLuc"); // tên của nút khi chữ "Mục lục" bị ẩn trên màn rất hẹp
     nutMenu.innerHTML = '<svg class="ttv-bt" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var chuMenu = tao("span", "", CHU.vi.menuMucLuc); chuMenu.setAttribute("data-chu", "menuMucLuc"); nutMenu.appendChild(chuMenu);
     nutMenu.addEventListener("click", function () {
@@ -215,15 +234,45 @@
     cot2.setAttribute("aria-labelledby", "chan-trang");
     var h2 = tao("h2"); h2.id = "chan-trang"; h2.setAttribute("data-chu", "chanTrang"); cot2.appendChild(h2);
     var ul2 = tao("ul");
-    TRANG.concat([{ href: "/dieu-khoan/", chu: "chanDieuKhoan" }, { href: "/bao-mat/", chu: "chanBaoMat" }]).forEach(function (t) {
+    var trangNay = document.body.getAttribute("data-trang") || "";
+    TRANG.concat(TRANG_CHAN, [{ id: "dieu-khoan", href: "/dieu-khoan/", chu: "chanDieuKhoan" }, { id: "bao-mat", href: "/bao-mat/", chu: "chanBaoMat" }]).forEach(function (t) {
       var li = tao("li"), a = tao("a");
       a.href = t.href; a.setAttribute("data-chu", t.chu);
+      if (t.id && t.id === trangNay) a.setAttribute("aria-current", "page");
       li.appendChild(a); ul2.appendChild(li);
     });
     cot2.appendChild(ul2);
     phai.appendChild(cot2);
     ruot.appendChild(phai);
     chan.insertBefore(ruot, chan.firstChild);
+  }
+
+  /* ---------- Thanh dưới trên điện thoại (Đợt 1, 29-11-2026) ----------
+     4 nút: Chơi và học, Học theo bậc, Văn hoá Việt, Sổ tay. Chỉ hiện ở màn ≤ 760px (CSS);
+     ẩn ở chế độ đang học của trang chủ (body[data-che-do="hoc"]) và khi trang nằm trong khung của cổng. */
+  function trongKhung() { try { return window.self !== window.top; } catch (e) { return true; } }
+  function dungThanhDuoi() {
+    if (trongKhung() || document.querySelector(".cong-thanh-duoi")) return;
+    var trangNay = document.body.getAttribute("data-trang") || "";
+    var nav = tao("nav", "cong-thanh-duoi");
+    nav.setAttribute("data-nhan", "duoiNhan");
+    var ul = tao("ul");
+    THANH_DUOI.forEach(function (t) {
+      var li = tao("li"), a = tao("a");
+      a.href = t.href;
+      if (t.id === trangNay) a.setAttribute("aria-current", "page");
+      var bt = tao("span", "cong-thanh-duoi-bt");
+      bt.setAttribute("aria-hidden", "true");
+      if (window.TTV && typeof window.TTV.bieuTuong === "function") bt.innerHTML = window.TTV.bieuTuong(t.bt); // biểu tượng cố định của bộ mẫu
+      a.appendChild(bt);
+      var chu = tao("span", "cong-thanh-duoi-chu", CHU.vi[t.chu]);
+      chu.setAttribute("data-chu", t.chu);
+      a.appendChild(chu);
+      li.appendChild(a); ul.appendChild(li);
+    });
+    nav.appendChild(ul);
+    document.body.appendChild(nav);
+    document.body.classList.add("co-thanh-duoi");
   }
 
   /* ---------- Băng trượt: trang, chấm, nút trước/sau ---------- */
@@ -516,6 +565,7 @@
     for (var i = 0; i < dau.length; i++) dungThanhTren(dau[i]);
     var chan = document.querySelector("[data-cong-chan]");
     if (chan) dungChanTrang(chan);
+    if (dau.length) dungThanhDuoi();
     dungNutNgonNgu();
     dungCanh();
     capNhat();

@@ -26,7 +26,7 @@
   })();
 </script>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=16">
+<link rel="stylesheet" href="/chung/cong.css?v=17">
 <script>window.CONG_CHU = {
  "vi": {
   "tqTieuDe": "Học tiếng Việt, hiểu người Việt, <span class=\"cong-nhan-manh\">cảm mến văn hoá Việt</span>",
@@ -107,7 +107,27 @@
   "hd3B1": "Chạm loa để nghe",
   "hd3B2": "Chạm để chọn",
   "hd3B3": "Đúng thì nhận sao",
-  "hd3Nut": "Bắt đầu"
+  "hd3Nut": "Bắt đầu",
+  "hd3SoTay": "Xem thêm trong Sổ tay học tập",
+  "hoiTieuDe": "Hôm nay bạn muốn làm gì?",
+  "hocTiep": "Học tiếp",
+  "cuaChoiTen": "Chơi và học",
+  "cuaChoiPhu": "Làng Trâu Con · dưới 15 tuổi",
+  "cuaBacTen": "Học theo bậc",
+  "cuaBacPhu": "Lộ trình · từ 15 tuổi",
+  "cuaVanHoaTen": "Văn hoá Việt",
+  "cuaVanHoaPhu": "Mọi người · xem và chơi",
+  "soTayLink": "Mới đến? Xem Sổ tay học tập",
+  "gtSoTay": "Cách chơi từng loại trò: xem Sổ tay học tập",
+  "tcGtNhan": "Giới thiệu",
+  "suMenhTieuDe": "Tiếng Việt – <span class=\"cong-nhan-manh\">nhịp cầu kết nối</span> những trái tim",
+  "suMenhNd": "Một dự án phi lợi nhuận dành cho tất cả mọi người: giúp trẻ em gốc Việt và bạn bè khắp năm châu khám phá vẻ đẹp tiếng Việt, học tiếng Việt và dùng tiếng Việt để hiểu nhau hơn.",
+  "gtDongHanhNd": "Dự án thực hiện dưới sự đồng hành và ủng hộ của <strong>Ủy ban Nhà nước về người Việt Nam ở nước ngoài – Bộ Ngoại giao</strong>.",
+  "xemThem": "Xem thêm",
+  "tcTinNhan": "Tin tức",
+  "tcTinTieuDe": "Báo chí viết về chúng tôi",
+  "docBai": "Đọc bài",
+  "xemTatCa": "Xem tất cả"
  },
  "en": {
   "tqTieuDe": "Learn Vietnamese, understand Vietnamese people, <span class=\"cong-nhan-manh\">love Vietnamese culture</span>",
@@ -188,13 +208,33 @@
   "hd3B1": "Tap the speaker to listen",
   "hd3B2": "Tap to choose",
   "hd3B3": "Get it right, earn a star",
-  "hd3Nut": "Let's start"
+  "hd3Nut": "Let's start",
+  "hd3SoTay": "More in the Guide book",
+  "hoiTieuDe": "What would you like to do today?",
+  "hocTiep": "Continue",
+  "cuaChoiTen": "Play & learn",
+  "cuaChoiPhu": "Trâu Con's Village · under 15",
+  "cuaBacTen": "Learn by level",
+  "cuaBacPhu": "Learning path · 15 and over",
+  "cuaVanHoaTen": "Vietnamese culture",
+  "cuaVanHoaPhu": "Everyone · look and play",
+  "soTayLink": "New here? Read the Guide book",
+  "gtSoTay": "How to play each type of game: see the Guide book",
+  "tcGtNhan": "About us",
+  "suMenhTieuDe": "Vietnamese – <span class=\"cong-nhan-manh\">a bridge</span> between hearts",
+  "suMenhNd": "A non-profit project for everyone: helping children with Vietnamese roots and friends all over the world discover the beauty of Vietnamese, learn it and use it to understand one another better.",
+  "gtDongHanhNd": "The project is carried out with the support and encouragement of the <strong>State Committee for Overseas Vietnamese Affairs – Ministry of Foreign Affairs</strong>.",
+  "xemThem": "Read more",
+  "tcTinNhan": "News",
+  "tcTinTieuDe": "What the press says about us",
+  "docBai": "Read the article",
+  "xemTatCa": "See all news"
  }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=30" defer></script>
-<script src="/chung/cong.js?v=14" defer></script>
+<script src="/chung/cong.js?v=15" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=10"></script>
 <script type="module" src="/js/ghi-ket-qua.js?v=1"></script>
 <style>
@@ -297,8 +337,67 @@
   .hd3-bt .ttv-bt { width: 30px; height: 30px; }
   /* N2 (29-11-2026) */
   .cong-bat-dau { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 18px 0 8px; position: relative; z-index: 2; }
-  .cong-nut-lon { flex-direction: column; gap: 0; min-height: 64px; padding: 10px 40px; font-size: 1.45rem; }
-  .cong-nut-lon small { font-size: .9rem; font-weight: 700; opacity: .92; }
+  /* Đợt 1 (29-11-2026): câu hỏi, nút Học tiếp và 3 cửa lớn */
+  .cong-hoi { margin: 0; padding: 6px 20px; border-radius: var(--ttv-bo-nut); background: var(--ttv-the); font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.25; color: var(--ttv-chu); }
+  .cong-hoc-tiep { gap: 8px; max-width: 100%; box-sizing: border-box; }
+  .cong-hoc-tiep-ten { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cong-hoc-tiep-ten:not(:empty)::before { content: "· "; }
+  .cong-cua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(940px, 100%); margin: 0; padding: 0; list-style: none; }
+  .cong-cua > li { display: flex; min-width: 0; }
+  .cong-cua-the {
+    flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0;
+    padding: 18px 16px 18px; box-sizing: border-box; text-align: center; text-decoration: none; color: var(--ttv-chu);
+    background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-bottom: 8px solid var(--cua-mau, var(--ttv-lua-dam)); border-radius: var(--ttv-bo-goc);
+    box-shadow: 0 6px 16px rgba(0, 48, 96, .12); transition: transform .12s ease;
+  }
+  .cong-cua-the img { display: block; height: 120px; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; }
+  .cong-cua-chu { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .cong-cua-ten { font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.45rem; line-height: 1.2; }
+  .cong-cua-phu { font-weight: 700; font-size: .98rem; color: var(--ttv-chu-phu); }
+  .cua-choi { --cua-mau: var(--ttv-chinh); }
+  .cua-bac { --cua-mau: var(--ttv-chu); }
+  .cua-van-hoa { --cua-mau: var(--ttv-sao); }
+  @media (hover: hover) and (pointer: fine) { .cong-cua-the:hover { transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .cong-cua-the { transition: none; } .cong-cua-the:hover { transform: none; } }
+  /* Giới thiệu và Tin tức trên trang chủ */
+  .tc-gioi-thieu { background: var(--ttv-the); }
+  .tc-gt-luoi { display: flex; gap: 28px; align-items: center; max-width: 980px; }
+  .tc-gt-luoi > img { flex: 0 0 auto; width: 180px; height: auto; }
+  .tc-gt-luoi h2 { text-align: left; }
+  .tc-gt-luoi p { margin: 0 0 12px; font-size: 1.08rem; }
+  .tc-gt-luoi .usp-nhan { font-size: .85rem; }
+  .tc-tin { background: var(--ttv-nen); }
+  .tc-tin .cong-phan-dau { margin-bottom: 20px; }
+  .tc-tin-luoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .tc-tin-luoi > li { display: flex; min-width: 0; }
+  html[lang="en"] .tc-tin-vi, html:not([lang="en"]) .tc-tin-en { display: none; }
+  .tc-tin-nut { text-align: center; margin: 22px 0 0; }
+  @media (max-width: 760px) {
+    .tc-gt-luoi { flex-direction: column; text-align: center; gap: 12px; }
+    .tc-gt-luoi > img { width: 120px; }
+    .tc-gt-luoi h2 { text-align: center; }
+    .tc-tin-luoi { grid-template-columns: 1fr; gap: 12px; }
+    .tc-tin-luoi .tin-the-anh { display: none; }
+  }
+  .vn-hero .cong-hero-logo { width: min(380px, 70%); }
+  .cong-so-tay { margin: 0; }
+  .cong-so-tay a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); padding: 0 16px; border-radius: var(--ttv-bo-nut); background: var(--ttv-the); color: var(--ttv-chu); font-weight: 800; }
+  .hd3-so-tay { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); margin-top: 8px; color: var(--ttv-chu); font-weight: 800; }
+  .gt-so-tay { margin: 14px 0 0; }
+  .gt-so-tay a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+  @media (max-width: 760px) {
+    .cong-bat-dau { gap: 10px; margin-top: 12px; width: 100%; }
+    .cong-hoi { font-size: 1.25rem; padding: 4px 14px; }
+    .cong-cua { grid-template-columns: 1fr; gap: 10px; }
+    .cong-cua-the { flex-direction: row; text-align: left; gap: 14px; padding: 10px 14px; border-bottom-width: 6px; }
+    .cong-cua-the img { height: 64px; width: 64px; flex: 0 0 64px; }
+    .cong-cua-ten { font-size: 1.25rem; }
+    .cong-cua-phu { font-size: .9rem; }
+    .vn-hero .cong-trau-hang { display: none; }
+    .vn-hero, .vn-hero > .cong-ruot { min-height: 0; }
+    .vn-hero > .cong-ruot { padding-top: 16px; padding-bottom: 28px; }
+    .vn-hero .cong-hero-logo { width: min(260px, 70%); }
+  }
   .cong-chon-nn { display: flex; gap: 8px; background: var(--ttv-the); padding: 4px; border-radius: var(--ttv-bo-nut); }
   .cong-chon-nn button[aria-pressed="true"] { background: var(--ttv-chu); border-color: var(--ttv-chu); color: #FFFFFF; }
   .cong-tim-hieu { margin: 0; }
@@ -412,13 +511,20 @@
 </svg>
       <div class="cong-ruot">
         <h1><img class="cong-hero-logo" src="https://mau.cvcec.org/assets/logo.png" width="621" height="241" alt="Trường Tiếng Việt Của Em"></h1>
-        <!-- N2 (29-11-2026): một nút lớn ngay màn hình đầu, song ngữ, và chọn ngôn ngữ -->
+        <!-- Đợt 1 (29-11-2026): câu hỏi và 3 cửa lớn; chạm một lần là vào học -->
         <div class="cong-bat-dau">
-          <a class="ttv-nut cong-nut-lon" href="/hoc-tap/"><span lang="vi">Bắt đầu học</span><small lang="en">Start learning</small></a>
+          <h2 class="cong-hoi" id="cong-hoi" data-chu="hoiTieuDe">Hôm nay bạn muốn làm gì?</h2>
+          <a class="ttv-nut cong-hoc-tiep" id="cong-hoc-tiep" href="/" hidden><span data-chu="hocTiep">Học tiếp</span><span class="cong-hoc-tiep-ten" id="cong-hoc-tiep-ten"></span></a>
+          <ul class="cong-cua" aria-labelledby="cong-hoi">
+            <li><a class="cong-cua-the cua-choi" href="/hoc-tap/"><img src="/assets/trau/wave.png" width="297" height="342" alt=""><span class="cong-cua-chu"><span class="cong-cua-ten" data-chu="cuaChoiTen">Chơi và học</span><span class="cong-cua-phu" data-chu="cuaChoiPhu">Làng Trâu Con · dưới 15 tuổi</span></span></a></li>
+            <li><a class="cong-cua-the cua-bac" href="/lo-trinh/"><img src="/assets/trau/reading.png" width="283" height="334" alt=""><span class="cong-cua-chu"><span class="cong-cua-ten" data-chu="cuaBacTen">Học theo bậc</span><span class="cong-cua-phu" data-chu="cuaBacPhu">Lộ trình · từ 15 tuổi</span></span></a></li>
+            <li><a class="cong-cua-the cua-van-hoa" href="/van-hoa/"><img src="/assets/trau/eating-pho.png" width="309" height="381" alt=""><span class="cong-cua-chu"><span class="cong-cua-ten" data-chu="cuaVanHoaTen">Văn hoá Việt</span><span class="cong-cua-phu" data-chu="cuaVanHoaPhu">Mọi người · xem và chơi</span></span></a></li>
+          </ul>
           <div class="cong-chon-nn" role="group" aria-label="Ngôn ngữ · Language">
             <button type="button" class="ttv-nut-nhe ttv-nut-nho" data-chon-nn="vi" lang="vi">Tiếng Việt</button>
             <button type="button" class="ttv-nut-nhe ttv-nut-nho" data-chon-nn="en" lang="en">English</button>
           </div>
+          <p class="cong-so-tay"><a href="/guide-book/#bat-dau" data-chu="soTayLink">Mới đến? Xem Sổ tay học tập</a></p>
         </div>
         <ul class="cong-trau-hang" aria-hidden="true">
           <li><img src="assets/trau/running.png" width="330" height="338" alt=""></li>
@@ -434,6 +540,39 @@
       </div>
     </section>
 
+    <!-- Đợt 1 (CVCEC 29-11-2026): Giới thiệu và Tin tức hiện sẵn trên trang chủ, dưới 3 cửa; trang riêng vẫn giữ -->
+    <section class="cong-phan tc-gioi-thieu" id="tc-gioi-thieu" aria-labelledby="tc-gt-h">
+      <div class="cong-ruot tc-gt-luoi">
+        <img src="/assets/trau/flag.png" width="382" height="334" alt="" loading="lazy">
+        <div>
+          <p class="usp-nhan" data-chu="tcGtNhan">Giới thiệu</p>
+          <h2 id="tc-gt-h" data-chu-html="suMenhTieuDe">Tiếng Việt – <span class="cong-nhan-manh">nhịp cầu kết nối</span> những trái tim</h2>
+          <p data-chu="suMenhNd">Một dự án phi lợi nhuận dành cho tất cả mọi người: giúp trẻ em gốc Việt và bạn bè khắp năm châu khám phá vẻ đẹp tiếng Việt, học tiếng Việt và dùng tiếng Việt để hiểu nhau hơn.</p>
+          <p data-chu-html="gtDongHanhNd"></p>
+          <a class="ttv-nut-phu" href="/gioi-thieu/" data-chu="xemThem">Xem thêm</a>
+        </div>
+      </div>
+    </section>
+    <section class="cong-phan tc-tin" id="tc-tin" aria-labelledby="tc-tin-h">
+      <div class="cong-ruot">
+        <div class="cong-phan-dau"><p class="usp-nhan" data-chu="tcTinNhan">Tin tức</p><h2 id="tc-tin-h" data-chu="tcTinTieuDe">Báo chí viết về chúng tôi</h2></div>
+        <ul class="tc-tin-luoi tc-tin-vi">
+            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/van-hoa-gan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="tin-ngay">17-11-2026</span></div><h3 class="tin-tieu-de">Văn hóa Việt Nam gắn kết các thế hệ tại Canada</h3><a class="tin-doc" href="https://baotintuc.vn/van-hoa-viet-nam-gan-ket-cac-the-he-tai-canada-post1403407.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/quoc-tu-giam-950-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="tin-ngay">12-11-2026</span></div><h3 class="tin-tieu-de">950 năm Quốc Tử Giám: Nối mạch hiếu học trên đất Canada</h3><a class="tin-doc" href="https://baotintuc.vn/950-nam-quoc-tu-giam-noi-mach-hieu-hoc-tren-dat-canada-post1402030.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/vtc-gin-giu-tieng-viet-cover.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/vtc-news-logo.png" alt="VTC News" loading="lazy"><span class="tin-ngay">30-10-2026</span></div><h3 class="tin-tieu-de">Hành trình gìn giữ tiếng Việt trong thế hệ trẻ tại Canada</h3><a class="tin-doc" href="https://vtcnews.vn/hanh-trinh-gin-giu-tieng-viet-trong-the-he-tre-tai-canada-ar1048241.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+        </ul>
+        <ul class="tc-tin-luoi tc-tin-en">
+            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/nhan-dan-en-cover.webp" width="820" height="500" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/nhan-dan-logo.svg" alt="Nhan Dan Online" loading="lazy"><span class="tin-ngay">27-10-2026</span></div><h3 class="tin-tieu-de">Vietnamese language education network expanded across Canada</h3><a class="tin-doc" href="https://en.nhandan.vn/vietnamese-language-education-network-expanded-across-canada-post168279.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/vietnam-vn-ket-noi-cover.webp" width="810" height="500" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="tin-ngay">26-10-2026</span></div><h3 class="tin-tieu-de">Celebrating the Vietnamese language: Connecting communities to preserve it.</h3><a class="tin-doc" href="https://www.vietnam.vn/en/ton-vinh-tieng-viet-ket-noi-cong-dong-de-gin-giu-tieng-viet" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/vietnamplus-en-cover.webp" width="820" height="630" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="tin-ngay">28-07-2026</span></div><h3 class="tin-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</h3><a class="tin-doc" href="https://en.vietnamplus.vn/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture-post348995.vnp" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
+        </ul>
+        <p class="tc-tin-nut"><a class="ttv-nut-phu" href="/tin-tuc/" data-chu="xemTatCa">Xem tất cả</a></p>
+      </div>
+    </section>
+
+    <!-- Đợt 1: mọi phần còn lại của trang chủ gập vào "Tìm hiểu thêm về trường"; nội dung giữ nguyên -->
+    <details class="cong-tim-hieu">
+      <summary><span data-chu="timHieu">Tìm hiểu thêm về trường</span></summary>
     <section class="cong-phan tong-quan" id="tong-quan" aria-labelledby="tieu-de-tong-quan">
       <div class="cong-ruot">
         <h2 id="tieu-de-tong-quan" data-chu-html="tqTieuDe">Học tiếng Việt, hiểu người Việt, <span class="cong-nhan-manh">cảm mến văn hoá Việt</span></h2>
@@ -444,9 +583,6 @@
       </div>
     </section>
 
-    <!-- N2: phần giới thiệu dài gập lại; nội dung giữ nguyên -->
-    <details class="cong-tim-hieu">
-      <summary><span data-chu="timHieu">Tìm hiểu thêm về trường</span></summary>
       <div class="cong-ruot"><p class="cong-phan-mo-ta" data-chu="tqNd"></p></div>
     <!-- USP 1: Chuẩn đào tạo (tham chiếu Khung năng lực, TT 17/2015/TT-BGDĐT) -->
     <section class="cong-phan usp usp-1" aria-labelledby="usp1-h">
@@ -486,8 +622,6 @@
       </div>
     </section>
 
-    </details>
-
     <section class="cong-phan" id="cac-trang" aria-labelledby="tieu-de-cac-trang">
       <div class="cong-ruot">
         <div class="cong-phan-dau"><h2 id="tieu-de-cac-trang" data-chu="cacTrang">Khám phá trường</h2></div>
@@ -512,6 +646,7 @@
         <a class="ttv-nut-phu" href="/#luyennoi" data-chu="luyenNoi">Luyện nói</a>
       </div>
     </section>
+    </details>
   </main>
   <footer class="cong-chan" data-cong-chan>
     <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
@@ -633,6 +768,7 @@
       else moKhung(g); // vẽ lại màn mời đăng nhập theo ngôn ngữ mới
     }
     capNhatTieuDe();
+    capNhatHocTiep();
   }
 
   function idTuDiaChi() {
@@ -708,6 +844,7 @@
         ol.appendChild(li);
       });
       s1.appendChild(ol);
+      var soTay = tao("p", "gt-so-tay"); soTay.appendChild(nutLink("", c.gtSoTay, "/guide-book/#cach-choi")); s1.appendChild(soTay);
       hop.appendChild(s1);
     }
     // Mục tiêu và "Học xong, em sẽ…" (không bắt buộc; góc nào khai mucTieu / hocXong thì hiện)
@@ -745,8 +882,26 @@
     khungBoc.appendChild(hop);
   }
 
+  // Đợt 1: nhớ góc vừa mở để trang chủ hiện nút "Học tiếp" (khoá MỚI, không đụng khoá cũ)
+  var KHOA_HOC_TIEP = "cvcec-hoc-tiep";
+  function ghiHocTiep(id) { try { localStorage.setItem(KHOA_HOC_TIEP, JSON.stringify({ id: id, t: Date.now() })); } catch (e) {} }
+  function capNhatHocTiep() {
+    var nut = document.getElementById("cong-hoc-tiep");
+    if (!nut) return;
+    var id = null;
+    try { var v = JSON.parse(localStorage.getItem(KHOA_HOC_TIEP) || "null"); if (v && typeof v.id === "string") id = v.id; } catch (e) {}
+    var muc = id ? timGoc(id) : null;
+    if (muc && window.CONG.gocTachRieng && Object.prototype.hasOwnProperty.call(window.CONG.gocTachRieng, muc.id)) muc = null;
+    nut.hidden = !muc;
+    if (!muc) return;
+    nut.href = "/#" + muc.id;
+    ganMau(nut, muc);
+    document.getElementById("cong-hoc-tiep-ten").textContent = ten(muc);
+  }
+
   function moKhung(muc) {
     var loai = loaiTk();
+    ghiHocTiep(muc.id);
     if (khung) { khungBoc.removeChild(khung); khung = null; }
     khungBoc.textContent = "";
     var g = gt(muc.id);
@@ -807,7 +962,11 @@
     the.appendChild(ol);
     var nut = document.createElement("button"); nut.type = "button"; nut.className = "ttv-nut"; nut.textContent = C.hd3Nut;
     nut.addEventListener("click", function () { try { localStorage.setItem(KHOA_HD3, "1"); } catch (e) {} nen.remove(); });
-    the.appendChild(nut); nen.appendChild(the); document.body.appendChild(nen); nut.focus();
+    the.appendChild(nut);
+    var soTay = document.createElement("a"); soTay.className = "hd3-so-tay"; soTay.href = "/guide-book/#cach-choi"; soTay.textContent = C.hd3SoTay;
+    soTay.addEventListener("click", function () { try { localStorage.setItem(KHOA_HD3, "1"); } catch (e) {} });
+    var p = document.createElement("p"); p.style.margin = "0"; p.appendChild(soTay); the.appendChild(p);
+    nen.appendChild(the); document.body.appendChild(nen); nut.focus();
   }
 
   // Địa chỉ cũ (#goc-hoc, #tin-tuc, #ho-tro…) chuyển sang trang riêng mới
@@ -827,6 +986,7 @@
       document.body.setAttribute("data-che-do", "chao");
       if (khung) { khungBoc.removeChild(khung); khung = null; }
       capNhatTieuDe();
+      capNhatHocTiep();
       window.CONG.veLaiTruot();
       return;
     }
@@ -939,6 +1099,7 @@
     window.CONG.capNhat();
     window.addEventListener("hashchange", hienThi);
     window.addEventListener("popstate", hienThi);
+    capNhatHocTiep();
     hienThi();
   });
 })();

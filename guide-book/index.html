@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay học tập · Trường Tiếng Việt Của Em</title>
+<meta name="description" content="Sổ tay học tập (Guide book): bắt đầu trong 1 phút, cách chơi từng loại trò, hai con đường học, sao và ôn tập, cha mẹ và thầy cô, thiết bị, riêng tư.">
+<meta property="og:title" content="Sổ tay học tập · Trường Tiếng Việt Của Em">
+<meta property="og:description" content="Mọi hướng dẫn học ở một chỗ.">
+<meta property="og:image" content="https://vietclass.cvcec.org/assets/trang-tri/og-image-2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trường Tiếng Việt Của Em – Trâu Con trước Khuê Văn Các">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vietclass.cvcec.org/assets/trang-tri/og-image-2026.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/trang-tri/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
+<link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
+<link rel="stylesheet" href="/chung/cong.css?v=17">
+<style>
+  /* Sổ tay học tập / Guide book (Đợt 1, 29-11-2026): mọi hướng dẫn gom về một trang, 7 chương có neo.
+     Nội dung rút gọn từ chữ đã có trong cổng (hướng dẫn 3 bước, gioi-thieu-goc.js, Lộ trình, Góc học tập, Hoạt động, Bảo mật). */
+  .gb-muc-luc { margin: 0 0 24px; }
+  .gb-muc-luc h2 { margin: 0 0 8px; font-size: 1rem; font-weight: 800; color: var(--ttv-chu-phu); text-transform: uppercase; letter-spacing: .06em; }
+  .gb-muc-luc ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .gb-muc-luc a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); padding: 0 16px; border-radius: var(--ttv-bo-nut); border: 2px solid var(--ttv-vien); background: var(--ttv-the); color: var(--ttv-chu); font-weight: 800; text-decoration: none; }
+  .gb-chuong { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 22px 24px; margin: 0 0 20px; scroll-margin-top: 130px; }
+  .gb-chuong > h2 { margin: 0 0 14px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--ttv-chu); text-align: left; }
+  .gb-chuong p { margin: 0 0 10px; }
+  .gb-buoc { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: b; }
+  .gb-buoc li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 14px 14px; border-radius: 18px; background: var(--ttv-nen); font-weight: 800; color: var(--ttv-chu); counter-increment: b; }
+  .gb-buoc li::before { content: counter(b); position: absolute; top: -10px; left: -6px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ttv-chu); color: #FFFFFF; font-family: var(--ttv-phong-tieu-de); }
+  .gb-buoc img { height: 96px; width: auto; max-width: 100%; object-fit: contain; }
+  .gb-ghi-chu { color: var(--ttv-chu-phu); font-weight: 700; }
+  .gb-tro-ds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gb-tro { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: var(--ttv-nen); scroll-margin-top: 130px; }
+  .gb-tro:target { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
+  .gb-tro-bt { flex: 0 0 auto; font-size: 32px; line-height: 1; }
+  .gb-tro h3 { margin: 0 0 4px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.15rem; color: var(--ttv-chu); }
+  .gb-tro p { margin: 0 0 4px; }
+  .gb-co-o { font-size: .9rem; color: var(--ttv-chu-phu); font-weight: 700; }
+  .gb-hai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 12px; }
+  .gb-hai > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 18px; border-radius: 18px; background: var(--ttv-nen); border-bottom: 6px solid var(--gb-mau); }
+  .gb-hai img { height: 72px; width: auto; }
+  .gb-hai h3 { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.2rem; color: var(--ttv-chu); }
+  .gb-hai p { margin: 0; flex: 1 1 auto; }
+  .gb-nguon { font-size: .92rem; color: var(--ttv-chu-phu); }
+  .gb-ds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+  .gb-ds li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; background: var(--ttv-nen); }
+  .gb-ds .bt { flex: 0 0 auto; font-size: 26px; line-height: 1.1; }
+  .gb-ds b { display: block; font-family: var(--ttv-phong-tieu-de); font-weight: 800; color: var(--ttv-chu); }
+  .gb-rieng { margin: 0 0 14px; padding-left: 1.3em; }
+  .gb-rieng li { margin: 0 0 8px; }
+  .gb-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+  .gb-ve-dau { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+  @media (max-width: 760px) {
+    .gb-chuong { padding: 18px 14px; scroll-margin-top: 76px; }
+    .gb-tro { scroll-margin-top: 76px; }
+    .gb-chuong > h2 { font-size: 1.3rem; }
+    .gb-buoc { grid-template-columns: 1fr; gap: 16px; }
+    .gb-buoc li { flex-direction: row; text-align: left; padding: 12px 14px; }
+    .gb-buoc img { height: 64px; flex: 0 0 auto; }
+    .gb-tro-ds, .gb-hai { grid-template-columns: 1fr; }
+    .gb-muc-luc a { padding: 0 12px; font-size: .95rem; }
+  }
+</style>
+<script>window.CONG_CHU = {
+ "vi": {
+  "gbTieuDe": "Sổ tay học tập",
+  "gbPhuDe": "Mọi hướng dẫn ở một chỗ",
+  "gbMucLuc": "Các chương",
+  "c1": "Bắt đầu trong 1 phút",
+  "c2": "Cách chơi từng loại trò",
+  "c3": "Hai con đường học",
+  "c4": "Sao và ôn tập",
+  "c5": "Cha mẹ và thầy cô",
+  "c6": "Thiết bị",
+  "c7": "Riêng tư",
+  "b1": "Chọn một cửa ở trang chủ: Chơi và học, Học theo bậc hoặc Văn hoá Việt.",
+  "b2": "Chạm loa để nghe. Chạm để chọn.",
+  "b3": "Đúng thì nhận sao. Đăng nhập để Trâu Con lưu sao cho bạn.",
+  "bGhiChu": "Chưa đăng nhập vẫn học thử được một bài, nhưng kết quả học thử không được lưu.",
+  "bNut": "Về trang chủ",
+  "cGioiThieu": "Mỗi góc học có nhiều loại trò. Đây là cách chơi chung.",
+  "coO": "Có ở: ",
+  "tChamTranh": "Chạm chọn tranh",
+  "nChamTranh": "Nghe hoặc đọc từ, rồi chạm vào tranh đúng. Sai thì thử lại nhé.",
+  "oChamTranh": "Tiếng Việt cơ bản · Kho báu ca dao, tục ngữ · Ngữ pháp",
+  "tKeoTha": "Kéo thả",
+  "nKeoTha": "Giữ ngón tay trên thẻ và kéo tới đúng chỗ. Nhấc tay để thả thẻ.",
+  "oKeoTha": "Tiếng Việt cơ bản · Khám phá Việt Nam · Ngữ pháp · Ẩm thực Việt",
+  "tXepCau": "Xếp câu",
+  "nXepCau": "Chạm hoặc kéo các thẻ từ theo đúng thứ tự để thành câu.",
+  "oXepCau": "Văn hoá truyền thống · Kho báu ca dao, tục ngữ · Hát cùng Trâu Con · Ngữ pháp",
+  "tDienTu": "Điền từ",
+  "nDienTu": "Câu còn một chỗ trống. Chọn từ đúng để điền vào.",
+  "oDienTu": "Văn hoá truyền thống · Kho báu ca dao, tục ngữ · Hát cùng Trâu Con · Truyện cổ tích",
+  "tLatThe": "Lật thẻ",
+  "nLatThe": "Chạm để lật thẻ. Tìm hai thẻ hợp nhau, hoặc xem nghĩa ở mặt sau.",
+  "oLatThe": "Tiếng Việt cơ bản · Hát cùng Trâu Con · Khám phá Việt Nam",
+  "tChamTu": "Chạm từ",
+  "nChamTu": "Chạm vào từ được hỏi trong câu. Ở Truyện cổ tích, chạm từ tô vàng để xem nghĩa.",
+  "oChamTu": "Ngữ pháp · Truyện cổ tích",
+  "tXepTranh": "Xếp tranh",
+  "nXepTranh": "Xếp các tranh theo đúng thứ tự của truyện, rồi kể lại truyện.",
+  "oXepTranh": "Truyện cổ tích",
+  "tDoVui": "Đố vui",
+  "nDoVui": "Đọc câu hỏi và chạm vào câu trả lời đúng. Ở Khám phá Việt Nam, đúng ít nhất 2/3 câu là được sao.",
+  "oDoVui": "Khám phá Việt Nam · Hát cùng Trâu Con · Bài học cuộc sống",
+  "tToChu": "Tô chữ",
+  "nToChu": "Nghe tên chữ, tìm chữ rồi tô màu. Có bài tô theo nét chữ.",
+  "oToChu": "Tiếng Việt cơ bản · Vui học tiếng Việt",
+  "tVoTay": "Vỗ tay theo nhịp",
+  "nVoTay": "Nghe tiếng mõ và đọc theo. Mỗi tiếng vỗ tay một lần.",
+  "oVoTay": "Hát cùng Trâu Con",
+  "tLuyenThanh": "Luyện thanh",
+  "nLuyenThanh": "Nói theo Trâu Con qua 6 dấu thanh. Giọng của bạn hiện thành dấu chân Trâu Con.",
+  "oLuyenThanh": "Luyện nói – Luyện thanh",
+  "tLuyenNoi": "Luyện nói",
+  "nLuyenNoi": "Nghe mẫu, bấm Đọc rồi đọc to; máy chấm từng chữ, đúng tô xanh, sai dấu tô cam. Với hồ sơ dưới 13 tuổi, phần chấm bằng micro được tắt: các bạn nghe mẫu và đọc theo.",
+  "oLuyenNoi": "Luyện nói – Luyện thanh (Luyện từ, Luyện câu, Hội thoại)",
+  "tViet": "Viết",
+  "nViet": "Viết câu theo đề bài; ở Bài học cuộc sống chọn mức Dễ, Vừa hoặc Khó. Ở Ngữ pháp, Trâu Con chấm bài ngay trên máy.",
+  "oViet": "Ngữ pháp · Bài học cuộc sống",
+  "tNauAn": "Vào bếp",
+  "nNauAn": "Nấu món ăn theo từng bước cùng Trâu Con. Rồi nhớ các bước và nói lại.",
+  "oNauAn": "Ẩm thực Việt",
+  "dLangTen": "Chơi và học · Làng Trâu Con",
+  "dLangNd": "Cho các bạn dưới 15 tuổi. Học vui qua trò chơi ở các góc học, theo hứng thú, không chia bậc.",
+  "dLangNut": "Vào Chơi và học",
+  "dBacTen": "Học theo bậc · Lộ trình",
+  "dBacNd": "Cho người học từ 15 tuổi, kể cả người mới bắt đầu từ số 0. Học theo sách Vui học tiếng Việt Quyển 1–2, theo bậc và 4 kỹ năng Nghe, Nói, Đọc, Viết. Hiện có Bậc 0 đến Bậc 2.",
+  "dBacNut": "Vào Học theo bậc",
+  "dNguon": "Lộ trình tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (6 bậc), ban hành kèm theo Thông tư số 17/2015/TT-BGDĐT ngày 01/9/2015 của Bộ trưởng Bộ Giáo dục và Đào tạo. Đây là lộ trình học, không phải chứng chỉ.",
+  "dVanHoa": "Văn hoá Việt là lối tắt tới Triển lãm và các góc văn hoá của Làng, cho mọi người.",
+  "sSaoT": "Sao",
+  "sSaoN": "Xong một trò là có sao: càng ít lỗi, càng nhiều sao. Sao chỉ được lưu khi bạn đã đăng nhập.",
+  "sTTT": "Thành thạo từ 80%",
+  "sTTN": "Bài được gắn nhãn “Thành thạo” khi lần chơi gần nhất của mọi trò đạt từ 80% trở lên. Chưa đạt thì có nhãn “Ôn thêm”.",
+  "sOnT": "Ôn lại theo mốc 1–3–7–21 ngày",
+  "sOnN": "Trâu Con nhắc ôn bài sau 1, 3, 7 và 21 ngày, và bài có lần gần nhất dưới 80%, để các bạn nhớ lâu.",
+  "sGocT": "Góc học tập của em",
+  "sGocN": "Dưới 15 tuổi: xem sao theo từng góc của Làng. Từ 15 tuổi: xem tiến độ theo bậc và 4 kỹ năng, tự đánh giá (chỉ lưu trên máy).",
+  "sGocNut": "Mở Góc học tập của em",
+  "pTk": "Người dưới 13 tuổi không tự tạo tài khoản: cha mẹ hoặc người giám hộ tạo tài khoản, tạo hồ sơ học viên cho con và đồng ý.",
+  "pHoSo": "Cha mẹ xem, sửa, tải về hoặc xoá dữ liệu của con bất cứ lúc nào trong trang Hồ sơ.",
+  "pCungCon": "Học cùng con: chơi trò dân gian thật với cả nhà ở bước “Cùng chơi” của Hát cùng Trâu Con; in phiếu bài tập về nhà ở Tiếng Việt cơ bản.",
+  "pThayCo": "Thầy cô: gợi ý hoạt động cho lớp tiếng Việt trực tiếp ở trang Hoạt động.",
+  "pHoatDongNut": "Mở trang Hoạt động",
+  "pHoSoNut": "Mở trang Hồ sơ",
+  "tbMayT": "iPad, điện thoại, máy tính",
+  "tbMayN": "Học ngay trên trình duyệt, không cần cài ứng dụng. Xoay ngang iPad nếu muốn chữ to hơn.",
+  "tbLoaT": "Bật loa",
+  "tbLoaN": "Âm thanh chỉ phát sau khi bạn chạm. Không nghe thấy thì tăng âm lượng và tắt chế độ im lặng.",
+  "tbGiongT": "Giọng đọc tiếng Việt",
+  "tbGiongN": "Nếu máy chưa có giọng tiếng Việt: iPad, iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt. Android: Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói → Google → cài Tiếng Việt.",
+  "tbMicT": "Micro",
+  "tbMicN": "Luyện từ, Luyện câu và Hội thoại cần micro và trình duyệt Chrome, Edge hoặc Safari. Không dùng micro vẫn học đủ các phần khác.",
+  "r1": "Trường không thu ngày sinh, địa chỉ, số điện thoại, ảnh, bản ghi giọng nói hay vị trí, và không hiện tên thật.",
+  "r2": "Luyện thanh và Bảng âm chạy hoàn toàn trên máy của bạn; giọng nói không rời khỏi máy.",
+  "r3": "Luyện từ, Luyện câu và Hội thoại dùng nhận dạng giọng nói của trình duyệt (Google hoặc Apple); CVCEC không nhận, không lưu âm thanh. Phần này tắt với hồ sơ dưới 13 tuổi.",
+  "r4": "Người dưới 13 tuổi do cha mẹ đăng ký và đồng ý. Bảng xếp hạng mặc định tắt.",
+  "r5": "Bạn tải về hoặc xoá dữ liệu của mình trong trang Hồ sơ.",
+  "rNut": "Đọc Chính sách bảo mật (bản 2026-11-29)",
+  "veDau": "Về đầu trang"
+ },
+ "en": {
+  "gbTieuDe": "Guide book",
+  "gbPhuDe": "All the help in one place",
+  "gbMucLuc": "Chapters",
+  "c1": "Get started in 1 minute",
+  "c2": "How to play each game",
+  "c3": "Two ways to learn",
+  "c4": "Stars and review",
+  "c5": "Parents and teachers",
+  "c6": "Devices",
+  "c7": "Privacy",
+  "b1": "Pick a door on the home page: Play & learn, Learn by level or Vietnamese culture.",
+  "b2": "Tap the speaker to listen. Tap to choose.",
+  "b3": "Get it right, earn a star. Sign in so Trâu Con can save your stars.",
+  "bGhiChu": "You can try one lesson without signing in, but trial results are not saved.",
+  "bNut": "Go to the home page",
+  "cGioiThieu": "Each learning corner has several kinds of games. Here is how they work.",
+  "coO": "Found in: ",
+  "tChamTranh": "Tap the picture",
+  "nChamTranh": "Listen to or read the word, then tap the right picture. If it's wrong, just try again.",
+  "oChamTranh": "Basic Vietnamese · Folk Sayings Treasure · Grammar",
+  "tKeoTha": "Drag and drop",
+  "nKeoTha": "Hold your finger on a card and drag it to the right place. Lift your finger to drop it.",
+  "oKeoTha": "Basic Vietnamese · Explore Vietnam · Grammar · Vietnamese Food",
+  "tXepCau": "Put the sentence in order",
+  "nXepCau": "Tap or drag the word cards in the right order to make a sentence.",
+  "oXepCau": "Traditional Culture · Folk Sayings Treasure · Sing with Trâu Con · Grammar",
+  "tDienTu": "Fill in the word",
+  "nDienTu": "The sentence has a gap. Choose the right word to fill it.",
+  "oDienTu": "Traditional Culture · Folk Sayings Treasure · Sing with Trâu Con · Fairy Tales",
+  "tLatThe": "Flip the cards",
+  "nLatThe": "Tap a card to flip it. Find two cards that match, or read the meaning on the back.",
+  "oLatThe": "Basic Vietnamese · Sing with Trâu Con · Explore Vietnam",
+  "tChamTu": "Tap the word",
+  "nChamTu": "Tap the word the question asks for. In Fairy Tales, tap a highlighted word to see its meaning.",
+  "oChamTu": "Grammar · Fairy Tales",
+  "tXepTranh": "Order the pictures",
+  "nXepTranh": "Put the pictures in the order of the story, then retell it.",
+  "oXepTranh": "Fairy Tales",
+  "tDoVui": "Quiz",
+  "nDoVui": "Read the question and tap the right answer. In Explore Vietnam, get at least 2 of 3 right to earn a star.",
+  "oDoVui": "Explore Vietnam · Sing with Trâu Con · Life Lessons",
+  "tToChu": "Colour the letters",
+  "nToChu": "Hear the letter's name, find it and colour it. Some games let you trace the letter.",
+  "oToChu": "Basic Vietnamese · Fun with Vietnamese",
+  "tVoTay": "Clap to the beat",
+  "nVoTay": "Listen to the woodblock and chant along. Clap once for each syllable.",
+  "oVoTay": "Sing with Trâu Con",
+  "tLuyenThanh": "Tone practice",
+  "nLuyenThanh": "Speak along with Trâu Con through the 6 tone marks. Your voice appears as Trâu Con's hoofprints.",
+  "oLuyenThanh": "Speaking & Tones",
+  "tLuyenNoi": "Speaking practice",
+  "nLuyenNoi": "Listen to the model, press Read and say it out loud; each word is scored, green is right, orange is a wrong tone. For profiles under 13, microphone scoring is off: listen and repeat instead.",
+  "oLuyenNoi": "Speaking & Tones (Words, Sentences, Conversation)",
+  "tViet": "Writing",
+  "nViet": "Write sentences for the task; in Life Lessons choose Easy, Medium or Hard. In Grammar, Trâu Con checks your writing right on your device.",
+  "oViet": "Grammar · Life Lessons",
+  "tNauAn": "In the kitchen",
+  "nNauAn": "Cook the dish step by step with Trâu Con. Then remember the steps and say them.",
+  "oNauAn": "Vietnamese Food",
+  "dLangTen": "Play & learn · Trâu Con's Village",
+  "dLangNd": "For children under 15. Learn through play in the learning corners, at your own pace, with no levels.",
+  "dLangNut": "Open Play & learn",
+  "dBacTen": "Learn by level · Learning path",
+  "dBacNd": "For learners aged 15 and over, including complete beginners. Learn with the Vui học tiếng Việt books 1–2, by level and the 4 skills of Listening, Speaking, Reading and Writing. Levels 0 to 2 are available now.",
+  "dBacNut": "Open Learn by level",
+  "dNguon": "The path refers to the Vietnamese Language Proficiency Framework for foreigners (6 levels), issued with Circular No. 17/2015/TT-BGDĐT of 1 September 2015 by Vietnam's Minister of Education and Training. It is a learning path, not a certificate.",
+  "dVanHoa": "Vietnamese culture is a shortcut to the Exhibition and the Village's culture corners, for everyone.",
+  "sSaoT": "Stars",
+  "sSaoN": "Finish a game to earn stars: fewer mistakes, more stars. Stars are saved only when you are signed in.",
+  "sTTT": "Mastery from 80%",
+  "sTTN": "A lesson is “Mastered” when your latest try at every game scores 80% or more. Otherwise it is marked “Review”.",
+  "sOnT": "Review after 1, 3, 7 and 21 days",
+  "sOnN": "Trâu Con reminds you to review lessons after 1, 3, 7 and 21 days, and lessons whose last try was below 80%, so you remember longer.",
+  "sGocT": "My learning corner",
+  "sGocN": "Under 15: see your stars in each Village corner. 15 and over: see progress by level and the 4 skills, and rate yourself (saved on this device only).",
+  "sGocNut": "Open My learning corner",
+  "pTk": "Children under 13 do not create accounts themselves: a parent or guardian creates the account, creates the child's learner profile and gives consent.",
+  "pHoSo": "Parents can view, edit, download or delete their child's data at any time on the Profile page.",
+  "pCungCon": "Learn together: play the real folk game with the family in the “Play together” step of Sing with Trâu Con; print the homework sheet in Basic Vietnamese.",
+  "pThayCo": "Teachers: classroom activity ideas for in-person Vietnamese classes are on the Activities page.",
+  "pHoatDongNut": "Open Activities",
+  "pHoSoNut": "Open Profile",
+  "tbMayT": "iPad, phone, computer",
+  "tbMayN": "Learn right in the browser, no app needed. Turn your iPad sideways for bigger text.",
+  "tbLoaT": "Turn on the sound",
+  "tbLoaN": "Sound plays only after you tap. If you hear nothing, turn up the volume and switch off silent mode.",
+  "tbGiongT": "Vietnamese voice",
+  "tbGiongN": "If your device has no Vietnamese voice: iPad, iPhone: Settings → Accessibility → Spoken Content → Voices → Vietnamese. Android: Settings → Languages → Text-to-speech → Google → install Vietnamese.",
+  "tbMicT": "Microphone",
+  "tbMicN": "Words, Sentences and Conversation need a microphone and Chrome, Edge or Safari. Without a microphone you can still use every other part.",
+  "r1": "We do not collect date of birth, address, phone number, photos, voice recordings or location, and we never show real names.",
+  "r2": "Tone practice and the Sound chart run entirely on your device; your voice never leaves it.",
+  "r3": "Words, Sentences and Conversation use your browser's speech recognition (Google or Apple); CVCEC does not receive or store any audio. This is turned off for profiles under 13.",
+  "r4": "Children under 13 are signed up by a parent, who gives consent. The leaderboard is off by default.",
+  "r5": "You can download or delete your data on the Profile page.",
+  "rNut": "Read the Privacy policy (version 2026-11-29)",
+  "veDau": "Back to top"
+ }
+};</script>
+<script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
+<script src="/chung/canh.js?v=10" defer></script>
+<script src="/chung/cong.js?v=15" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=10"></script>
+</head>
+<body class="cong" data-ttv-khong-thanh data-trang="guide-book" data-tieu-de="gbTieuDe">
+  <header class="cong-dau" data-cong-dau></header>
+  <main>
+    <section class="trang-dau co-canh" data-canh="lang-que" aria-labelledby="tieu-de-trang">
+      <div class="cong-ruot">
+        <h1 id="tieu-de-trang" data-chu="gbTieuDe">Sổ tay học tập</h1>
+        <p class="trang-phu-de" data-chu="gbPhuDe">Mọi hướng dẫn ở một chỗ</p>
+      </div>
+    </section>
+    <section class="cong-phan trang-than">
+      <div class="cong-ruot">
+        <nav class="gb-muc-luc" aria-labelledby="gb-muc-luc-h">
+          <h2 id="gb-muc-luc-h" data-chu="gbMucLuc">Các chương</h2>
+          <ul><li><a href="#bat-dau"><span data-chu="c1">Bắt đầu trong 1 phút</span></a></li><li><a href="#cach-choi"><span data-chu="c2">Cách chơi từng loại trò</span></a></li><li><a href="#hai-con-duong"><span data-chu="c3">Hai con đường học</span></a></li><li><a href="#sao-on-tap"><span data-chu="c4">Sao và ôn tập</span></a></li><li><a href="#cha-me-thay-co"><span data-chu="c5">Cha mẹ và thầy cô</span></a></li><li><a href="#thiet-bi"><span data-chu="c6">Thiết bị</span></a></li><li><a href="#rieng-tu"><span data-chu="c7">Riêng tư</span></a></li></ul>
+        </nav>
+
+        <section class="gb-chuong" id="bat-dau" aria-labelledby="h-bat-dau">
+          <h2 id="h-bat-dau" data-chu="c1">Bắt đầu trong 1 phút</h2>
+          <ol class="gb-buoc">
+            <li><img src="/assets/trau/pointing.png" width="445" height="400" alt=""><span data-chu="b1">Chọn một cửa ở trang chủ: Chơi và học, Học theo bậc hoặc Văn hoá Việt.</span></li>
+            <li><img src="/assets/trau/listening.png" width="407" height="400" alt=""><span data-chu="b2">Chạm loa để nghe. Chạm để chọn.</span></li>
+            <li><img src="/assets/trau/cheer.png" width="318" height="384" alt=""><span data-chu="b3">Đúng thì nhận sao. Đăng nhập để Trâu Con lưu sao cho bạn.</span></li>
+          </ol>
+          <p class="gb-ghi-chu" data-chu="bGhiChu">Chưa đăng nhập vẫn học thử được một bài, nhưng kết quả học thử không được lưu.</p>
+          <a class="ttv-nut" href="/" data-chu="bNut">Về trang chủ</a>
+        </section>
+
+        <section class="gb-chuong" id="cach-choi" aria-labelledby="h-cach-choi">
+          <h2 id="h-cach-choi" data-chu="c2">Cách chơi từng loại trò</h2>
+          <p data-chu="cGioiThieu">Mỗi góc học có nhiều loại trò. Đây là cách chơi chung.</p>
+          <ul class="gb-tro-ds">
+          <li class="gb-tro" id="cham-tranh"><span class="gb-tro-bt" aria-hidden="true">🖼️</span><div><h3><span data-chu="tChamTranh">Chạm chọn tranh</span></h3><p><span data-chu="nChamTranh">Nghe hoặc đọc từ, rồi chạm vào tranh đúng. Sai thì thử lại nhé.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oChamTranh">Tiếng Việt cơ bản · Kho báu ca dao, tục ngữ · Ngữ pháp</span></p></div></li>
+          <li class="gb-tro" id="keo-tha"><span class="gb-tro-bt" aria-hidden="true">✋</span><div><h3><span data-chu="tKeoTha">Kéo thả</span></h3><p><span data-chu="nKeoTha">Giữ ngón tay trên thẻ và kéo tới đúng chỗ. Nhấc tay để thả thẻ.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oKeoTha">Tiếng Việt cơ bản · Khám phá Việt Nam · Ngữ pháp · Ẩm thực Việt</span></p></div></li>
+          <li class="gb-tro" id="xep-cau"><span class="gb-tro-bt" aria-hidden="true">🧩</span><div><h3><span data-chu="tXepCau">Xếp câu</span></h3><p><span data-chu="nXepCau">Chạm hoặc kéo các thẻ từ theo đúng thứ tự để thành câu.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oXepCau">Văn hoá truyền thống · Kho báu ca dao, tục ngữ · Hát cùng Trâu Con · Ngữ pháp</span></p></div></li>
+          <li class="gb-tro" id="dien-tu"><span class="gb-tro-bt" aria-hidden="true">✏️</span><div><h3><span data-chu="tDienTu">Điền từ</span></h3><p><span data-chu="nDienTu">Câu còn một chỗ trống. Chọn từ đúng để điền vào.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oDienTu">Văn hoá truyền thống · Kho báu ca dao, tục ngữ · Hát cùng Trâu Con · Truyện cổ tích</span></p></div></li>
+          <li class="gb-tro" id="lat-the"><span class="gb-tro-bt" aria-hidden="true">🃏</span><div><h3><span data-chu="tLatThe">Lật thẻ</span></h3><p><span data-chu="nLatThe">Chạm để lật thẻ. Tìm hai thẻ hợp nhau, hoặc xem nghĩa ở mặt sau.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oLatThe">Tiếng Việt cơ bản · Hát cùng Trâu Con · Khám phá Việt Nam</span></p></div></li>
+          <li class="gb-tro" id="cham-tu"><span class="gb-tro-bt" aria-hidden="true">👆</span><div><h3><span data-chu="tChamTu">Chạm từ</span></h3><p><span data-chu="nChamTu">Chạm vào từ được hỏi trong câu. Ở Truyện cổ tích, chạm từ tô vàng để xem nghĩa.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oChamTu">Ngữ pháp · Truyện cổ tích</span></p></div></li>
+          <li class="gb-tro" id="xep-tranh"><span class="gb-tro-bt" aria-hidden="true">🎞️</span><div><h3><span data-chu="tXepTranh">Xếp tranh</span></h3><p><span data-chu="nXepTranh">Xếp các tranh theo đúng thứ tự của truyện, rồi kể lại truyện.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oXepTranh">Truyện cổ tích</span></p></div></li>
+          <li class="gb-tro" id="do-vui"><span class="gb-tro-bt" aria-hidden="true">❓</span><div><h3><span data-chu="tDoVui">Đố vui</span></h3><p><span data-chu="nDoVui">Đọc câu hỏi và chạm vào câu trả lời đúng. Ở Khám phá Việt Nam, đúng ít nhất 2/3 câu là được sao.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oDoVui">Khám phá Việt Nam · Hát cùng Trâu Con · Bài học cuộc sống</span></p></div></li>
+          <li class="gb-tro" id="to-chu"><span class="gb-tro-bt" aria-hidden="true">🖍️</span><div><h3><span data-chu="tToChu">Tô chữ</span></h3><p><span data-chu="nToChu">Nghe tên chữ, tìm chữ rồi tô màu. Có bài tô theo nét chữ.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oToChu">Tiếng Việt cơ bản · Vui học tiếng Việt</span></p></div></li>
+          <li class="gb-tro" id="vo-tay"><span class="gb-tro-bt" aria-hidden="true">🥁</span><div><h3><span data-chu="tVoTay">Vỗ tay theo nhịp</span></h3><p><span data-chu="nVoTay">Nghe tiếng mõ và đọc theo. Mỗi tiếng vỗ tay một lần.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oVoTay">Hát cùng Trâu Con</span></p></div></li>
+          <li class="gb-tro" id="luyen-thanh"><span class="gb-tro-bt" aria-hidden="true">🎵</span><div><h3><span data-chu="tLuyenThanh">Luyện thanh</span></h3><p><span data-chu="nLuyenThanh">Nói theo Trâu Con qua 6 dấu thanh. Giọng của bạn hiện thành dấu chân Trâu Con.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oLuyenThanh">Luyện nói – Luyện thanh</span></p></div></li>
+          <li class="gb-tro" id="luyen-noi"><span class="gb-tro-bt" aria-hidden="true">🎤</span><div><h3><span data-chu="tLuyenNoi">Luyện nói</span></h3><p><span data-chu="nLuyenNoi">Nghe mẫu, bấm Đọc rồi đọc to; máy chấm từng chữ, đúng tô xanh, sai dấu tô cam. Với hồ sơ dưới 13 tuổi, phần chấm bằng micro được tắt: các bạn nghe mẫu và đọc theo.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oLuyenNoi">Luyện nói – Luyện thanh (Luyện từ, Luyện câu, Hội thoại)</span></p></div></li>
+          <li class="gb-tro" id="viet"><span class="gb-tro-bt" aria-hidden="true">✍️</span><div><h3><span data-chu="tViet">Viết</span></h3><p><span data-chu="nViet">Viết câu theo đề bài; ở Bài học cuộc sống chọn mức Dễ, Vừa hoặc Khó. Ở Ngữ pháp, Trâu Con chấm bài ngay trên máy.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oViet">Ngữ pháp · Bài học cuộc sống</span></p></div></li>
+          <li class="gb-tro" id="vao-bep"><span class="gb-tro-bt" aria-hidden="true">🍳</span><div><h3><span data-chu="tNauAn">Vào bếp</span></h3><p><span data-chu="nNauAn">Nấu món ăn theo từng bước cùng Trâu Con. Rồi nhớ các bước và nói lại.</span></p><p class="gb-co-o"><span data-chu="coO">Có ở: </span><span data-chu="oNauAn">Ẩm thực Việt</span></p></div></li>
+          </ul>
+        </section>
+
+        <section class="gb-chuong" id="hai-con-duong" aria-labelledby="h-hai-con-duong">
+          <h2 id="h-hai-con-duong" data-chu="c3">Hai con đường học</h2>
+          <div class="gb-hai">
+            <div style="--gb-mau: var(--ttv-chinh)"><img src="/assets/trau/wave.png" width="297" height="342" alt=""><h3 data-chu="dLangTen">Chơi và học · Làng Trâu Con</h3><p data-chu="dLangNd">Cho các bạn dưới 15 tuổi. Học vui qua trò chơi ở các góc học, theo hứng thú, không chia bậc.</p><a class="ttv-nut-phu" href="/hoc-tap/" data-chu="dLangNut">Vào Chơi và học</a></div>
+            <div style="--gb-mau: var(--ttv-chu)"><img src="/assets/trau/reading.png" width="283" height="334" alt=""><h3 data-chu="dBacTen">Học theo bậc · Lộ trình</h3><p data-chu="dBacNd">Cho người học từ 15 tuổi, kể cả người mới bắt đầu từ số 0. Học theo sách Vui học tiếng Việt Quyển 1–2, theo bậc và 4 kỹ năng Nghe, Nói, Đọc, Viết. Hiện có Bậc 0 đến Bậc 2.</p><a class="ttv-nut-phu" href="/lo-trinh/" data-chu="dBacNut">Vào Học theo bậc</a></div>
+          </div>
+          <p class="gb-nguon" data-chu="dNguon">Lộ trình tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (6 bậc), ban hành kèm theo Thông tư số 17/2015/TT-BGDĐT ngày 01/9/2015 của Bộ trưởng Bộ Giáo dục và Đào tạo. Đây là lộ trình học, không phải chứng chỉ.</p>
+          <p><a class="gb-ve-dau" href="/van-hoa/" data-chu="dVanHoa">Văn hoá Việt là lối tắt tới Triển lãm và các góc văn hoá của Làng, cho mọi người.</a></p>
+        </section>
+
+        <section class="gb-chuong" id="sao-on-tap" aria-labelledby="h-sao-on-tap">
+          <h2 id="h-sao-on-tap" data-chu="c4">Sao và ôn tập</h2>
+          <ul class="gb-ds">
+            <li><span class="bt" aria-hidden="true">⭐</span><span><b data-chu="sSaoT">Sao</b><span data-chu="sSaoN">Xong một trò là có sao: càng ít lỗi, càng nhiều sao. Sao chỉ được lưu khi bạn đã đăng nhập.</span></span></li>
+            <li><span class="bt" aria-hidden="true">🏅</span><span><b data-chu="sTTT">Thành thạo từ 80%</b><span data-chu="sTTN">Bài được gắn nhãn “Thành thạo” khi lần chơi gần nhất của mọi trò đạt từ 80% trở lên. Chưa đạt thì có nhãn “Ôn thêm”.</span></span></li>
+            <li><span class="bt" aria-hidden="true">🔁</span><span><b data-chu="sOnT">Ôn lại theo mốc 1–3–7–21 ngày</b><span data-chu="sOnN">Trâu Con nhắc ôn bài sau 1, 3, 7 và 21 ngày, và bài có lần gần nhất dưới 80%, để các bạn nhớ lâu.</span></span></li>
+            <li><span class="bt" aria-hidden="true">📒</span><span><b data-chu="sGocT">Góc học tập của em</b><span data-chu="sGocN">Dưới 15 tuổi: xem sao theo từng góc của Làng. Từ 15 tuổi: xem tiến độ theo bậc và 4 kỹ năng, tự đánh giá (chỉ lưu trên máy).</span></span></li>
+          </ul>
+          <a class="ttv-nut-phu" href="/goc-hoc-tap/" data-chu="sGocNut">Mở Góc học tập của em</a>
+        </section>
+
+        <section class="gb-chuong" id="cha-me-thay-co" aria-labelledby="h-cha-me-thay-co">
+          <h2 id="h-cha-me-thay-co" data-chu="c5">Cha mẹ và thầy cô</h2>
+          <ul class="gb-ds">
+            <li><span class="bt" aria-hidden="true">👪</span><span data-chu="pTk">Người dưới 13 tuổi không tự tạo tài khoản: cha mẹ hoặc người giám hộ tạo tài khoản, tạo hồ sơ học viên cho con và đồng ý.</span></li>
+            <li><span class="bt" aria-hidden="true">🗂️</span><span data-chu="pHoSo">Cha mẹ xem, sửa, tải về hoặc xoá dữ liệu của con bất cứ lúc nào trong trang Hồ sơ.</span></li>
+            <li><span class="bt" aria-hidden="true">🤸</span><span data-chu="pCungCon">Học cùng con: chơi trò dân gian thật với cả nhà ở bước “Cùng chơi” của Hát cùng Trâu Con; in phiếu bài tập về nhà ở Tiếng Việt cơ bản.</span></li>
+            <li><span class="bt" aria-hidden="true">🍎</span><span data-chu="pThayCo">Thầy cô: gợi ý hoạt động cho lớp tiếng Việt trực tiếp ở trang Hoạt động.</span></li>
+          </ul>
+          <div class="gb-nut"><a class="ttv-nut-phu" href="/hoat-dong/" data-chu="pHoatDongNut">Mở trang Hoạt động</a><a class="ttv-nut-phu" href="/ho-so/" data-chu="pHoSoNut">Mở trang Hồ sơ</a></div>
+        </section>
+
+        <section class="gb-chuong" id="thiet-bi" aria-labelledby="h-thiet-bi">
+          <h2 id="h-thiet-bi" data-chu="c6">Thiết bị</h2>
+          <ul class="gb-ds">
+            <li><span class="bt" aria-hidden="true">📱</span><span><b data-chu="tbMayT">iPad, điện thoại, máy tính</b><span data-chu="tbMayN">Học ngay trên trình duyệt, không cần cài ứng dụng. Xoay ngang iPad nếu muốn chữ to hơn.</span></span></li>
+            <li><span class="bt" aria-hidden="true">🔊</span><span><b data-chu="tbLoaT">Bật loa</b><span data-chu="tbLoaN">Âm thanh chỉ phát sau khi bạn chạm. Không nghe thấy thì tăng âm lượng và tắt chế độ im lặng.</span></span></li>
+            <li><span class="bt" aria-hidden="true">🗣️</span><span><b data-chu="tbGiongT">Giọng đọc tiếng Việt</b><span data-chu="tbGiongN">Nếu máy chưa có giọng tiếng Việt: iPad, iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt. Android: Cài đặt → Ngôn ngữ → Chuyển văn bản thành giọng nói → Google → cài Tiếng Việt.</span></span></li>
+            <li><span class="bt" aria-hidden="true">🎤</span><span><b data-chu="tbMicT">Micro</b><span data-chu="tbMicN">Luyện từ, Luyện câu và Hội thoại cần micro và trình duyệt Chrome, Edge hoặc Safari. Không dùng micro vẫn học đủ các phần khác.</span></span></li>
+          </ul>
+        </section>
+
+        <section class="gb-chuong" id="rieng-tu" aria-labelledby="h-rieng-tu">
+          <h2 id="h-rieng-tu" data-chu="c7">Riêng tư</h2>
+          <ul class="gb-rieng">
+            <li data-chu="r1">Trường không thu ngày sinh, địa chỉ, số điện thoại, ảnh, bản ghi giọng nói hay vị trí, và không hiện tên thật.</li>
+            <li data-chu="r2">Luyện thanh và Bảng âm chạy hoàn toàn trên máy của bạn; giọng nói không rời khỏi máy.</li>
+            <li data-chu="r3">Luyện từ, Luyện câu và Hội thoại dùng nhận dạng giọng nói của trình duyệt (Google hoặc Apple); CVCEC không nhận, không lưu âm thanh. Phần này tắt với hồ sơ dưới 13 tuổi.</li>
+            <li data-chu="r4">Người dưới 13 tuổi do cha mẹ đăng ký và đồng ý. Bảng xếp hạng mặc định tắt.</li>
+            <li data-chu="r5">Bạn tải về hoặc xoá dữ liệu của mình trong trang Hồ sơ.</li>
+          </ul>
+          <a class="ttv-nut-phu" href="/bao-mat/" data-chu="rNut">Đọc Chính sách bảo mật (bản 2026-11-29)</a>
+        </section>
+        <p><a class="gb-ve-dau" href="#tieu-de-trang" data-chu="veDau">Về đầu trang</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="cong-chan" data-cong-chan>
+    <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
+    <div data-ttv-chan></div>
+  </footer>
+</body>
+</html>
