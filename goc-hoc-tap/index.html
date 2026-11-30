@@ -48,6 +48,7 @@
   .ght-gan-day .phu { color: var(--ttv-chu-phu); font-size: .92rem; }
   .ght-gan-day .sao { display: inline-flex; gap: 2px; align-items: center; }
   .ght-gan-day .ttv-sao { width: 22px; height: 22px; }
+  .ght-h3 { font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.15rem; margin: 18px 0 8px; color: var(--ttv-chu); }
   .ght-ghi-chu { margin: 28px 0 0; font-size: .9rem; color: var(--ttv-chu-phu); }
   /* Hai loại sổ học tập: Làng học tập Trâu Con (dưới 15) và Lộ trình theo khung năng lực (15+) */
   .ght-huong { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
@@ -111,7 +112,7 @@
   "gio": "{g} giờ {p} phút",
   "phut": "{p} phút",
   "duongLang": "Lộ trình theo khung năng lực",
-  "duongLangMoTa": "Bài của Vui học tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
+  "duongLangMoTa": "Bài của Vui học tiếng Việt và Ngữ pháp tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
   "huongLang": "Làng học tập Trâu Con",
   "huongLoTrinh": "Lộ trình 15+",
   "huongChon": "Bạn đang học theo hướng nào?",
@@ -122,6 +123,11 @@
   "lamDuoc": "Ở chặng {chang}, bạn sẽ làm được…",
   "lamDuocMoTa": "Mục tiêu của chặng bạn đang đi. Học đều ở các góc học có bài của chặng này nhé.",
   "theoGoc": "Theo góc học",
+  "theoGocLang": "Làng học tập Trâu Con",
+  "theoGocLoTrinh": "Các góc của Lộ trình",
+  "theoGocVanHoa": "Sao của Văn hoá Việt",
+  "theoGocVanHoaTrong": "Bạn chưa học góc Văn hoá Việt nào.",
+  "vaoVanHoa": "Vào Văn hoá Việt",
   "theoGocTrong": "Bạn chưa học bài nào. Vào học thôi!",
   "theoGocSo": "{bai} bài xong · {sao} sao · {hd} lượt chơi",
   "theoThang": "Số lượt chơi 6 tháng gần đây",
@@ -180,7 +186,7 @@
   "gio": "{g} h {p} min",
   "phut": "{p} min",
   "duongLang": "Proficiency-based learning path",
-  "duongLangMoTa": "Lessons of Vui học tiếng Việt by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
+  "duongLangMoTa": "Lessons of Vui học tiếng Việt and Vietnamese Grammar by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
   "huongLang": "Trâu Con's Learning Village",
   "huongLoTrinh": "Learning path 15+",
   "huongChon": "Which way are you learning?",
@@ -191,6 +197,11 @@
   "lamDuoc": "At the {chang} stop, you will be able to…",
   "lamDuocMoTa": "The goals of the stop you are on. Keep learning in the corners that have lessons for this stop.",
   "theoGoc": "By learning corner",
+  "theoGocLang": "Trâu Con's Learning Village",
+  "theoGocLoTrinh": "Corners of the learning path",
+  "theoGocVanHoa": "Stars in Vietnamese culture",
+  "theoGocVanHoaTrong": "You have not tried a Vietnamese culture corner yet.",
+  "vaoVanHoa": "Open Vietnamese culture",
   "theoGocTrong": "You have not started a lesson yet. Let's go!",
   "theoGocSo": "{bai} lessons finished · {sao} stars · {hd} plays",
   "theoThang": "Plays in the last 6 months",
@@ -237,7 +248,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="https://mau.cvcec.org/v1/ttv-lo-trinh.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/cong.js?v=15" defer></script>
+<script src="/chung/cong.js?v=16" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=10"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="goc-hoc-tap" data-tieu-de="tieuDe">
@@ -331,7 +342,11 @@ function veThongBao(chu, nut, href) {
 // Hai loại sổ học tập. Theo nhóm tuổi trong hồ sơ: dưới 13 → Làng; 18+ → Lộ trình 15+;
 // nhóm 13–17 tự chọn (lưu trên máy, khoá riêng mới "cvcec-goc-hoc-tap-huong").
 const KHOA_HUONG = "cvcec-goc-hoc-tap-huong";
-const la15 = (ma) => { const g = window.TTV && window.TTV.goc(ma); return !!(g && g.nhom === "lo-trinh"); };
+// Ba con đường (30-11-2026): nhom của góc trong TTV_DANH_SACH – "chung" (Luyện nói), "lang", "lo-trinh", "van-hoa".
+// la15: góc của Lộ trình (Vui học, Ngữ pháp – tham khảo Bậc 2–4), tính vào bậc và 4 kỹ năng (CVCEC quyết 30-11-2026).
+const nhomGoc = (ma) => { const g = window.TTV && window.TTV.goc(ma); return g ? (g.nhom || "") : ""; };
+const la15 = (ma) => nhomGoc(ma) === "lo-trinh";
+const laVanHoa = (ma) => nhomGoc(ma) === "van-hoa";
 function huongCua(hoSo) {
   const nt = hoSo && hoSo.nhomTuoi;
   if (DUOI_13.includes(nt)) return { huong: "lang", chon: false };
@@ -397,7 +412,9 @@ function ve() {
   $("chao").textContent = dien(C.chao, { ten: hoSo.bietDanh }); $("chao").hidden = false;
   const o = $("noi-dung"); o.textContent = "";
   const { huong, chon } = huongCua(hoSo);
-  const hop = (ma) => (huong === "lo-trinh") === la15(ma);   // bài / góc thuộc sổ đang xem
+  // Sổ đang xem: góc của con đường chính (Làng hoặc Lộ trình, kể cả Luyện nói) cộng thêm sao của Văn hoá Việt
+  const hopChinh = (ma) => { const n = nhomGoc(ma); return n === "chung" || (huong === "lo-trinh" ? n === "lo-trinh" : n === "lang"); };
+  const hop = (ma) => hopChinh(ma) || laVanHoa(ma);
   if (chon) {
     o.append(tao("p", "ght-mo-ta", C.huongChon));
     const nhom = tao("div", "ght-huong"); nhom.setAttribute("role", "group"); nhom.setAttribute("aria-label", C.huongChon);
@@ -460,7 +477,7 @@ function ve() {
   if (L && huong === "lo-trinh") {
     o.append(tao("h2", "ght-h2", C.duongLang), tao("p", "ght-mo-ta", C.duongLangMoTa));
     const tong = {};
-    (window.CONG.danhSach() || []).filter((m) => m.nhom === "lo-trinh").forEach((m) => {
+    (window.CONG.danhSach() || []).filter((m) => la15(m.id)).forEach((m) => {
       const t = L.soBaiTheoBac(m.id); Object.keys(t).forEach((k) => { tong[k] = (tong[k] || 0) + t[k]; });
     });
     if (!tong[bacHienTai]) bacHienTai = Number(Object.keys(tong).sort()[0] || 0);
@@ -508,7 +525,7 @@ function ve() {
 
     // Tiến độ theo 4 kỹ năng (bài đã xong có luyện kỹ năng đó) + tự đánh giá
     const tongKn = {}, xongKn = {};
-    (window.CONG.danhSach() || []).filter((m) => m.nhom === "lo-trinh").forEach((m) => {
+    (window.CONG.danhSach() || []).filter((m) => la15(m.id)).forEach((m) => {
       (L.nhanBai[m.id] || []).forEach((luat) => (luat.ky_nang || []).forEach((k) => { tongKn[k] = (tongKn[k] || 0) + (luat.so_bai || 0); }));
     });
     bai.forEach((x) => {
@@ -530,23 +547,31 @@ function ve() {
     o.append(ulKn);
   }
 
-  // 4. Theo góc học
+  // 4. Theo góc học: con đường chính (Làng hoặc Lộ trình), rồi sao của Văn hoá Việt
   o.append(tao("h2", "ght-h2", C.theoGoc));
-  const tc = tongHop.theoChuongTrinh || {}, maGoc = Object.keys(tc).filter(hop);
-  if (!maGoc.length) {
-    o.append(tao("p", "ght-mo-ta", C.theoGocTrong));
-    const a = tao("a", "ttv-nut", C.vaoHoc); a.href = huong === "lo-trinh" ? "/lo-trinh/" : "/hoc-tap/"; o.append(a);
-  } else {
+  const tc = tongHop.theoChuongTrinh || {};
+  const veGoc = (ds) => {
     const ul = tao("ul", "ght-goc");
-    maGoc.sort((x, y) => (tc[y].soHoatDong || 0) - (tc[x].soHoatDong || 0)).forEach((ma) => {
-      const g = TTV && TTV.goc(ma), s = tc[ma], li = tao("li");
+    ds.sort((x, y) => (tc[y].soHoatDong || 0) - (tc[x].soHoatDong || 0)).forEach((ma) => {
+      const g = TTV && TTV.goc(ma), st = tc[ma], li = tao("li");
       if (g) { li.style.setProperty("--ttv-goc", g.mau); const img = tao("img"); img.src = TTV.anh(g.trau); img.alt = ""; li.append(img); }
       const d = tao("div");
-      d.append(tao("strong", "", g ? (en ? g.ten_en : g.ten_vi) : ma), tao("span", "", dien(C.theoGocSo, { bai: s.soBaiXong || 0, sao: s.tongSao || 0, hd: s.soHoatDong || 0 })));
+      d.append(tao("strong", "", g ? (en ? g.ten_en : g.ten_vi) : ma), tao("span", "", dien(C.theoGocSo, { bai: st.soBaiXong || 0, sao: st.tongSao || 0, hd: st.soHoatDong || 0 })));
       li.append(d); ul.append(li);
     });
-    o.append(ul);
-  }
+    return ul;
+  };
+  const maChinh = Object.keys(tc).filter(hopChinh), maVanHoa = Object.keys(tc).filter(laVanHoa);
+  o.append(tao("h3", "ght-h3", huong === "lo-trinh" ? C.theoGocLoTrinh : C.theoGocLang));
+  if (!maChinh.length) {
+    o.append(tao("p", "ght-mo-ta", C.theoGocTrong));
+    const a = tao("a", "ttv-nut", C.vaoHoc); a.href = huong === "lo-trinh" ? "/lo-trinh/" : "/hoc-tap/"; o.append(a);
+  } else o.append(veGoc(maChinh));
+  o.append(tao("h3", "ght-h3", C.theoGocVanHoa));
+  if (!maVanHoa.length) {
+    o.append(tao("p", "ght-mo-ta", C.theoGocVanHoaTrong));
+    const a = tao("a", "ttv-nut-phu", C.vaoVanHoa); a.href = "/van-hoa/"; o.append(a);
+  } else o.append(veGoc(maVanHoa));
 
   // 5. Số lượt chơi 6 tháng gần đây (tháng theo giờ UTC, giống tài liệu thang/{yyyy-mm})
   o.append(tao("h2", "ght-h2", C.theoThang));

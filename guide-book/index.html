@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sổ tay học tập · Trường Tiếng Việt Của Em</title>
-<meta name="description" content="Sổ tay học tập (Guide book): bắt đầu trong 1 phút, cách chơi từng loại trò, hai con đường học, sao và ôn tập, cha mẹ và thầy cô, thiết bị, riêng tư.">
+<meta name="description" content="Sổ tay học tập (Guide book): bắt đầu trong 1 phút, cách chơi từng loại trò, ba con đường học, các góc học, sao và ôn tập, cha mẹ và thầy cô, thiết bị, riêng tư.">
 <meta property="og:title" content="Sổ tay học tập · Trường Tiếng Việt Của Em">
 <meta property="og:description" content="Mọi hướng dẫn học ở một chỗ.">
 <meta property="og:image" content="https://vietclass.cvcec.org/assets/trang-tri/og-image-2026.jpg">
@@ -55,7 +55,43 @@
   .gb-rieng li { margin: 0 0 8px; }
   .gb-nut { display: flex; flex-wrap: wrap; gap: 10px; }
   .gb-ve-dau { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+  /* Các góc học (30-11-2026) */
+  .gb-nhom-goc { margin: 20px 0 0; scroll-margin-top: 130px; }
+  .gb-nhom-h { margin: 0 0 10px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.25rem; color: var(--ttv-chu); }
+  .gb-goc-ds { display: grid; gap: 14px; }
+  .gb-goc { padding: 16px 18px; border-radius: 18px; background: var(--ttv-nen); border-left: 8px solid var(--goc, var(--ttv-vien)); scroll-margin-top: 130px; }
+  .gb-goc:target { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
+  .gb-chu-thich { padding: 10px 14px; border-radius: 14px; background: var(--ttv-nen); font-weight: 800; color: var(--ttv-chu); }
+  .gb-goc-gap > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  .gb-goc-gap > summary::-webkit-details-marker { display: none; }
+  .gb-goc-gap > summary::after { content: "▾"; margin-left: auto; font-size: 1.3rem; color: var(--ttv-chu); flex: 0 0 auto; }
+  .gb-goc-gap[open] > summary::after { content: "▴"; }
+  .gb-goc-gap > summary:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; border-radius: 12px; }
+  .gb-goc-gap > summary .gb-goc-dau { margin: 0; }
+  .gb-goc-than { margin-top: 10px; }
+  .gb-goc-khoi { overflow-wrap: anywhere; }
+  .gb-goc-khoi img { max-width: 100%; height: auto; vertical-align: middle; margin: 4px 8px 4px 0; border-radius: 12px; }
+  .gb-goc-khoi p { margin: 0 0 8px; }
+  .gb-goc-khoi ul { margin: 0 0 8px; }
+  .gb-goc-dau { display: flex; gap: 14px; align-items: center; margin: 0 0 8px; }
+  .gb-goc-dau img { width: 72px; height: auto; flex: 0 0 auto; }
+  .gb-goc-dau h4 { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.25rem; line-height: 1.25; color: var(--ttv-chu); }
+  .gb-goc-nhan { display: inline-block; margin: 4px 0 0; padding: 2px 10px; border-radius: 999px; background: var(--goc-nhat, var(--ttv-the)); color: var(--ttv-chu); font-weight: 800; font-size: .85rem; }
+  .gb-goc h5 { margin: 14px 0 6px; font-size: 1.02rem; font-weight: 800; color: var(--ttv-chu); }
+  .gb-goc ol, .gb-goc ul { margin: 0; padding-left: 1.3em; }
+  .gb-goc li { margin: 0 0 5px; }
+  .gb-goc-so { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
+  .gb-goc-so li { margin: 0; padding: 6px 12px; border-radius: 14px; background: var(--ttv-the); }
+  .gb-goc-so strong { font-family: var(--ttv-phong-tieu-de); font-weight: 800; color: var(--ttv-chu); margin-right: 6px; }
+  .gb-goc-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; }
+  .gb-goc-nut a:not(.ttv-nut) { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+  .gb-goc-chung { margin: 0; }
+  .gb-goc-chung a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+  .gb-hai.gb-ba { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 760px) {
+    .gb-nhom-goc, .gb-goc { scroll-margin-top: 76px; }
+    .gb-goc { padding: 14px 12px; }
+    .gb-hai.gb-ba { grid-template-columns: 1fr; }
     .gb-chuong { padding: 18px 14px; scroll-margin-top: 76px; }
     .gb-tro { scroll-margin-top: 76px; }
     .gb-chuong > h2 { font-size: 1.3rem; }
@@ -73,7 +109,8 @@
   "gbMucLuc": "Các chương",
   "c1": "Bắt đầu trong 1 phút",
   "c2": "Cách chơi từng loại trò",
-  "c3": "Hai con đường học",
+  "c3": "Ba con đường học",
+  "c8": "Các góc học",
   "c4": "Sao và ôn tập",
   "c5": "Cha mẹ và thầy cô",
   "c6": "Thiết bị",
@@ -128,13 +165,16 @@
   "nNauAn": "Nấu món ăn theo từng bước cùng Trâu Con. Rồi nhớ các bước và nói lại.",
   "oNauAn": "Ẩm thực Việt",
   "dLangTen": "Chơi và học · Làng Trâu Con",
-  "dLangNd": "Cho các bạn dưới 15 tuổi. Học vui qua trò chơi ở các góc học, theo hứng thú, không chia bậc.",
+  "dLangNd": "Cho các bạn dưới 15 tuổi: Luyện nói và Tiếng Việt cơ bản. Học vui qua trò chơi, theo hứng thú, không chia bậc.",
   "dLangNut": "Vào Chơi và học",
   "dBacTen": "Học theo bậc · Lộ trình",
-  "dBacNd": "Cho người học từ 15 tuổi, kể cả người mới bắt đầu từ số 0. Học theo sách Vui học tiếng Việt Quyển 1–2, theo bậc và 4 kỹ năng Nghe, Nói, Đọc, Viết. Hiện có Bậc 0 đến Bậc 2.",
+  "dBacNd": "Cho người học từ 15 tuổi, kể cả người mới bắt đầu từ số 0: Luyện nói, Vui học tiếng Việt (Quyển 1–2 cho Bậc 0–1, Chương trình CVCEC cho Bậc 2–5) và Ngữ pháp tiếng Việt (tham khảo Bậc 2–4). Học theo bậc và 4 kỹ năng Nghe, Nói, Đọc, Viết.",
   "dBacNut": "Vào Học theo bậc",
   "dNguon": "Lộ trình tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (6 bậc), ban hành kèm theo Thông tư số 17/2015/TT-BGDĐT ngày 01/9/2015 của Bộ trưởng Bộ Giáo dục và Đào tạo. Đây là lộ trình học, không phải chứng chỉ.",
-  "dVanHoa": "Văn hoá Việt là lối tắt tới Triển lãm và các góc văn hoá của Làng, cho mọi người.",
+  "dVanHoaTen": "Văn hoá Việt · Mọi người",
+  "dVanHoa": "Cho mọi người: Văn hoá truyền thống, Kho báu ca dao tục ngữ, Hát cùng Trâu Con, Bài học cuộc sống, Truyện cổ tích, Khám phá Việt Nam, Ẩm thực Việt và Triển lãm.",
+  "dVanHoaNut": "Vào Văn hoá Việt",
+  "dChung": "Luyện nói là góc chung của hai con đường Chơi và học, Học theo bậc. Bài của hai con đường này không trộn vào nhau.",
   "sSaoT": "Sao",
   "sSaoN": "Xong một trò là có sao: càng ít lỗi, càng nhiều sao. Sao chỉ được lưu khi bạn đã đăng nhập.",
   "sTTT": "Thành thạo từ 80%",
@@ -142,7 +182,7 @@
   "sOnT": "Ôn lại theo mốc 1–3–7–21 ngày",
   "sOnN": "Trâu Con nhắc ôn bài sau 1, 3, 7 và 21 ngày, và bài có lần gần nhất dưới 80%, để các bạn nhớ lâu.",
   "sGocT": "Góc học tập của em",
-  "sGocN": "Dưới 15 tuổi: xem sao theo từng góc của Làng. Từ 15 tuổi: xem tiến độ theo bậc và 4 kỹ năng, tự đánh giá (chỉ lưu trên máy).",
+  "sGocN": "Dưới 15 tuổi: xem sao theo từng góc của Làng và của Văn hoá Việt. Từ 15 tuổi: xem tiến độ theo bậc và 4 kỹ năng, tự đánh giá (chỉ lưu trên máy), kèm sao của Văn hoá Việt.",
   "sGocNut": "Mở Góc học tập của em",
   "pTk": "Người dưới 13 tuổi không tự tạo tài khoản: cha mẹ hoặc người giám hộ tạo tài khoản, tạo hồ sơ học viên cho con và đồng ý.",
   "pHoSo": "Cha mẹ xem, sửa, tải về hoặc xoá dữ liệu của con bất cứ lúc nào trong trang Hồ sơ.",
@@ -164,7 +204,26 @@
   "r4": "Người dưới 13 tuổi do cha mẹ đăng ký và đồng ý. Bảng xếp hạng mặc định tắt.",
   "r5": "Bạn tải về hoặc xoá dữ liệu của mình trong trang Hồ sơ.",
   "rNut": "Đọc Chính sách bảo mật (bản 2026-11-29)",
-  "veDau": "Về đầu trang"
+  "veDau": "Về đầu trang",
+  "gGioiThieu": "Mỗi góc học một thẻ: góc dạy gì, học thế nào, có gì bên trong và bài học thử. Bấm \u201cSổ tay hướng dẫn\u201d trong góc học là mở đúng thẻ của góc đó.",
+  "gtGhiChuThu": "Bạn được học thử một bài. Kết quả học thử không được lưu. Muốn học các bài tiếp theo, bạn đăng nhập để học và lưu sao nhé.",
+  "gtGhiChuKhoa": "Bạn đăng nhập hoặc đăng ký để vào học góc này nhé. Trâu Con sẽ lưu sao và tiến độ cho bạn.",
+  "gLang": "Chơi và học · Làng Trâu Con (dưới 15 tuổi)",
+  "gLoTrinh": "Học theo bậc · Lộ trình (từ 15 tuổi)",
+  "gVanHoa": "Văn hoá Việt · Mọi người",
+  "gChungLink": "Luyện nói – Luyện thanh: góc chung, xem thẻ ở phần Chơi và học",
+  "gtCachHoc": "Học thế nào",
+  "gtMucTieu": "Mục tiêu",
+  "gtHocXong": "Học xong, em sẽ…",
+  "gtCoGi": "Trong góc học có gì",
+  "gtBaiThu": "Bài học thử",
+  "gtSoTay": "Cách chơi từng loại trò: xem Sổ tay học tập",
+  "gThamKhao": "Tham khảo Bậc 2–4",
+  "gVaoHoc": "Vào học",
+  "gVaoXem": "Vào xem",
+  "gLoi": "Chưa tải được thông tin các góc học. Các bạn tải lại trang nhé.",
+  "gKhongCon": "Các góc học không còn trang hướng dẫn riêng: hướng dẫn của từng góc nằm ở đây. Chạm vào tên góc để mở.",
+  "k_tong-quan": "Tổng quan", "k_muc-tieu": "Mục tiêu", "k_hoc-xong": "Học xong các bạn có thể", "k_dong-hanh": "Bạn đồng hành", "k_cha-me": "Cho cha mẹ và thầy cô", "k_khac": "Thêm"
  },
  "en": {
   "gbTieuDe": "Guide book",
@@ -172,7 +231,8 @@
   "gbMucLuc": "Chapters",
   "c1": "Get started in 1 minute",
   "c2": "How to play each game",
-  "c3": "Two ways to learn",
+  "c3": "Three ways to learn",
+  "c8": "Learning corners",
   "c4": "Stars and review",
   "c5": "Parents and teachers",
   "c6": "Devices",
@@ -227,13 +287,16 @@
   "nNauAn": "Cook the dish step by step with Trâu Con. Then remember the steps and say them.",
   "oNauAn": "Vietnamese Food",
   "dLangTen": "Play & learn · Trâu Con's Village",
-  "dLangNd": "For children under 15. Learn through play in the learning corners, at your own pace, with no levels.",
+  "dLangNd": "For children under 15: Speaking and Basic Vietnamese. Learn through play, at your own pace, with no levels.",
   "dLangNut": "Open Play & learn",
   "dBacTen": "Learn by level · Learning path",
-  "dBacNd": "For learners aged 15 and over, including complete beginners. Learn with the Vui học tiếng Việt books 1–2, by level and the 4 skills of Listening, Speaking, Reading and Writing. Levels 0 to 2 are available now.",
+  "dBacNd": "For learners aged 15 and over, including complete beginners: Speaking, Fun with Vietnamese (books 1–2 for Levels 0–1, the CVCEC programme for Levels 2–5) and Vietnamese Grammar (reference for Levels 2–4). Learn by level and the 4 skills of Listening, Speaking, Reading and Writing.",
   "dBacNut": "Open Learn by level",
   "dNguon": "The path refers to the Vietnamese Language Proficiency Framework for foreigners (6 levels), issued with Circular No. 17/2015/TT-BGDĐT of 1 September 2015 by Vietnam's Minister of Education and Training. It is a learning path, not a certificate.",
-  "dVanHoa": "Vietnamese culture is a shortcut to the Exhibition and the Village's culture corners, for everyone.",
+  "dVanHoaTen": "Vietnamese culture · Everyone",
+  "dVanHoa": "For everyone: Traditional Culture, Folk Sayings Treasure, Sing with Trâu Con, Life Lessons, Fairy Tales, Explore Vietnam, Vietnamese Food and the Exhibition.",
+  "dVanHoaNut": "Open Vietnamese culture",
+  "dChung": "Speaking is shared by the Play & learn and Learn by level paths. Lessons from these two paths are never mixed.",
   "sSaoT": "Stars",
   "sSaoN": "Finish a game to earn stars: fewer mistakes, more stars. Stars are saved only when you are signed in.",
   "sTTT": "Mastery from 80%",
@@ -241,7 +304,7 @@
   "sOnT": "Review after 1, 3, 7 and 21 days",
   "sOnN": "Trâu Con reminds you to review lessons after 1, 3, 7 and 21 days, and lessons whose last try was below 80%, so you remember longer.",
   "sGocT": "My learning corner",
-  "sGocN": "Under 15: see your stars in each Village corner. 15 and over: see progress by level and the 4 skills, and rate yourself (saved on this device only).",
+  "sGocN": "Under 15: see your stars in each Village corner and in Vietnamese culture. 15 and over: see progress by level and the 4 skills, rate yourself (saved on this device only), and see your Vietnamese culture stars.",
   "sGocNut": "Open My learning corner",
   "pTk": "Children under 13 do not create accounts themselves: a parent or guardian creates the account, creates the child's learner profile and gives consent.",
   "pHoSo": "Parents can view, edit, download or delete their child's data at any time on the Profile page.",
@@ -263,12 +326,33 @@
   "r4": "Children under 13 are signed up by a parent, who gives consent. The leaderboard is off by default.",
   "r5": "You can download or delete your data on the Profile page.",
   "rNut": "Read the Privacy policy (version 2026-11-29)",
-  "veDau": "Back to top"
+  "veDau": "Back to top",
+  "gGioiThieu": "One card per learning corner: what it teaches, how to learn, what is inside and the trial lesson. Tap \u201cGuide book\u201d inside a corner to open that corner's card.",
+  "gtGhiChuThu": "You can try one lesson. Trial results are not saved. To continue with the next lessons, please sign in to learn and save your stars.",
+  "gtGhiChuKhoa": "Please sign in or sign up to learn in this corner. Trâu Con will save your stars and progress.",
+  "gLang": "Play & learn · Trâu Con's Village (under 15)",
+  "gLoTrinh": "Learn by level · Learning path (15 and over)",
+  "gVanHoa": "Vietnamese culture · Everyone",
+  "gChungLink": "Speaking & Tones: a shared corner, see its card under Play & learn",
+  "gtCachHoc": "How to learn",
+  "gtMucTieu": "Goals",
+  "gtHocXong": "After practising, you will…",
+  "gtCoGi": "What's inside",
+  "gtBaiThu": "Trial lesson",
+  "gtSoTay": "How to play each type of game: see the Guide book",
+  "gThamKhao": "Reference for Levels 2–4",
+  "gVaoHoc": "Start learning",
+  "gVaoXem": "Open",
+  "gLoi": "The learning corners could not be loaded. Please reload the page.",
+  "gKhongCon": "The learning corners no longer have their own guide pages: each corner's guide is here. Tap a corner's name to open it.",
+  "k_tong-quan": "Overview", "k_muc-tieu": "Goals", "k_hoc-xong": "After this you can", "k_dong-hanh": "Learning companions", "k_cha-me": "For parents and teachers", "k_khac": "More"
  }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/cong.js?v=15" defer></script>
+<script src="/chung/gioi-thieu-goc.js?v=30" defer></script>
+<script src="/chung/so-tay-goc.js?v=3" defer></script>
+<script src="/chung/cong.js?v=16" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=10"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="guide-book" data-tieu-de="gbTieuDe">
@@ -284,7 +368,7 @@
       <div class="cong-ruot">
         <nav class="gb-muc-luc" aria-labelledby="gb-muc-luc-h">
           <h2 id="gb-muc-luc-h" data-chu="gbMucLuc">Các chương</h2>
-          <ul><li><a href="#bat-dau"><span data-chu="c1">Bắt đầu trong 1 phút</span></a></li><li><a href="#cach-choi"><span data-chu="c2">Cách chơi từng loại trò</span></a></li><li><a href="#hai-con-duong"><span data-chu="c3">Hai con đường học</span></a></li><li><a href="#sao-on-tap"><span data-chu="c4">Sao và ôn tập</span></a></li><li><a href="#cha-me-thay-co"><span data-chu="c5">Cha mẹ và thầy cô</span></a></li><li><a href="#thiet-bi"><span data-chu="c6">Thiết bị</span></a></li><li><a href="#rieng-tu"><span data-chu="c7">Riêng tư</span></a></li></ul>
+          <ul><li><a href="#bat-dau"><span data-chu="c1">Bắt đầu trong 1 phút</span></a></li><li><a href="#cach-choi"><span data-chu="c2">Cách chơi từng loại trò</span></a></li><li><a href="#hai-con-duong"><span data-chu="c3">Ba con đường học</span></a></li><li><a href="#cac-goc"><span data-chu="c8">Các góc học</span></a></li><li><a href="#sao-on-tap"><span data-chu="c4">Sao và ôn tập</span></a></li><li><a href="#cha-me-thay-co"><span data-chu="c5">Cha mẹ và thầy cô</span></a></li><li><a href="#thiet-bi"><span data-chu="c6">Thiết bị</span></a></li><li><a href="#rieng-tu"><span data-chu="c7">Riêng tư</span></a></li></ul>
         </nav>
 
         <section class="gb-chuong" id="bat-dau" aria-labelledby="h-bat-dau">
@@ -320,13 +404,27 @@
         </section>
 
         <section class="gb-chuong" id="hai-con-duong" aria-labelledby="h-hai-con-duong">
-          <h2 id="h-hai-con-duong" data-chu="c3">Hai con đường học</h2>
-          <div class="gb-hai">
-            <div style="--gb-mau: var(--ttv-chinh)"><img src="/assets/trau/wave.png" width="297" height="342" alt=""><h3 data-chu="dLangTen">Chơi và học · Làng Trâu Con</h3><p data-chu="dLangNd">Cho các bạn dưới 15 tuổi. Học vui qua trò chơi ở các góc học, theo hứng thú, không chia bậc.</p><a class="ttv-nut-phu" href="/hoc-tap/" data-chu="dLangNut">Vào Chơi và học</a></div>
-            <div style="--gb-mau: var(--ttv-chu)"><img src="/assets/trau/reading.png" width="283" height="334" alt=""><h3 data-chu="dBacTen">Học theo bậc · Lộ trình</h3><p data-chu="dBacNd">Cho người học từ 15 tuổi, kể cả người mới bắt đầu từ số 0. Học theo sách Vui học tiếng Việt Quyển 1–2, theo bậc và 4 kỹ năng Nghe, Nói, Đọc, Viết. Hiện có Bậc 0 đến Bậc 2.</p><a class="ttv-nut-phu" href="/lo-trinh/" data-chu="dBacNut">Vào Học theo bậc</a></div>
+          <h2 id="h-hai-con-duong" data-chu="c3">Ba con đường học</h2>
+          <div class="gb-hai gb-ba">
+            <div style="--gb-mau: var(--ttv-chinh)"><img src="/assets/trau/wave.png" width="297" height="342" alt=""><h3 data-chu="dLangTen">Chơi và học · Làng Trâu Con</h3><p data-chu="dLangNd">Cho các bạn dưới 15 tuổi: Luyện nói và Tiếng Việt cơ bản. Học vui qua trò chơi, theo hứng thú, không chia bậc.</p><a class="ttv-nut-phu" href="/hoc-tap/" data-chu="dLangNut">Vào Chơi và học</a></div>
+            <div style="--gb-mau: var(--ttv-chu)"><img src="/assets/trau/reading.png" width="283" height="334" alt=""><h3 data-chu="dBacTen">Học theo bậc · Lộ trình</h3><p data-chu="dBacNd"></p><a class="ttv-nut-phu" href="/lo-trinh/" data-chu="dBacNut">Vào Học theo bậc</a></div>
+            <div style="--gb-mau: var(--ttv-sao)"><img src="/assets/trau/eating-pho.png" width="309" height="381" alt=""><h3 data-chu="dVanHoaTen">Văn hoá Việt · Mọi người</h3><p data-chu="dVanHoa"></p><a class="ttv-nut-phu" href="/van-hoa/" data-chu="dVanHoaNut">Vào Văn hoá Việt</a></div>
           </div>
           <p class="gb-nguon" data-chu="dNguon">Lộ trình tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài (6 bậc), ban hành kèm theo Thông tư số 17/2015/TT-BGDĐT ngày 01/9/2015 của Bộ trưởng Bộ Giáo dục và Đào tạo. Đây là lộ trình học, không phải chứng chỉ.</p>
-          <p><a class="gb-ve-dau" href="/van-hoa/" data-chu="dVanHoa">Văn hoá Việt là lối tắt tới Triển lãm và các góc văn hoá của Làng, cho mọi người.</a></p>
+          <p class="gb-ghi-chu" data-chu="dChung"></p>
+        </section>
+
+        <!-- Các góc học (ba con đường, 30-11-2026): mỗi góc một thẻ #goc-<id>, dựng từ chung/gioi-thieu-goc.js
+             (cùng nguồn với màn giới thiệu góc của cổng) và phần bổ sung chung/so-tay-goc.js -->
+        <section class="gb-chuong" id="cac-goc" aria-labelledby="h-cac-goc">
+          <h2 id="h-cac-goc" data-chu="c8">Các góc học</h2>
+          <p class="gb-chu-thich" data-chu="gKhongCon"></p>
+          <p data-chu="gGioiThieu"></p>
+          <ul class="gb-rieng"><li data-chu="gtGhiChuThu"></li><li data-chu="gtGhiChuKhoa"></li></ul>
+          <div class="gb-nhom-goc" id="lang"><h3 class="gb-nhom-h" data-chu="gLang">Chơi và học</h3><div class="gb-goc-ds" data-gb-nhom="lang"></div></div>
+          <div class="gb-nhom-goc" id="lo-trinh-goc"><h3 class="gb-nhom-h" data-chu="gLoTrinh">Học theo bậc</h3><div class="gb-goc-ds" data-gb-nhom="lo-trinh"></div></div>
+          <div class="gb-nhom-goc" id="van-hoa-goc"><h3 class="gb-nhom-h" data-chu="gVanHoa">Văn hoá Việt</h3><div class="gb-goc-ds" data-gb-nhom="van-hoa"></div></div>
+          <p class="gb-ghi-chu" id="gb-goc-loi" hidden data-chu="gLoi"></p>
         </section>
 
         <section class="gb-chuong" id="sao-on-tap" aria-labelledby="h-sao-on-tap">
@@ -335,7 +433,7 @@
             <li><span class="bt" aria-hidden="true">⭐</span><span><b data-chu="sSaoT">Sao</b><span data-chu="sSaoN">Xong một trò là có sao: càng ít lỗi, càng nhiều sao. Sao chỉ được lưu khi bạn đã đăng nhập.</span></span></li>
             <li><span class="bt" aria-hidden="true">🏅</span><span><b data-chu="sTTT">Thành thạo từ 80%</b><span data-chu="sTTN">Bài được gắn nhãn “Thành thạo” khi lần chơi gần nhất của mọi trò đạt từ 80% trở lên. Chưa đạt thì có nhãn “Ôn thêm”.</span></span></li>
             <li><span class="bt" aria-hidden="true">🔁</span><span><b data-chu="sOnT">Ôn lại theo mốc 1–3–7–21 ngày</b><span data-chu="sOnN">Trâu Con nhắc ôn bài sau 1, 3, 7 và 21 ngày, và bài có lần gần nhất dưới 80%, để các bạn nhớ lâu.</span></span></li>
-            <li><span class="bt" aria-hidden="true">📒</span><span><b data-chu="sGocT">Góc học tập của em</b><span data-chu="sGocN">Dưới 15 tuổi: xem sao theo từng góc của Làng. Từ 15 tuổi: xem tiến độ theo bậc và 4 kỹ năng, tự đánh giá (chỉ lưu trên máy).</span></span></li>
+            <li><span class="bt" aria-hidden="true">📒</span><span><b data-chu="sGocT">Góc học tập của em</b><span data-chu="sGocN"></span></span></li>
           </ul>
           <a class="ttv-nut-phu" href="/goc-hoc-tap/" data-chu="sGocNut">Mở Góc học tập của em</a>
         </section>
@@ -380,5 +478,140 @@
     <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
     <div data-ttv-chan></div>
   </footer>
+<script>
+/* Chương "Các góc học" (ba con đường, 30-11-2026): mỗi góc một thẻ #goc-<id>, chia 3 nhóm (#lang, #lo-trinh-goc, #van-hoa-goc).
+   Nội dung lấy từ window.CONG_GT (chung/gioi-thieu-goc.js) – phần đã chuyển ra khỏi màn giới thiệu góc của cổng – và
+   phần bổ sung window.CONG_SO_TAY (chung/so-tay-goc.js). Song ngữ đúng như nguồn. */
+(function () {
+  "use strict";
+  function tao(t, l, c) { var e = document.createElement(t); if (l) e.className = l; if (c != null) e.textContent = c; return e; }
+  var daCuon = false, moSan = {};
+  // Chỉ giữ các thẻ p, ul, li, b, strong, em, img (đã lọc khi gom; lọc lại ở đây cho chắc). Thẻ khác: giữ chữ, bỏ thẻ.
+  var THE_CHO = { P: 1, UL: 1, LI: 1, B: 1, STRONG: 1, EM: 1, IMG: 1 };
+  function chenHtml(dich, html) {
+    var t = document.createElement("template"); t.innerHTML = html;
+    (function loc(nut) {
+      Array.prototype.slice.call(nut.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1 || !THE_CHO[c.tagName]) {
+          if (c.nodeType === 1) { loc(c); while (c.firstChild) nut.insertBefore(c.firstChild, c); }
+          nut.removeChild(c); return;
+        }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) {
+          var giu = a.name === "lang" || (c.tagName === "IMG" && /^(src|alt|width|height|loading)$/.test(a.name));
+          if (!giu || (a.name === "src" && !/^https:\/\/[a-z0-9-]+\.cvcec\.org\//.test(a.value))) c.removeAttribute(a.name);
+        });
+        if (c.tagName === "IMG" && !c.getAttribute("src")) { nut.removeChild(c); return; }
+        if (c.tagName === "IMG") c.addEventListener("error", function () { if (c.parentNode) c.parentNode.removeChild(c); });
+        loc(c);
+      });
+    })(t.content);
+    dich.appendChild(t.content);
+  }
+  function ve() {
+    if (!window.CONG) return;
+    var C = window.CONG.chu(), en = window.CONG.ngonNgu() === "en";
+    var chu = function (o) { return o ? (en ? o.en : o.vi) : ""; };
+    var DS = window.CONG.danhSach() || [], GT = window.CONG_GT || {}, ST = window.CONG_SO_TAY || {};
+    document.getElementById("gb-goc-loi").hidden = !!DS.length;
+    ["lang", "lo-trinh", "van-hoa"].forEach(function (nhom) {
+      var hop = document.querySelector('[data-gb-nhom="' + nhom + '"]');
+      hop.textContent = "";
+      DS.forEach(function (muc) {
+        var n = muc.nhom || "van-hoa";           // Triển lãm (không có nhom) đứng cùng Văn hoá Việt
+        if (n === "chung") {
+          if (nhom === "lo-trinh") {             // Luyện nói: một thẻ (ở Chơi và học), nhóm Lộ trình có lối tới thẻ đó
+            var p = tao("p", "gb-goc-chung"), a0 = tao("a", "", C.gChungLink); a0.href = "#goc-" + muc.id; p.appendChild(a0); hop.appendChild(p);
+            return;
+          }
+          n = "lang";
+        }
+        if (n !== nhom) return;
+        var g = GT[muc.id] || {};
+        var bao = tao("article", "gb-goc"); bao.id = "goc-" + muc.id;
+        bao.style.setProperty("--goc", muc.mau); bao.style.setProperty("--goc-nhat", muc.mau_nhat);
+        // Mỗi thẻ góc gập lại được; mở sẵn khi địa chỉ trỏ tới thẻ (#goc-<id>) hoặc người học đã mở
+        var gap = tao("details", "gb-goc-gap");
+        gap.open = moSan[muc.id] === true || location.hash === "#goc-" + muc.id;
+        gap.addEventListener("toggle", function () { moSan[muc.id] = gap.open; });
+        var tom = tao("summary");
+        var dau = tao("div", "gb-goc-dau");
+        var img = tao("img"); img.src = window.CONG.anhBoMau(muc.trau); img.alt = ""; img.width = 72; img.loading = "lazy"; dau.appendChild(img);
+        var tt = tao("div"); tt.appendChild(tao("h4", "", en ? muc.ten_en : muc.ten_vi));
+        if (muc.id === "nguphap") tt.appendChild(tao("span", "gb-goc-nhan", C.gThamKhao));
+        dau.appendChild(tt); tom.appendChild(dau); gap.appendChild(tom);
+        var the = tao("div", "gb-goc-than"); gap.appendChild(the); bao.appendChild(gap);
+        the.appendChild(tao("p", "", g.gioiThieu ? chu(g.gioiThieu) : (en ? muc.mo_ta_en : muc.mo_ta_vi)));
+        var phanDs = function (tieuDe, ds, loai, coBieuTuong) {
+          if (!ds || !ds.length) return;
+          the.appendChild(tao("h5", "", tieuDe));
+          var l = tao(loai);
+          ds.forEach(function (m) {
+            var li = tao("li");
+            if (coBieuTuong && m.e) { var e = tao("span", "", m.e + " "); e.setAttribute("aria-hidden", "true"); li.appendChild(e); }
+            li.appendChild(document.createTextNode(chu(m)));
+            l.appendChild(li);
+          });
+          the.appendChild(l);
+        };
+        phanDs(C.gtCachHoc, g.buoc, "ol", true);
+        phanDs(C.gtMucTieu, g.mucTieu, "ul");
+        phanDs(C.gtHocXong, g.hocXong, "ul");
+        if ((g.tongQuan && g.tongQuan.length) || (g.phan && g.phan.length)) {
+          the.appendChild(tao("h5", "", C.gtCoGi));
+          if (g.tongQuan && g.tongQuan.length) {
+            var so = tao("ul", "gb-goc-so");
+            g.tongQuan.forEach(function (t) { var li = tao("li"); li.appendChild(tao("strong", "", t.so)); li.appendChild(document.createTextNode(chu(t))); so.appendChild(li); });
+            the.appendChild(so);
+          }
+          if (g.phan && g.phan.length) {
+            var ul = tao("ul"); g.phan.forEach(function (x) { ul.appendChild(tao("li", "", chu(x))); }); the.appendChild(ul);
+          }
+        }
+        if (g.thu && g.thu.ten) { the.appendChild(tao("h5", "", C.gtBaiThu)); the.appendChild(tao("p", "", chu(g.thu.ten))); }
+        // Hướng dẫn chuyển nguyên văn từ trang chủ của từng góc (chung/so-tay-goc.js). Thiếu bản của ngôn ngữ đang chọn
+        // thì hiện bản còn lại, gắn lang; không tự dịch.
+        var them = tao("div", "gb-goc-them"); them.setAttribute("data-so-tay-them", muc.id);
+        (Array.isArray(ST[muc.id]) ? ST[muc.id] : []).forEach(function (k) {
+          var ma = en ? "en" : "vi", khac = en ? "vi" : "en";
+          var td = k.tieuDe || {}, h5 = tao("h5");
+          if (td[ma]) h5.textContent = td[ma];
+          else if (td[khac]) { h5.textContent = td[khac]; h5.lang = khac; }
+          else h5.textContent = C["k_" + k.khoa] || C.k_khac;
+          var nd = k.html || {}, o = tao("div", "gb-goc-khoi");
+          if (nd[ma]) chenHtml(o, nd[ma]);
+          else if (nd[khac]) { chenHtml(o, nd[khac]); o.lang = khac; }
+          else return;
+          them.appendChild(h5); them.appendChild(o);
+        });
+        the.appendChild(them);
+        var nut = tao("div", "gb-goc-nut");
+        var vao = tao("a", "ttv-nut", g.congKhai ? C.gVaoXem : C.gVaoHoc); vao.href = window.CONG.gocTachRieng && window.CONG.gocTachRieng[muc.id] ? window.CONG.gocTachRieng[muc.id] : "/#" + muc.id; nut.appendChild(vao);
+        var cc = tao("a", "", C.gtSoTay); cc.href = "#cach-choi"; nut.appendChild(cc);
+        the.appendChild(nut);
+        hop.appendChild(bao);
+      });
+    });
+    if (!daCuon) { daCuon = true; cuonToiDich(); }
+  }
+  // Thẻ dựng sau khi trang tải: cuộn tới đúng thẻ của địa chỉ (#goc-<id>, #lang…); cuộn lại khi ảnh, phông tải xong
+  // (trừ khi người học đã tự cuộn)
+  var daTuCuon = false;
+  function cuonToiDich() {
+    if (!location.hash || daTuCuon) return;
+    var dich = null;
+    try { dich = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (dich) { try { dich.scrollIntoView({ block: "start", behavior: "instant" }); } catch (e) { dich.scrollIntoView(); } }
+  }
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { daTuCuon = true; }, { passive: true, once: true }); });
+  window.addEventListener("load", function () { cuonToiDich(); setTimeout(cuonToiDich, 300); });
+  // Bấm lối tới một thẻ góc (ví dụ "#goc-luyennoi"): mở thẻ đó
+  window.addEventListener("hashchange", function () {
+    var m = /^#goc-([a-z0-9-]+)$/.exec(location.hash); if (!m) return;
+    var d = document.querySelector("#goc-" + m[1] + " > details"); if (d) { d.open = true; moSan[m[1]] = true; }
+  });
+  document.addEventListener("DOMContentLoaded", function () { if (window.CONG) window.CONG.khiDoiChu(ve); ve(); });
+})();
+</script>
 </body>
 </html>

@@ -246,23 +246,6 @@ button:disabled.ttv-nut, button:disabled.ttv-nut-phu, label.ln-nut-file:has(inpu
 .ln-trong-khung .cong-dau { display: none; }
 .ln-trong-khung .cong-chan > :not([data-ttv-chan]) { display: none; }
 
-/* ---------- Khung "Cách học, mục tiêu và học xong em sẽ…" ---------- */
-.ln-cach-hoc { padding: 0; }
-.ln-cach-hoc > summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 56px;
-  padding: 14px 20px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.2rem; color: var(--ttv-chu);
-}
-.ln-cach-hoc > summary::-webkit-details-marker { display: none; }
-.ln-cach-hoc > summary::after { content: "▾"; margin-left: auto; transition: transform .15s; }
-.ln-cach-hoc[open] > summary::after { transform: rotate(180deg); }
-.ln-cach-hoc > summary:focus-visible { outline: 3px solid var(--ttv-chinh); outline-offset: -3px; border-radius: var(--ttv-bo-goc); }
-#ln-cach-hoc-noi-dung { padding: 0 20px 20px; }
-.ln-ch-mo-ta { margin: 0 0 14px; font-weight: 700; }
-.ln-ch-luoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.ln-ch-o { background: var(--ttv-nen); border: 2px solid var(--ttv-vien); border-radius: 18px; padding: 14px 16px; }
-.ln-ch-ds { margin: 0; padding-left: 1.2em; line-height: 1.45; }
-.ln-ch-ds li { margin: 0 0 6px; }
-
 /* ---------- Thẻ Bảng âm (IPA) ---------- */
 .ba-gioi-thieu { grid-template-columns: 1fr; }
 .ba-gioi-thieu p { display: block; }
@@ -386,3 +369,7 @@ button:disabled.ttv-nut, button:disabled.ttv-nut-phu, label.ln-nut-file:has(inpu
 .ba-loa.ba-chua-co, .ba-loa.ba-chua-co .ba-loa-chu { white-space: nowrap; }
 .ba-dang-thu { margin-left: .4em; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--ttv-chu-phu); }
 .ba-ghi-chu-cuoi { margin: 0 0 12px; padding: 10px 14px; background: var(--ttv-nen); border-radius: 12px; font-size: .95rem; color: var(--ttv-chu); }
+/* 30-11-2026: lối tới thẻ Luyện nói trong Guide book (thay khung "Cách học" đã chuyển vào Sổ tay) */
+.ln-so-tay { margin: 0 0 16px; }
+.ln-so-tay a { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ttv-cham-toi-thieu, 44px); padding: 0 16px; border-radius: var(--ttv-bo-nut); border: 2px solid var(--ttv-vien); background: var(--ttv-the); color: var(--ttv-chu); font-weight: 800; text-decoration: none; }
+.ln-so-tay a:hover { background: var(--ttv-nen); }
