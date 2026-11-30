@@ -111,3 +111,6 @@ Lô 1 câu – Gemini không trả tiếng: 400: {
 }
 
 0.00  ip  |  Ý
+0.00  it  |  ít
+0.00  oi  |  Ấy
+0.00  oc  |  Ơp
