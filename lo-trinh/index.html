@@ -88,7 +88,7 @@
     "xemTienDo": "Xem tiến độ của bạn trong Góc học tập",
     "bac": "Bậc {so}",
     "bdBac": "Số bài theo bậc",
-    "bdBacPhu": "Bài của Vui học tiếng Việt ở từng bậc. Ngữ pháp là tài liệu tham khảo, không tính vào biểu đồ.",
+    "bdBacPhu": "Bài của Vui học tiếng Việt và Ngữ pháp tiếng Việt (tham khảo Bậc 2–4) ở từng bậc.",
     "bdKn": "Số bài luyện mỗi kỹ năng",
     "bdKnPhu": "Một bài có thể luyện nhiều kỹ năng.",
     "bdXay": "đang xây dựng",
@@ -116,7 +116,7 @@
     "xemTienDo": "See your progress in My learning corner",
     "bac": "Level {so}",
     "bdBac": "Lessons by level",
-    "bdBacPhu": "Lessons from Vui học tiếng Việt at each level. Grammar is reference material and is not counted.",
+    "bdBacPhu": "Lessons from Vui học tiếng Việt and Vietnamese Grammar (reference for Levels 2–4) at each level.",
     "bdKn": "Lessons that practise each skill",
     "bdKnPhu": "One lesson can practise several skills.",
     "bdXay": "in progress",
@@ -176,9 +176,9 @@
     "vuihoc|tc-b01": ["Chương trình CVCEC · Nâng cao Bài 1: Tết ở nhà em (bài mẫu)", "CVCEC programme · Advanced Lesson 1: Tết at home (sample)"]
   };
   // Ba con đường (30-11-2026): Lộ trình gồm Luyện nói (chung), Vui học và Ngữ pháp (nhom "lo-trinh").
-  // Ngữ pháp là tài liệu tham khảo Bậc 2–4: hiện trong "Học ở đâu" nhưng không tính vào biểu đồ và tiến độ.
+  // Ngữ pháp là tài liệu tham khảo Bậc 2–4 (nhãn "tham khảo"), và TÍNH vào biểu đồ, tiến độ theo nhãn bậc
+  // trong ttv-lo-trinh.js (CVCEC quyết 30-11-2026).
   var GOC_THAM_KHAO = ["nguphap"];
-  window.LT_GOC_THAM_KHAO = GOC_THAM_KHAO;
   var tao = function (t, l, c) { var e = document.createElement(t); if (l) e.className = l; if (c != null) e.textContent = c; return e; };
   /* ---------- Biểu đồ (29-11-2026) ---------- */
   function veBieuDo(L, C, en, goc15) {
@@ -250,7 +250,7 @@
     ul.textContent = "";
     var goc15 = (window.CONG.danhSach() || []).filter(function (m) { return m.nhom === "lo-trinh"; });
     veGoc(C, en);
-    veBieuDo(L, C, en, goc15.filter(function (m) { return GOC_THAM_KHAO.indexOf(m.id) < 0; }));
+    veBieuDo(L, C, en, goc15);
     L.bac.forEach(function (b) {
       var li = tao("li", "lt-bac");
       var dau = tao("div", "lt-bac-dau");
@@ -344,9 +344,8 @@ theoDoi(async (tt) => {
     if (document.readyState !== "complete") await new Promise((r) => window.addEventListener("load", r, { once: true }));
     const bai = await getDocs(collection(db, `users/${uid}/hoSo/chinh/bai`));
     const L = window.TTV_LO_TRINH, ds = (window.CONG && window.CONG.danhSach()) || [];
-    // Chỉ góc chính của Lộ trình (Ngữ pháp là tham khảo, không tính vào biểu đồ)
-    const thamKhao = window.LT_GOC_THAM_KHAO || [];
-    const la15 = new Set(ds.filter((m) => m.nhom === "lo-trinh" && !thamKhao.includes(m.id)).map((m) => m.id));
+    // Mọi góc của Lộ trình (Vui học và Ngữ pháp) tính vào biểu đồ (CVCEC quyết 30-11-2026)
+    const la15 = new Set(ds.filter((m) => m.nhom === "lo-trinh").map((m) => m.id));
     const X = { bac: {}, kn: {} };
     bai.docs.forEach((d) => {
       const b = d.data();

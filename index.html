@@ -688,8 +688,8 @@
 
   // Ba con đường (30-11-2026, CVCEC duyệt): dải tab chỉ có các góc cùng con đường với góc đang mở, cộng thêm Luyện nói.
   // Luyện nói (nhom "chung") theo cửa vào gần nhất (sessionStorage "cvcec-cua"); chưa có thì theo nhóm tuổi trong hồ sơ;
-  // khách chưa có hồ sơ thì chỉ có Luyện nói. Triển lãm là trang riêng /trien-lam/, không nằm trong dải tab.
-  function nhomCua(muc) { return (muc && muc.nhom) || "van-hoa"; }
+  // khách chưa có hồ sơ thì chỉ có Luyện nói. Triển lãm là trang riêng /trien-lam/, không nằm trong dải tab của nhóm nào.
+  function nhomCua(muc) { return (muc && muc.nhom) || ""; }   // Triển lãm (không có nhom) không vào dải tab nào
   function cuaMacDinh() {
     var c = window.CONG.docCua ? window.CONG.docCua() : null;
     if (c) return c;
@@ -707,7 +707,7 @@
     var muc = timGoc(id), nhom = nhomCua(muc);
     if (nhom === "chung") nhom = cuaMacDinh();
     var gocHoc = window.CONG.gocHoc ? window.CONG.gocHoc() : DS;
-    return gocHoc.filter(function (m) { return m.id === id || m.nhom === "chung" || (nhom && nhomCua(m) === nhom); });
+    return gocHoc.filter(function (m) { return m.id === id || m.nhom === "chung" || (!!nhom && nhomCua(m) === nhom); });
   }
   var nhomDaiDangVe = null;
   function dungTab(id) {

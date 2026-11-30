@@ -6,6 +6,7 @@
  *   khoa: tong-quan | muc-tieu | hoc-xong | dong-hanh | cha-me | khac (tiêu đề trống thì Guide book dùng nhãn theo khoa)
  *   html: chỉ các thẻ p, ul, li, b, strong, em, img (đã lọc khi gom). Thiếu một bản ngôn ngữ thì Guide book hiện bản còn lại,
  *   gắn lang tương ứng; không tự dịch.
+ * Kho báu: mục "Ba anh em khác nhau thế nào?" vẫn ở trang Kho báu (CVCEC giữ, 30-11-2026), nên không chép vào đây.
  * Không ghi tên trẻ, phụ huynh.
  */
 window.CONG_SO_TAY = {
@@ -214,17 +215,6 @@ window.CONG_SO_TAY = {
    "html": {
     "vi": "<p>Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!</p>",
     "en": "<p>Hello everyone! I am Trâu Con. Let’s explore our grandparents’ sayings together!</p>"
-   }
-  },
-  {
-   "khoa": "tong-quan",
-   "tieuDe": {
-    "vi": "Ba anh em khác nhau thế nào?",
-    "en": "How are the three different?"
-   },
-   "html": {
-    "vi": "<p><b>Thành ngữ</b></p><p>Em chạy nhanh như sóc.</p><p>Một cụm từ, ghép vào câu của mình</p><p>Ngắn, chưa thành câu. Dùng để <b>tả</b> người, tả việc cho sinh động.</p><p><b>Tục ngữ</b></p><p>Có chí thì nên.</p><p>Một câu trọn ý, đứng một mình được</p><p>Là <b>kinh nghiệm</b> hoặc <b>lời khuyên</b> ông bà dạy lại.</p><p><b>Ca dao</b></p><p><b>6 tiếng</b></p><p><b>8 tiếng</b></p><p>Hai tiếng tô màu có vần với nhau</p><p>Là <b>thơ lục bát</b>, có vần, có thể hát ru. Nói về gia đình, quê hương.</p>",
-    "en": "<p><b>Idioms (thành ngữ)</b></p><p>Em chạy nhanh như sóc.</p><p>A phrase you put inside your own sentence</p><p>Short, not a full sentence. Used to <b>describe</b> people and actions vividly.</p><p><b>Proverbs (tục ngữ)</b></p><p>Có chí thì nên.</p><p>A complete sentence that stands on its own</p><p>A piece of <b>life experience</b> or <b>advice</b> passed down by grandparents.</p><p><b>Folk poems (ca dao)</b></p><p><b>6 syllables</b></p><p><b>8 syllables</b></p><p>The two coloured syllables rhyme</p><p>They are <b>lục bát poems</b> with rhyme, often sung as lullabies, about family and homeland.</p><p><b>Thành ngữ (idiom):</b> An idiom (thành ngữ) is a short fixed phrase. We put it inside our own sentence to describe people or things in a colourful way.</p><p><b>Tục ngữ (proverb):</b> A proverb (tục ngữ) is a short, complete sentence. It carries a piece of life experience or advice passed down by our grandparents.</p><p><b>Ca dao (folk poem):</b> Ca dao are folk poems, usually in \"lục bát\" form: a 6-syllable line, then an 8-syllable line, linked by rhyme. They are about family, homeland and love, and can be sung as lullabies.</p>"
    }
   }
  ],

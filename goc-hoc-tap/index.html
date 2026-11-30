@@ -112,7 +112,7 @@
   "gio": "{g} giờ {p} phút",
   "phut": "{p} phút",
   "duongLang": "Lộ trình theo khung năng lực",
-  "duongLangMoTa": "Bài của Vui học tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
+  "duongLangMoTa": "Bài của Vui học tiếng Việt và Ngữ pháp tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
   "huongLang": "Làng học tập Trâu Con",
   "huongLoTrinh": "Lộ trình 15+",
   "huongChon": "Bạn đang học theo hướng nào?",
@@ -186,7 +186,7 @@
   "gio": "{g} h {p} min",
   "phut": "{p} min",
   "duongLang": "Proficiency-based learning path",
-  "duongLangMoTa": "Lessons of Vui học tiếng Việt by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
+  "duongLangMoTa": "Lessons of Vui học tiếng Việt and Vietnamese Grammar by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
   "huongLang": "Trâu Con's Learning Village",
   "huongLoTrinh": "Learning path 15+",
   "huongChon": "Which way are you learning?",
@@ -343,10 +343,9 @@ function veThongBao(chu, nut, href) {
 // nhóm 13–17 tự chọn (lưu trên máy, khoá riêng mới "cvcec-goc-hoc-tap-huong").
 const KHOA_HUONG = "cvcec-goc-hoc-tap-huong";
 // Ba con đường (30-11-2026): nhom của góc trong TTV_DANH_SACH – "chung" (Luyện nói), "lang", "lo-trinh", "van-hoa".
-// la15: góc chính của Lộ trình, tính vào bậc và 4 kỹ năng (Ngữ pháp là tham khảo Bậc 2–4, không tính – như trước).
-const GOC_THAM_KHAO = ["nguphap"];
+// la15: góc của Lộ trình (Vui học, Ngữ pháp – tham khảo Bậc 2–4), tính vào bậc và 4 kỹ năng (CVCEC quyết 30-11-2026).
 const nhomGoc = (ma) => { const g = window.TTV && window.TTV.goc(ma); return g ? (g.nhom || "") : ""; };
-const la15 = (ma) => nhomGoc(ma) === "lo-trinh" && !GOC_THAM_KHAO.includes(ma);
+const la15 = (ma) => nhomGoc(ma) === "lo-trinh";
 const laVanHoa = (ma) => nhomGoc(ma) === "van-hoa";
 function huongCua(hoSo) {
   const nt = hoSo && hoSo.nhomTuoi;
