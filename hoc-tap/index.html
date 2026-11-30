@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Học tập · Trường Tiếng Việt Của Em</title>
-<meta name="description" content="Làng học tập Trâu Con: các góc học tiếng Việt và văn hoá Việt.">
-<meta property="og:title" content="Học tập · Trường Tiếng Việt Của Em">
-<meta property="og:description" content="Làng học tập Trâu Con: các góc học tiếng Việt và văn hoá Việt.">
+<title>Chơi và học · Trường Tiếng Việt Của Em</title>
+<meta name="description" content="Chơi và học – Làng học tập Trâu Con cho các bạn dưới 15 tuổi: Luyện nói và Tiếng Việt cơ bản.">
+<meta property="og:title" content="Chơi và học · Trường Tiếng Việt Của Em">
+<meta property="og:description" content="Chơi và học – Làng học tập Trâu Con cho các bạn dưới 15 tuổi: Luyện nói và Tiếng Việt cơ bản.">
 <meta property="og:image" content="https://vietclass.cvcec.org/assets/trang-tri/og-image-2026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="/chung/cong.css?v=18">
 <style>
-  /* Hai lối vào: Làng học tập Trâu Con (dưới 15 tuổi) và Lộ trình theo khung năng lực (15+) */
+  /* Ba con đường (30-11-2026): trang này chỉ có Làng học tập Trâu Con (dưới 15 tuổi). Hai nút dưới dẫn sang hai cửa kia. */
   .ht-loi-vao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 28px; }
   .ht-loi { display: flex; gap: 14px; align-items: center; min-height: 96px; padding: 14px 18px; background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-bottom-width: 6px; border-radius: var(--ttv-bo-goc); color: var(--ttv-chu); text-decoration: none; }
   .ht-loi[aria-current="true"] { border-color: var(--ttv-lua-dam); }
@@ -29,10 +29,10 @@
   .ht-loi span span { display: block; color: var(--ttv-chu-phu); font-weight: 700; font-size: .95rem; margin-top: 2px; }
   .ht-nhom-h { font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.5rem; margin: 8px 0 4px; color: var(--ttv-chu); }
   .ht-nhom-mo-ta { margin: 0 0 16px; color: var(--ttv-chu-phu); max-width: 52em; }
-  .ht-nhom-15 { margin-top: 40px; }
-  .ht-nhom-15 .ttv-nut-phu { margin-top: 16px; }
+  .ht-cua-khac-h { margin-top: 36px; }
+  .ht-loi-vao { margin-top: 12px; }
   @media (max-width: 700px) {
-    /* N3: hai lối vào thành hai nút gọn; bỏ mô tả dài để thấy ngay các góc học */
+    /* N3: hai cửa kia thành hai nút gọn */
     .ht-loi-vao { grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
     .ht-loi { min-height: 56px; padding: 8px 10px; gap: 8px; border-bottom-width: 4px; }
     .ht-loi img { width: 36px; }
@@ -50,13 +50,12 @@
     "hocTapTieuDe": "Chơi và học",
     "hocTapPhuDe": "Làng học tập Trâu Con",
     "loiLang": "Làng học tập Trâu Con",
-    "loiLangPhu": "Cho các bạn dưới 15 tuổi: học vui qua trò chơi",
-    "loiLoTrinh": "Lộ trình theo khung năng lực",
-    "loiLoTrinhPhu": "Từ 15 tuổi: học theo bậc và 4 kỹ năng",
-    "langMoTa": "Các góc học cho các bạn nhỏ, đi từ dễ đến khó: luyện nói, chữ cái và vần, rồi văn hoá, thơ ca, truyện.",
-    "loTrinhH": "Lộ trình theo khung năng lực (từ 15 tuổi)",
-    "loTrinhMoTa": "Học theo sách Vui học tiếng Việt Quyển 1–2, xếp theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài.",
-    "xemLoTrinh": "Xem lộ trình theo bậc"
+    "langMoTa": "Cho các bạn dưới 15 tuổi: luyện nói, rồi chữ cái, âm, vần và tập đọc, học vui qua trò chơi.",
+    "cuaKhacH": "Các cửa khác",
+    "loiLoTrinh": "Học theo bậc",
+    "loiLoTrinhPhu": "Từ 15 tuổi: Lộ trình theo bậc và 4 kỹ năng",
+    "loiVanHoa": "Văn hoá Việt",
+    "loiVanHoaPhu": "Cho mọi người: hát, truyện, ca dao, món ăn"
   },
   "en": {
     "vaoHoc": "Start →",
@@ -65,18 +64,17 @@
     "hocTapTieuDe": "Play & learn",
     "hocTapPhuDe": "Trâu Con's Learning Village",
     "loiLang": "Trâu Con's Learning Village",
-    "loiLangPhu": "For children under 15: learn through play",
-    "loiLoTrinh": "Proficiency-based learning path",
-    "loiLoTrinhPhu": "Ages 15+: learn by level and the 4 skills",
-    "langMoTa": "Learning corners for children, from easy to harder: speaking, letters and rhymes, then culture, songs and stories.",
-    "loTrinhH": "Proficiency-based learning path (ages 15+)",
-    "loTrinhMoTa": "Learn with the Vui học tiếng Việt books 1–2, arranged by the levels of the Vietnamese Language Proficiency Framework for foreigners.",
-    "xemLoTrinh": "See the path by level"
+    "langMoTa": "For children under 15: speaking, then letters, sounds, rhymes and reading, learning through play.",
+    "cuaKhacH": "Other doors",
+    "loiLoTrinh": "Learn by level",
+    "loiLoTrinhPhu": "Ages 15+: a path by level and the 4 skills",
+    "loiVanHoa": "Vietnamese culture",
+    "loiVanHoaPhu": "For everyone: songs, stories, sayings, food"
   }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/cong.js?v=15" defer></script>
+<script src="/chung/cong.js?v=16" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=10"></script>
 
 </head>
@@ -92,20 +90,15 @@
     <section class="cong-phan trang-than" aria-labelledby="tieu-de-goc">
       <div class="cong-ruot">
         <h2 id="tieu-de-goc" class="cong-an" data-chu="chonGoc">Chọn một góc học</h2>
-        <nav class="ht-loi-vao" aria-label="Hai hướng học">
-          <a class="ht-loi" href="#lang"><img src="/assets/trau/wave.png" alt=""><span><b data-chu="loiLang">Làng học tập Trâu Con</b><span data-chu="loiLangPhu"></span></span></a>
-          <a class="ht-loi" href="/lo-trinh/"><img src="/assets/trau/reading.png" alt=""><span><b data-chu="loiLoTrinh">Lộ trình theo khung năng lực</b><span data-chu="loiLoTrinhPhu"></span></span></a>
-        </nav>
         <h2 class="ht-nhom-h" id="lang" data-chu="loiLang">Làng học tập Trâu Con</h2>
         <p class="ht-nhom-mo-ta" data-chu="langMoTa"></p>
         <ul class="cong-luoi" id="luoi-goc"></ul>
         <p class="cong-doan" id="loi-tai" hidden data-chu="loiTai">Chưa tải được danh sách góc học. Các bạn tải lại trang nhé.</p>
-        <div class="ht-nhom-15">
-          <h2 class="ht-nhom-h" id="lo-trinh" data-chu="loTrinhH">Lộ trình theo khung năng lực (từ 15 tuổi)</h2>
-          <p class="ht-nhom-mo-ta" data-chu="loTrinhMoTa"></p>
-          <ul class="cong-luoi" id="luoi-15"></ul>
-          <a class="ttv-nut-phu" href="/lo-trinh/" data-chu="xemLoTrinh">Xem lộ trình theo bậc</a>
-        </div>
+        <h2 class="ht-nhom-h ht-cua-khac-h" id="cua-khac-h" data-chu="cuaKhacH">Các cửa khác</h2>
+        <nav class="ht-loi-vao" aria-labelledby="cua-khac-h">
+          <a class="ht-loi" href="/lo-trinh/"><img src="/assets/trau/reading.png" alt=""><span><b data-chu="loiLoTrinh">Học theo bậc</b><span data-chu="loiLoTrinhPhu"></span></span></a>
+          <a class="ht-loi" href="/van-hoa/"><img src="/assets/trau/eating-pho.png" alt=""><span><b data-chu="loiVanHoa">Văn hoá Việt</b><span data-chu="loiVanHoaPhu"></span></span></a>
+        </nav>
       </div>
     </section>
   </main>
@@ -116,9 +109,9 @@
 <script>
 (function () {
   "use strict";
-  var DS = [], luoi = document.getElementById("luoi-goc"), luoi15 = document.getElementById("luoi-15");
-  // Góc của Lộ trình theo khung năng lực (15+) có nhom: "lo-trinh" trong TTV_DANH_SACH
-  function la15(muc) { return muc.nhom === "lo-trinh"; }
+  var DS = [], luoi = document.getElementById("luoi-goc");
+  // Ba con đường (30-11-2026): chỉ các góc của Làng (nhom "lang") và Luyện nói (nhom "chung") trong TTV_DANH_SACH
+  function laLang(muc) { return muc.nhom === "lang" || muc.nhom === "chung"; }
   var tao = function (t, l, c) { return window.CONG.tao(t, l, c); };
   function anh(ten) { return window.CONG.anhBoMau(ten); }
   function ganMau(el, muc) {
@@ -127,8 +120,8 @@
     el.style.setProperty("--goc-nhat", muc.mau_nhat);
   }
   function dungLuoi() {
-    luoi.textContent = ""; luoi15.textContent = "";
-    DS.forEach(function (muc) {
+    luoi.textContent = "";
+    DS.filter(laLang).forEach(function (muc) {
       var li = tao("li");
       var a = tao("a", "cong-the");
       a.href = "/#" + muc.id; // mở góc học trong khung của cổng
@@ -155,13 +148,13 @@
       a.appendChild(mui);
 
       li.appendChild(a);
-      (la15(muc) ? luoi15 : luoi).appendChild(li);
+      luoi.appendChild(li);
     });
   }
 
   function capNhatThe(nn) {
     var c = window.CONG.chu();
-    var the = document.querySelectorAll("#luoi-goc .cong-the, #luoi-15 .cong-the");
+    var the = document.querySelectorAll("#luoi-goc .cong-the");
     for (var t = 0; t < the.length; t++) {
       var muc = null;
       for (var i = 0; i < DS.length; i++) if (DS[i].id === the[t].getAttribute("data-goc")) muc = DS[i];

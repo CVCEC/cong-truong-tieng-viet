@@ -47,6 +47,15 @@
   var GOC_TACH_RIENG = { trienlam: "/trien-lam/" };
   function laGocHoc(muc) { return !Object.prototype.hasOwnProperty.call(GOC_TACH_RIENG, muc.id); }
 
+  // Ba con đường (30-11-2026, CVCEC duyệt): nhớ cửa người học vào gần nhất trong phiên này
+  // (sessionStorage, khoá MỚI "cvcec-cua": "lang" | "lo-trinh" | "van-hoa"), để dải tab của Luyện nói
+  // (góc chung của hai nhóm) chỉ hiện các góc của đúng cửa đó. Chỉ ghi ở trang cửa, không ghi ở /luyen-noi/.
+  var KHOA_CUA = "cvcec-cua";
+  var CUA_THEO_TRANG = { "/hoc-tap/": "lang", "/lo-trinh/": "lo-trinh", "/van-hoa/": "van-hoa", "/trien-lam/": "van-hoa" };
+  function laCua(v) { return v === "lang" || v === "lo-trinh" || v === "van-hoa"; }
+  function ghiCua(v) { if (!laCua(v)) return; try { window.sessionStorage.setItem(KHOA_CUA, v); } catch (e) {} }
+  function docCua() { try { var v = window.sessionStorage.getItem(KHOA_CUA); return laCua(v) ? v : null; } catch (e) { return null; } }
+
   var CHU = {
     vi: {
       menuMucLuc: "Mục lục",
@@ -559,6 +568,8 @@
   /* ---------- Khởi động ---------- */
   function khoiDong() {
     if (window.CONG_CHU) them(window.CONG_CHU); // chữ riêng của trang, khai báo trước khi nạp tệp này
+    var duongTrang = (location.pathname || "/").replace(/index\.html$/, "");
+    if (Object.prototype.hasOwnProperty.call(CUA_THEO_TRANG, duongTrang)) ghiCua(CUA_THEO_TRANG[duongTrang]);
     DS = Array.isArray(window.TTV_DANH_SACH) ? window.TTV_DANH_SACH : [];
     ngonNgu = docNgonNgu();
     var dau = document.querySelectorAll("[data-cong-dau]");
@@ -594,6 +605,8 @@
     // Các góc học (bỏ những góc đã tách thành trang riêng, ví dụ Triển lãm)
     gocHoc: function () { return DS.filter(laGocHoc); },
     gocTachRieng: GOC_TACH_RIENG,
+    ghiCua: ghiCua,   // ba con đường: cửa vào gần nhất (sessionStorage "cvcec-cua")
+    docCua: docCua,
     them: them,
     capNhat: capNhat,
     datNgonNgu: datNgonNgu,
