@@ -686,7 +686,7 @@
   function ten(muc) { return nn() === "en" ? muc.ten_en : muc.ten_vi; }
   function tenNgan(muc) { return nn() === "en" ? muc.ngan_en : muc.ngan_vi; }
 
-  // Ba con đường (30-11-2026, CVCEC duyệt): dải tab chỉ có các góc cùng con đường với góc đang mở, cộng thêm Luyện nói.
+  // Ba con đường (30-11-2026, CVCEC duyệt): dải tab chỉ có các góc cùng con đường với góc đang mở; Làng và Lộ trình có thêm Luyện nói.
   // Luyện nói (nhom "chung") theo cửa vào gần nhất (sessionStorage "cvcec-cua"); chưa có thì theo nhóm tuổi trong hồ sơ;
   // khách chưa có hồ sơ thì chỉ có Luyện nói. Triển lãm là trang riêng /trien-lam/, không nằm trong dải tab của nhóm nào.
   function nhomCua(muc) { return (muc && muc.nhom) || ""; }   // Triển lãm (không có nhom) không vào dải tab nào
@@ -705,9 +705,11 @@
   }
   function gocCuaDai(id) {
     var muc = timGoc(id), nhom = nhomCua(muc);
-    if (nhom === "chung") nhom = cuaMacDinh();
+    if (nhom === "chung") { nhom = cuaMacDinh(); if (nhom !== "lang" && nhom !== "lo-trinh") nhom = null; }
     var gocHoc = window.CONG.gocHoc ? window.CONG.gocHoc() : DS;
-    return gocHoc.filter(function (m) { return m.id === id || m.nhom === "chung" || (!!nhom && nhomCua(m) === nhom); });
+    // Luyện nói chỉ đi cùng Làng và Lộ trình; dải Văn hoá Việt không có Luyện nói (CVCEC 30-11-2026)
+    var coChung = !nhom || nhom === "lang" || nhom === "lo-trinh";
+    return gocHoc.filter(function (m) { return m.id === id || (coChung && m.nhom === "chung") || (!!nhom && nhomCua(m) === nhom); });
   }
   var nhomDaiDangVe = null;
   function dungTab(id) {
