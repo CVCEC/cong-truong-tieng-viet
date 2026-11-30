@@ -61,6 +61,18 @@
   .gb-goc-ds { display: grid; gap: 14px; }
   .gb-goc { padding: 16px 18px; border-radius: 18px; background: var(--ttv-nen); border-left: 8px solid var(--goc, var(--ttv-vien)); scroll-margin-top: 130px; }
   .gb-goc:target { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
+  .gb-chu-thich { padding: 10px 14px; border-radius: 14px; background: var(--ttv-nen); font-weight: 800; color: var(--ttv-chu); }
+  .gb-goc-gap > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 48px; }
+  .gb-goc-gap > summary::-webkit-details-marker { display: none; }
+  .gb-goc-gap > summary::after { content: "▾"; margin-left: auto; font-size: 1.3rem; color: var(--ttv-chu); flex: 0 0 auto; }
+  .gb-goc-gap[open] > summary::after { content: "▴"; }
+  .gb-goc-gap > summary:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; border-radius: 12px; }
+  .gb-goc-gap > summary .gb-goc-dau { margin: 0; }
+  .gb-goc-than { margin-top: 10px; }
+  .gb-goc-khoi { overflow-wrap: anywhere; }
+  .gb-goc-khoi img { max-width: 100%; height: auto; vertical-align: middle; margin: 4px 8px 4px 0; border-radius: 12px; }
+  .gb-goc-khoi p { margin: 0 0 8px; }
+  .gb-goc-khoi ul { margin: 0 0 8px; }
   .gb-goc-dau { display: flex; gap: 14px; align-items: center; margin: 0 0 8px; }
   .gb-goc-dau img { width: 72px; height: auto; flex: 0 0 auto; }
   .gb-goc-dau h4 { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.25rem; line-height: 1.25; color: var(--ttv-chu); }
@@ -209,7 +221,9 @@
   "gThamKhao": "Tham khảo Bậc 2–4",
   "gVaoHoc": "Vào học",
   "gVaoXem": "Vào xem",
-  "gLoi": "Chưa tải được thông tin các góc học. Các bạn tải lại trang nhé."
+  "gLoi": "Chưa tải được thông tin các góc học. Các bạn tải lại trang nhé.",
+  "gKhongCon": "Các góc học không còn trang hướng dẫn riêng: hướng dẫn của từng góc nằm ở đây. Chạm vào tên góc để mở.",
+  "k_tong-quan": "Tổng quan", "k_muc-tieu": "Mục tiêu", "k_hoc-xong": "Học xong các bạn có thể", "k_dong-hanh": "Bạn đồng hành", "k_cha-me": "Cho cha mẹ và thầy cô", "k_khac": "Thêm"
  },
  "en": {
   "gbTieuDe": "Guide book",
@@ -329,13 +343,15 @@
   "gThamKhao": "Reference for Levels 2–4",
   "gVaoHoc": "Start learning",
   "gVaoXem": "Open",
-  "gLoi": "The learning corners could not be loaded. Please reload the page."
+  "gLoi": "The learning corners could not be loaded. Please reload the page.",
+  "gKhongCon": "The learning corners no longer have their own guide pages: each corner's guide is here. Tap a corner's name to open it.",
+  "k_tong-quan": "Overview", "k_muc-tieu": "Goals", "k_hoc-xong": "After this you can", "k_dong-hanh": "Learning companions", "k_cha-me": "For parents and teachers", "k_khac": "More"
  }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=30" defer></script>
-<script src="/chung/so-tay-goc.js?v=1" defer></script>
+<script src="/chung/so-tay-goc.js?v=2" defer></script>
 <script src="/chung/cong.js?v=16" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=10"></script>
 </head>
@@ -402,6 +418,7 @@
              (cùng nguồn với màn giới thiệu góc của cổng) và phần bổ sung chung/so-tay-goc.js -->
         <section class="gb-chuong" id="cac-goc" aria-labelledby="h-cac-goc">
           <h2 id="h-cac-goc" data-chu="c8">Các góc học</h2>
+          <p class="gb-chu-thich" data-chu="gKhongCon"></p>
           <p data-chu="gGioiThieu"></p>
           <ul class="gb-rieng"><li data-chu="gtGhiChuThu"></li><li data-chu="gtGhiChuKhoa"></li></ul>
           <div class="gb-nhom-goc" id="lang"><h3 class="gb-nhom-h" data-chu="gLang">Chơi và học</h3><div class="gb-goc-ds" data-gb-nhom="lang"></div></div>
@@ -468,7 +485,29 @@
 (function () {
   "use strict";
   function tao(t, l, c) { var e = document.createElement(t); if (l) e.className = l; if (c != null) e.textContent = c; return e; }
-  var daCuon = false;
+  var daCuon = false, moSan = {};
+  // Chỉ giữ các thẻ p, ul, li, b, strong, em, img (đã lọc khi gom; lọc lại ở đây cho chắc). Thẻ khác: giữ chữ, bỏ thẻ.
+  var THE_CHO = { P: 1, UL: 1, LI: 1, B: 1, STRONG: 1, EM: 1, IMG: 1 };
+  function chenHtml(dich, html) {
+    var t = document.createElement("template"); t.innerHTML = html;
+    (function loc(nut) {
+      Array.prototype.slice.call(nut.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1 || !THE_CHO[c.tagName]) {
+          if (c.nodeType === 1) { loc(c); while (c.firstChild) nut.insertBefore(c.firstChild, c); }
+          nut.removeChild(c); return;
+        }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) {
+          var giu = a.name === "lang" || (c.tagName === "IMG" && /^(src|alt|width|height|loading)$/.test(a.name));
+          if (!giu || (a.name === "src" && !/^https:\/\/[a-z0-9-]+\.cvcec\.org\//.test(a.value))) c.removeAttribute(a.name);
+        });
+        if (c.tagName === "IMG" && !c.getAttribute("src")) { nut.removeChild(c); return; }
+        if (c.tagName === "IMG") c.addEventListener("error", function () { if (c.parentNode) c.parentNode.removeChild(c); });
+        loc(c);
+      });
+    })(t.content);
+    dich.appendChild(t.content);
+  }
   function ve() {
     if (!window.CONG) return;
     var C = window.CONG.chu(), en = window.CONG.ngonNgu() === "en";
@@ -489,13 +528,19 @@
         }
         if (n !== nhom) return;
         var g = GT[muc.id] || {};
-        var the = tao("article", "gb-goc"); the.id = "goc-" + muc.id;
-        the.style.setProperty("--goc", muc.mau); the.style.setProperty("--goc-nhat", muc.mau_nhat);
+        var bao = tao("article", "gb-goc"); bao.id = "goc-" + muc.id;
+        bao.style.setProperty("--goc", muc.mau); bao.style.setProperty("--goc-nhat", muc.mau_nhat);
+        // Mỗi thẻ góc gập lại được; mở sẵn khi địa chỉ trỏ tới thẻ (#goc-<id>) hoặc người học đã mở
+        var gap = tao("details", "gb-goc-gap");
+        gap.open = moSan[muc.id] === true || location.hash === "#goc-" + muc.id;
+        gap.addEventListener("toggle", function () { moSan[muc.id] = gap.open; });
+        var tom = tao("summary");
         var dau = tao("div", "gb-goc-dau");
         var img = tao("img"); img.src = window.CONG.anhBoMau(muc.trau); img.alt = ""; img.width = 72; img.loading = "lazy"; dau.appendChild(img);
         var tt = tao("div"); tt.appendChild(tao("h4", "", en ? muc.ten_en : muc.ten_vi));
         if (muc.id === "nguphap") tt.appendChild(tao("span", "gb-goc-nhan", C.gThamKhao));
-        dau.appendChild(tt); the.appendChild(dau);
+        dau.appendChild(tt); tom.appendChild(dau); gap.appendChild(tom);
+        var the = tao("div", "gb-goc-than"); gap.appendChild(the); bao.appendChild(gap);
         the.appendChild(tao("p", "", g.gioiThieu ? chu(g.gioiThieu) : (en ? muc.mo_ta_en : muc.mo_ta_vi)));
         var phanDs = function (tieuDe, ds, loai, coBieuTuong) {
           if (!ds || !ds.length) return;
@@ -524,19 +569,27 @@
           }
         }
         if (g.thu && g.thu.ten) { the.appendChild(tao("h5", "", C.gtBaiThu)); the.appendChild(tao("p", "", chu(g.thu.ten))); }
-        // Chỗ chèn thêm nội dung chuyển từ trang chủ của từng góc (chung/so-tay-goc.js)
+        // Hướng dẫn chuyển nguyên văn từ trang chủ của từng góc (chung/so-tay-goc.js). Thiếu bản của ngôn ngữ đang chọn
+        // thì hiện bản còn lại, gắn lang; không tự dịch.
         var them = tao("div", "gb-goc-them"); them.setAttribute("data-so-tay-them", muc.id);
-        (Array.isArray(ST[muc.id]) ? ST[muc.id] : []).forEach(function (phan) {
-          if (phan.tieuDe) them.appendChild(tao("h5", "", chu(phan.tieuDe)));
-          (phan.doan || []).forEach(function (d) { them.appendChild(tao("p", "", chu(d))); });
-          if (phan.ds && phan.ds.length) { var u = tao("ul"); phan.ds.forEach(function (d) { u.appendChild(tao("li", "", chu(d))); }); them.appendChild(u); }
+        (Array.isArray(ST[muc.id]) ? ST[muc.id] : []).forEach(function (k) {
+          var ma = en ? "en" : "vi", khac = en ? "vi" : "en";
+          var td = k.tieuDe || {}, h5 = tao("h5");
+          if (td[ma]) h5.textContent = td[ma];
+          else if (td[khac]) { h5.textContent = td[khac]; h5.lang = khac; }
+          else h5.textContent = C["k_" + k.khoa] || C.k_khac;
+          var nd = k.html || {}, o = tao("div", "gb-goc-khoi");
+          if (nd[ma]) chenHtml(o, nd[ma]);
+          else if (nd[khac]) { chenHtml(o, nd[khac]); o.lang = khac; }
+          else return;
+          them.appendChild(h5); them.appendChild(o);
         });
         the.appendChild(them);
         var nut = tao("div", "gb-goc-nut");
         var vao = tao("a", "ttv-nut", g.congKhai ? C.gVaoXem : C.gVaoHoc); vao.href = window.CONG.gocTachRieng && window.CONG.gocTachRieng[muc.id] ? window.CONG.gocTachRieng[muc.id] : "/#" + muc.id; nut.appendChild(vao);
         var cc = tao("a", "", C.gtSoTay); cc.href = "#cach-choi"; nut.appendChild(cc);
         the.appendChild(nut);
-        hop.appendChild(the);
+        hop.appendChild(bao);
       });
     });
     if (!daCuon) { daCuon = true; cuonToiDich(); }
@@ -552,6 +605,11 @@
   }
   ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { daTuCuon = true; }, { passive: true, once: true }); });
   window.addEventListener("load", function () { cuonToiDich(); setTimeout(cuonToiDich, 300); });
+  // Bấm lối tới một thẻ góc (ví dụ "#goc-luyennoi"): mở thẻ đó
+  window.addEventListener("hashchange", function () {
+    var m = /^#goc-([a-z0-9-]+)$/.exec(location.hash); if (!m) return;
+    var d = document.querySelector("#goc-" + m[1] + " > details"); if (d) { d.open = true; moSan[m[1]] = true; }
+  });
   document.addEventListener("DOMContentLoaded", function () { if (window.CONG) window.CONG.khiDoiChu(ve); ve(); });
 })();
 </script>
