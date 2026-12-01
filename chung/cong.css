@@ -284,6 +284,9 @@ img { max-width: 100%; }
 .chan-cot a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 700; }
 .cong-chan [data-ttv-chan] { margin-top: 24px; border-top: 2px solid var(--ttv-vien); }
 .cong-chan .ttv-lien-he a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); }
+/* Bình duyệt 01-12-2026: chân trang cổng đủ tương phản (≥ 4,5:1) dù bộ mẫu đổi màu dòng bản quyền.
+   --ttv-chu-phu (#4F5761) trên nền trắng của chân trang ≈ 7,3:1, trên nền kem ≈ 6,9:1. Không làm mờ bằng opacity. */
+.cong-chan .ttv-ban-quyen, .cong-chan .ttv-lien-he, .cong-chan .ttv-lien-he a { color: var(--ttv-chu-phu, #4F5761); opacity: 1; }
 
 /* Focus bàn phím */
 .cong a:focus-visible, .cong button:focus-visible {
@@ -513,6 +516,12 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   a.tk-nut { padding: 0 12px; }
   .tk-con-vat { width: 32px; height: 32px; font-size: 20px; }
 }
+/* Bình duyệt 01-12-2026: điện thoại 390px – nút tài khoản (biệt danh, "Hoàn tất đăng ký") không đẩy thanh trên tràn ngang */
+@media (max-width: 420px) {
+  .cong-tk { margin-left: 4px; }
+  .tk-nut { max-width: 108px; }
+  a.tk-nut { display: inline-block; line-height: 40px; overflow: hidden; text-overflow: ellipsis; }
+}
 
 /* ================= Biểu mẫu (đăng nhập, hồ sơ) ================= */
 .bm-the {
@@ -669,7 +678,9 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   .cong-luoi .ttv-the-goc-ten { font-size: 1rem; line-height: 1.25; }
 }
 @media (max-width: 760px) {
-  .cong-luoi .cong-the { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 8px 12px; height: 100%; }
+  /* Bình duyệt 01-12-2026: không dùng height:100% (cộng thêm padding, viền làm thẻ tràn xuống đè tiêu đề "Các cửa khác");
+     thẻ giãn theo ô lưới bằng flex, kích thước tính cả padding, viền */
+  .cong-luoi .cong-the { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 8px 12px; height: auto; flex: 1 1 auto; box-sizing: border-box; }
   .cong-luoi .cong-the-tren { flex: 0 0 auto; width: 72px; height: 72px; }
   .cong-luoi .cong-the-duoi { align-items: center; }
   .cong-luoi .cong-the-ten { font-size: 1rem; line-height: 1.25; }
