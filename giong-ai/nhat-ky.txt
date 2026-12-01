@@ -27,3 +27,8 @@ Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 0.00  op  |  Ồ
 0.00  ot  |  O tơ ớt
 0.00  ôi  |  Ơi!
+Lô 10 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
+Lô 10 câu có đoạn cắt hỏng (ôt: đoạn quá ngắn) – chia đôi để đọc lại
+Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.00  ôc  |  ố, gơ
+0.50  ôm  |  ô-mơ ôm
