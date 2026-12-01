@@ -82,14 +82,17 @@ service cloud.firestore {
       }
       function hopLeHoSo(d) {
         return d.keys().hasOnly(['tenGoi', 'bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
-          && d.keys().hasAll(['tenGoi', 'bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
-          && chuoi(d.tenGoi, 40)
+          && d.keys().hasAll(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
+          // Tên gọi không bắt buộc (bình duyệt 01-12-2026): có thể thiếu hoặc là chuỗi rỗng
+          && (!('tenGoi' in d) || (d.tenGoi is string && d.tenGoi.size() <= 40))
           && bietDanhSach(d.bietDanh)
           && d.conVat in ['trau', 'meo', 'cho', 'tho', 'ga', 'vit', 'ca', 'voi', 'khi', 'gau', 'cu', 'rua']
           && d.nhomTuoi in ['duoi-6', '6-9', '10-12', '13-17', '18-34', '35-54', '55+']
           && d.doiTuong in ['con-em-kieu-bao', 'nguoi-viet-o-nuoc-ngoai', 'hoc-sinh-viet-nam', 'nguoi-nuoc-ngoai', 'khac']
           && maNuoc(d.nuoc)
           && d.choXepHang is bool
+          // Hồ sơ dưới 13 tuổi không được bật bảng xếp hạng (bình duyệt 01-12-2026)
+          && (!duoi13(d) || d.choXepHang == false)
           && d.maCongKhai is string && d.maCongKhai.matches('^[A-Za-z0-9]{20}$')
           && d.capNhat == request.time
           // Hồ sơ dưới 13 tuổi: bắt buộc cha mẹ/người giám hộ đồng ý, và chủ tài khoản phải từ 18 tuổi
@@ -239,7 +242,8 @@ service cloud.firestore {
 
     // ================= Bảng xếp hạng (công khai) =================
     // Mã dòng = maCongKhai của hồ sơ (ngẫu nhiên), không lộ mã tài khoản.
-    // Chỉ biệt danh, con vật, nước, nhóm tuổi, số bài xong, số sao. Không tên thật, không email.
+    // Chỉ biệt danh, con vật, nước, số bài xong, số sao. Không tên thật, không email.
+    // Bình duyệt 01-12-2026: bỏ nhóm tuổi khỏi dòng xếp hạng; hồ sơ dưới 13 tuổi không ghi được lên bảng.
     match /bangXepHang/{ky}/hoSo/{maCongKhai} {
       allow read: if true;
 
@@ -273,11 +277,11 @@ service cloud.firestore {
       allow create, update: if laChu()
         && ky.matches('^(tat-ca|thang-[0-9]{4}-[0-9]{2}|tuan-[0-9]{4}-W[0-9]{2})$')
         && hoSoSau().choXepHang == true
-        && request.resource.data.keys().hasOnly(['bietDanh', 'conVat', 'nuoc', 'nhomTuoi', 'soBaiXong', 'tongSao', 'capNhat'])
+        && !(hoSoSau().nhomTuoi in ['duoi-6', '6-9', '10-12'])
+        && request.resource.data.keys().hasOnly(['bietDanh', 'conVat', 'nuoc', 'soBaiXong', 'tongSao', 'capNhat'])
         && request.resource.data.bietDanh == hoSoSau().bietDanh
         && request.resource.data.conVat == hoSoSau().conVat
         && request.resource.data.nuoc == hoSoSau().nuoc
-        && request.resource.data.nhomTuoi == hoSoSau().nhomTuoi
         && request.resource.data.soBaiXong is int && request.resource.data.soBaiXong >= 0
         && request.resource.data.tongSao is int && request.resource.data.tongSao >= 0
         && request.resource.data.capNhat == request.time

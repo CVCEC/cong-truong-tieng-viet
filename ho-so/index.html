@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=18">
+<link rel="stylesheet" href="/chung/cong.css?v=19">
 <script>window.CONG_CHU = {
  "vi": {
   "tieuDe": "Hồ sơ",
@@ -38,6 +38,7 @@
   "nuocHoc": "Nước tham dự",
   "dongYGiamHo": "Tôi là cha/mẹ hoặc người giám hộ và đồng ý cho con tôi sử dụng nền tảng.",
   "canGiamHo": "Hồ sơ dưới 13 tuổi cần cha/mẹ hoặc người giám hộ đồng ý.",
+  "bxhDuoi13": "Bảng xếp hạng không dành cho hồ sơ dưới 13 tuổi.",
   "chiNguoiLon": "Hồ sơ dưới 13 tuổi chỉ được tạo bởi tài khoản của người từ 18 tuổi trở lên.",
   "luuHs": "Lưu hồ sơ học viên",
   "bxhTieuDe": "Bảng xếp hạng",
@@ -118,6 +119,7 @@
   "nuocHoc": "Country taking part from",
   "dongYGiamHo": "I am the parent or guardian and I agree to let my child use the platform.",
   "canGiamHo": "A profile under 13 needs a parent or guardian's consent.",
+  "bxhDuoi13": "The leaderboard is not available for learner profiles under 13.",
   "chiNguoiLon": "A profile under 13 can only be created by an account holder aged 18 or older.",
   "luuHs": "Save learner profile",
   "bxhTieuDe": "Leaderboard",
@@ -175,8 +177,8 @@
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/cong.js?v=16" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=10"></script>
+<script src="/chung/cong.js?v=17" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=11"></script>
 
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="ho-so" data-tieu-de="tieuDe">
@@ -213,7 +215,7 @@
           <!-- Hồ sơ học viên -->
           <form class="bm-the" id="form-hs" novalidate>
             <h2 data-chu="hsTieuDe">Hồ sơ học viên</h2>
-            <div class="bm-o"><label for="ten-goi"><span data-chu="tenGoi">Tên gọi</span> *</label><input type="text" id="ten-goi" maxlength="40" required><p class="bm-goi-y" data-chu="tenGoiGoiY"></p></div>
+            <div class="bm-o"><label for="ten-goi"><span data-chu="tenGoi">Tên gọi</span> <small data-chu="khongBatBuoc">(không bắt buộc)</small></label><input type="text" id="ten-goi" maxlength="40"><p class="bm-goi-y" data-chu="tenGoiGoiY"></p></div>
             <div class="bm-o"><label for="biet-danh"><span data-chu="bietDanh">Biệt danh</span> <small data-chu="khongBatBuoc">(không bắt buộc)</small></label><input type="text" id="biet-danh" maxlength="20" aria-describedby="loi-bd goi-y-bd"><p class="bm-loi-o" id="loi-bd" hidden></p><p class="bm-goi-y" id="goi-y-bd" data-chu="bietDanhGoiY"></p></div>
             <fieldset class="bm-o"><legend><span data-chu="conVat">Con vật đại diện</span> *</legend><div class="bm-chon bm-con-vat" id="chon-con-vat"></div></fieldset>
             <fieldset class="bm-o"><legend><span data-chu="nhomTuoi">Nhóm tuổi của người học</span> *</legend><div class="bm-chon" id="chon-nhom-tuoi"></div><p class="bm-loi-o" id="loi-nguoi-lon" data-chu="chiNguoiLon" hidden></p></fieldset>
@@ -226,7 +228,8 @@
           <!-- Bảng xếp hạng -->
           <div class="bm-the">
             <h2 data-chu="bxhTieuDe">Bảng xếp hạng</h2>
-            <label class="bm-cong-tac"><input type="checkbox" role="switch" id="cho-xep-hang"><span><strong data-chu="choXepHang"></strong><br><span class="bm-goi-y" data-chu="bxhGoiY"></span></span></label>
+            <p class="bm-goi-y" id="bxh-duoi-13" data-chu="bxhDuoi13" hidden></p>
+            <label class="bm-cong-tac" id="o-xep-hang"><input type="checkbox" role="switch" id="cho-xep-hang"><span><strong data-chu="choXepHang"></strong><br><span class="bm-goi-y" data-chu="bxhGoiY"></span></span></label>
           </div>
 
           <!-- Nghiên cứu (không bắt buộc) -->
@@ -272,7 +275,7 @@ import { onAuthStateChanged, GoogleAuthProvider, reauthenticateWithPopup, reauth
 import { doc, setDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, nhan, dsNuoc, kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu,
-  luuHoSo, layDuLieu, taiTep, xoaHoSo, xoaTaiKhoan, luuTam, docDongYNghienCuu, luuDongYNghienCuu, bietDanhTuDong } from "/js/tai-khoan.js?v=10";
+  luuHoSo, layDuLieu, taiTep, xoaHoSo, xoaTaiKhoan, luuTam, docDongYNghienCuu, luuDongYNghienCuu, bietDanhTuDong } from "/js/tai-khoan.js?v=11";
 
 const $ = (id) => document.getElementById(id);
 const c = () => window.CONG.chu();
@@ -324,6 +327,9 @@ function veDongY() {
 function capNhatGiamHo() {
   const duoi = DUOI_13.includes(radio("nhomTuoi"));
   $("o-giam-ho").hidden = !duoi;
+  // Bình duyệt 01-12-2026: hồ sơ dưới 13 tuổi không có lựa chọn bảng xếp hạng
+  $("o-xep-hang").hidden = duoi; $("bxh-duoi-13").hidden = !duoi;
+  if (duoi) $("cho-xep-hang").checked = false;
   $("loi-nguoi-lon").hidden = !(duoi && taiKhoan && taiKhoan.nhomTuoi !== "18+");
   document.querySelectorAll('input[name="nhomTuoi"]').forEach((i) => { i.closest("label").hidden = taiKhoan && taiKhoan.nhomTuoi !== "18+" && DUOI_13.includes(i.value) && !(hoSo && hoSo.nhomTuoi === i.value); });
 }
@@ -331,7 +337,7 @@ function dienForm() {
   $("email").value = nguoiDung.email || "";
   $("ho-ten").value = taiKhoan.hoTen; $("nuoc").value = taiKhoan.nuoc;
   chonRadio("vaiTro", taiKhoan.vaiTro); chonRadio("nhomTuoiTk", taiKhoan.nhomTuoi);
-  $("ten-goi").value = hoSo.tenGoi; $("biet-danh").value = hoSo.bietDanh; $("nuoc-hs").value = hoSo.nuoc;
+  $("ten-goi").value = hoSo.tenGoi || ""; $("biet-danh").value = hoSo.bietDanh; $("nuoc-hs").value = hoSo.nuoc;
   chonRadio("conVat", hoSo.conVat); chonRadio("nhomTuoi", hoSo.nhomTuoi); chonRadio("doiTuong", hoSo.doiTuong);
   $("dy-giam-ho").checked = !!hoSo.dongYGiamHoLuc;
   $("cho-xep-hang").checked = !!hoSo.choXepHang;
@@ -343,10 +349,10 @@ $("biet-danh").addEventListener("input", () => { const loi = kiemTraBietDanh($("
 
 function duLieuHoSo() {
   return { tenGoi: $("ten-goi").value.trim(), bietDanh: $("biet-danh").value.normalize("NFC").trim(), conVat: radio("conVat"),
-    nhomTuoi: radio("nhomTuoi"), doiTuong: radio("doiTuong"), nuoc: $("nuoc-hs").value, choXepHang: $("cho-xep-hang").checked };
+    nhomTuoi: radio("nhomTuoi"), doiTuong: radio("doiTuong"), nuoc: $("nuoc-hs").value, choXepHang: $("cho-xep-hang").checked && !DUOI_13.includes(radio("nhomTuoi")) };
 }
 async function luuHs(d) {
-  if (!d.tenGoi || !d.conVat || !d.nhomTuoi || !d.doiTuong || !d.nuoc) { bao(c().canDien); return false; }
+  if (!d.conVat || !d.nhomTuoi || !d.doiTuong || !d.nuoc) { bao(c().canDien); return false; }
   if (!d.bietDanh) d.bietDanh = bietDanhTuDong(d.conVat);
     const loi = kiemTraBietDanh(d.bietDanh); if (loi) { bao(c()[loi]); return false; }
   if (DUOI_13.includes(d.nhomTuoi)) {

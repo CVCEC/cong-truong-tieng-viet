@@ -15,7 +15,10 @@ beforeEach(async () => { await env.clearFirestore(); });
 const ma20 = (c) => (c.repeat(20)).slice(0, 20);
 const nguoi = (uid, email) => env.authenticatedContext(uid, { email }).firestore();
 const taiKhoan = (o = {}) => ({ hoTen: 'Phụ Huynh A', email: 'a@x.org', ngayTao: serverTimestamp(), nuoc: 'CA', vaiTro: 'phu-huynh', nhomTuoi: '18+', dongYLuc: serverTimestamp(), phienBanDieuKhoan: '2026-11', ...o });
-const hoSo = (o = {}) => ({ tenGoi: 'Bé Na', bietDanh: 'Mèo Con', conVat: 'meo', nhomTuoi: '6-9', doiTuong: 'con-em-kieu-bao', nuoc: 'CA', choXepHang: true, maCongKhai: ma20('A'), dongYGiamHoLuc: serverTimestamp(), ngayTao: serverTimestamp(), capNhat: serverTimestamp(), ...o });
+const hoSo = (o = {}) => ({ tenGoi: 'Bé Na', bietDanh: 'Mèo Con', conVat: 'meo', nhomTuoi: '6-9', doiTuong: 'con-em-kieu-bao', nuoc: 'CA', choXepHang: false, maCongKhai: ma20('A'), dongYGiamHoLuc: serverTimestamp(), ngayTao: serverTimestamp(), capNhat: serverTimestamp(), ...o });
+
+// Hồ sơ người lớn có bật bảng xếp hạng (hồ sơ dưới 13 tuổi không được lên bảng, bình duyệt 01-12-2026)
+const LON = { nhomTuoi: '18-34', dongYGiamHoLuc: null, choXepHang: true };
 
 async function taoTaiKhoanVaHoSo(db, uid, tk = {}, hs = {}) {
   await assertSucceeds(setDoc(doc(db, 'users', uid), taiKhoan(tk)));
@@ -44,7 +47,7 @@ async function ghiLuot(db, uid, { ct = 'baihoc', bai = 'bai-12', hd = 'g1', sao 
   const ngayTh = { ...(thgCu.ngay || {}) };
   if (!sua.boThang) b.set(doc(db, `${goc}/thang/${thang}`), { soBaiXong: thgCu.soBaiXong + (xongMoi ? 1 : 0), tongSao: thgCu.tongSao + tang, tongGiay: thgCu.tongGiay + giay, soHoatDong: thgCu.soHoatDong + 1, ngay: ngayTh, capNhat: serverTimestamp(), ...(sua.thang || {}) });
   if (hs.choXepHang && !sua.boBxh) {
-    const dong = (so, sao2) => ({ bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, nhomTuoi: hs.nhomTuoi, soBaiXong: so, tongSao: sao2, capNhat: serverTimestamp() });
+    const dong = (so, sao2) => ({ bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, soBaiXong: so, tongSao: sao2, capNhat: serverTimestamp() });
     const tuanCu = (await getDoc(doc(db, `bangXepHang/tuan-${tuan}/hoSo/${hs.maCongKhai}`))).data() || { soBaiXong: 0, tongSao: 0 };
     b.set(doc(db, `bangXepHang/tat-ca/hoSo/${hs.maCongKhai}`), { ...dong(th.soBaiXong, th.tongSao), ...(sua.bxh || {}) });
     b.set(doc(db, `bangXepHang/thang-${thang}/hoSo/${hs.maCongKhai}`), dong(thgCu.soBaiXong + (xongMoi ? 1 : 0), thgCu.tongSao + tang));
@@ -122,7 +125,7 @@ test('không đổi được mã công khai của hồ sơ', async () => {
 // ---------------- Ghi tiến độ ----------------
 test('ghi lượt chơi hợp lệ; xong bài một lần; chơi lại giữ sao cao nhất', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   await assertSucceeds(ghiLuot(a, 'a', { hd: 'g1', sao: 2 }));
   await assertSucceeds(ghiLuot(a, 'a', { hd: 'g2', sao: 3 }));          // đủ 2 trò → xong bài
   await assertSucceeds(ghiLuot(a, 'a', { hd: 'g1', sao: 1 }));          // chơi lại kém hơn: giữ 2 sao
@@ -135,7 +138,7 @@ test('ghi lượt chơi hợp lệ; xong bài một lần; chơi lại giữ sao
 });
 test('gian lận: sao > 3, tự cộng sao/bài, sửa riêng kết quả bài, tháng hoặc bảng xếp hạng → bị chặn', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   await assertFails(ghiLuot(a, 'a', { sao: 5 }));
   await assertFails(ghiLuot(a, 'a', { sua: { tongHop: { tongSao: 9 } } }));
   await assertFails(ghiLuot(a, 'a', { sua: { tongHop: { soBaiXong: 1 } } }));
@@ -149,7 +152,7 @@ test('gian lận: sao > 3, tự cộng sao/bài, sửa riêng kết quả bài, 
   // hạ sao đã có xuống
   await assertFails(ghiLuot(a, 'a', { hd: 'g1', sao: 3, sua: { bai: { saoTroChoi: { g1: 1 }, tongSao: 1 }, tongHop: { tongSao: 1 } } }));
   // sửa dòng bảng xếp hạng riêng lẻ
-  await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 100, tongSao: 300, capNhat: serverTimestamp() }));
+  await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 100, tongSao: 300, capNhat: serverTimestamp() }));
   // lịch sử không sửa được
   const ls = await getDocs(collection(a, 'users/a/hoSo/chinh/lichSu'));
   await assertFails(updateDoc(ls.docs[0].ref, { sao: 3 }));
@@ -158,29 +161,50 @@ test('hồ sơ không cho xếp hạng thì không ghi được lên bảng; ng�
   const a = nguoi('a', 'a@x.org');
   await taoTaiKhoanVaHoSo(a, 'a', {}, { choXepHang: false });
   await assertSucceeds(ghiLuot(a, 'a'));
-  await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 3, capNhat: serverTimestamp() }));
+  await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 3, capNhat: serverTimestamp() }));
   const b = nguoi('b', 'b@x.org');
   await taoTaiKhoanVaHoSo(b, 'b', { email: 'b@x.org' }, { maCongKhai: ma20('B') });
-  await assertFails(setDoc(doc(b, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() }));
+  await assertFails(setDoc(doc(b, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() }));
 });
 test('bật xếp hạng sau khi đã học: dòng mới phải khớp số liệu thật; tắt thì xoá được', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a', {}, { choXepHang: false });
+  await taoTaiKhoanVaHoSo(a, 'a', {}, { ...LON, choXepHang: false });
   await assertSucceeds(ghiLuot(a, 'a', { sao: 2 }));
   const b = writeBatch(a);
   b.update(doc(a, 'users/a/hoSo/chinh'), { choXepHang: true, capNhat: serverTimestamp() });
-  b.set(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() });
-  b.set(doc(a, `bangXepHang/thang-2026-11/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() });
-  b.set(doc(a, `bangXepHang/tuan-2026-W47/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() });
+  b.set(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() });
+  b.set(doc(a, `bangXepHang/thang-2026-11/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() });
+  b.set(doc(a, `bangXepHang/tuan-2026-W47/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() });
   await assertSucceeds(b.commit());
   const sai = writeBatch(a);
-  sai.set(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '6-9', soBaiXong: 0, tongSao: 30, capNhat: serverTimestamp() });
+  sai.set(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 30, capNhat: serverTimestamp() });
   await assertFails(sai.commit());
   await assertSucceeds(deleteDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`)));
 });
+test('hồ sơ dưới 13 tuổi không bật được bảng xếp hạng, không ghi được lên bảng; dòng có nhóm tuổi bị chặn', async () => {
+  const a = nguoi('a', 'a@x.org');
+  await setDoc(doc(a, 'users', 'a'), taiKhoan());
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ choXepHang: true })));
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo()));
+  await assertSucceeds(ghiLuot(a, 'a', { sao: 2 }));
+  await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() }));
+  const l = nguoi('l', 'l@x.org');
+  await taoTaiKhoanVaHoSo(l, 'l', { email: 'l@x.org' }, { ...LON, maCongKhai: ma20('L') });
+  await assertSucceeds(ghiLuot(l, 'l', { sao: 2 }));
+  await assertFails(setDoc(doc(l, `bangXepHang/tat-ca/hoSo/${ma20('L')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '18-34', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() }));
+});
+test('tên gọi không bắt buộc', async () => {
+  const a = nguoi('a', 'a@x.org');
+  await setDoc(doc(a, 'users', 'a'), taiKhoan());
+  const { tenGoi, ...khongTen } = hoSo(LON);
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), khongTen));
+  const b = nguoi('b', 'b@x.org');
+  await setDoc(doc(b, 'users', 'b'), taiKhoan({ email: 'b@x.org' }));
+  await assertSucceeds(setDoc(doc(b, 'users/b/hoSo/chinh'), { ...hoSo(LON), tenGoi: '', maCongKhai: ma20('B') }));
+});
 test('ai cũng đọc được bảng xếp hạng (top 50), không có tên thật hay email', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   await assertSucceeds(ghiLuot(a, 'a'));
   const khach = env.unauthenticatedContext().firestore();
   const kq = await assertSucceeds(getDocs(query(collection(khach, 'bangXepHang/tat-ca/hoSo'), orderBy('soBaiXong', 'desc'), limit(50))));
@@ -191,7 +215,7 @@ test('ai cũng đọc được bảng xếp hạng (top 50), không có tên th�
 // ---------------- Xoá tài khoản, quản trị viên ----------------
 test('chủ tài khoản xoá được toàn bộ dữ liệu của mình', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   await assertSucceeds(ghiLuot(a, 'a'));
   const b = writeBatch(a);
   for (const ky of ['tat-ca', 'thang-2026-11', 'tuan-2026-W47']) b.delete(doc(a, `bangXepHang/${ky}/hoSo/${ma20('A')}`));
@@ -234,12 +258,12 @@ async function ghiBangCong(db, uid, tin, ky = { thang: '2026-11', tuan: '2026-W4
   if (l.bxh) for (const k of Object.keys(l.bxh)) b.set(doc(db, `bangXepHang/${k}/hoSo/${hoSo.maCongKhai}`), l.bxh[k]);
   return b.commit();
 }
-test('cổng ghi kết quả từ TTV.ghiKetQua: xong bài, giữ sao cao nhất, chuỗi ngày, bảng xếp hạng', async () => {
+test('cổng ghi kết quả từ TTV.ghiKetQua: xong bài, giữ sao cao nhất, tuần học, bảng xếp hạng', async () => {
   const a = nguoi('a', 'a@x.org');
-  await taoTaiKhoanVaHoSo(a, 'a');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   const tin = (o) => ({ loai: 'ttv-ket-qua', chuongTrinh: 'vuihoc', bai: 'q1-b01', hoatDong: 'tn1', soTroChoi: 2, diem: 8, diemToiDa: 10, sao: 2, thoiGianGiay: 90, ketQua: 'hoan-thanh', ...o });
   await assertSucceeds(ghiBangCong(a, 'a', tin({}), undefined, '2026-11-16'));
-  await assertSucceeds(ghiBangCong(a, 'a', tin({ hoatDong: 'tn2', sao: 3 }), undefined, '2026-11-17'));   // đủ 2 trò → xong; ngày kế tiếp → chuỗi 2
+  await assertSucceeds(ghiBangCong(a, 'a', tin({ hoatDong: 'tn2', sao: 3 }), undefined, '2026-11-17'));   // đủ 2 trò → xong; ngày thứ hai trong tuần → tuần học 2
   await assertSucceeds(ghiBangCong(a, 'a', tin({ sao: 1 }), undefined, '2026-11-17'));                    // chơi lại kém hơn: giữ 2 sao
   await assertSucceeds(ghiBangCong(a, 'a', tin({ chuongTrinh: 'baihoc', bai: 'bai-3', hoatDong: 'g1', soTroChoi: 11, sao: 3 }), undefined, '2026-11-17'));
   const th = (await getDoc(doc(a, 'users/a/hoSo/chinh/tongHop/tatCa'))).data();
@@ -249,6 +273,10 @@ test('cổng ghi kết quả từ TTV.ghiKetQua: xong bài, giữ sao cao nhất
   if (bxh.tongSao !== 8 || bxh.soBaiXong !== 1) throw new Error('bảng xếp hạng sai');
   // Tin nhắn sai dạng bị loại trước khi ghi
   if (lamSachKetQua(tin({ chuongTrinh: 'Vui Học' })) !== null) throw new Error('phải loại mã góc sai');
+  // Sang tuần mới (thứ Hai 23-11): tuần học đếm lại từ 1, không phạt ngày nghỉ
+  await assertSucceeds(ghiBangCong(a, 'a', tin({ hoatDong: 'tn3' }), undefined, '2026-11-23'));
+  const th2 = (await getDoc(doc(a, 'users/a/hoSo/chinh/tongHop/tatCa'))).data();
+  if (th2.chuoiNgay !== 1) throw new Error('tuần học sai ' + th2.chuoiNgay);
 });
 test('cổng ghi kết quả khi hồ sơ tắt xếp hạng (không đụng bảng xếp hạng)', async () => {
   const a = nguoi('a', 'a@x.org');

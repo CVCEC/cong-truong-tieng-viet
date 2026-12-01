@@ -8,7 +8,7 @@
  */
 import { auth, db } from "./firebase-cvcec.js";
 import { doc, getDoc, collection, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js";
+import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js?v=2";
 
 const KHOA_CHO = "cvcec-ket-qua-cho";   // hàng chờ trên máy (đã ghi trong Chính sách bảo mật)
 const TOI_DA_CHO = 200;

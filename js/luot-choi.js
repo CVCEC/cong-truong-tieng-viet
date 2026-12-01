@@ -49,10 +49,14 @@ export function kyTuan(d = new Date()) {
   const tuan = Math.ceil(((t - dauNam) / 86400000 + 1) / 7);
   return t.getUTCFullYear() + "-W" + String(tuan).padStart(2, "0");
 }
-function ngayHomTruoc(ngay) {
+// Ngày thứ Hai của tuần chứa ngày (yyyy-mm-dd, giờ máy)
+export function dauTuan(ngay) {
   const [y, m, d] = ngay.split("-").map(Number);
-  return ngayCucBo(new Date(y, m - 1, d - 1));
+  const t = new Date(y, m - 1, d);
+  t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  return ngayCucBo(t);
 }
+export function cungTuan(a, b) { return /^\d{4}-\d{2}-\d{2}$/.test(a || "") && dauTuan(a) === dauTuan(b); }
 
 /*
  * cu = { hoSo, bai (tài liệu bài cũ hoặc null), tongHop (hoặc null), thang (hoặc null), tuanBxh (dòng tuần cũ hoặc null) }
@@ -89,10 +93,12 @@ export function tinhLuot(kq, cu, ky, homNay) {
     hoatDongCuoi: hd
   };
 
-  // Chuỗi ngày học liên tiếp
+  // "Tuần học" (bình duyệt 01-12-2026, thay chuỗi ngày học liên tiếp): số ngày đã học trong tuần này
+  // (tuần thứ Hai – Chủ nhật, theo giờ máy). Ngày nghỉ không làm mất gì; sang tuần mới đếm lại từ 1.
+  // Giữ tên ô cũ "chuoiNgay" trong tongHop (không đổi khoá dữ liệu, rules vẫn nhận 1 … cũ + 1).
   let chuoiNgay;
-  if (thCu.ngayHocCuoi === homNay) chuoiNgay = Math.max(1, thCu.chuoiNgay);
-  else if (thCu.ngayHocCuoi && thCu.ngayHocCuoi === ngayHomTruoc(homNay)) chuoiNgay = thCu.chuoiNgay + 1;
+  if (thCu.ngayHocCuoi === homNay) chuoiNgay = Math.max(1, thCu.chuoiNgay || 1);
+  else if (thCu.ngayHocCuoi && cungTuan(thCu.ngayHocCuoi, homNay)) chuoiNgay = Math.min(7, (thCu.chuoiNgay || 0) + 1);
   else chuoiNgay = 1;
 
   // Số liệu theo góc học (tối đa 20 góc theo rules)
@@ -129,8 +135,10 @@ export function tinhLuot(kq, cu, ky, homNay) {
 
   let bxh = null;
   const hs = cu.hoSo;
-  if (hs && hs.choXepHang) {
-    const dong = (soBaiXong, tongSao) => ({ bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, nhomTuoi: hs.nhomTuoi, soBaiXong, tongSao, capNhat: DAU_THOI_GIAN });
+  // Bình duyệt 01-12-2026: hồ sơ dưới 13 tuổi không lên bảng xếp hạng; dòng xếp hạng không còn nhóm tuổi
+  const duoi13 = hs && ["duoi-6", "6-9", "10-12"].indexOf(hs.nhomTuoi) >= 0;
+  if (hs && hs.choXepHang && !duoi13) {
+    const dong = (soBaiXong, tongSao) => ({ bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, soBaiXong, tongSao, capNhat: DAU_THOI_GIAN });
     const tuanCu = cu.tuanBxh || { soBaiXong: 0, tongSao: 0 };
     bxh = {
       "tat-ca": dong(tongHop.soBaiXong, tongHop.tongSao),
