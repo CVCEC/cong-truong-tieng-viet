@@ -63,3 +63,5 @@ Lô 1 câu – Gemini không trả tiếng: 400: {
 }
 
 1.00  ơm  |  Ơm
+1.00  ơn  |  Ơn
+0.00  ơp  |  Úp
