@@ -44,6 +44,7 @@
       ghiChuChamNd: "Máy có thể nghe nhầm, nhất là khi phòng ồn. Thầy cô vẫn là người nghe giỏi nhất.",
       khongHoTro: "Trình duyệt này chưa nghe và chấm được câu. Các bạn dùng Chrome, Edge hoặc Safari nhé. Các bạn vẫn nghe mẫu và tự đọc theo được.",
       tatDuoi13: "Với các bạn dưới 13 tuổi, phần nghe và chấm câu bằng micro được tắt, để giọng nói không gửi ra ngoài máy. Các bạn nghe mẫu, đọc theo, và luyện thanh ở thẻ Luyện thanh nhé.",
+      canDangNhap: "Cần đăng nhập tài khoản từ 13 tuổi để dùng micro. Các bạn vẫn nghe mẫu và đọc theo được.",
       mayNghe: "Máy nghe được:", khongNghe: "(chưa nghe thấy gì)",
       chuGiai: { dung: "Đúng", "sai-thanh": "Sai dấu", sai: "Chưa đúng", thieu: "Chưa đọc" },
       luyenThanh: function (t) { return "Luyện thanh “" + t + "”"; },
@@ -84,6 +85,7 @@
       ghiChuChamNd: "The computer can mishear, especially in a noisy room. Your teacher is still the best listener.",
       khongHoTro: "This browser can't listen and score yet. Please use Chrome, Edge or Safari. You can still listen and read along.",
       tatDuoi13: "For learners under 13, listening and scoring with the microphone is turned off so that no voice leaves the device. You can still listen, read along, and practise tones on the Tone card.",
+      canDangNhap: "Sign in with an account for ages 13+ to use the microphone. You can still listen and read along.",
       mayNghe: "The computer heard:", khongNghe: "(nothing heard yet)",
       chuGiai: { dung: "Correct", "sai-thanh": "Wrong tone", sai: "Not quite", thieu: "Not read" },
       luyenThanh: function (t) { return "Practise the tone of “" + t + "”"; },
@@ -192,23 +194,49 @@
      ===================================================================== */
   var NhanDangMay = window.SpeechRecognition || window.webkitSpeechRecognition;
   // Từ 29-11-2026: hồ sơ dưới 13 tuổi không dùng nhận dạng giọng nói (trình duyệt gửi giọng tới Google/Apple).
-  function duoi13() {
+  // Từ 01-12-2026 (bình duyệt): tắt cả với khách chưa đăng nhập, tài khoản chưa xong hồ sơ và khi chưa rõ trạng thái
+  // đăng nhập. Chỉ mở khi đã biết chắc hồ sơ có nhóm tuổi từ 13 trở lên.
+  function lyDoKhoa() {
     try {
       var tt = window.CVCEC_TK && window.CVCEC_TK.trangThai;
-      var n = tt && tt.tomTat && tt.tomTat.nhomTuoi;
-      return n === "duoi-6" || n === "6-9" || n === "10-12";
-    } catch (e) { return false; }
+      if (!tt || !tt.daBiet || !tt.user) return "can-dang-nhap";
+      var n = tt.tomTat && !tt.tomTat.chuaXong ? tt.tomTat.nhomTuoi : null;
+      if (n === "duoi-6" || n === "6-9" || n === "10-12") return "tat-duoi-13";
+      if (!n) return "can-dang-nhap";
+      return null;
+    } catch (e) { return "can-dang-nhap"; }
   }
-  var NhanDang = NhanDangMay;
-  function capNhatNhanDang() { NhanDang = duoi13() ? null : NhanDangMay; }
-  capNhatNhanDang();
-  document.addEventListener("cvcec-tk", capNhatNhanDang);
+  var NhanDang = null;
+  function chuKhoa() { var l = lyDoKhoa(); return l === "tat-duoi-13" ? T("tatDuoi13") : l ? T("canDangNhap") : T("khongHoTro"); }
+  // Vẽ (hoặc gỡ) lời báo micro ngay dưới phần ghi chú của mỗi thẻ, kể cả khi trạng thái đăng nhập đến sau
+  function veBaoMicro(hop) {
+    var gc = hop.querySelector(".ln-ghi-chu");
+    var cu = hop.querySelector(".ln-khong-ho-tro");
+    if (NhanDang) { if (cu) cu.remove(); return; }
+    if (!cu) {
+      cu = tao("p", "ln-tin ln-tin-sai ln-khong-ho-tro"); cu.setAttribute("role", "note");
+      if (gc && gc.nextSibling) hop.insertBefore(cu, gc.nextSibling); else hop.appendChild(cu);
+    }
+    cu.textContent = chuKhoa();
+  }
+  function capNhatNhanDang() {
+    NhanDang = lyDoKhoa() ? null : NhanDangMay;
+    var ds = document.querySelectorAll(".ln-ghi-chu");
+    for (var i = 0; i < ds.length; i++) if (ds[i].parentNode) veBaoMicro(ds[i].parentNode);
+  }
+  var daKhoiDong = false;
+  document.addEventListener("cvcec-tk", function () {
+    var truoc = NhanDang;
+    capNhatNhanDang();
+    // Trạng thái micro đổi (vừa biết đăng nhập/nhóm tuổi): vẽ lại để bật/tắt nút "Đọc"
+    if (daKhoiDong && truoc !== NhanDang) veMoi();
+  });
   var dangChay = null;
 
   /** Nghe một lần. moiLuc(chuTamThoi) cho chữ đang nghe. Trả về Promise<[các cách máy nghe]>. */
   function nghe(soTieng, moiLuc) {
     capNhatNhanDang();
-    if (!NhanDang) return Promise.reject({ ma: duoi13() ? "tat-duoi-13" : "khong-ho-tro" });
+    if (!NhanDang) return Promise.reject({ ma: lyDoKhoa() || "khong-ho-tro" });
     return new Promise(function (xong, loi) {
       var r;
       try { r = new NhanDang(); } catch (e) { loi({ ma: "chung" }); return; }
@@ -249,6 +277,7 @@
   function loiNghe(e) {
     var bang = T("loi");
     if (e && e.ma === "tat-duoi-13") return T("tatDuoi13");
+    if (e && e.ma === "can-dang-nhap") return T("canDangNhap");
     if (e && e.ma === "khong-ho-tro") return T("khongHoTro");
     return (e && bang[e.ma]) || bang.chung;
   }
@@ -351,7 +380,7 @@
     });
     hop.appendChild(gc);
     capNhatNhanDang();
-    if (!NhanDang) { var kh = tao("p", "ln-tin ln-tin-sai ln-khong-ho-tro", T(duoi13() ? "tatDuoi13" : "khongHoTro")); kh.setAttribute("role", "note"); hop.appendChild(kh); }
+    veBaoMicro(hop);
 
     var the = tao("section", "ln-the ln-chu-de");
     // Chọn mức
@@ -728,6 +757,7 @@
   function khoiDong() {
     if (!ChamCau) return;
     ganThe();
+    daKhoiDong = true;
     veMoi();
     taiNoiDung().then(veMoi);
     if (window.CONG && window.CONG.khiDoiChu) window.CONG.khiDoiChu(function () { veMoi(); });

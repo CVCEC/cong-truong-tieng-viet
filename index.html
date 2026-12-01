@@ -26,7 +26,7 @@
   })();
 </script>
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=18">
+<link rel="stylesheet" href="/chung/cong.css?v=19">
 <script>window.CONG_CHU = {
  "vi": {
   "tqTieuDe": "Học tiếng Việt, hiểu người Việt, <span class=\"cong-nhan-manh\">cảm mến văn hoá Việt</span>",
@@ -216,15 +216,15 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=30" defer></script>
-<script src="/chung/cong.js?v=16" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=10"></script>
-<script type="module" src="/js/ghi-ket-qua.js?v=1"></script>
+<script src="/chung/cong.js?v=17" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=11"></script>
+<script type="module" src="/js/ghi-ket-qua.js?v=2"></script>
 <style>
   /* Trang chủ cổng + chế độ đang học (khung iframe cho các góc học, địa chỉ #id). */
   /* ================= CHẾ ĐỘ ĐANG HỌC ================= */
   body[data-che-do="hoc"] { background: var(--ttv-nen); overflow: hidden; }
   .cong-hoc { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-  .cong-hoc .ttv-thanh.cong-thanh-hoc { min-height: 64px; height: 64px; flex: 0 0 auto; padding: 0 16px; }
+  .cong-hoc .ttv-thanh.cong-thanh-hoc { min-height: 64px; height: auto; flex: 0 0 auto; padding: 0 16px; }
   .cong-thanh-hoc .cong-logo img { height: 40px; }
   .cong-thanh-hoc .ttv-thanh-tab { scrollbar-width: none; }
   .cong-thanh-hoc .ttv-thanh-tab::-webkit-scrollbar { display: none; }
@@ -772,10 +772,37 @@
     capNhatHocTiep();
   }
 
-  function idTuDiaChi() {
+  // Lối vào sâu (01-12-2026): "/#<góc>/<chỗ>" mở góc ở đúng chỗ, ví dụ thẻ Bậc ở /lo-trinh/ mở đúng quyển, đúng bậc.
+  // Chỉ nhận các chỗ có trong bảng dưới đây (không ghép đường dẫn tuỳ ý vào khung).
+  var CHO_SAU = {
+    vuihoc: {
+      "quyen-1": "#quyen-1",                 // Bậc 0
+      "quyen-2": "#quyen-2",                 // Bậc 1
+      "cvcec": "#cvcec",                     // Chương trình CVCEC (Bậc 2–5)
+      "tc-b01": "trung-cap/bai-01/"          // Bậc 3 · Bài 1 (bài mẫu)
+    }
+  };
+  function chiaDiaChi() {
     var h = "";
     try { h = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (e) {}
-    return timGoc(h) ? h : null;
+    var i = h.indexOf("/"), id = i >= 0 ? h.slice(0, i) : h, sau = i >= 0 ? h.slice(i + 1) : "";
+    if (!timGoc(id)) return { id: null, sau: "" };
+    if (!(CHO_SAU[id] && Object.prototype.hasOwnProperty.call(CHO_SAU[id], sau))) sau = "";
+    return { id: id, sau: sau };
+  }
+  function idTuDiaChi() { return chiaDiaChi().id; }
+  var choSauDangMo = "";
+  // Ghép chỗ sâu vào địa chỉ trang góc. Học thử chỉ nhận chỗ là dấu # trong trang chủ của góc (góc tự giữ giới hạn bài thử).
+  function ghepChoSau(url, id, sau, hocThu) {
+    var dich = sau && CHO_SAU[id] ? CHO_SAU[id][sau] : "";
+    if (!dich) return url;
+    if (hocThu && dich.charAt(0) !== "#") return url;
+    try {
+      var u = new URL(url, location.href);
+      if (dich.charAt(0) === "#") u.hash = dich;
+      else { u = new URL(dich, u.origin + u.pathname.replace(/[^\/]*$/, "")); }
+      return u.href;
+    } catch (e) { return url; }
   }
 
   /* ---------- Chỉ người đã đăng nhập (có hồ sơ học viên) mới mở được góc học ---------- */
@@ -878,16 +905,16 @@
     var hienGT = xemGioiThieu || (!g.vaoThang && (loai === "hoc" ? !daXem(muc.id) : !hocThu));
     if (hienGT) { veGioiThieu(muc, loai); return; }
     // urlVao: trang mở khi bấm "Vào học" (ví dụ Luyện nói mở thẳng thẻ đầu tiên, Luyện thanh)
-    moIframe(muc, hocThu ? g.thu.url : (g.urlVao || muc.url));
+    moIframe(muc, ghepChoSau(hocThu ? g.thu.url : (g.urlVao || muc.url), muc.id, choSauDangMo, hocThu));
   }
+  var NGUON_MICRO = ["https://vuihoctiengviet.cvcec.org", "https://vietnam.cvcec.org"];
   function moIframe(muc, url) {
     // Thay cả phần tử iframe (thay vì đặt lại src) để không tạo thêm mục lịch sử
     // trong khung: nút Quay lại của trình duyệt luôn về góc trước hoặc trang chủ.
     var moi = document.createElement("iframe");
-    // Góc học cùng tên miền với cổng (Luyện nói) cần micro để ghi âm và chấm câu
-    var cungNguon = false;
-    try { cungNguon = new URL(url, location.href).origin === location.origin; } catch (e) {}
-    moi.setAttribute("allow", "autoplay; fullscreen" + (cungNguon ? "; microphone" : ""));
+    // Micro chỉ trao cho các góc có ghi âm: Luyện nói (cùng nguồn với cổng), Vui học và Khám phá Việt Nam (nút Ghi âm).
+    // Danh sách nguồn trong thuộc tính allow: góc khác dù nằm trong khung cũng không dùng được micro.
+    moi.setAttribute("allow", "autoplay; fullscreen; microphone 'self' " + NGUON_MICRO.join(" "));
     moi.setAttribute("allowfullscreen", "");
     moi.title = chu().khung + ten(muc);
     moi.src = url;
@@ -931,9 +958,12 @@
   function hienThi() {
     var cu = (location.hash || "").replace(/^#/, "");
     if (Object.prototype.hasOwnProperty.call(DIA_CHI_CU, cu)) { location.replace(DIA_CHI_CU[cu]); return; }
-    var id = idTuDiaChi();
-    if (id === gocDangMo) return;
+    var dc = chiaDiaChi(), id = dc.id;
+    if (id === gocDangMo && (!id || dc.sau === choSauDangMo)) return;
+    var cungGoc = id && id === gocDangMo;
     gocDangMo = id;
+    choSauDangMo = dc.sau;
+    if (cungGoc) { moKhung(timGoc(id)); return; }
     tieuDeTuTrangCon = null;
 
     if (!id) {
@@ -1043,6 +1073,9 @@
     // và đúng khung góc học đang mở (đã kiểm ở đầu hàm), rồi chuyển trang cùng tab tới thẻ của góc trong Guide book.
     if (d.loai === "cvcec-mo-so-tay") {
       if (!/^https:\/\/[a-z0-9-]+\.cvcec\.org$/i.test(e.origin)) return;
+      // Nút "?" trong bài (01-12-2026): { the: "<id thẻ>" } mở đúng thẻ (ví dụ "xep-cau"); Guide book tự về
+      // #cach-choi khi thẻ không có. Không có d.the thì giữ đường cũ: thẻ góc theo d.id.
+      if (typeof d.the === "string" && /^[a-z0-9-]{1,40}$/.test(d.the)) { location.href = "/guide-book/#" + d.the; return; }
       var idSoTay = typeof d.id === "string" && /^[a-z0-9-]{1,40}$/.test(d.id) ? d.id : "";
       location.href = "/guide-book/" + (idSoTay && timGoc(idSoTay) ? "#goc-" + idSoTay : "#cac-goc");
       return;

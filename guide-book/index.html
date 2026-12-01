@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="/chung/cong.css?v=18">
+<link rel="stylesheet" href="/chung/cong.css?v=19">
 <style>
   /* Sổ tay học tập / Guide book (Đợt 1, 29-11-2026): mọi hướng dẫn gom về một trang, 7 chương có neo.
      Nội dung rút gọn từ chữ đã có trong cổng (hướng dẫn 3 bước, gioi-thieu-goc.js, Lộ trình, Góc học tập, Hoạt động, Bảo mật). */
@@ -352,8 +352,8 @@
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=30" defer></script>
 <script src="/chung/so-tay-goc.js?v=3" defer></script>
-<script src="/chung/cong.js?v=16" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=10"></script>
+<script src="/chung/cong.js?v=17" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=11"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="guide-book" data-tieu-de="gbTieuDe">
   <header class="cong-dau" data-cong-dau></header>
@@ -597,18 +597,39 @@
   // Thẻ dựng sau khi trang tải: cuộn tới đúng thẻ của địa chỉ (#goc-<id>, #lang…); cuộn lại khi ảnh, phông tải xong
   // (trừ khi người học đã tự cuộn)
   var daTuCuon = false;
-  function cuonToiDich() {
-    if (!location.hash || daTuCuon) return;
-    var dich = null;
-    try { dich = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
-    if (dich) { try { dich.scrollIntoView({ block: "start", behavior: "instant" }); } catch (e) { dich.scrollIntoView(); } }
+  // Nút "?" trong bài (qua cổng, 01-12-2026) mở "/guide-book/#<id thẻ>": thẻ nằm trong phần gập thì mở ra;
+  // thẻ không có (id sai, thẻ chưa viết) thì về đầu chương "Cách chơi" (#cach-choi).
+  function timDich() {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (!/^[a-z0-9-]{1,60}$/.test(id)) return { id: id, dich: null };
+    return { id: id, dich: document.getElementById(id) };
+  }
+  function moCha(el) {
+    for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS" && !p.open) p.open = true;
+    var gap = el.querySelector && el.querySelector(":scope > details"); if (gap && !gap.open) gap.open = true;
+  }
+  function cuonToiDich(batBuoc) {
+    if (!location.hash || (daTuCuon && !batBuoc)) return;
+    var t = timDich(), dich = t.dich;
+    if (!dich) {
+      // Thẻ góc (#goc-…) dựng từ danh sách góc: chưa có danh sách thì chờ, chưa vội về #cach-choi
+      var dsGoc = window.CONG && window.CONG.danhSach ? window.CONG.danhSach() : [];
+      if (/^goc-/.test(t.id) && !(dsGoc && dsGoc.length)) return;
+      dich = document.getElementById("cach-choi");
+      try { history.replaceState(null, "", location.pathname + location.search + "#cach-choi"); } catch (e) {}
+    }
+    if (!dich) return;
+    moCha(dich);
+    try { dich.scrollIntoView({ block: "start", behavior: "instant" }); } catch (e) { dich.scrollIntoView(); }
   }
   ["wheel", "touchstart", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { daTuCuon = true; }, { passive: true, once: true }); });
   window.addEventListener("load", function () { cuonToiDich(); setTimeout(cuonToiDich, 300); });
   // Bấm lối tới một thẻ góc (ví dụ "#goc-luyennoi"): mở thẻ đó
   window.addEventListener("hashchange", function () {
-    var m = /^#goc-([a-z0-9-]+)$/.exec(location.hash); if (!m) return;
-    var d = document.querySelector("#goc-" + m[1] + " > details"); if (d) { d.open = true; moSan[m[1]] = true; }
+    var m = /^#goc-([a-z0-9-]+)$/.exec(location.hash);
+    if (m) { var d = document.querySelector("#goc-" + m[1] + " > details"); if (d) { d.open = true; moSan[m[1]] = true; } }
+    cuonToiDich(true);
   });
   document.addEventListener("DOMContentLoaded", function () { if (window.CONG) window.CONG.khiDoiChu(ve); ve(); });
 })();

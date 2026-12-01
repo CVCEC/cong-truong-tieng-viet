@@ -616,6 +616,18 @@
     khoiSaoChep: khoiSaoChep
   };
 
+  // N1 (bình duyệt 01-12-2026): nếu sau khoảng 6 giây vẫn chưa biết trạng thái đăng nhập (không tải được Firebase:
+  // mạng trường, trình chặn quảng cáo…) thì coi như khách, để trang không kẹt ở "Đang mở góc học…".
+  // Khi Firebase tải được muộn, js/tai-khoan.js báo lại trạng thái thật và các trang vẽ lại.
+  var HAN_CHO_TK = 6000;
+  setTimeout(function () {
+    var tt = window.CVCEC_TK && window.CVCEC_TK.trangThai;
+    if (tt && tt.daBiet) return;
+    var khach = { daBiet: true, user: null, tomTat: null, hetHan: true };
+    window.CVCEC_TK = { trangThai: khach };
+    try { document.dispatchEvent(new CustomEvent("cvcec-tk", { detail: khach })); } catch (e) {}
+  }, HAN_CHO_TK);
+
   // Chạy sau cvcec-chung.js (defer giữ thứ tự); DOM đã sẵn sàng.
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", khoiDong);
   else khoiDong();

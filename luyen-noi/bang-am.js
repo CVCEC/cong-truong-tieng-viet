@@ -90,13 +90,15 @@
   ];
   var CUOI_IPA = { "": "", p: "p̚", t: "t̚", c: "k̚", ch: "c̚", m: "m", n: "n", ng: "ŋ", nh: "ɲ", i: "j", y: "j", o: "w", u: "w" };
 
+  // Thứ tự quen thuộc ở lớp tiếng Việt: ngang – huyền – sắc – hỏi – ngã – nặng (bình duyệt 01-12-2026).
+  // Cột "Dấu" ghi dấu đặt trên chữ mẫu a (không dùng ký hiệu IPA ˀ hay dấu chấm rời).
   var THANH = [
     { ma: "ngang", ten: "ngang", dau: "", doc: "thanh ngang", tenDau: "", vd: "ma" },
-    { ma: "huyen", ten: "huyền", dau: "`", doc: "thanh huyền", tenDau: "huyền", vd: "mà" },
-    { ma: "nga", ten: "ngã", dau: "~", doc: "thanh ngã", tenDau: "ngã", vd: "mã" },
-    { ma: "hoi", ten: "hỏi", dau: "ˀ", doc: "thanh hỏi", tenDau: "hỏi", vd: "mả" },
-    { ma: "sac", ten: "sắc", dau: "´", doc: "thanh sắc", tenDau: "sắc", vd: "má" },
-    { ma: "nang", ten: "nặng", dau: ".", doc: "thanh nặng", tenDau: "nặng", vd: "mạ" }
+    { ma: "huyen", ten: "huyền", dau: "à", doc: "thanh huyền", tenDau: "huyền", vd: "mà" },
+    { ma: "sac", ten: "sắc", dau: "á", doc: "thanh sắc", tenDau: "sắc", vd: "má" },
+    { ma: "hoi", ten: "hỏi", dau: "ả", doc: "thanh hỏi", tenDau: "hỏi", vd: "mả" },
+    { ma: "nga", ten: "ngã", dau: "ã", doc: "thanh ngã", tenDau: "ngã", vd: "mã" },
+    { ma: "nang", ten: "nặng", dau: "ạ", doc: "thanh nặng", tenDau: "nặng", vd: "mạ" }
   ];
 
   var IPA_DAU = { "": "ʔ", b: "ɓ", c: "k", ch: "c", d: "z", "đ": "ɗ", g: "ɣ", gi: "z", h: "h", kh: "x", l: "l", m: "m",
@@ -376,7 +378,9 @@
       THANH.forEach(function (t) {
         var r = tao("tr");
         var c1 = tao("td"); c1.appendChild(nutLoa(t.doc, t.ten)); r.appendChild(c1);
-        r.appendChild(tao("td", "ba-dau", t.dau || T("khongDau")));
+        var oDau = tao("td", "ba-dau", t.dau || T("khongDau"));
+        if (t.dau) oDau.lang = "vi";
+        r.appendChild(oDau);
         var c3 = tao("td"); c3.appendChild(nutLoa(t.vd, t.vd)); r.appendChild(c3);
         // Mũi tên chỉ hướng giọng (giọng phổ thông), cùng hình với Bước 3 Luyện thanh
         var cmt = tao("td", "cd-the-" + t.ma);

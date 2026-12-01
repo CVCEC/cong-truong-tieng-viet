@@ -140,6 +140,13 @@ function bao() {
   window.CVCEC_TK = { trangThai };
   try { document.dispatchEvent(new CustomEvent("cvcec-tk", { detail: trangThai })); } catch (e) {}
 }
+// N1 (bình duyệt 01-12-2026): Firebase tải được nhưng chậm báo trạng thái → sau khoảng 6 giây coi như khách.
+// Khi onAuthStateChanged báo muộn, trạng thái thật ghi đè và các trang vẽ lại.
+setTimeout(() => {
+  if (trangThai.daBiet) return;
+  trangThai = { daBiet: true, user: null, tomTat: null, hetHan: true };
+  bao();
+}, 6000);
 onAuthStateChanged(auth, async (user) => {
   if (!user) { xoaTam(); trangThai = { daBiet: true, user: null, tomTat: null }; bao(); return; }
   let tomTat = docTam(user.uid);
@@ -161,9 +168,11 @@ export async function dangXuat(veTrang = "/") {
 }
 
 /* ================= Bảng xếp hạng: bật, tắt, cập nhật dòng ================= */
+// Bình duyệt 01-12-2026: dòng xếp hạng KHÔNG còn nhóm tuổi; hồ sơ dưới 13 tuổi không lên bảng xếp hạng.
 function dongBxh(hs, soBaiXong, tongSao) {
-  return { bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, nhomTuoi: hs.nhomTuoi, soBaiXong, tongSao, capNhat: serverTimestamp() };
+  return { bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, soBaiXong, tongSao, capNhat: serverTimestamp() };
 }
+export function duocXepHang(nhomTuoi) { return !!nhomTuoi && !DUOI_13.includes(nhomTuoi); }
 // Ghi (vào batch b) 3 dòng của kỳ hiện tại, số liệu lấy đúng từ bản tổng hợp riêng.
 export async function ghiDongBxh(b, uid, hsMoi) {
   const goc = `users/${uid}/hoSo/chinh`;
@@ -198,6 +207,7 @@ export function xoaDongBxh(b, hs) {
 /* ================= Lưu hồ sơ (tạo / sửa), kèm cập nhật bảng xếp hạng ================= */
 export async function luuHoSo(uid, duLieu, hsCu) {
   const hs = { ...duLieu, capNhat: serverTimestamp() };
+  if (!duocXepHang(hs.nhomTuoi)) hs.choXepHang = false;   // dưới 13 tuổi: luôn tắt xếp hạng
   if (!hsCu) {
     hs.ngayTao = serverTimestamp();
     hs.maCongKhai = maNgauNhien(20);
