@@ -53,3 +53,13 @@ Lô 5 câu – Gemini không trả tiếng: 400: {
 
 0.00  ôt  |  Ồ
 1.00  ơi  |  Ơi
+Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+Lô 1 câu – Gemini không trả tiếng: 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT"
+  }
+}
+
+1.00  ơm  |  Ơm
