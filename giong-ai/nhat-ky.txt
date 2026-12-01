@@ -65,3 +65,10 @@ Lô 1 câu – Gemini không trả tiếng: 400: {
 1.00  ơm  |  Ơm
 1.00  ơn  |  Ơn
 0.00  ơp  |  Úp
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+Lô 10 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.00  ơt  |  Út
+1.00  ui  |  Ui!
+0.00  uc  |  Ơp
+0.00  um  |  ÚM
+0.00  un  |  Ổn
