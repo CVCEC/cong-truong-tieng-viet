@@ -32,3 +32,6 @@ Lô 10 câu có đoạn cắt hỏng (ôt: đoạn quá ngắn) – chia đôi �
 Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 0.00  ôc  |  ố, gơ
 0.50  ôm  |  ô-mơ ôm
+0.00  ôn  |  Ơn
+0.00  ông  |  Ơng
+0.00  ôp  |  Ồ
