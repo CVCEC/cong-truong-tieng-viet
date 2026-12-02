@@ -29,3 +29,7 @@ Lô 5 câu – Gemini không trả tiếng: 400: {
 0.00  ut  |  Út
 0.00  ưi  |  Ui!
 1.00  ưu  |  Ưu
+Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+Lô 2 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper – không được
+Lô 2 câu không cắt được, chia đôi để đọc lại
+0.00  ưc  |  U, đô, ú
