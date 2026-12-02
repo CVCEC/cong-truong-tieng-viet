@@ -26,3 +26,6 @@ Lô 5 câu – Gemini không trả tiếng: 400: {
 
 0.00  ung  |  Bông
 0.00  up  |  Ông
+0.00  ut  |  Út
+0.00  ưi  |  Ui!
+1.00  ưu  |  Ưu
