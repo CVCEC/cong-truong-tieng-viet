@@ -22,3 +22,6 @@ Lô 1 câu – Gemini không trả tiếng: 400: {
 
 0.00  uôi  |  Ôi
 0.00  uôc  |  Ủa
+Lô 5 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.00  uôm  |  ồm
+0.00  uôn  |  Uân
