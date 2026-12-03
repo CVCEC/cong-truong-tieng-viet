@@ -3,16 +3,22 @@
  * - Nút "Đăng nhập" / con vật + biệt danh ở góc phải thanh trên, kèm menu.
  * - Danh mục chọn (con vật, nhóm tuổi, đối tượng, nước), kiểm tra biệt danh.
  * - Đọc tài khoản và hồ sơ; bật/tắt bảng xếp hạng; tải dữ liệu; xoá hồ sơ, xoá tài khoản.
- * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=1"></script>
+ * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=12"></script>
  * Mỗi tài khoản (một email) có đúng 1 hồ sơ học viên: users/{uid}/hoSo/chinh. Xem docs/firestore.rules.
+ * Quyền riêng tư (03-12-2026): Firestore KHÔNG lưu họ tên, email (email chỉ nằm ở Firebase Authentication).
+ * Tên gọi (không bắt buộc) nằm riêng ở users/{uid}/rieng/caNhan, chỉ chủ tài khoản đọc được; quản trị viên không đọc được.
+ * Đồng ý của cha mẹ theo nơi ở: js/dong-y.js (canChaMeDongY).
  */
 import { auth, db } from "./firebase-cvcec.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
-  doc, getDoc, getDocs, setDoc, collection, writeBatch, serverTimestamp, query, orderBy, limit
+  doc, getDoc, getDocs, setDoc, deleteDoc, collection, writeBatch, serverTimestamp, query, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "./dong-y.js?v=1";
+export { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy };
 
-export const PHIEN_BAN_DIEU_KHOAN = "2026-11-29";
+// Đổi phiên bản thì mọi người phải đọc và đồng ý lại khi đăng nhập (taiKhoanDu). 2026-12-03: Chính sách bảo mật mới.
+export const PHIEN_BAN_DIEU_KHOAN = "2026-12-03";
 const KHOA_TAM = "cvcec-tk-tam"; // sessionStorage: tóm tắt hồ sơ để đỡ đọc lại mỗi trang
 
 /* ================= Danh mục ================= */
@@ -29,7 +35,6 @@ export const NHOM_TUOI = [
   { id: "13-17", vi: "13–17", en: "13–17" }, { id: "18-34", vi: "18–34", en: "18–34" }, { id: "35-54", vi: "35–54", en: "35–54" },
   { id: "55+", vi: "55 trở lên", en: "55 and over" }
 ];
-export const DUOI_13 = ["duoi-6", "6-9", "10-12"];
 export const DOI_TUONG = [
   { id: "con-em-kieu-bao", vi: "Con em kiều bào", en: "Child of an overseas Vietnamese family" },
   { id: "nguoi-viet-o-nuoc-ngoai", vi: "Người Việt ở nước ngoài", en: "Vietnamese living abroad" },
@@ -110,7 +115,8 @@ export function kyTuan(d = new Date()) {
 }
 
 /* ================= Đọc tài khoản, hồ sơ ================= */
-export const TAI_KHOAN_DU = ["hoTen", "email", "ngayTao", "nuoc", "vaiTro", "nhomTuoi", "dongYLuc", "phienBanDieuKhoan"];
+// Không còn họ tên, email (03-12-2026): tài liệu tài khoản chỉ có những ô dưới đây.
+export const TAI_KHOAN_DU = ["ngayTao", "nuoc", "vaiTro", "nhomTuoi", "dongYLuc", "phienBanDieuKhoan"];
 export async function docTaiKhoan(uid) {
   const s = await getDoc(doc(db, "users", uid));
   return s.exists() ? s.data() : null;
@@ -119,9 +125,24 @@ export async function docHoSo(uid) {
   const s = await getDoc(doc(db, "users", uid, "hoSo", "chinh"));
   return s.exists() ? s.data() : null;
 }
+// Tên gọi (không bắt buộc): tài liệu riêng, chỉ chủ tài khoản đọc/ghi được (rules: /users/{uid}/rieng/caNhan)
+export async function docTenGoi(uid) {
+  try { const s = await getDoc(doc(db, "users", uid, "rieng", "caNhan")); return s.exists() ? (s.data().tenGoi || "") : ""; }
+  catch (e) { return ""; }
+}
+export async function luuTenGoi(uid, tenGoi) {
+  const t = String(tenGoi || "").normalize("NFC").trim().slice(0, 40);
+  if (t) await setDoc(doc(db, "users", uid, "rieng", "caNhan"), { tenGoi: t });
+  else await deleteDoc(doc(db, "users", uid, "rieng", "caNhan"));
+}
 export function taiKhoanDu(tk) { return !!tk && TAI_KHOAN_DU.every((k) => tk[k] != null) && tk.phienBanDieuKhoan === PHIEN_BAN_DIEU_KHOAN; }
 export function luuTam(uid, hs) {
-  try { sessionStorage.setItem(KHOA_TAM, JSON.stringify(hs ? { uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null } : { uid, chuaXong: true })); } catch (e) {}
+  try { sessionStorage.setItem(KHOA_TAM, JSON.stringify(hs ? tomTatHoSo(uid, hs) : { uid, chuaXong: true })); } catch (e) {}
+}
+// Tóm tắt hồ sơ cho các trang. canChaMe (03-12-2026): true khi người học cần cha mẹ đồng ý theo nơi ở
+// (dưới 13; dưới 14 ở Canada; dưới 16 ở EU/EEA/Anh) – Luyện nói dùng cờ này để tắt micro.
+function tomTatHoSo(uid, hs) {
+  return { uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null, canChaMe: canChaMeDongY(hs) };
 }
 export function xoaTam() { try { sessionStorage.removeItem(KHOA_TAM); } catch (e) {} }
 function docTam(uid) {
@@ -130,7 +151,8 @@ function docTam(uid) {
 
 /* Trạng thái đăng nhập cho các trang: goi(trangThai) mỗi khi đổi.
    trangThai = { user, tomTat: {bietDanh, conVat, nhomTuoi} | {chuaXong:true} | null }
-   nhomTuoi (từ 29-11-2026) để Luyện nói tắt micro cho hồ sơ dưới 13 tuổi. */
+   nhomTuoi (từ 29-11-2026) để Luyện nói tắt micro cho hồ sơ dưới 13 tuổi.
+   canChaMe (từ 03-12-2026): người học cần cha mẹ đồng ý theo nơi ở → Luyện nói nên tắt micro khi canChaMe !== false. */
 const nghe = [];
 let trangThai = { daBiet: false, user: null, tomTat: null };
 export function theoDoi(fn) { nghe.push(fn); if (trangThai.daBiet) fn(trangThai); }
@@ -150,11 +172,11 @@ setTimeout(() => {
 onAuthStateChanged(auth, async (user) => {
   if (!user) { xoaTam(); trangThai = { daBiet: true, user: null, tomTat: null }; bao(); return; }
   let tomTat = docTam(user.uid);
-  if (tomTat && !tomTat.chuaXong && !("nhomTuoi" in tomTat)) tomTat = null; // bản lưu tạm cũ chưa có nhóm tuổi
+  if (tomTat && !tomTat.chuaXong && !("canChaMe" in tomTat)) tomTat = null; // bản lưu tạm cũ chưa có cờ cha mẹ đồng ý
   if (!tomTat) {
     try {
       const [tk, hs] = await Promise.all([docTaiKhoan(user.uid), docHoSo(user.uid)]);
-      tomTat = taiKhoanDu(tk) && hs ? { uid: user.uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null } : { uid: user.uid, chuaXong: true };
+      tomTat = taiKhoanDu(tk) && hs ? tomTatHoSo(user.uid, hs) : { uid: user.uid, chuaXong: true };
       if (!tomTat.chuaXong) luuTam(user.uid, hs);
     } catch (e) { tomTat = { uid: user.uid, chuaXong: true }; }
   }
@@ -169,10 +191,11 @@ export async function dangXuat(veTrang = "/") {
 
 /* ================= Bảng xếp hạng: bật, tắt, cập nhật dòng ================= */
 // Bình duyệt 01-12-2026: dòng xếp hạng KHÔNG còn nhóm tuổi; hồ sơ dưới 13 tuổi không lên bảng xếp hạng.
+// 03-12-2026: hồ sơ cần cha mẹ đồng ý theo nơi ở (canChaMeDongY) cũng không lên bảng xếp hạng.
 function dongBxh(hs, soBaiXong, tongSao) {
   return { bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, soBaiXong, tongSao, capNhat: serverTimestamp() };
 }
-export function duocXepHang(nhomTuoi) { return !!nhomTuoi && !DUOI_13.includes(nhomTuoi); }
+export function duocXepHang(hs) { return !!hs && !canChaMeDongY(hs); }
 // Ghi (vào batch b) 3 dòng của kỳ hiện tại, số liệu lấy đúng từ bản tổng hợp riêng.
 export async function ghiDongBxh(b, uid, hsMoi) {
   const goc = `users/${uid}/hoSo/chinh`;
@@ -205,17 +228,22 @@ export function xoaDongBxh(b, hs) {
 }
 
 /* ================= Lưu hồ sơ (tạo / sửa), kèm cập nhật bảng xếp hạng ================= */
+// duLieu có thể kèm tenGoi: tên gọi được lưu riêng (luuTenGoi), không nằm trong hồ sơ.
 export async function luuHoSo(uid, duLieu, hsCu) {
-  const hs = { ...duLieu, capNhat: serverTimestamp() };
-  if (!duocXepHang(hs.nhomTuoi)) hs.choXepHang = false;   // dưới 13 tuổi: luôn tắt xếp hạng
+  const { tenGoi, ...conLai } = duLieu;
+  const hs = { ...conLai, capNhat: serverTimestamp() };
+  if (canHoiTuoi(hs)) hs.duoiNguong = hs.duoiNguong === false ? false : true;   // chưa trả lời: coi như dưới ngưỡng
+  else delete hs.duoiNguong;
+  const canChaMe = canChaMeDongY(hs);
+  if (canChaMe) hs.choXepHang = false;   // cần cha mẹ đồng ý: luôn tắt xếp hạng
   if (!hsCu) {
     hs.ngayTao = serverTimestamp();
     hs.maCongKhai = maNgauNhien(20);
-    hs.dongYGiamHoLuc = DUOI_13.includes(hs.nhomTuoi) ? serverTimestamp() : null;
+    hs.dongYGiamHoLuc = canChaMe ? serverTimestamp() : null;
   } else {
     hs.ngayTao = hsCu.ngayTao;
     hs.maCongKhai = hsCu.maCongKhai;
-    hs.dongYGiamHoLuc = DUOI_13.includes(hs.nhomTuoi) ? (hsCu.dongYGiamHoLuc || serverTimestamp()) : null;
+    hs.dongYGiamHoLuc = canChaMe ? (hsCu.dongYGiamHoLuc || serverTimestamp()) : null;
   }
   // Ghi từng phần, tối đa 400 thao tác một lượt (giới hạn của Firestore là 500)
   const ds = [];
@@ -234,6 +262,7 @@ export async function luuHoSo(uid, duLieu, hsCu) {
   }
   ds.push(b);
   for (const lo of ds) await lo.commit();
+  if (tenGoi !== undefined) { try { await luuTenGoi(uid, tenGoi); } catch (e) { console.warn(e); } }
   const hsSau = { ...hs };
   luuTam(uid, hsSau);
   return hsSau;
@@ -258,9 +287,12 @@ function sangJson(v) {
   if (v && typeof v === "object") { const o = {}; for (const k of Object.keys(v)) o[k] = sangJson(v[k]); return o; }
   return v;
 }
-export async function layDuLieu(uid) {
+// user (không bắt buộc): để kèm email đăng nhập (nằm ở Firebase Authentication, không ở Firestore).
+export async function layDuLieu(uid, user) {
   const goc = `users/${uid}/hoSo/chinh`;
   const kq = { taiXuong: new Date().toISOString(), nguon: "Trường Tiếng Việt Của Em – vietclass.cvcec.org", taiKhoan: await docTaiKhoan(uid), hoSo: await docHoSo(uid) };
+  if (user) kq.dangNhap = { email: user.email || null, cachDangNhap: (user.providerData || []).map((p) => p.providerId), taoLuc: user.metadata && user.metadata.creationTime || null, dangNhapGanNhat: user.metadata && user.metadata.lastSignInTime || null };
+  kq.tenGoi = await docTenGoi(uid);
   for (const ten of ["tongHop", "thang", "bai", "lichSu", "dongY"]) {
     const s = await getDocs(collection(db, `${goc}/${ten}`));
     kq[ten] = s.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -269,6 +301,10 @@ export async function layDuLieu(uid) {
     const s = await getDoc(doc(db, `bangXepHang/tat-ca/hoSo/${kq.hoSo.maCongKhai}`));
     kq.bangXepHang = s.exists() ? s.data() : null;
   }
+  // Dữ liệu cổng lưu trên máy này (khoá "cvcec-…", "luyen-noi-…", "ttv-…" của cổng và bộ mẫu): chỉ để bạn xem, không gửi đi đâu
+  kq.trenMayNay = {};
+  const TIEN_TO = ["cvcec-", "luyen-noi-", "ttv-"];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && TIEN_TO.some((t) => k.startsWith(t))) kq.trenMayNay[k] = localStorage.getItem(k); } } catch (e) {}
   return sangJson(kq);
 }
 export function taiTep(ten, noiDung) {
@@ -299,7 +335,7 @@ export async function xoaHoSo(uid) {
     s.docs.forEach((d) => ds.push(d.ref));
   }
   await xoaTheoLo(ds);                                  // bảng xếp hạng phải xoá khi hồ sơ còn
-  await xoaTheoLo([doc(db, goc)]);
+  await xoaTheoLo([doc(db, goc), doc(db, "users", uid, "rieng", "caNhan")]);
   xoaTam();
 }
 // Xoá toàn bộ: hồ sơ, tiến độ, bảng xếp hạng, tài khoản trên Firestore, rồi tài khoản đăng nhập

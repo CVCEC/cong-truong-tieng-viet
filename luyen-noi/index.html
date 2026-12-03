@@ -10,14 +10,15 @@
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="/chung/cong.css?v=19">
-<link rel="stylesheet" href="/luyen-noi/luyen-noi.css?v=10">
+<link rel="stylesheet" href="/luyen-noi/luyen-noi.css?v=11">
 <script>try { if (window.self !== window.top) document.documentElement.classList.add("ln-trong-khung"); } catch (e) { document.documentElement.classList.add("ln-trong-khung"); }</script>
 <script>window.CONG_CHU = {
  "vi": {
   "tieuDe": "Luyện nói – Luyện thanh",
-  "phuDe": "Bảng âm, luyện thanh, luyện từ, luyện câu và nói chuyện cùng Trâu Con.",
+  "phuDe": "Bảng âm, luyện thanh, nghe phân biệt, luyện từ, luyện câu và nói chuyện cùng Trâu Con.",
   "tabThanh": "Luyện thanh",
   "tabBangAm": "Bảng âm (IPA)",
+  "tabNghe": "Nghe phân biệt",
   "soTay": "Sổ tay hướng dẫn: cách học, mục tiêu và học xong em sẽ…",
   "tabTu": "Luyện từ",
   "tabCau": "Luyện câu",
@@ -37,9 +38,10 @@
  },
  "en": {
   "tieuDe": "Speaking & Tones",
-  "phuDe": "Sound chart, tones, words, sentences and talking with Trâu Con.",
+  "phuDe": "Sound chart, tones, listening, words, sentences and talking with Trâu Con.",
   "tabThanh": "Tones",
   "tabBangAm": "Sound chart (IPA)",
+  "tabNghe": "Listen & choose",
   "soTay": "Guide book: how to learn, goals and what you will be able to do",
   "tabTu": "Words",
   "tabCau": "Sentences",
@@ -61,14 +63,15 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=17" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=11"></script>
+<script type="module" src="/js/tai-khoan.js?v=12"></script>
 <script src="/luyen-noi/cao-do.js?v=1" defer></script>
 <script src="/luyen-noi/ghep-tieng.js?v=1" defer></script>
 <script src="/luyen-noi/con-duong.js?v=2" defer></script>
 <script src="/luyen-noi/luyen-noi.js?v=4" defer></script>
-<script src="/luyen-noi/cham-cau.js?v=2" defer></script>
+<script src="/luyen-noi/cham-cau.js?v=3" defer></script>
 <script src="/luyen-noi/giong-elio.js?v=1" defer></script>
-<script src="/luyen-noi/luyen-cau.js?v=5" defer></script>
+<script src="/luyen-noi/luyen-cau.js?v=7" defer></script>
+<script src="/luyen-noi/nghe-phan-biet.js?v=1" defer></script>
 <script src="/luyen-noi/bang-am.js?v=4" defer></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="hoc-tap" data-tieu-de="tieuDe">
@@ -77,7 +80,7 @@
     <section class="trang-dau co-canh" data-canh="lang-que" aria-labelledby="tieu-de-trang">
       <div class="cong-ruot">
         <h1 id="tieu-de-trang" data-chu="tieuDe">Luyện nói – Luyện thanh</h1>
-        <p class="trang-phu-de" data-chu="phuDe">Bảng âm, luyện thanh, luyện từ, luyện câu và nói chuyện cùng Trâu Con.</p>
+        <p class="trang-phu-de" data-chu="phuDe">Bảng âm, luyện thanh, nghe phân biệt, luyện từ, luyện câu và nói chuyện cùng Trâu Con.</p>
       </div>
     </section>
 
@@ -91,6 +94,7 @@
         <div class="ln-tabs" role="tablist" aria-label="Chọn cách luyện nói" data-nhan="lnChonCach">
           <button type="button" role="tab" id="ln-tab-luyen-thanh" aria-controls="ln-panel-luyen-thanh" aria-selected="true"><span aria-hidden="true">🎵</span> <span data-chu="tabThanh">Luyện thanh</span></button>
           <button type="button" role="tab" id="ln-tab-bang-am" aria-controls="ln-panel-bang-am" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔈</span> <span data-chu="tabBangAm">Bảng âm (IPA)</span></button>
+          <button type="button" role="tab" id="ln-tab-nghe-phan-biet" aria-controls="ln-panel-nghe-phan-biet" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎧</span> <span data-chu="tabNghe">Nghe phân biệt</span></button>
           <button type="button" role="tab" id="ln-tab-luyen-tu" aria-controls="ln-panel-luyen-tu" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔤</span> <span data-chu="tabTu">Luyện từ</span></button>
           <button type="button" role="tab" id="ln-tab-luyen-cau" aria-controls="ln-panel-luyen-cau" aria-selected="false" tabindex="-1"><span aria-hidden="true">📖</span> <span data-chu="tabCau">Luyện câu</span></button>
           <button type="button" role="tab" id="ln-tab-hoi-thoai" aria-controls="ln-panel-hoi-thoai" aria-selected="false" tabindex="-1"><span aria-hidden="true">💬</span> <span data-chu="tabHoiThoai">Hội thoại cùng Trâu Con</span></button>
@@ -121,6 +125,7 @@
         </div>
 
         <div class="ln-panel" role="tabpanel" id="ln-panel-bang-am" aria-labelledby="ln-tab-bang-am" hidden><div id="ln-panel-bang-am-noi-dung"></div></div>
+        <div class="ln-panel" role="tabpanel" id="ln-panel-nghe-phan-biet" aria-labelledby="ln-tab-nghe-phan-biet" hidden><div id="ln-panel-nghe-phan-biet-noi-dung"></div></div>
         <div class="ln-panel" role="tabpanel" id="ln-panel-luyen-tu" aria-labelledby="ln-tab-luyen-tu" hidden><div id="ln-panel-luyen-tu-noi-dung"></div></div>
         <div class="ln-panel" role="tabpanel" id="ln-panel-luyen-cau" aria-labelledby="ln-tab-luyen-cau" hidden><div id="ln-panel-luyen-cau-noi-dung"></div></div>
         <div class="ln-panel" role="tabpanel" id="ln-panel-hoi-thoai" aria-labelledby="ln-tab-hoi-thoai" hidden><div id="ln-panel-hoi-thoai-noi-dung"></div></div>

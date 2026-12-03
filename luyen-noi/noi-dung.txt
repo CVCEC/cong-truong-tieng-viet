@@ -2,7 +2,8 @@
 #
 # Cách viết (mỗi dòng một mục; dòng bắt đầu bằng # là ghi chú, máy bỏ qua):
 #   CHỦ ĐỀ: tên tiếng Việt | tên tiếng Anh      → mở một chủ đề mới
-#   MỨC: 1, 2, 3 hoặc 4                          → mức của chủ đề (xem bảng dưới)
+#   MỨC: 1, 2, 3 hoặc 4                          → mức của chủ đề Làng học tập (xem bảng dưới)
+#   BẬC: 0, 1 hoặc 2                             → thay cho MỨC: chủ đề của Lộ trình 15+ (chia theo bậc, câu người lớn)
 #   ẢNH: tên ảnh Trâu Con trong /assets/trau/   → ví dụ wave.png (không bắt buộc)
 #   TỪ: từ tiếng Việt | nghĩa tiếng Anh         → thẻ "Luyện từ"
 #   CÂU: câu tiếng Việt | nghĩa tiếng Anh       → thẻ "Luyện câu"
@@ -14,11 +15,15 @@
 #   MỨC: 1 – Mầm (dưới 6 tuổi): từ 1–2 tiếng, câu 3–5 tiếng, hội thoại 4 lượt.
 #   MỨC: 2 – Chồi (6–9 tuổi): câu 4–7 tiếng, hội thoại 6 lượt.
 #   MỨC: 3 – Lá (10–12 tuổi): câu 7–12 tiếng, có từ nối (vì, nên, khi, sau khi…), hội thoại 8 lượt.
-#   MỨC: 4 – Cây (13 tuổi trở lên): câu ghép, nêu ý kiến, chủ đề văn hóa – xã hội, hội thoại 8 lượt.
+#   MỨC: 4 – Cây (13 tuổi trở lên): câu ghép, nêu ý kiến, chủ đề văn hoá – xã hội, hội thoại 8 lượt.
 #
 # Lưu ý:
 #   - Phần tiếng Anh sau dấu | có thể bỏ trống.
 #   - Trâu Con xưng "mình", gọi học sinh "các bạn". Không dùng tên thật của trẻ.
+#   - Câu trung tính về nguồn gốc (03-12-2026, bình duyệt): hợp cả người nước ngoài và người gốc Việt.
+#     Không viết câu mặc định người học là người Việt (ví dụ "Ở nhà em nói tiếng Việt", "về quê ở Việt Nam").
+#   - Chủ đề BẬC (Lộ trình 15+): người học xưng "tôi", tình huống đời sống, công việc; không dùng câu trẻ con.
+#     Trâu Con vẫn xưng "mình", gọi "các bạn".
 #   - Sửa xong thì chạy: node tools/tao-can-doc.js – robot giọng đọc AI (giọng Kore) sẽ đọc câu mới/câu đã sửa ở lần chạy sau.
 
 # ===================== MỨC 1 – MẦM (dưới 6 tuổi) =====================
@@ -197,7 +202,7 @@ TỪ: yêu thương | to love
 CÂU: Đây là gia đình của em. | This is my family.
 CÂU: Nhà em có bốn người. | There are four people in my family.
 CÂU: Em yêu bố mẹ. | I love my parents.
-CÂU: Ông bà sống ở Việt Nam. | My grandparents live in Vietnam.
+CÂU: Ông bà sống gần nhà em. | My grandparents live near my home.
 CÂU: Em giúp mẹ nấu cơm. | I help my mother cook rice.
 HỘI THOẠI: Nhà của các bạn | Your family
 TRÂU CON: Nhà các bạn có mấy người? | How many people are in your family?
@@ -395,17 +400,17 @@ TỪ: pháo hoa | fireworks
 TỪ: áo dài | áo dài
 TỪ: năm mới | new year
 CÂU: Tết là dịp cả gia đình sum họp. | Tết is when the whole family gets together.
-CÂU: Em mặc áo dài đi chúc Tết ông bà. | I wear an áo dài to give New Year wishes to my grandparents.
-CÂU: Bà gói bánh chưng bằng lá dong. | Grandma wraps bánh chưng in dong leaves.
+CÂU: Em mặc áo dài đi chúc Tết thầy cô. | I wear an áo dài to give New Year wishes to my teachers.
+CÂU: Người Việt gói bánh chưng bằng lá dong. | Vietnamese people wrap bánh chưng in dong leaves.
 CÂU: Em chúc ông bà mạnh khỏe, sống lâu. | I wish my grandparents good health and a long life.
 CÂU: Đêm giao thừa, em được xem pháo hoa. | On New Year's Eve, I get to watch fireworks.
 HỘI THOẠI: Chúc Tết | New Year wishes
 TRÂU CON: Sắp đến Tết rồi! Các bạn có vui không? | Tết is coming! Are you excited?
-BẠN: Mình vui lắm, vì Tết được gặp cả nhà. | Very, because at Tết I get to see the whole family.
+BẠN: Mình vui lắm, vì Tết có nhiều trò vui. | Very, because Tết has lots of fun things to do.
 TRÂU CON: Tết này các bạn đi chúc Tết ai? | Who will you visit with New Year wishes?
-BẠN: Mình đi chúc Tết ông bà và cô chú. | I'll visit my grandparents, aunts and uncles.
-TRÂU CON: Các bạn chúc ông bà thế nào? | What will you wish your grandparents?
-BẠN: Cháu chúc ông bà năm mới mạnh khỏe, sống lâu ạ. | I wish you good health and a long life in the new year.
+BẠN: Mình đi chúc Tết thầy cô và bạn bè. | I'll visit my teachers and friends.
+TRÂU CON: Các bạn chúc thầy cô thế nào? | What will you wish your teachers?
+BẠN: Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ. | I wish you good health and happiness in the new year.
 TRÂU CON: Hay quá! Năm nay các bạn có điều ước gì không? | Lovely! Do you have a wish this year?
 BẠN: Mình ước học giỏi tiếng Việt hơn. | I wish to get better at Vietnamese.
 
@@ -453,11 +458,11 @@ CÂU: Ở bãi biển, em xây lâu đài cát. | At the beach, I build sandcast
 CÂU: Em chụp nhiều ảnh để làm kỷ niệm. | I take lots of photos to keep as memories.
 HỘI THOẠI: Mùa hè của các bạn | Your summer
 TRÂU CON: Kỳ nghỉ hè vừa rồi các bạn đi đâu? | Where did you go last summer?
-BẠN: Mình về Việt Nam thăm ông bà. | I went to Vietnam to visit my grandparents.
+BẠN: Mình đi Việt Nam du lịch cùng gia đình. | I travelled to Vietnam with my family.
 TRÂU CON: Ôi, thích quá! Các bạn đi bằng gì? | Wow, lucky you! How did you travel?
 BẠN: Mình đi máy bay hơn hai mươi tiếng. | I flew for more than twenty hours.
 TRÂU CON: Ở Việt Nam các bạn thích nhất điều gì? | What did you like most in Vietnam?
-BẠN: Mình thích nhất là được ăn món bà nấu. | I liked eating Grandma's cooking the most.
+BẠN: Mình thích nhất là được ăn món ăn đường phố. | I liked eating the street food the most.
 TRÂU CON: Hè sau các bạn muốn đi đâu? | Where do you want to go next summer?
 BẠN: Hè sau mình muốn đi cắm trại trên núi. | Next summer I want to go camping in the mountains.
 
@@ -483,16 +488,16 @@ HỘI THOẠI: Làm quen | Getting to know each other
 TRÂU CON: Chào các bạn! Các bạn giới thiệu một chút về mình nhé? | Hi! Could you tell me a little about yourself?
 BẠN: Chào Trâu Con! Mình là học sinh trung học và đang học tiếng Việt. | Hi, Trâu Con! I'm a high school student learning Vietnamese.
 TRÂU CON: Vì sao các bạn muốn học tiếng Việt? | Why do you want to learn Vietnamese?
-BẠN: Mình muốn nói chuyện được với ông bà và hiểu thêm về cội nguồn. | I want to talk with my grandparents and understand my roots.
+BẠN: Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa. | I want to talk with Vietnamese friends and understand the culture better.
 TRÂU CON: Thật ý nghĩa! Các bạn có ước mơ gì cho tương lai? | That's meaningful! What's your dream for the future?
 BẠN: Mình mơ ước trở thành kỹ sư để xây những cây cầu. | I dream of becoming an engineer and building bridges.
 TRÂU CON: Các bạn thấy học hai ngôn ngữ có khó không? | Do you find learning two languages hard?
 BẠN: Có lúc khó, nhưng biết hai ngôn ngữ giúp mình tự tin hơn. | Sometimes, but knowing two languages makes me more confident.
 
-CHỦ ĐỀ: Quê hương Việt Nam | Vietnam, our homeland
+CHỦ ĐỀ: Đất nước Việt Nam | Discovering Vietnam
 MỨC: 4
 ẢNH: hiking.png
-TỪ: quê hương | homeland
+TỪ: quê hương | homeland, hometown
 TỪ: đất nước | country
 TỪ: thủ đô | capital city
 TỪ: ruộng bậc thang | terraced rice fields
@@ -504,10 +509,10 @@ CÂU: Việt Nam có hình chữ S, trải dài từ Bắc vào Nam. | Vietnam i
 CÂU: Hà Nội là thủ đô của Việt Nam. | Hà Nội is the capital of Vietnam.
 CÂU: Vịnh Hạ Long nổi tiếng với hàng nghìn hòn đảo đá vôi. | Hạ Long Bay is famous for its thousands of limestone islands.
 CÂU: Mỗi miền có giọng nói và món ăn riêng rất thú vị. | Each region has its own interesting accent and food.
-CÂU: Dù sống xa quê, em vẫn luôn tự hào là người Việt Nam. | Even though I live far away, I'm always proud to be Vietnamese.
-HỘI THOẠI: Kể về quê hương | Talking about the homeland
-TRÂU CON: Các bạn đã bao giờ về Việt Nam chưa? | Have you ever been to Vietnam?
-BẠN: Mình về rồi, quê mình ở miền Trung. | Yes, my family's hometown is in Central Vietnam.
+CÂU: Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam. | Even though I live far away, I always want to learn about Vietnam.
+HỘI THOẠI: Kể về Việt Nam | Talking about Vietnam
+TRÂU CON: Các bạn đã bao giờ đến Việt Nam chưa? | Have you ever been to Vietnam?
+BẠN: Mình đến rồi, mình đã đi thăm miền Trung. | Yes, I've visited Central Vietnam.
 TRÂU CON: Miền Trung có những nơi nào đẹp? | What beautiful places are there in Central Vietnam?
 BẠN: Mình rất thích phố cổ Hội An và biển Đà Nẵng. | I really love Hội An's old town and the beach in Đà Nẵng.
 TRÂU CON: Nếu giới thiệu Việt Nam cho bạn bè, các bạn sẽ nói gì? | If you introduced Vietnam to your friends, what would you say?
@@ -530,18 +535,18 @@ CÂU: Ẩm thực Việt Nam nổi tiếng vì tươi ngon và cân bằng. | Vi
 CÂU: Gỏi cuốn gồm bánh tráng, bún, rau sống và tôm. | Fresh spring rolls have rice paper, noodles, fresh herbs and shrimp.
 CÂU: Theo em, nước mắm là linh hồn của món ăn Việt. | In my opinion, fish sauce is the soul of Vietnamese food.
 CÂU: Mỗi vùng miền đều có đặc sản riêng. | Every region has its own specialties.
-CÂU: Cuối tuần này, em sẽ thử nấu bún chả theo công thức của mẹ. | This weekend, I'll try cooking bún chả with Mom's recipe.
+CÂU: Cuối tuần này, em sẽ thử nấu bún chả theo công thức của cô giáo. | This weekend, I'll try cooking bún chả with my teacher's recipe.
 HỘI THOẠI: Món ăn yêu thích | Favourite dishes
 TRÂU CON: Theo các bạn, món ăn Việt nào ngon nhất? | Which Vietnamese dish do you think is the best?
 BẠN: Theo mình, phở ngon nhất vì nước dùng rất thơm. | I think phở is the best because the broth is so fragrant.
 TRÂU CON: Các bạn đã bao giờ tự nấu món Việt chưa? | Have you ever cooked a Vietnamese dish yourself?
-BẠN: Mình đã cùng mẹ làm gỏi cuốn vào dịp Tết. | I made fresh spring rolls with Mom at Tết.
-TRÂU CON: Bạn bè người Canada của các bạn có thích món Việt không? | Do your Canadian friends like Vietnamese food?
+BẠN: Mình đã cùng các bạn làm gỏi cuốn ở lớp học. | I made fresh spring rolls with my classmates in class.
+TRÂU CON: Bạn bè của các bạn có thích món Việt không? | Do your friends like Vietnamese food?
 BẠN: Họ rất thích, nhất là bánh mì và gỏi cuốn. | They love it, especially bánh mì and spring rolls.
 TRÂU CON: Nếu mở một quán ăn, các bạn sẽ bán món gì? | If you opened a restaurant, what would you sell?
 BẠN: Mình sẽ bán bún chả, vì ở đây ít người biết món này. | I'd sell bún chả, because few people here know this dish.
 
-CHỦ ĐỀ: Sống giữa hai nền văn hóa | Living between two cultures
+CHỦ ĐỀ: Học hỏi văn hoá | Learning about cultures
 MỨC: 4
 ẢNH: thinking.png
 TỪ: văn hóa | culture
@@ -550,22 +555,22 @@ TỪ: bản sắc | identity
 TỪ: phong tục | custom
 TỪ: cộng đồng | community
 TỪ: tôn trọng | respect
-TỪ: cội nguồn | roots
+TỪ: học hỏi | to learn from others
 TỪ: giữ gìn | preserve
-CÂU: Em lớn lên ở Canada nhưng vẫn giữ gìn tiếng Việt. | I grew up in Canada but I still keep my Vietnamese.
-CÂU: Ở nhà em nói tiếng Việt, còn ở trường em nói tiếng Anh. | At home I speak Vietnamese, and at school I speak English.
-CÂU: Gia đình em vừa đón Tết Nguyên Đán, vừa đón lễ Tạ ơn. | My family celebrates both Lunar New Year and Thanksgiving.
+CÂU: Em sống ở Canada và đang học thêm tiếng Việt. | I live in Canada and I'm learning Vietnamese too.
+CÂU: Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn. | In Vietnamese class, I speak Vietnamese with my teachers and classmates.
+CÂU: Lớp em vừa học về Tết Nguyên Đán, vừa học về lễ Tạ ơn. | My class learns about both Lunar New Year and Thanksgiving.
 CÂU: Biết hai nền văn hóa giúp em hiểu và tôn trọng người khác hơn. | Knowing two cultures helps me understand and respect others more.
 CÂU: Cộng đồng người Việt ở Toronto thường tổ chức hội chợ Tết. | The Vietnamese community in Toronto often holds a Tết fair.
-HỘI THOẠI: Hai nền văn hóa | Two cultures
-TRÂU CON: Các bạn thấy sống giữa hai nền văn hóa thế nào? | What's it like living between two cultures?
-BẠN: Mình thấy thú vị, vì mình được học hỏi từ cả hai. | I find it interesting, because I get to learn from both.
+HỘI THOẠI: Văn hoá mới | A new culture
+TRÂU CON: Các bạn thấy học về một nền văn hóa mới thế nào? | What's it like learning about a new culture?
+BẠN: Mình thấy thú vị, vì mình được học hỏi nhiều điều mới. | I find it interesting, because I learn lots of new things.
 TRÂU CON: Có lúc nào các bạn thấy khó khăn không? | Is it ever hard for you?
-BẠN: Đôi khi mình quên từ tiếng Việt khi nói chuyện với bà. | Sometimes I forget Vietnamese words when talking with Grandma.
+BẠN: Đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè. | Sometimes I forget Vietnamese words when talking with friends.
 TRÂU CON: Lúc đó các bạn làm thế nào? | What do you do then?
-BẠN: Mình hỏi lại bà và ghi từ mới vào sổ tay. | I ask Grandma and write the new word in my notebook.
-TRÂU CON: Các bạn muốn giữ truyền thống nào của người Việt? | Which Vietnamese tradition do you want to keep?
-BẠN: Mình muốn giữ phong tục chúc Tết và lì xì cho các em nhỏ. | I want to keep giving New Year wishes and lucky money to younger children.
+BẠN: Mình hỏi lại bạn và ghi từ mới vào sổ tay. | I ask my friend and write the new word in my notebook.
+TRÂU CON: Các bạn thích phong tục nào của người Việt? | Which Vietnamese custom do you like?
+BẠN: Mình thích phong tục chúc Tết và lì xì cho các em nhỏ. | I like giving New Year wishes and lucky money to younger children.
 
 CHỦ ĐỀ: Công nghệ và mạng xã hội | Technology and social media
 MỨC: 4
@@ -618,3 +623,171 @@ TRÂU CON: Các bạn cần chuẩn bị những gì cho nghề này? | What do 
 BẠN: Mình cần học tốt môn sinh học và rèn luyện tính kiên nhẫn. | I need to do well in biology and practise patience.
 TRÂU CON: Biết tiếng Việt thì nghề này có lợi gì? | How does knowing Vietnamese help in this job?
 BẠN: Mình có thể giúp các cụ người Việt chưa nói được tiếng Anh. | I can help elderly Vietnamese people who don't speak English yet.
+
+# ===================== LỘ TRÌNH 15+ – THEO BẬC (03-12-2026) =====================
+# Cho người học từ 15 tuổi vào Luyện nói từ "Học theo bậc" (/lo-trinh/). Bậc tham chiếu v1/ttv-lo-trinh.js
+# (Khung năng lực tiếng Việt dùng cho người nước ngoài): Bậc 0 Làm quen, Bậc 1–2 Sơ cấp. Câu do CVCEC tự soạn.
+
+CHỦ ĐỀ: Chào hỏi lịch sự | Polite greetings
+BẬC: 0
+ẢNH: wave.png
+TỪ: xin chào | hello
+TỪ: cảm ơn | thank you
+TỪ: xin lỗi | sorry, excuse me
+TỪ: tạm biệt | goodbye
+TỪ: không sao | it's okay
+TỪ: rất vui | very glad
+TỪ: vâng ạ | yes (polite)
+TỪ: hẹn gặp lại | see you again
+CÂU: Xin chào. | Hello.
+CÂU: Chào anh, chào chị. | Hello (to a man and to a woman).
+CÂU: Tôi tên là An. | My name is An.
+CÂU: Cảm ơn anh nhiều. | Thank you very much.
+CÂU: Xin lỗi, tôi không hiểu. | Sorry, I don't understand.
+CÂU: Xin chị nói chậm lại. | Please speak more slowly.
+CÂU: Tạm biệt, hẹn gặp lại. | Goodbye, see you again.
+HỘI THOẠI: Lần đầu gặp nhau | Meeting for the first time
+TRÂU CON: Xin chào! Mình là Trâu Con. | Hello! I'm Trâu Con.
+BẠN: Chào Trâu Con. Tôi tên là An. | Hello, Trâu Con. My name is An.
+TRÂU CON: Rất vui được gặp các bạn. | Very nice to meet you.
+BẠN: Tôi cũng rất vui. | Nice to meet you too.
+TRÂU CON: Hẹn gặp lại các bạn nhé! | See you again!
+BẠN: Vâng, tạm biệt. | Yes, goodbye.
+
+CHỦ ĐỀ: Trong lớp học | In class
+BẬC: 0
+ẢNH: reading.png
+TỪ: lớp học | class
+TỪ: giáo viên | teacher
+TỪ: học viên | student
+TỪ: câu hỏi | question
+TỪ: bài tập | exercise
+TỪ: quyển sách | book
+TỪ: tiếng Việt | Vietnamese
+TỪ: nhắc lại | to repeat
+CÂU: Tôi học tiếng Việt. | I study Vietnamese.
+CÂU: Tôi là học viên mới. | I'm a new student.
+CÂU: Tôi có một câu hỏi. | I have a question.
+CÂU: Từ này nghĩa là gì? | What does this word mean?
+CÂU: Cái này tiếng Việt là gì? | What is this in Vietnamese?
+CÂU: Xin nhắc lại một lần nữa. | Please say it once more.
+CÂU: Vâng, tôi hiểu rồi. | Yes, I understand now.
+HỘI THOẠI: Hỏi giáo viên | Asking the teacher
+TRÂU CON: Chào các bạn! Hôm nay chúng ta học từ mới. | Hello! Today we're learning new words.
+BẠN: Xin lỗi, tôi có một câu hỏi. | Excuse me, I have a question.
+TRÂU CON: Vâng, các bạn hỏi đi. | Sure, go ahead.
+BẠN: Từ "quyển sách" nghĩa là gì? | What does the word "quyển sách" mean?
+TRÂU CON: "Quyển sách" nghĩa là "book". | "Quyển sách" means "book".
+BẠN: Vâng, tôi hiểu rồi. Cảm ơn. | Yes, I understand now. Thank you.
+
+CHỦ ĐỀ: Tự giới thiệu | About me
+BẬC: 1
+ẢNH: thumbs-up.png
+TỪ: sinh viên | university student
+TỪ: nhân viên | employee
+TỪ: công ty | company
+TỪ: thành phố | city
+TỪ: đất nước | country
+TỪ: quốc tịch | nationality
+TỪ: sở thích | hobby
+TỪ: làm quen | to get to know
+CÂU: Tôi là sinh viên năm thứ hai. | I'm a second-year university student.
+CÂU: Tôi làm việc ở một công ty du lịch. | I work at a travel company.
+CÂU: Tôi đang sống ở thành phố Toronto. | I live in the city of Toronto.
+CÂU: Tôi học tiếng Việt được ba tháng. | I've been learning Vietnamese for three months.
+CÂU: Rất vui được làm quen với anh. | Nice to meet you.
+CÂU: Anh có nói tiếng Anh không? | Do you speak English?
+CÂU: Sở thích của tôi là chụp ảnh. | My hobby is taking photos.
+HỘI THOẠI: Làm quen ở lớp | Getting to know each other in class
+TRÂU CON: Chào các bạn! Các bạn tên là gì? | Hello! What's your name?
+BẠN: Chào Trâu Con. Tôi tên là Lan. | Hello, Trâu Con. My name is Lan.
+TRÂU CON: Các bạn đang sống ở đâu? | Where do you live?
+BẠN: Tôi đang sống ở thành phố Montréal. | I live in the city of Montréal.
+TRÂU CON: Các bạn làm nghề gì? | What do you do for a living?
+BẠN: Tôi là nhân viên ngân hàng. | I work at a bank.
+TRÂU CON: Các bạn có thích học tiếng Việt không? | Do you like learning Vietnamese?
+BẠN: Có, tôi rất thích học tiếng Việt. | Yes, I really like learning Vietnamese.
+
+CHỦ ĐỀ: Gia đình và bạn bè | Family and friends
+BẬC: 1
+ẢNH: peeking.png
+TỪ: gia đình | family
+TỪ: bố mẹ | parents
+TỪ: anh chị em | siblings
+TỪ: đồng nghiệp | colleague
+TỪ: hàng xóm | neighbour
+TỪ: bạn thân | close friend
+TỪ: vui tính | cheerful
+TỪ: chăm chỉ | hard-working
+CÂU: Gia đình tôi có năm người. | There are five people in my family.
+CÂU: Tôi có một chị gái và một em trai. | I have an older sister and a younger brother.
+CÂU: Bố mẹ tôi sống ở Vancouver. | My parents live in Vancouver.
+CÂU: Đây là đồng nghiệp của tôi. | This is my colleague.
+CÂU: Chị có anh chị em không? | Do you have any siblings?
+CÂU: Bạn thân của tôi rất vui tính. | My close friend is very cheerful.
+CÂU: Hàng xóm của tôi rất tốt bụng. | My neighbour is very kind.
+HỘI THOẠI: Nói về gia đình | Talking about family
+TRÂU CON: Gia đình các bạn có mấy người? | How many people are in your family?
+BẠN: Gia đình tôi có bốn người. | There are four people in my family.
+TRÂU CON: Các bạn có anh chị em không? | Do you have any siblings?
+BẠN: Có, tôi có một anh trai. | Yes, I have an older brother.
+TRÂU CON: Anh trai các bạn làm nghề gì? | What does your brother do?
+BẠN: Anh ấy là kỹ sư phần mềm. | He's a software engineer.
+TRÂU CON: Cuối tuần gia đình các bạn thường làm gì? | What does your family usually do on weekends?
+BẠN: Chúng tôi thường ăn tối cùng nhau. | We usually have dinner together.
+
+CHỦ ĐỀ: Ở quán ăn và cửa hàng | At restaurants and shops
+BẬC: 2
+ẢNH: eating-pho.png
+TỪ: thực đơn | menu
+TỪ: gọi món | to order food
+TỪ: tính tiền | to pay the bill
+TỪ: đắt | expensive
+TỪ: rẻ | cheap
+TỪ: giảm giá | discount
+TỪ: tiền mặt | cash
+TỪ: thẻ ngân hàng | bank card
+CÂU: Cho tôi xem thực đơn. | Can I see the menu, please?
+CÂU: Tôi muốn gọi một bát phở bò. | I'd like to order a bowl of beef phở.
+CÂU: Món này có cay không? | Is this dish spicy?
+CÂU: Cái áo này bao nhiêu tiền? | How much is this shirt?
+CÂU: Đắt quá, chị bớt cho tôi một chút nhé. | That's too expensive. Could you lower the price a little?
+CÂU: Tôi trả bằng thẻ được không? | Can I pay by card?
+CÂU: Em ơi, tính tiền cho tôi. | Excuse me, the bill please.
+HỘI THOẠI: Gọi món | Ordering food
+TRÂU CON: Chào các bạn! Các bạn muốn ăn gì ạ? | Hello! What would you like to eat?
+BẠN: Cho tôi một bát phở bò. | A bowl of beef phở, please.
+TRÂU CON: Các bạn có muốn uống gì không? | Would you like anything to drink?
+BẠN: Cho tôi một cốc trà đá. | A glass of iced tea, please.
+TRÂU CON: Đây là phở bò và trà đá của các bạn. | Here is your beef phở and iced tea.
+BẠN: Cảm ơn. Tôi trả bằng thẻ được không? | Thank you. Can I pay by card?
+TRÂU CON: Được ạ. Tất cả là tám mươi nghìn đồng. | Sure. That's eighty thousand đồng in total.
+BẠN: Vâng, gửi em. Phở rất ngon. | Here you are. The phở is delicious.
+
+CHỦ ĐỀ: Đi lại và công việc hằng ngày | Getting around and daily work
+BẬC: 2
+ẢNH: hiking.png
+TỪ: ngã tư | intersection
+TỪ: rẽ trái | turn left
+TỪ: rẽ phải | turn right
+TỪ: đi thẳng | go straight
+TỪ: xe buýt | bus
+TỪ: ga tàu | train station
+TỪ: cuộc họp | meeting
+TỪ: tan làm | to finish work
+CÂU: Xin lỗi, ga tàu ở đâu ạ? | Excuse me, where is the train station?
+CÂU: Anh đi thẳng rồi rẽ trái ở ngã tư. | Go straight, then turn left at the intersection.
+CÂU: Từ đây đến đó mất bao lâu? | How long does it take to get there from here?
+CÂU: Tôi thường đi làm bằng xe buýt. | I usually go to work by bus.
+CÂU: Sáng nay tôi có một cuộc họp lúc chín giờ. | This morning I have a meeting at nine.
+CÂU: Hôm qua tôi tan làm muộn vì nhiều việc. | Yesterday I finished work late because I had a lot to do.
+CÂU: Cuối tuần tôi thích đi bộ trong công viên. | On weekends I like walking in the park.
+HỘI THOẠI: Hỏi đường | Asking for directions
+TRÂU CON: Chào các bạn! Các bạn cần giúp gì không? | Hello! Do you need any help?
+BẠN: Xin lỗi, bưu điện ở đâu ạ? | Excuse me, where is the post office?
+TRÂU CON: Các bạn đi thẳng, đến ngã tư thì rẽ phải. | Go straight, and turn right at the intersection.
+BẠN: Từ đây đến đó có xa không? | Is it far from here?
+TRÂU CON: Không xa lắm, đi bộ mất khoảng mười phút. | Not very far, about ten minutes on foot.
+BẠN: Tôi có thể đi xe buýt không? | Can I take the bus?
+TRÂU CON: Được, các bạn đi xe buýt số năm. | Yes, take bus number five.
+BẠN: Cảm ơn nhiều. Chúc một ngày vui vẻ! | Thank you very much. Have a nice day!

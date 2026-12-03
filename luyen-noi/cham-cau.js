@@ -133,16 +133,19 @@
   function khoaDong(k) { return boDau(k).toUpperCase().replace(/\s+/g, " ").trim(); }
   var LOAI = {
     "CHU DE": "chuDe", "MUC": "muc", "ANH": "anh", "TU": "tu", "CAU": "cau", "HOI THOAI": "hoiThoai",
-    "TRAU CON": "trau", "BAN": "ban", "EM": "ban"
+    "TRAU CON": "trau", "BAN": "ban", "EM": "ban", "BAC": "bac"
   };
   var SO_MUC = 4;
+  // Bậc (03-12-2026): chủ đề cho người học từ 15 tuổi, chia theo Bậc 0–2 của lộ trình (tham chiếu v1/ttv-lo-trinh.js).
+  var BAC_TOI_DA = 5;
   function tenFileAn(chu) {
     return boDau(chu).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chu-de";
   }
 
   /**
    * Đọc nội dung. Trả về { chuDe: [...], loi: [{ dong, noiDung, lyDo }] }.
-   * Mỗi chủ đề: { id, ten, tenEn, muc: 1–4 (mặc định 2), anh, tu: [muc], cau: [muc], hoiThoai: [{ ten, tenEn, luot: [{ ai: "trau"|"ban", chu, en, ma }] }] }.
+   * Mỗi chủ đề: { id, ten, tenEn, muc: 1–4 (mặc định 2), bac: 0–5 | null, anh, tu: [muc], cau: [muc], hoiThoai: [{ ten, tenEn, luot: [{ ai: "trau"|"ban", chu, en, ma }] }] }.
+   * Chủ đề có dòng "BẬC:" thuộc Lộ trình 15+ (chia theo bậc); chủ đề có dòng "MỨC:" thuộc Làng (chia theo tuổi).
    * Mỗi mục: { chu, en, ma }.
    */
   function docNoiDung(van) {
@@ -165,7 +168,7 @@
         var id = tenFileAn(m.chu), k = 2;
         while (daCoId[id]) id = tenFileAn(m.chu) + "-" + (k++);
         daCoId[id] = true;
-        cd = { id: id, ten: m.chu, tenEn: m.en, muc: 2, coMuc: false, anh: "", tu: [], cau: [], hoiThoai: [] };
+        cd = { id: id, ten: m.chu, tenEn: m.en, muc: 2, coMuc: false, bac: null, anh: "", tu: [], cau: [], hoiThoai: [] };
         ht = null;
         ds.push(cd);
         continue;
@@ -176,6 +179,11 @@
       if (loai === "muc") {
         var so = parseInt(phan, 10);
         if (so >= 1 && so <= SO_MUC) { cd.muc = so; cd.coMuc = true; } else loi.push({ dong: i + 1, noiDung: d, lyDo: "muc-sai" });
+        continue;
+      }
+      if (loai === "bac") {
+        var sb = /^\d+$/.test(phan) ? parseInt(phan, 10) : -1;
+        if (sb >= 0 && sb <= BAC_TOI_DA) cd.bac = sb; else loi.push({ dong: i + 1, noiDung: d, lyDo: "bac-sai" });
         continue;
       }
       if (loai === "tu") { cd.tu.push(muc(phan)); continue; }

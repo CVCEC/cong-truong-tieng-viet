@@ -1,0 +1,12 @@
+{
+  "name": "cvcec-cong-cong-cu",
+  "private": true,
+  "description": "Công cụ quản trị chạy tay của cổng (xoá tài khoản không dùng, chuyển dữ liệu riêng tư). Xem docs/xoa-tai-khoan-cu.md",
+  "scripts": {
+    "liet-ke": "node xoa-tai-khoan-cu.js",
+    "chuyen-thu": "node chuyen-du-lieu-rieng-tu.js"
+  },
+  "dependencies": {
+    "firebase-admin": "13.6.0"
+  }
+}

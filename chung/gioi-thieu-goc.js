@@ -229,11 +229,11 @@ window.CONG_GT = {
     thu: { url: "https://nguphap.cvcec.org/", duong: ["/", "/bai.html"], baiThu: "bai-1", ten: { vi: "Bài 1: Ngữ pháp quanh em", en: "Lesson 1: Grammar all around us" } }
   },
   luyennoi: {
-    gioiThieu: { vi: "Luyện nói – Luyện thanh cùng Trâu Con: học bảng âm tiếng Việt (IPA) và cách ghép âm vần, luyện 6 thanh điệu, luyện từ, luyện câu và nói chuyện với Trâu Con theo chủ đề. Máy nghe và chấm điểm từng chữ: đúng tô xanh, sai dấu tô cam. Có 4 mức từ bé tới lớn.", en: "Speaking and tones with Trâu Con: learn the Vietnamese sound chart (IPA) and how to blend sounds into syllables, practise the 6 tones, words and sentences, and talk with Trâu Con by topic. The computer listens and scores every word: green is correct, orange is a wrong tone. 4 levels from little ones to teens." },
+    gioiThieu: { vi: "Luyện nói – Luyện thanh cùng Trâu Con: học bảng âm tiếng Việt (IPA) và cách ghép âm vần, luyện 6 thanh điệu, luyện từ, luyện câu, chơi Nghe phân biệt và nói chuyện với Trâu Con theo chủ đề. Máy nghe và chấm điểm từng chữ: đúng tô xanh, sai dấu tô cam; không có micro thì tự luyện theo mẫu. Có 4 mức từ bé tới lớn; vào từ Học theo bậc thì chủ đề người lớn theo Bậc 0–2.", en: "Speaking and tones with Trâu Con: learn the Vietnamese sound chart (IPA) and how to blend sounds into syllables, practise the 6 tones, words and sentences, and talk with Trâu Con by topic. The computer listens and scores every word: green is correct, orange is a wrong tone; without a microphone you practise with the model. 4 levels from little ones to teens; from Learn by level, adult topics by Level 0–2." },
     buoc: [
       { e: "🔈", vi: "Mở Bảng âm: nghe từng âm, xem cách ghép và đánh vần", en: "Open the Sound chart: hear each sound, see how to blend and spell" },
       { e: "🎵", vi: "Luyện thanh: đi cùng Trâu Con qua 6 nhân vật dấu thanh, nói theo và thu sao", en: "Tones: walk with Trâu Con past the 6 tone-mark characters, speak along and collect stars" },
-      { e: "🌱", vi: "Chọn mức: Mầm, Chồi, Lá hoặc Cây", en: "Choose a level: Sprout, Bud, Leaf or Tree" },
+      { e: "🌱", vi: "Chọn mức: Mầm, Chồi, Lá hoặc Cây (vào từ Học theo bậc: chọn Bậc 0–2)", en: "Choose a level: Sprout, Bud, Leaf or Tree (from Learn by level: choose Level 0–2)" },
       { e: "📚", vi: "Chọn chủ đề: chào hỏi, gia đình, Tết…", en: "Choose a topic: greetings, family, Tết…" },
       { e: "👂", vi: "Nghe Trâu Con đọc mẫu", en: "Listen to Trâu Con read the model" },
       { e: "🎤", vi: "Bấm Đọc và đọc to, máy chấm điểm", en: "Press Read and say it out loud; the computer scores it" },
@@ -262,7 +262,8 @@ window.CONG_GT = {
       { vi: "Luyện thanh – Đường đi học của Trâu Con: 6 con đường có hình giống hệt 6 dấu thanh; giọng của em hiện thành dấu chân Trâu Con", en: "Tones – Trâu Con's road to school: 6 roads shaped exactly like the 6 tone marks; your voice appears as Trâu Con's hoofprints" },
       { vi: "Luyện từ, Luyện câu: mỗi chủ đề 8 từ, 5 câu", en: "Words and sentences: 8 words and 5 sentences per topic" },
       { vi: "Hội thoại cùng Trâu Con: 4–8 lượt mỗi đoạn", en: "Talk with Trâu Con: 4–8 turns per conversation" },
-      { vi: "Chấm câu cần Chrome, Edge hoặc Safari; giọng đọc được gửi tới dịch vụ nhận dạng của Google hoặc Apple, CVCEC không lưu", en: "Scoring needs Chrome, Edge or Safari; your voice goes to Google's or Apple's recognition service, and CVCEC keeps nothing" }
+      { vi: "Nghe phân biệt: nghe Trâu Con đọc rồi chọn đúng tiếng trong nhóm dễ lẫn (dấu thanh, âm đầu, vần), không cần micro", en: "Listen and choose: hear Trâu Con say a syllable and pick it from a group that is easy to mix up (tones, initials, rhymes); no microphone needed" },
+      { vi: "Chấm câu cần Chrome, Edge hoặc Safari và tài khoản không cần cha mẹ đồng ý theo nơi ở; giọng đọc được gửi tới dịch vụ nhận dạng của Google hoặc Apple, CVCEC không lưu. Không có micro thì tự luyện: nghe mẫu, nói theo, nghe chậm, tự đánh giá", en: "Scoring needs Chrome, Edge or Safari and an account that does not need parental consent where you live; your voice goes to Google's or Apple's recognition service, and CVCEC keeps nothing. Without a microphone, practise on your own: listen, repeat, listen slowly, rate yourself" }
     ],
     // Lần nào vào góc cũng hiện màn giới thiệu trước (cách học, mục tiêu, học xong em sẽ…); bấm "Vào học" / "Học thử" mới mở trang.
     luonGioiThieu: true,

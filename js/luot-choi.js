@@ -5,6 +5,8 @@
  *   lichSu (thêm 1 dòng), bai/{chuongTrinh__bai}, tongHop/tatCa, thang/{yyyy-mm}, và các dòng bảng xếp hạng.
  * Trường thời điểm để giá trị DAU_THOI_GIAN; trang thay bằng serverTimestamp() khi ghi.
  */
+import { canChaMeDongY } from "./dong-y.js?v=1";
+
 export const DAU_THOI_GIAN = "__thoiDiemMayChu__";
 
 const MA = /^[a-z0-9-]{1,40}$/;
@@ -96,6 +98,8 @@ export function tinhLuot(kq, cu, ky, homNay) {
   // "Tuần học" (bình duyệt 01-12-2026, thay chuỗi ngày học liên tiếp): số ngày đã học trong tuần này
   // (tuần thứ Hai – Chủ nhật, theo giờ máy). Ngày nghỉ không làm mất gì; sang tuần mới đếm lại từ 1.
   // Giữ tên ô cũ "chuoiNgay" trong tongHop (không đổi khoá dữ liệu, rules vẫn nhận 1 … cũ + 1).
+  // LƯU Ý (03-12-2026): ô "chuoiNgay" KHÔNG phải chuỗi ngày học liên tiếp; nó là số ngày đã học trong tuần này
+  // (1–7, sang tuần mới về 1, ngày nghỉ không bị trừ). Không có chuỗi ngày học (streak) ở đâu trong hệ thống.
   let chuoiNgay;
   if (thCu.ngayHocCuoi === homNay) chuoiNgay = Math.max(1, thCu.chuoiNgay || 1);
   else if (thCu.ngayHocCuoi && cungTuan(thCu.ngayHocCuoi, homNay)) chuoiNgay = Math.min(7, (thCu.chuoiNgay || 0) + 1);
@@ -135,9 +139,9 @@ export function tinhLuot(kq, cu, ky, homNay) {
 
   let bxh = null;
   const hs = cu.hoSo;
-  // Bình duyệt 01-12-2026: hồ sơ dưới 13 tuổi không lên bảng xếp hạng; dòng xếp hạng không còn nhóm tuổi
-  const duoi13 = hs && ["duoi-6", "6-9", "10-12"].indexOf(hs.nhomTuoi) >= 0;
-  if (hs && hs.choXepHang && !duoi13) {
+  // Bình duyệt 01-12-2026: hồ sơ dưới 13 tuổi không lên bảng xếp hạng; dòng xếp hạng không còn nhóm tuổi.
+  // 03-12-2026: hồ sơ cần cha mẹ đồng ý theo nơi ở (js/dong-y.js) cũng không lên bảng xếp hạng.
+  if (hs && hs.choXepHang && !canChaMeDongY(hs)) {
     const dong = (soBaiXong, tongSao) => ({ bietDanh: hs.bietDanh, conVat: hs.conVat, nuoc: hs.nuoc, soBaiXong, tongSao, capNhat: DAU_THOI_GIAN });
     const tuanCu = cu.tuanBxh || { soBaiXong: 0, tongSao: 0 };
     bxh = {

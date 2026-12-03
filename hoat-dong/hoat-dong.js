@@ -5,7 +5,7 @@
  * am-thanh/<slug>-<số bước>.mp3 nếu có; chưa có tệp thì chạy cảnh và phụ đề, không tiếng.
  * Không tạo khoá localStorage nào.
  * Kho gốc: toàn bộ hoạt động của "Khơi nguồn sáng tạo hoạt động ESL" được đọc trực tiếp từ
- * esl.trangphan.org/data/games.csv (một nguồn duy nhất). Địa chỉ một hoạt động gốc: /hoat-dong/#goc-<slug>.
+ * hoat-dong/games.csv (bản chép từ esl.trangphan.org/data/games.csv, 03-12-2026; cập nhật thì chép tệp mới vào đây). Địa chỉ một hoạt động gốc: /hoat-dong/#goc-<slug>.
  */
 (function () {
   "use strict";
@@ -16,7 +16,7 @@
 
   /* ---------- Kho gốc ESL ---------- */
   var TRANG_GOC = "https://esl.trangphan.org/";
-  var KHO_GOC_CSV = "https://esl.trangphan.org/data/games.csv";
+  var KHO_GOC_CSV = "/hoat-dong/games.csv"; // bản chép trong kho (03-12-2026), không gửi IP người dùng ra ngoài
   // Hoạt động gốc đã có bản chuyển thể trong du-lieu.js: không lặp lại
   var GOC_DA_CHUYEN = {
     "find-someone-who": 1, "running-dictation": 1, "hot-seat": 1, "letter-hunters": 1, "phonics-bowling": 1,
@@ -817,7 +817,7 @@
   }
   function taiKhoGoc() {
     if (!window.fetch) { khoGoc = "loi"; locLai(); return; }
-    fetch(KHO_GOC_CSV, { mode: "cors" }).then(function (r) {
+    fetch(KHO_GOC_CSV).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (t) {
