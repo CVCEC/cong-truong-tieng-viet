@@ -218,6 +218,19 @@ window.CONG_SO_TAY = {
    }
   }
  ],
+ "luyennoi": [
+  {
+   "khoa": "khac",
+   "tieuDe": {
+    "vi": "Nghe phân biệt, tự luyện và chủ đề theo bậc",
+    "en": "Listen and choose, practising on your own, topics by level"
+   },
+   "html": {
+    "vi": "<ul><li><b>Nghe phân biệt</b>: Trâu Con đọc một tiếng, các bạn chạm đúng tiếng trong nhóm dễ lẫn (dấu thanh, âm đầu, vần). Mỗi lượt 5 câu, không cần micro.</li><li><b>Tự luyện không micro</b>: khi chưa đăng nhập, khi người học cần cha mẹ đồng ý theo nơi ở (dưới 13 tuổi; dưới 14 ở Canada; dưới 16 ở EU, EEA và Anh) hoặc trình duyệt không nghe được: nghe mẫu, nói theo, nghe mẫu chậm rồi tự chọn mặt cười. Không ghi âm, không gửi gì đi.</li><li><b>Chủ đề người lớn theo Bậc 0–2</b>: vào Luyện nói từ Học theo bậc thì Luyện từ, Luyện câu và Hội thoại xếp theo Bậc 0, 1, 2, câu xưng “tôi”. Vào từ Chơi và học thì theo 4 mức Mầm, Chồi, Lá, Cây.</li></ul>",
+    "en": "<ul><li><b>Listen and choose</b>: Trâu Con says a syllable and you tap it in a group that is easy to mix up (tones, initials, rhymes). 5 questions per round, no microphone needed.</li><li><b>Practise without a microphone</b>: when you are not signed in, when the learner needs parental consent where they live (under 13; under 14 in Canada; under 16 in the EU, EEA and UK) or the browser cannot listen: listen to the model, repeat, listen slowly, then pick a face. Nothing is recorded or sent.</li><li><b>Adult topics by Level 0–2</b>: when you open Speaking from Learn by level, Words, Sentences and Conversation are arranged by Level 0, 1 and 2, with sentences using “tôi”. From Play and learn, they follow the 4 levels Sprout, Bud, Leaf, Tree.</li></ul>"
+   }
+  }
+ ],
  "nguphap": [
   {
    "khoa": "dong-hanh",

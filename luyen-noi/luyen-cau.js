@@ -6,8 +6,9 @@
  * - Giọng mẫu: chỉ dùng tệp giọng Trâu Con (giọng AI Kore do robot giong-ai tạo, window.LUYEN_NOI_GIONG). KHÔNG dùng giọng máy.
  * - Chấm câu: nhận dạng giọng nói của trình duyệt (Web Speech API, vi-VN). Trình duyệt gửi giọng đọc tới dịch vụ
  *   nhận dạng của Google (Chrome, Edge) hoặc Apple (Safari). CVCEC không ghi lại, không lưu âm thanh.
- *   Micro chỉ mở với tài khoản đã biết chắc từ 13 tuổi (lyDoKhoa).
- * - Không có micro (khách, hồ sơ dưới 13 tuổi, trình duyệt không hỗ trợ): TỰ LUYỆN – nghe mẫu → tự nói → nghe mẫu chậm
+ *   Micro chỉ mở với tài khoản đã biết chắc KHÔNG cần cha mẹ đồng ý theo nơi ở (lyDoKhoa; js/dong-y.js canChaMeDongY:
+ *   Canada từ 14, EU/EEA/Anh từ 16, nơi khác từ 13 tuổi).
+ * - Không có micro (khách, người học cần cha mẹ đồng ý theo nơi ở, trình duyệt không hỗ trợ): TỰ LUYỆN – nghe mẫu → tự nói → nghe mẫu chậm
  *   → tự đánh giá bằng 3 mặt cười. Không ghi âm, không gửi gì đi; tự đánh giá chỉ giữ trong trang, không tính vào kỹ năng Nói.
  * - Hai hướng (03-12-2026, bình duyệt): "lang" (Làng Trâu Con, dưới 15 tuổi) xếp chủ đề theo 4 mức tuổi (dòng MỨC:);
  *   "lo-trinh" (Lộ trình 15+) xếp chủ đề theo Bậc 0–2 (dòng BẬC:), câu người lớn xưng "tôi".
@@ -58,14 +59,14 @@
       tuHuongDan: "Bấm “Nghe mẫu”, rồi bấm “Đọc” và đọc to từ đó.",
       cauHuongDan: "Bấm “Nghe mẫu”, rồi bấm “Đọc” và đọc cả câu thật rõ.",
       ghiChuNghe: "Máy nghe và chấm câu",
-      ghiChuNgheNd: "Chỉ tài khoản từ 13 tuổi mới dùng micro. Khi các bạn bấm “Đọc”, trình duyệt gửi giọng đọc tới dịch vụ nhận dạng giọng nói của Google (Chrome, Edge) hoặc Apple (Safari) để viết lại câu. CVCEC không ghi lại và không lưu âm thanh; chỉ điểm số được lưu vào Góc học tập của các bạn.",
+      ghiChuNgheNd: "Micro chỉ mở với tài khoản không cần cha mẹ đồng ý theo nơi ở (từ 13 tuổi; từ 14 tuổi ở Canada; từ 16 tuổi ở EU/EEA/Anh). Khi các bạn bấm “Đọc”, trình duyệt gửi giọng đọc tới dịch vụ nhận dạng giọng nói của Google (Chrome, Edge) hoặc Apple (Safari) để viết lại câu. CVCEC không ghi lại và không lưu âm thanh; chỉ điểm số được lưu vào Góc học tập của các bạn.",
       ghiChuTuLuyen: "Tự luyện, không cần micro",
       ghiChuTuLuyenNd: "Nghe mẫu, tự nói theo, nghe mẫu chậm, rồi tự chọn mặt cười. Không có âm thanh nào được ghi lại hay gửi đi.",
       ghiChuCham: "Điểm chỉ để tham khảo",
       ghiChuChamNd: "Máy có thể nghe nhầm, nhất là khi phòng ồn. Thầy cô vẫn là người nghe giỏi nhất.",
       khongHoTro: "Trình duyệt này chưa nghe và chấm được câu. Các bạn dùng Chrome, Edge hoặc Safari nhé. Các bạn vẫn tự luyện theo mẫu được.",
-      tatDuoi13: "Với các bạn dưới 13 tuổi, micro được tắt để giọng nói không ra khỏi máy. Các bạn tự luyện theo mẫu ở đây, chơi “Nghe phân biệt” và luyện thanh ở thẻ Luyện thanh nhé.",
-      canDangNhap: "Cần đăng nhập tài khoản từ 13 tuổi để dùng micro. Các bạn vẫn tự luyện theo mẫu và chơi “Nghe phân biệt” được.",
+      tatDuoi13: "Với người học cần cha mẹ đồng ý theo nơi ở (dưới 13 tuổi; dưới 14 tuổi ở Canada; dưới 16 tuổi ở EU/EEA/Anh), micro được tắt để giọng nói không ra khỏi máy. Hồ sơ 13–17 tuổi chưa trả lời câu hỏi tuổi ở trang Hồ sơ cũng được tính như vậy. Các bạn tự luyện theo mẫu ở đây, chơi “Nghe phân biệt” và luyện thanh ở thẻ Luyện thanh nhé.",
+      canDangNhap: "Cần đăng nhập tài khoản không cần cha mẹ đồng ý theo nơi ở để dùng micro. Các bạn vẫn tự luyện theo mẫu và chơi “Nghe phân biệt” được.",
       mayNghe: "Máy nghe được:", khongNghe: "(chưa nghe thấy gì)",
       chuGiai: { dung: "Đúng", "sai-thanh": "Sai dấu", sai: "Chưa đúng", thieu: "Chưa đọc" },
       luyenThanh: function (t) { return "Luyện thanh “" + t + "”"; },
@@ -113,14 +114,14 @@
       tuHuongDan: "Press “Listen”, then press “Read” and say the word out loud.",
       cauHuongDan: "Press “Listen”, then press “Read” and say the whole sentence clearly.",
       ghiChuNghe: "The browser listens and scores",
-      ghiChuNgheNd: "Only accounts for ages 13+ can use the microphone. When you press “Read”, your browser sends your voice to Google’s (Chrome, Edge) or Apple’s (Safari) speech recognition service to write down what you said. CVCEC does not record or keep any audio; only your score is saved to your learning corner.",
+      ghiChuNgheNd: "The microphone is only on for accounts that do not need parental consent where they live (13+; 14+ in Canada; 16+ in the EU/EEA/UK). When you press “Read”, your browser sends your voice to Google’s (Chrome, Edge) or Apple’s (Safari) speech recognition service to write down what you said. CVCEC does not record or keep any audio; only your score is saved to your learning corner.",
       ghiChuTuLuyen: "Practise on your own, no microphone",
       ghiChuTuLuyenNd: "Listen to the model, say it, listen slowly, then pick a face. No audio is recorded or sent anywhere.",
       ghiChuCham: "Scores are for reference only",
       ghiChuChamNd: "The computer can mishear, especially in a noisy room. Your teacher is still the best listener.",
       khongHoTro: "This browser can't listen and score yet. Please use Chrome, Edge or Safari. You can still practise with the model.",
-      tatDuoi13: "For learners under 13, the microphone is turned off so that no voice leaves the device. You can practise with the model here, play “Listen and choose”, and practise tones on the Tones card.",
-      canDangNhap: "Sign in with an account for ages 13+ to use the microphone. You can still practise with the model and play “Listen and choose”.",
+      tatDuoi13: "For learners who need parental consent where they live (under 13; under 14 in Canada; under 16 in the EU/EEA/UK), the microphone is turned off so that no voice leaves the device. A 13–17 profile that has not answered the age question on the Profile page counts the same way. You can practise with the model here, play “Listen and choose”, and practise tones on the Tones card.",
+      canDangNhap: "Sign in with an account that does not need parental consent where you live to use the microphone. You can still practise with the model and play “Listen and choose”.",
       mayNghe: "The computer heard:", khongNghe: "(nothing heard yet)",
       chuGiai: { dung: "Correct", "sai-thanh": "Wrong tone", sai: "Not quite", thieu: "Not read" },
       luyenThanh: function (t) { return "Practise the tone of “" + t + "”"; },
@@ -294,13 +295,17 @@
   // Từ 29-11-2026: hồ sơ dưới 13 tuổi không dùng nhận dạng giọng nói (trình duyệt gửi giọng tới Google/Apple).
   // Từ 01-12-2026 (bình duyệt): tắt cả với khách chưa đăng nhập, tài khoản chưa xong hồ sơ và khi chưa rõ trạng thái
   // đăng nhập. Chỉ mở khi đã biết chắc hồ sơ có nhóm tuổi từ 13 trở lên.
+  // Từ 03-12-2026: ngưỡng theo nơi ở – micro chỉ mở khi tomTat.canChaMe === false (cổng tính bằng canChaMeDongY
+  // trong js/dong-y.js: Canada từ 14, EU/EEA/Anh từ 16, nơi khác từ 13; hồ sơ 13–17 chưa trả lời câu hỏi tuổi coi
+  // như dưới ngưỡng). Mã "tat-duoi-13" giữ tên cũ, nghĩa là "cần cha mẹ đồng ý theo nơi ở".
   function lyDoKhoa() {
     try {
       var tt = window.CVCEC_TK && window.CVCEC_TK.trangThai;
       if (!tt || !tt.daBiet || !tt.user) return "can-dang-nhap";
-      var n = tt.tomTat && !tt.tomTat.chuaXong ? tt.tomTat.nhomTuoi : null;
-      if (n === "duoi-6" || n === "6-9" || n === "10-12") return "tat-duoi-13";
+      var tom = tt.tomTat && !tt.tomTat.chuaXong ? tt.tomTat : null;
+      var n = tom ? tom.nhomTuoi : null;
       if (!n) return "can-dang-nhap";
+      if (tom.canChaMe !== false) return "tat-duoi-13";
       return null;
     } catch (e) { return "can-dang-nhap"; }
   }
@@ -316,7 +321,7 @@
       if (gc && gc.nextSibling) hop.insertBefore(cu, gc.nextSibling); else hop.appendChild(cu);
     }
     cu.textContent = chuKhoa();
-    // Micro tắt có chủ ý (khách, dưới 13 tuổi) là thông tin, không phải lỗi; trình duyệt không hỗ trợ mới hiện màu lỗi
+    // Micro tắt có chủ ý (khách, cần cha mẹ đồng ý) là thông tin, không phải lỗi; trình duyệt không hỗ trợ mới hiện màu lỗi
     cu.classList.toggle("ln-tin-sai", !lyDoKhoa());
   }
   function capNhatNhanDang() {
@@ -759,7 +764,7 @@
   }
 
   /**
-   * Tự luyện không micro (khách, hồ sơ dưới 13 tuổi, trình duyệt không hỗ trợ):
+   * Tự luyện không micro (khách, người học cần cha mẹ đồng ý theo nơi ở, trình duyệt không hỗ trợ):
    * nghe mẫu → tự nói → nghe mẫu chậm → tự đánh giá bằng 3 mặt cười. Không ghi âm, không gửi gì đi,
    * không gọi TTV.ghiKetQua (tự đánh giá không tính vào kỹ năng Nói).
    */

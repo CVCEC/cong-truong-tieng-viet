@@ -64,6 +64,11 @@
   .lt-goc-h { margin: 0 0 12px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.35rem; color: var(--ttv-chu); }
   .lt-goc { margin: 0 0 26px; }
   .lt-goc .cong-the-tham-khao { display: inline-block; align-self: flex-start; margin: 2px 0 4px; padding: 2px 10px; border-radius: 999px; background: var(--goc-nhat); color: var(--ttv-chu); font-weight: 800; font-size: .85rem; }
+  /* Bài xếp bậc (03-12-2026): mở trong khung của cổng (/#vuihoc/xep-bac), cùng tab */
+  .lt-xep-bac { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 0 0 26px; padding: 16px 20px; background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-left: 10px solid var(--ttv-lua-dam); border-radius: var(--ttv-bo-goc); }
+  .lt-xep-bac h2 { margin: 0 0 4px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.2rem; color: var(--ttv-chu); }
+  .lt-xep-bac p { margin: 0; color: var(--ttv-chu-phu); }
+  .lt-xep-bac .ttv-nut { min-height: 48px; }
   .lt-xay-nho { margin: 10px 0 0; font-size: .92rem; color: var(--ttv-chu-phu); font-weight: 700; }
   @media (max-width: 800px) { .lt-bd { grid-template-columns: 1fr; } .lt-cot { gap: 6px; } }
   @media (max-width: 700px) { .lt-ky-nang { grid-template-columns: 1fr; } .lt-bac { padding: 16px; } }
@@ -86,6 +91,9 @@
     "dangXay": "Đang xây dựng: Chương trình CVCEC sẽ có luyện nghe hội thoại, viết văn xuôi, chính tả và ngữ pháp nâng cao.",
     "chuanBi": "Chuẩn bị: luyện 6 thanh và bảng âm",
     "luyenNoiBac": "Luyện nói theo chủ đề: nghe phân biệt, từ, câu, hội thoại",
+    "xepBacH": "Làm bài xếp bậc",
+    "xepBacPhu": "5–8 phút, gợi ý bậc nên bắt đầu. Không lưu câu trả lời.",
+    "xepBacNut": "Làm bài xếp bậc →",
     "soBai": "{n} bài",
     "xemTienDo": "Xem tiến độ của bạn trong Góc học tập",
     "bac": "Bậc {so}",
@@ -116,6 +124,9 @@
     "dangXay": "In progress: the CVCEC programme will add listening to conversations, prose writing, spelling and advanced grammar.",
     "chuanBi": "Get ready: the 6 tones and the sound chart",
     "luyenNoiBac": "Speaking by topic: listening, words, sentences, conversations",
+    "xepBacH": "Placement check",
+    "xepBacPhu": "5–8 minutes, suggests the level to start at. Your answers are not saved.",
+    "xepBacNut": "Start the placement check →",
     "soBai": "{n} lessons",
     "xemTienDo": "See your progress in My learning corner",
     "bac": "Level {so}",
@@ -151,6 +162,13 @@
           <p data-chu="gt1"></p>
           <p data-chu="gt2"></p>
           <p class="lt-nguon" data-chu="nguon"></p>
+        </div>
+        <div class="lt-xep-bac">
+          <div>
+            <h2 data-chu="xepBacH">Làm bài xếp bậc</h2>
+            <p data-chu="xepBacPhu">5–8 phút, gợi ý bậc nên bắt đầu. Không lưu câu trả lời.</p>
+          </div>
+          <a class="ttv-nut" href="/#vuihoc/xep-bac" data-chu="xepBacNut">Làm bài xếp bậc →</a>
         </div>
         <h2 class="lt-goc-h" data-chu="gocH">Các góc của Lộ trình</h2>
         <ul class="cong-luoi lt-goc" id="luoi-lo-trinh"></ul>

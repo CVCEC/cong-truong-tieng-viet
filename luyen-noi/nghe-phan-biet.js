@@ -7,7 +7,7 @@
  *   - Âm đầu: bà – mà, nhà – ngà, no – lo… (chỉ cặp khác nhau rõ ở giọng chuẩn Hà Nội;
  *     không dùng tr/ch, s/x, d/gi/r vì giọng Hà Nội đọc giống nhau)
  *   - Vần: thu – thư, tai – tay, bàn – bàng…
- * KHÔNG dùng micro, không ghi âm, không gửi giọng nói đi đâu. Chạy được cho khách và hồ sơ dưới 13 tuổi.
+ * KHÔNG dùng micro, không ghi âm, không gửi giọng nói đi đâu. Chạy được cho khách và người học cần cha mẹ đồng ý theo nơi ở.
  * Âm thanh: tệp giọng Trâu Con (window.LUYEN_NOI_GIONG) phát qua TTV.phat({ tep, chu }); tiếng chưa có tệp
  * thì không được chọn làm câu hỏi (chỉ khi cả kiểu chưa có tệp nào mới tạm đọc chữ qua TTV.phat({ chu })).
  * Kết quả: xong 5 lượt thì gọi TTV.ghiKetQua với hoatDong "nghe-phan-biet" (tính vào kỹ năng Nghe, không tính Nói)
