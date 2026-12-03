@@ -55,7 +55,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=17" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=11"></script>
+<script type="module" src="/js/tai-khoan.js?v=12"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="quan-tri" data-tieu-de="tieuDe">
   <header class="cong-dau" data-cong-dau></header>
@@ -78,9 +78,12 @@
 // Bảng theo dõi CVCEC (29-11-2026). Chỉ tài khoản có trong admins/{uid} đọc được dữ liệu (rules bản 3: laQuanTri()).
 // Quy tắc riêng tư: KHÔNG hiện họ tên, email, tên gọi; chỉ biệt danh, mã rút gọn và số liệu học tập.
 // Chỉ đọc, không ghi gì vào Firestore. Mỗi lần tải: 1 lượt đọc danh sách users + 2 lượt đọc cho mỗi người học.
-import { db } from "/js/firebase-cvcec.js";
-import { collection, getDocs, getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { theoDoi } from "/js/tai-khoan.js?v=11";
+// Từ 03-12-2026: đọc qua REST với field mask (js/firestore-rest.js), máy quản trị viên chỉ nhận các ô cần cho bảng.
+// Họ tên, email không còn trong Firestore; tên gọi nằm ở users/{uid}/rieng/caNhan, rules không cho quản trị viên đọc.
+import { db, auth } from "/js/firebase-cvcec.js";
+import { getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { theoDoi } from "/js/tai-khoan.js?v=12";
+import { docTaiKhoanRutGon, docNhieu, TRUONG_HO_SO, TRUONG_TONG_HOP } from "/js/firestore-rest.js?v=1";
 
 const $ = (id) => document.getElementById(id);
 const noiDung = $("noi-dung");
@@ -99,7 +102,7 @@ const CHUA_CO = "\u0000chua-co";
 const tenNuoc = (m) => { if (m === CHUA_CO) return T("(chưa có)", "(not set)"); try { return new Intl.DisplayNames([laEn() ? "en" : "vi"], { type: "region" }).of(String(m).toUpperCase()) || m; } catch (e) { return m; } };
 const tenGoc = (id) => { const g = (window.TTV_DANH_SACH || []).find((x) => x.id === id); return g ? (laEn() ? g.ten_en : g.ten_vi) : id; };
 
-function ngayTu(v) { if (!v) return null; if (v.toDate) return v.toDate(); const d = new Date(v); return isNaN(d) ? null : d; }
+function ngayTu(v) { if (!v) return null; if (v instanceof Date) return v; if (v.toDate) return v.toDate(); const d = new Date(v); return isNaN(d) ? null : d; }
 function ngayISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function truNgay(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; }
 function gioPhut(giay) { const p = Math.round((giay || 0) / 60); const g = Math.floor(p / 60); return g ? T(`${so(g)} giờ ${p % 60} phút`, `${so(g)} h ${p % 60} min`) : T(`${p} phút`, `${p} min`); }
@@ -138,36 +141,30 @@ async function laQuanTri(uid) {
 }
 
 async function taiDuLieu() {
-  const ds = await getDocs(collection(db, "users"));
-  const nguoi = [];
-  const viec = ds.docs.map(async (d) => {
-    const tk = d.data();
-    const [hs, th] = await Promise.all([
-      getDoc(doc(db, "users", d.id, "hoSo", "chinh")).catch(() => null),
-      getDoc(doc(db, "users", d.id, "hoSo", "chinh", "tongHop", "tatCa")).catch(() => null)
-    ]);
-    const h = hs && hs.exists() ? hs.data() : null;
-    const t = th && th.exists() ? th.data() : null;
-    // Chỉ giữ những ô cần cho bảng theo dõi; KHÔNG giữ hoTen, email, tenGoi.
-    nguoi.push({
-      uid: d.id,
+  const token = await auth.currentUser.getIdToken();
+  const ds = await docTaiKhoanRutGon(token);                       // chỉ ngayTao, vaiTro, nuoc
+  const pHs = ds.map((t) => `users/${t.uid}/hoSo/chinh`);
+  const pTh = ds.map((t) => `users/${t.uid}/hoSo/chinh/tongHop/tatCa`);
+  const [mHs, mTh] = await Promise.all([docNhieu(token, pHs, TRUONG_HO_SO), docNhieu(token, pTh, TRUONG_TONG_HOP)]);
+  return ds.map((tk, i) => {
+    const h = mHs.get(pHs[i]) || null, t = mTh.get(pTh[i]) || null;
+    return {
+      uid: tk.uid,
       ngayTao: ngayTu(tk.ngayTao),
       vaiTro: tk.vaiTro || "",
       nuoc: (h && h.nuoc) || tk.nuoc || "",
       coHoSo: !!h,
-      bietDanh: h ? h.bietDanh : "",
-      nhomTuoi: h ? h.nhomTuoi : "",
-      doiTuong: h ? h.doiTuong : "",
+      bietDanh: h ? h.bietDanh || "" : "",
+      nhomTuoi: h ? h.nhomTuoi || "" : "",
+      doiTuong: h ? h.doiTuong || "" : "",
       soBaiXong: t ? t.soBaiXong || 0 : 0,
       tongSao: t ? t.tongSao || 0 : 0,
       tongGiay: t ? t.tongGiay || 0 : 0,
       soHoatDong: t ? t.soHoatDong || 0 : 0,
       ngayHocCuoi: t ? t.ngayHocCuoi || "" : "",
       theoChuongTrinh: (t && t.theoChuongTrinh) || {}
-    });
+    };
   });
-  await Promise.all(viec);
-  return nguoi;
 }
 
 function demTheo(ds, khoa, nhan) {

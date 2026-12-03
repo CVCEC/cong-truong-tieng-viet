@@ -20,10 +20,10 @@ CVCEC dùng được ngay **số liệu tổng hợp** cho báo cáo (ví dụ b
 
 ### Đề xuất cách làm
 
-1. **Một ô đồng ý riêng, không bắt buộc**, ở bước tạo hồ sơ và ở trang Hồ sơ: "Đồng ý cho CVCEC dùng dữ liệu học tập đã ẩn danh cho nghiên cứu về việc học tiếng Việt." Mặc định **không** chọn. Không đồng ý thì vẫn học bình thường.
+1. **Một ô đồng ý riêng, không bắt buộc**, ở bước tạo hồ sơ và ở trang Hồ sơ: "Đồng ý cho CVCEC dùng dữ liệu học tập đã khử định danh cho nghiên cứu về việc học tiếng Việt." Mặc định **không** chọn. Không đồng ý thì vẫn học bình thường.
 2. Hồ sơ dưới 13 tuổi: cha mẹ hoặc người giám hộ đánh dấu, giống bước đồng ý hiện có.
 3. **Rút lại bất cứ lúc nào** ở trang Hồ sơ. Từ lúc rút, dữ liệu không được đưa vào các bộ dữ liệu nghiên cứu mới.
-4. Bộ dữ liệu nghiên cứu được xuất **đã ẩn danh**:
+4. Bộ dữ liệu nghiên cứu được xuất **đã khử định danh**:
    - bỏ họ tên, email, tên gọi, biệt danh, mã tài khoản;
    - thay mã tài khoản bằng một mã ngẫu nhiên mới cho mỗi lần xuất;
    - chỉ giữ nhóm tuổi, đối tượng học, nước, và các dòng lịch sử học (góc, bài, trò, điểm, sao, thời gian, ngày).
@@ -34,11 +34,11 @@ CVCEC dùng được ngay **số liệu tổng hợp** cho báo cáo (ví dụ b
 - `firestore.rules` (đã làm): tài liệu riêng `users/{uid}/hoSo/chinh/dongY/nghienCuu` = `{ dongY, luc (máy chủ), phienBan }`, chủ hồ sơ bật/tắt, quản trị viên chỉ đọc. Không đổi cấu trúc hồ sơ, nên khi rules chưa xuất bản thì chỉ ô đồng ý báo "chưa lưu được", mọi việc khác vẫn chạy.
 - `dang-nhap/`, `ho-so/`: thêm ô đồng ý và nút rút lại.
 - Chính sách bảo mật (đã làm): bản 2026-11-17. Cổng sẽ đề nghị mọi người đọc và đồng ý lại khi đăng nhập (đã có sẵn cơ chế `phienBanDieuKhoan`).
-- Công cụ xuất dữ liệu ẩn danh (đã làm): `docs/xuat-nghien-cuu/xuat.mjs`, chạy trên máy quản trị bằng khoá service account (không đưa khoá vào kho). Nước có dưới 10 người được gộp thành "khac"; mã người học đổi mỗi lần xuất. Thử trên trình giả lập: `npm run thu`.
+- Công cụ xuất dữ liệu khử định danh (đã làm): `docs/xuat-nghien-cuu/xuat.mjs`, chạy trên máy quản trị bằng khoá service account (không đưa khoá vào kho). Nước có dưới 10 người được gộp thành "khac"; mã người học đổi mỗi lần xuất. Thử trên trình giả lập: `npm run thu`.
 
 ### Đoạn đề xuất thêm vào Chính sách bảo mật (mục 3)
 
-**VI:** "Nghiên cứu (chỉ khi bạn đồng ý): nếu bạn (hoặc cha mẹ, với người dưới 13 tuổi) đánh dấu đồng ý, CVCEC có thể dùng dữ liệu học tập **đã ẩn danh** (không có tên, email, tên gọi, biệt danh) cho nghiên cứu về việc học tiếng Việt. Mỗi nghiên cứu phải được hội đồng đạo đức nghiên cứu phê duyệt. Bạn rút lại đồng ý bất cứ lúc nào trong trang Hồ sơ; không đồng ý thì vẫn học bình thường."
+**VI:** "Nghiên cứu (chỉ khi bạn đồng ý): nếu bạn (hoặc cha mẹ, với người dưới 13 tuổi) đánh dấu đồng ý, CVCEC có thể dùng dữ liệu học tập **đã khử định danh** (không có tên, email, tên gọi, biệt danh) cho nghiên cứu về việc học tiếng Việt. Mỗi nghiên cứu phải được hội đồng đạo đức nghiên cứu phê duyệt. Bạn rút lại đồng ý bất cứ lúc nào trong trang Hồ sơ; không đồng ý thì vẫn học bình thường."
 
 **EN:** "Research (only with your consent): if you (or a parent, for learners under 13) tick the consent box, CVCEC may use **de-identified** learning data (no name, email, display name or nickname) for research on learning Vietnamese. Each study must be approved by a research ethics board. You can withdraw consent at any time on the Profile page; learning works the same either way."
 

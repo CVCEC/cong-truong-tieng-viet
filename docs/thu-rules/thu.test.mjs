@@ -14,8 +14,9 @@ beforeEach(async () => { await env.clearFirestore(); });
 
 const ma20 = (c) => (c.repeat(20)).slice(0, 20);
 const nguoi = (uid, email) => env.authenticatedContext(uid, { email }).firestore();
-const taiKhoan = (o = {}) => ({ hoTen: 'Phụ Huynh A', email: 'a@x.org', ngayTao: serverTimestamp(), nuoc: 'CA', vaiTro: 'phu-huynh', nhomTuoi: '18+', dongYLuc: serverTimestamp(), phienBanDieuKhoan: '2026-11', ...o });
-const hoSo = (o = {}) => ({ tenGoi: 'Bé Na', bietDanh: 'Mèo Con', conVat: 'meo', nhomTuoi: '6-9', doiTuong: 'con-em-kieu-bao', nuoc: 'CA', choXepHang: false, maCongKhai: ma20('A'), dongYGiamHoLuc: serverTimestamp(), ngayTao: serverTimestamp(), capNhat: serverTimestamp(), ...o });
+// Bản 4 (03-12-2026): tài khoản không còn họ tên, email; hồ sơ không còn tên gọi (chuyển sang rieng/caNhan)
+const taiKhoan = (o = {}) => ({ ngayTao: serverTimestamp(), nuoc: 'CA', vaiTro: 'phu-huynh', nhomTuoi: '18+', dongYLuc: serverTimestamp(), phienBanDieuKhoan: '2026-11', ...o });
+const hoSo = (o = {}) => ({ bietDanh: 'Mèo Con', conVat: 'meo', nhomTuoi: '6-9', doiTuong: 'con-em-kieu-bao', nuoc: 'CA', choXepHang: false, maCongKhai: ma20('A'), dongYGiamHoLuc: serverTimestamp(), ngayTao: serverTimestamp(), capNhat: serverTimestamp(), ...o });
 
 // Hồ sơ người lớn có bật bảng xếp hạng (hồ sơ dưới 13 tuổi không được lên bảng, bình duyệt 01-12-2026)
 const LON = { nhomTuoi: '18-34', dongYGiamHoLuc: null, choXepHang: true };
@@ -69,18 +70,23 @@ test('tạo tài khoản hợp lệ; thiếu đồng ý hoặc dưới 13 tuổi
   await assertFails(setDoc(doc(a, 'users', 'a'), taiKhoan({ nhomTuoi: 'duoi-13' })));
   const { dongYLuc, ...thieu } = taiKhoan();
   await assertFails(setDoc(doc(a, 'users', 'a'), thieu));
-  await assertFails(setDoc(doc(a, 'users', 'a'), taiKhoan({ email: 'khac@x.org' })));
+  // Bản 4: không thu họ tên, email trong Firestore
+  await assertFails(setDoc(doc(a, 'users', 'a'), taiKhoan({ email: 'a@x.org' })));
+  await assertFails(setDoc(doc(a, 'users', 'a'), taiKhoan({ hoTen: 'Phụ Huynh A' })));
   await assertSucceeds(setDoc(doc(a, 'users', 'a'), taiKhoan()));
 });
-test('tài khoản cũ (trang thử) được bổ sung đủ ô', async () => {
+test('tài khoản cũ (còn họ tên, email) được ghi đè khi đồng ý lại; không giữ lại họ tên, email', async () => {
   await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'users', 'a'), { hoTen: 'Cũ', email: 'a@x.org', ngayTao: new Date() }); });
   const a = nguoi('a', 'a@x.org');
   const cu = (await getDoc(doc(a, 'users', 'a'))).data();
+  await assertFails(setDoc(doc(a, 'users', 'a'), { ...taiKhoan(), hoTen: 'Cũ', email: 'a@x.org', ngayTao: cu.ngayTao }));
   await assertSucceeds(setDoc(doc(a, 'users', 'a'), { ...taiKhoan(), ngayTao: cu.ngayTao }));
+  const moi = (await getDoc(doc(a, 'users', 'a'))).data();
+  if ('hoTen' in moi || 'email' in moi) throw new Error('còn họ tên/email');
 });
 test('A không đọc được tài khoản, hồ sơ, tổng hợp, lịch sử của B', async () => {
   const b = nguoi('b', 'b@x.org');
-  await taoTaiKhoanVaHoSo(b, 'b', { email: 'b@x.org' }, { maCongKhai: ma20('B') });
+  await taoTaiKhoanVaHoSo(b, 'b', {}, { maCongKhai: ma20('B') });
   await assertSucceeds(ghiLuot(b, 'b'));
   const a = nguoi('a', 'a@x.org');
   await assertFails(getDoc(doc(a, 'users', 'b')));
@@ -102,9 +108,9 @@ test('hồ sơ dưới 13 tuổi: bắt buộc cha mẹ đồng ý và chủ tà
   await setDoc(doc(a, 'users', 'a'), taiKhoan());
   await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYGiamHoLuc: null })));
   const t = nguoi('t', 't@x.org');
-  await setDoc(doc(t, 'users', 't'), taiKhoan({ email: 't@x.org', nhomTuoi: '13-17', vaiTro: 'nguoi-hoc' }));
+  await setDoc(doc(t, 'users', 't'), taiKhoan({ nhomTuoi: '13-17', vaiTro: 'nguoi-hoc' }));
   await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo()));
-  await assertSucceeds(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ nhomTuoi: '13-17', dongYGiamHoLuc: null })));
+  await assertSucceeds(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ nhomTuoi: '13-17', dongYGiamHoLuc: null, duoiNguong: false })));
 });
 test('biệt danh: tối đa 20 ký tự, không email, không số điện thoại', async () => {
   const a = nguoi('a', 'a@x.org');
@@ -163,7 +169,7 @@ test('hồ sơ không cho xếp hạng thì không ghi được lên bảng; ng�
   await assertSucceeds(ghiLuot(a, 'a'));
   await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 3, capNhat: serverTimestamp() }));
   const b = nguoi('b', 'b@x.org');
-  await taoTaiKhoanVaHoSo(b, 'b', { email: 'b@x.org' }, { maCongKhai: ma20('B') });
+  await taoTaiKhoanVaHoSo(b, 'b', {}, { maCongKhai: ma20('B') });
   await assertFails(setDoc(doc(b, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() }));
 });
 test('bật xếp hạng sau khi đã học: dòng mới phải khớp số liệu thật; tắt thì xoá được', async () => {
@@ -189,18 +195,24 @@ test('hồ sơ dưới 13 tuổi không bật được bảng xếp hạng, khô
   await assertSucceeds(ghiLuot(a, 'a', { sao: 2 }));
   await assertFails(setDoc(doc(a, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() }));
   const l = nguoi('l', 'l@x.org');
-  await taoTaiKhoanVaHoSo(l, 'l', { email: 'l@x.org' }, { ...LON, maCongKhai: ma20('L') });
+  await taoTaiKhoanVaHoSo(l, 'l', {}, { ...LON, maCongKhai: ma20('L') });
   await assertSucceeds(ghiLuot(l, 'l', { sao: 2 }));
   await assertFails(setDoc(doc(l, `bangXepHang/tat-ca/hoSo/${ma20('L')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', nhomTuoi: '18-34', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() }));
 });
-test('tên gọi không bắt buộc', async () => {
+test('tên gọi: không nằm trong hồ sơ; chỉ chủ tài khoản đọc/ghi rieng/caNhan', async () => {
   const a = nguoi('a', 'a@x.org');
   await setDoc(doc(a, 'users', 'a'), taiKhoan());
-  const { tenGoi, ...khongTen } = hoSo(LON);
-  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), khongTen));
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), { ...hoSo(LON), tenGoi: 'Bé Na' }));
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo(LON)));
+  await assertSucceeds(setDoc(doc(a, 'users/a/rieng/caNhan'), { tenGoi: 'Bé Na' }));
+  await assertSucceeds(getDoc(doc(a, 'users/a/rieng/caNhan')));
+  await assertFails(setDoc(doc(a, 'users/a/rieng/caNhan'), { tenGoi: 'Bé Na', email: 'a@x.org' }));
+  await assertFails(setDoc(doc(a, 'users/a/rieng/khac'), { tenGoi: 'Bé Na' }));
+  await assertFails(setDoc(doc(a, 'users/a/rieng/caNhan'), { tenGoi: 'Một tên gọi rất dài vượt quá bốn mươi ký tự cho phép' }));
   const b = nguoi('b', 'b@x.org');
-  await setDoc(doc(b, 'users', 'b'), taiKhoan({ email: 'b@x.org' }));
-  await assertSucceeds(setDoc(doc(b, 'users/b/hoSo/chinh'), { ...hoSo(LON), tenGoi: '', maCongKhai: ma20('B') }));
+  await assertFails(getDoc(doc(b, 'users/a/rieng/caNhan')));
+  await assertFails(setDoc(doc(b, 'users/a/rieng/caNhan'), { tenGoi: 'Đổi' }));
+  await assertSucceeds(deleteDoc(doc(a, 'users/a/rieng/caNhan')));
 });
 test('ai cũng đọc được bảng xếp hạng (top 50), không có tên thật hay email', async () => {
   const a = nguoi('a', 'a@x.org');
@@ -232,9 +244,18 @@ test('chủ tài khoản xoá được toàn bộ dữ liệu của mình', asyn
 test('quản trị viên chỉ xem, không sửa; không ai tự thêm mình làm quản trị viên', async () => {
   const a = nguoi('a', 'a@x.org');
   await taoTaiKhoanVaHoSo(a, 'a');
+  await assertSucceeds(setDoc(doc(a, 'users/a/rieng/caNhan'), { tenGoi: 'Bé Na' }));
   await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'admins', 'qt'), { ten: 'Quản trị' }); });
   const qt = nguoi('qt', 'qt@x.org');
   await assertSucceeds(getDoc(doc(qt, 'users/a/hoSo/chinh')));
+  // Bản 4: quản trị viên KHÔNG đọc được họ tên, email, tên gọi
+  const tk = (await assertSucceeds(getDoc(doc(qt, 'users/a')))).data();
+  const hs = (await assertSucceeds(getDoc(doc(qt, 'users/a/hoSo/chinh')))).data();
+  for (const k of ['hoTen', 'email', 'tenGoi']) if (k in tk || k in hs) throw new Error('quản trị viên thấy ' + k);
+  await assertFails(getDoc(doc(qt, 'users/a/rieng/caNhan')));
+  await assertFails(getDocs(collection(qt, 'users/a/rieng')));
+  const ds = await assertSucceeds(getDocs(collection(qt, 'users')));
+  for (const d of ds.docs) for (const k of ['hoTen', 'email']) if (k in d.data()) throw new Error('danh sách users lộ ' + k);
   await assertFails(updateDoc(doc(qt, 'users/a/hoSo/chinh'), { bietDanh: 'Đổi', capNhat: serverTimestamp() }));
   await assertFails(setDoc(doc(a, 'admins', 'a'), { ten: 'Tự phong' }));
 });
@@ -301,4 +322,56 @@ test('đồng ý nghiên cứu: chủ hồ sơ bật/tắt, người khác khôn
   await assertFails(getDoc(doc(b, p)));
   await assertFails(setDoc(doc(b, p), { dongY: true, luc: serverTimestamp(), phienBan: '2026-12' }));
   await assertSucceeds(deleteDoc(doc(a, p)));
+});
+
+// ---------------- Bản 4: đồng ý của cha mẹ theo nơi ở (khớp js/dong-y.js) ----------------
+import { canChaMeDongY, nguongDongY } from '../../js/dong-y.js';
+const TEEN = { nhomTuoi: '13-17', dongYGiamHoLuc: null, choXepHang: false };
+test('Canada 13–17: bắt buộc trả lời "dưới 14?"; dưới 14 cần cha mẹ (tài khoản 18+), không xếp hạng', async () => {
+  const t = nguoi('t', 't@x.org');
+  await setDoc(doc(t, 'users', 't'), taiKhoan({ nhomTuoi: '13-17', vaiTro: 'nguoi-hoc' }));
+  await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA' })));                       // chưa trả lời
+  await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: 'co' })));
+  await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: true })));     // dưới 14 mà không có cha mẹ
+  await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: true, dongYGiamHoLuc: serverTimestamp() })));  // tài khoản 13–17
+  await assertSucceeds(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: false, choXepHang: true })));
+  const p = nguoi('p', 'p@x.org');
+  await setDoc(doc(p, 'users', 'p'), taiKhoan());
+  await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: true, maCongKhai: ma20('P') })));            // thiếu cha mẹ đồng ý
+  await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: true, dongYGiamHoLuc: serverTimestamp(), choXepHang: true, maCongKhai: ma20('P') })));
+  await assertSucceeds(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', duoiNguong: true, dongYGiamHoLuc: serverTimestamp(), maCongKhai: ma20('P') })));
+  await assertSucceeds(ghiLuot(p, 'p', { sao: 2 }));
+  await assertFails(setDoc(doc(p, `bangXepHang/tat-ca/hoSo/${ma20('P')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 2, capNhat: serverTimestamp() }));
+});
+test('EU/Anh 13–17: hỏi "dưới 16?"; nơi khác (Mỹ, Việt Nam): không hỏi, không được có ô duoiNguong', async () => {
+  const p = nguoi('p', 'p@x.org');
+  await setDoc(doc(p, 'users', 'p'), taiKhoan());
+  for (const nuoc of ['FR', 'GB', 'NO', 'DE']) {
+    await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc })));
+    await assertSucceeds(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc, duoiNguong: true, dongYGiamHoLuc: serverTimestamp() })));
+    await assertSucceeds(deleteDoc(doc(p, 'users/p/hoSo/chinh')));
+  }
+  for (const nuoc of ['US', 'VN', 'AU']) {
+    await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc, duoiNguong: false })));
+    await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc, dongYGiamHoLuc: serverTimestamp() })));  // không cần thì không ghi
+    await assertSucceeds(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...TEEN, nuoc })));
+    await assertSucceeds(deleteDoc(doc(p, 'users/p/hoSo/chinh')));
+  }
+  // Người lớn ở Canada: không hỏi
+  await assertFails(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...LON, nuoc: 'CA', duoiNguong: false })));
+  await assertSucceeds(setDoc(doc(p, 'users/p/hoSo/chinh'), hoSo({ ...LON, nuoc: 'CA' })));
+});
+test('hồ sơ cũ (13–17 ở Canada, chưa trả lời) không ghi được lên bảng xếp hạng', async () => {
+  const t = nguoi('t', 't@x.org');
+  await setDoc(doc(t, 'users', 't'), taiKhoan({ nhomTuoi: '13-17', vaiTro: 'nguoi-hoc' }));
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'users/t/hoSo/chinh'), hoSo({ ...TEEN, nuoc: 'CA', choXepHang: true, ngayTao: new Date(), capNhat: new Date() })); });
+  await assertFails(setDoc(doc(t, `bangXepHang/tat-ca/hoSo/${ma20('A')}`), { bietDanh: 'Mèo Con', conVat: 'meo', nuoc: 'CA', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() }));
+});
+test('js/dong-y.js khớp với rules', () => {
+  if (nguongDongY('CA') !== 14 || nguongDongY('FR') !== 16 || nguongDongY('GB') !== 16 || nguongDongY('US') !== 13) throw new Error('ngưỡng sai');
+  if (!canChaMeDongY({ nhomTuoi: '13-17', nuoc: 'CA' }) || canChaMeDongY({ nhomTuoi: '13-17', nuoc: 'CA', duoiNguong: false })) throw new Error('canChaMeDongY sai');
+  const rules = RULES.replace(/\s+/g, ' ');
+  const m = /function nuoc16\(n\) \{ return n in \[([^\]]+)\]/.exec(rules);
+  const dsRules = m[1].match(/[A-Z]{2}/g).sort().join(',');
+  return import('../../js/dong-y.js').then(({ NUOC_16 }) => { if ([...NUOC_16].sort().join(',') !== dsRules) throw new Error('danh sách nước 16 khác nhau'); });
 });

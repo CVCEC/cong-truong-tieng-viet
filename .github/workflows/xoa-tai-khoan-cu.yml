@@ -1,0 +1,47 @@
+name: Xoá tài khoản không dùng
+
+# Chính sách bảo mật 2026-12-03: xoá tài khoản không dùng quá 24 tháng và lịch sử chi tiết cũ hơn 24 tháng.
+# CHỈ CHẠY TAY: Actions → "Xoá tài khoản không dùng" → Run workflow. Mặc định chỉ liệt kê; chọn "xoa" mới xoá thật.
+# Cần secret FIREBASE_SERVICE_ACCOUNT (nội dung JSON khoá service account của dự án truong-tieng-viet-cvcec),
+# do CVCEC tự thêm ở Settings → Secrets and variables → Actions. Không bao giờ đưa khoá vào kho.
+# Hướng dẫn đầy đủ: docs/xoa-tai-khoan-cu.md
+on:
+  workflow_dispatch:
+    inputs:
+      che_do:
+        description: "lietke = chỉ liệt kê (an toàn); xoa = xoá thật; chuyen-thu / chuyen-ghi = chuyển dữ liệu riêng tư một lần (chạy thử / ghi thật)"
+        type: choice
+        options: [lietke, xoa, chuyen-thu, chuyen-ghi]
+        default: lietke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xoa-tai-khoan-cu
+  cancel-in-progress: false
+
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Cài firebase-admin
+        working-directory: tools
+        run: npm install --no-audit --no-fund
+      - name: Chạy
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CHE_DO: ${{ inputs.che_do }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "Chưa có secret FIREBASE_SERVICE_ACCOUNT – xem docs/xoa-tai-khoan-cu.md"; exit 1; fi
+          case "$CHE_DO" in
+            xoa)        node tools/xoa-tai-khoan-cu.js --xoa ;;
+            chuyen-thu) node tools/chuyen-du-lieu-rieng-tu.js ;;
+            chuyen-ghi) node tools/chuyen-du-lieu-rieng-tu.js --ghi ;;
+            *)          node tools/xoa-tai-khoan-cu.js ;;
+          esac
