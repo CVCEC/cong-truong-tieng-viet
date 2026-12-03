@@ -85,6 +85,7 @@
     "baiHoc": "Học ở đâu",
     "dangXay": "Đang xây dựng: Chương trình CVCEC sẽ có luyện nghe hội thoại, viết văn xuôi, chính tả và ngữ pháp nâng cao.",
     "chuanBi": "Chuẩn bị: luyện 6 thanh và bảng âm",
+    "luyenNoiBac": "Luyện nói theo chủ đề: nghe phân biệt, từ, câu, hội thoại",
     "soBai": "{n} bài",
     "xemTienDo": "Xem tiến độ của bạn trong Góc học tập",
     "bac": "Bậc {so}",
@@ -114,6 +115,7 @@
     "baiHoc": "Where to learn",
     "dangXay": "In progress: the CVCEC programme will add listening to conversations, prose writing, spelling and advanced grammar.",
     "chuanBi": "Get ready: the 6 tones and the sound chart",
+    "luyenNoiBac": "Speaking by topic: listening, words, sentences, conversations",
     "soBai": "{n} lessons",
     "xemTienDo": "See your progress in My learning corner",
     "bac": "Level {so}",
@@ -289,10 +291,10 @@
           bai.push({ goc: g, chu: chuLuat, cho: CHO_LUAT[g.id + "|" + luat.ma] || "" });
         });
       });
-      if (b.bac === 0) {
-        var ln = T && T.goc ? T.goc("luyennoi") : null;
-        if (ln) bai.push({ goc: ln, chu: C.chuanBi });
-      }
+      // Luyện nói: Bậc 0 chuẩn bị thanh và bảng âm; Bậc 0–2 có chủ đề người lớn (dòng BẬC: của luyen-noi/noi-dung.txt, 03-12-2026)
+      var ln = T && T.goc ? T.goc("luyennoi") : null;
+      if (ln && b.bac === 0) bai.push({ goc: ln, chu: C.chuanBi });
+      if (ln && b.bac <= 2) bai.push({ goc: ln, chu: C.luyenNoiBac });
       if (!bai.length) { li.className += " dang-xay"; li.appendChild(tao("p", "lt-xay", C.dangXay)); ul.appendChild(li); return; }
       var ghiChuCv = b.bac >= 2 ? tao("p", "lt-xay-nho", C.cvDangSoan.replace("{so}", b.bac)) : null;
       li.appendChild(tao("p", "lt-bai-h", C.lamDuoc));

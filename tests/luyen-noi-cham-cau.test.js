@@ -102,9 +102,22 @@ test("tệp noi-dung.txt của trường đọc được, không lỗi, đủ ch
   const nd = C.docNoiDung(van);
   assert.deepEqual(nd.loi, []);
   assert.ok(nd.chuDe.length >= 24);
-  // Mỗi chủ đề ghi rõ mức; mỗi mức có ít nhất 6 chủ đề.
-  nd.chuDe.forEach(cd => assert.ok(cd.coMuc, cd.ten + " cần dòng MỨC:"));
-  [1, 2, 3, 4].forEach(m => assert.ok(nd.chuDe.filter(c => c.muc === m).length >= 6, "Mức " + m + " cần ít nhất 6 chủ đề"));
+  // Chủ đề của Làng ghi rõ mức (mỗi mức ít nhất 6 chủ đề); chủ đề của Lộ trình 15+ ghi rõ bậc (Bậc 0–2, mỗi bậc ít nhất 2).
+  const lang = nd.chuDe.filter(c => c.bac == null), loTrinh = nd.chuDe.filter(c => c.bac != null);
+  lang.forEach(cd => assert.ok(cd.coMuc, cd.ten + " cần dòng MỨC: hoặc BẬC:"));
+  [1, 2, 3, 4].forEach(m => assert.ok(lang.filter(c => c.muc === m).length >= 6, "Mức " + m + " cần ít nhất 6 chủ đề"));
+  [0, 1, 2].forEach(b => assert.ok(loTrinh.filter(c => c.bac === b).length >= 2, "Bậc " + b + " cần ít nhất 2 chủ đề"));
+  // Mã bài gửi về cổng ("b<bậc>-<id>", "lang-<id>") phải hợp lệ: chữ thường, số, gạch nối, tối đa 40 ký tự
+  nd.chuDe.forEach(cd => {
+    const ma = cd.bac != null ? "b" + cd.bac + "-" + cd.id : "lang-" + cd.id;
+    assert.match(ma, /^[a-z0-9-]{1,40}$/, ma);
+  });
+  // Lộ trình 15+: câu của người học xưng "tôi" (giọng người lớn), không mở đầu bằng "Em"/"Con"/"Cháu" xưng hô của trẻ
+  loTrinh.forEach(cd => {
+    assert.ok(cd.cau.some(m => /(^|\s)tôi(\s|[.,!?]|$)/i.test(m.chu)), cd.ten + " cần câu xưng tôi");
+    cd.cau.concat(...cd.hoiThoai.map(h => h.luot.filter(l => l.ai === "ban"))).forEach(m =>
+      assert.ok(!/^(Em|Con|Cháu)\s(?!ơi)/.test(m.chu), cd.ten + ": " + m.chu));
+  });
   const anh = fs.readdirSync(path.join(__dirname, "../assets/trau"));
   nd.chuDe.forEach(cd => {
     assert.ok(cd.tu.length >= 6, cd.ten + " cần ít nhất 6 từ");
@@ -113,10 +126,10 @@ test("tệp noi-dung.txt của trường đọc được, không lỗi, đủ ch
     cd.hoiThoai.forEach(h => assert.ok(h.luot.some(l => l.ai === "ban"), h.ten + " cần lượt của các bạn"));
     // Độ dài câu theo mức (số tiếng): mức 1 ngắn, lên mức thì dài dần.
     const dai = m => C.tachTieng(m.chu).length;
-    const tran = { 1: 6, 2: 8, 3: 13, 4: 16 }[cd.muc];
-    cd.cau.forEach(m => assert.ok(dai(m) <= tran, `${cd.ten}: câu quá dài cho mức ${cd.muc}: ${m.chu}`));
-    if (cd.muc >= 3) assert.ok(cd.cau.some(m => dai(m) >= 7), cd.ten + " (mức " + cd.muc + ") cần câu dài hơn");
-    if (cd.muc >= 3) cd.hoiThoai.forEach(h => assert.ok(h.luot.length >= 8, h.ten + " cần 8 lượt"));
+    const tran = cd.bac != null ? { 0: 8, 1: 12, 2: 14 }[cd.bac] : { 1: 6, 2: 8, 3: 13, 4: 16 }[cd.muc];
+    cd.cau.forEach(m => assert.ok(dai(m) <= tran, `${cd.ten}: câu quá dài cho ${cd.bac != null ? "bậc " + cd.bac : "mức " + cd.muc}: ${m.chu}`));
+    if (cd.bac == null && cd.muc >= 3) assert.ok(cd.cau.some(m => dai(m) >= 7), cd.ten + " (mức " + cd.muc + ") cần câu dài hơn");
+    if (cd.bac == null && cd.muc >= 3) cd.hoiThoai.forEach(h => assert.ok(h.luot.length >= 8, h.ten + " cần 8 lượt"));
     // Trâu Con xưng "mình", gọi "các bạn": không xưng "tớ", "tôi" hay gọi "cậu".
     cd.hoiThoai.forEach(h => h.luot.filter(l => l.ai === "trau").forEach(l =>
       assert.ok(!/(^|\s)(tớ|tôi|cậu)(\s|[.,!?]|$)/i.test(l.chu), "Trâu Con: " + l.chu)));
@@ -128,4 +141,31 @@ test("tệp noi-dung.txt của trường đọc được, không lỗi, đủ ch
   });
   const all = C.tatCaCau(nd);
   assert.equal(new Set(all.map(x => x.ma)).size, all.length);
+});
+
+test("dòng BẬC: gắn chủ đề vào Lộ trình 15+ (Bậc 0–5), sai thì báo lỗi", () => {
+  const nd = C.docNoiDung([
+    "CHỦ ĐỀ: Chào hỏi lịch sự | Polite greetings",
+    "BẬC: 0",
+    "CÂU: Xin chào.",
+    "CHỦ ĐỀ: Trong lớp",
+    "BAC: 2",
+    "CHỦ ĐỀ: Lạ",
+    "BẬC: 9",
+    "CHỦ ĐỀ: Làng",
+    "MỨC: 1"
+  ].join("\n"));
+  assert.equal(nd.chuDe[0].bac, 0);
+  assert.equal(nd.chuDe[1].bac, 2);
+  assert.equal(nd.chuDe[2].bac, null);
+  assert.equal(nd.chuDe[3].bac, null);
+  assert.deepEqual(nd.loi.map(l => [l.dong, l.lyDo]), [[7, "bac-sai"]]);
+});
+
+test("câu đã đổi sang trung tính: không còn giả định người học gốc Việt", () => {
+  const van = fs.readFileSync(path.join(__dirname, "../luyen-noi/noi-dung.txt"), "utf8");
+  const nd = C.docNoiDung(van);
+  const tatCa = C.tatCaCau(nd).map(x => x.chu).join("\n");
+  ["về Việt Nam thăm ông bà", "tự hào là người Việt Nam", "cội nguồn", "Ở nhà em nói tiếng Việt", "sống giữa hai nền văn hóa", "sống xa quê"]
+    .forEach(c => assert.ok(!tatCa.includes(c), "còn câu: " + c));
 });
