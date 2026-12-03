@@ -4,11 +4,11 @@
  * kiểm tra nguồn và phát sự kiện "cvcec-ket-qua" → module này ghi một lượt (docs/firestore.rules).
  * Mất mạng hoặc lỗi: giữ kết quả trong hàng chờ trên máy (khoá localStorage "cvcec-ket-qua-cho")
  * và gửi lại khi có mạng. Ghi lần lượt từng kết quả để số liệu tổng hợp luôn khớp.
- * Nạp SAU /js/tai-khoan.js:  <script type="module" src="/js/ghi-ket-qua.js?v=1"></script>
+ * Nạp SAU /js/tai-khoan.js:  <script type="module" src="/js/ghi-ket-qua.js?v=3"></script>
  */
 import { auth, db } from "./firebase-cvcec.js";
 import { doc, getDoc, collection, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js?v=2";
+import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js?v=3";
 
 const KHOA_CHO = "cvcec-ket-qua-cho";   // hàng chờ trên máy (đã ghi trong Chính sách bảo mật)
 const TOI_DA_CHO = 200;
@@ -52,7 +52,7 @@ async function ghiMotLuot(uid, kq, luc) {
   b.set(doc(db, `${goc}/thang/${ky.thang}`), l.thang);
   if (l.bxh) for (const kyBxh of Object.keys(l.bxh)) b.set(doc(db, `bangXepHang/${kyBxh}/hoSo/${hoSo.maCongKhai}`), l.bxh[kyBxh]);
   await b.commit();
-  try { document.dispatchEvent(new CustomEvent("cvcec-da-ghi", { detail: { maBai: l.maBai, tongHop: { soBaiXong: l.tongHop.soBaiXong, chuoiNgay: l.tongHop.chuoiNgay } } })); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent("cvcec-da-ghi", { detail: { maBai: l.maBai, tongHop: { soBaiXong: l.tongHop.soBaiXong, chuoiNgay: l.tongHop.chuoiNgay /* số ngày học trong tuần, không phải chuỗi ngày */ } } })); } catch (e) {}
   return "da-ghi";
 }
 

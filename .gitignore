@@ -1,0 +1,4 @@
+tools/node_modules/
+tools/package-lock.json
+# Tệp email báo trước của tools/xoa-tai-khoan-cu.js --bao-truoc: không đưa vào kho
+bao-truoc*.csv

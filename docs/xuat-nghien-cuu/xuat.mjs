@@ -1,4 +1,4 @@
-// Xuất dữ liệu nghiên cứu đã ẩn danh – Trường Tiếng Việt Của Em (CVCEC)
+// Xuất dữ liệu nghiên cứu đã khử định danh – Trường Tiếng Việt Của Em (CVCEC)
 // Chỉ lấy hồ sơ có users/{uid}/hoSo/chinh/dongY/nghienCuu.dongY == true.
 // Không xuất: họ tên, email, tên gọi, biệt danh, mã tài khoản, mã công khai. Mỗi lần xuất dùng mã ngẫu nhiên mới.
 // Nước có dưới NGUONG người trong bộ dữ liệu được gộp thành "khac" để không đoán ra từng người.
@@ -63,7 +63,7 @@ export async function xuat(db, thuMucRa) {
   mkdirSync(thuMucRa, { recursive: true });
   writeFileSync(join(thuMucRa, "nguoi-hoc.csv"), csv([["ma", "nhom_tuoi", "doi_tuong", "nuoc", "dong_y_tu"], ...nguoiHoc.map((n) => [n.ma, n.nhomTuoi, n.doiTuong, n.nuoc, n.dongYTu])]));
   writeFileSync(join(thuMucRa, "lich-su.csv"), csv([["ma", "ngay", "goc_hoc", "bai", "bac", "hoat_dong", "ket_qua", "diem", "diem_toi_da", "sao", "thoi_gian_giay"], ...lichSu]));
-  writeFileSync(join(thuMucRa, "DOC-TOI.txt"), `Dữ liệu nghiên cứu đã ẩn danh – Trường Tiếng Việt Của Em (CVCEC)
+  writeFileSync(join(thuMucRa, "DOC-TOI.txt"), `Dữ liệu nghiên cứu đã khử định danh – Trường Tiếng Việt Của Em (CVCEC)
 Xuất lúc: ${new Date().toISOString()}
 Số người học (đã đồng ý): ${nguoiHoc.length}; số lượt chơi: ${lichSu.length}
 Chỉ dùng cho nghiên cứu đã được hội đồng đạo đức nghiên cứu phê duyệt. Không tìm cách nhận diện người học.

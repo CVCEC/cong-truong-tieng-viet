@@ -1,6 +1,13 @@
 rules_version = '2';
 // Security Rules – Trường Tiếng Việt Của Em (dự án truong-tieng-viet-cvcec)
-// Bản 3: tài khoản + hồ sơ học viên + tiến độ học + bảng xếp hạng + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 4 (03-12-2026, Chính sách bảo mật 2026-12-03): tài khoản + hồ sơ học viên + tiến độ học + bảng xếp hạng
+// + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 4 thay đổi:
+//  - Không lưu họ tên, email trong Firestore (email chỉ ở Firebase Authentication).
+//  - Tên gọi (không bắt buộc) ở users/{uid}/rieng/caNhan: CHỈ chủ tài khoản đọc/ghi; quản trị viên không đọc được.
+//  - Đồng ý của cha mẹ theo nơi ở: dưới 13 mọi nơi; dưới 14 ở Canada; dưới 16 ở EU/EEA/Anh (ô duoiNguong của hồ sơ).
+//    Phải khớp với js/dong-y.js.
+// CVCEC DÁN TỆP NÀY VÀO Firebase Console → Firestore Database → Rules rồi bấm Publish (trang web không tự triển khai luật).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -37,13 +44,35 @@ service cloud.firestore {
         : { 'soBaiXong': 0, 'tongSao': 0, 'tongGiay': 0, 'soHoatDong': 0, 'chuoiNgay': 0 };
     }
 
+    // ================= Đồng ý của cha mẹ theo nơi ở (khớp với js/dong-y.js) =================
+    // EU 27 + EEA + Vương quốc Anh + các vùng đi kèm: ngưỡng 16. Canada: 14. Nơi khác: 13.
+    function nuoc16(n) {
+      return n in ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT',
+                   'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB',
+                   'AX', 'GF', 'GP', 'MQ', 'RE', 'YT', 'MF', 'GI', 'IM', 'JE', 'GG'];
+    }
+    function nguongDongY(n) {
+      return n == 'CA' ? 14 : (nuoc16(n) ? 16 : 13);
+    }
+    function duoi13(d) {
+      return d.nhomTuoi in ['duoi-6', '6-9', '10-12'];
+    }
+    // Nhóm 13–17 ở nơi có ngưỡng 14/16: hồ sơ phải trả lời "dưới ngưỡng?" (ô duoiNguong, true/false)
+    function canHoiTuoi(d) {
+      return d.nhomTuoi == '13-17' && nguongDongY(d.nuoc) > 13;
+    }
+    // Cần cha mẹ đồng ý. Hồ sơ cũ chưa trả lời câu hỏi tuổi: coi như cần (an toàn cho trẻ).
+    function canChaMe(d) {
+      return duoi13(d) || (canHoiTuoi(d) && d.get('duoiNguong', true) == true);
+    }
+
     // ================= Tài khoản =================
-    // Mỗi email một tài khoản (Firebase Authentication). Người dưới 13 tuổi không tự tạo tài khoản.
+    // Mỗi email một tài khoản (Firebase Authentication). Người dưới 13 tuổi không tự tạo tài khoản
+    // (13–17 tuổi ở Canada/EU/Anh dưới ngưỡng: trang đăng ký hỏi thêm và nhờ cha mẹ đăng ký).
+    // Bản 4: KHÔNG có họ tên, email trong tài liệu này.
     function hopLeTaiKhoan(d) {
-      return d.keys().hasOnly(['hoTen', 'email', 'ngayTao', 'nuoc', 'vaiTro', 'nhomTuoi', 'dongYLuc', 'phienBanDieuKhoan'])
-        && d.keys().hasAll(['hoTen', 'email', 'ngayTao', 'nuoc', 'vaiTro', 'nhomTuoi', 'dongYLuc', 'phienBanDieuKhoan'])
-        && chuoi(d.hoTen, 100)
-        && d.email == request.auth.token.email
+      return d.keys().hasOnly(['ngayTao', 'nuoc', 'vaiTro', 'nhomTuoi', 'dongYLuc', 'phienBanDieuKhoan'])
+        && d.keys().hasAll(['ngayTao', 'nuoc', 'vaiTro', 'nhomTuoi', 'dongYLuc', 'phienBanDieuKhoan'])
         && maNuoc(d.nuoc)
         && d.vaiTro in ['nguoi-hoc', 'phu-huynh', 'giao-vien']
         && d.nhomTuoi in ['13-17', '18+']
@@ -52,6 +81,7 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
+      // Quản trị viên đọc được tài liệu này vì nó chỉ còn ô không định danh (nước, vai trò, nhóm tuổi, ngày).
       allow read: if dangNhapLa(uid) || laQuanTri();
 
       allow create: if dangNhapLa(uid)
@@ -59,21 +89,26 @@ service cloud.firestore {
         && request.resource.data.ngayTao == request.time
         && request.resource.data.dongYLuc == request.time;
 
-      // Sửa: email và ngày tạo không đổi; đồng ý lại điều khoản thì thời điểm do máy chủ ghi.
-      // Tài khoản cũ (tạo từ trang thử, chỉ có hoTen/email/ngayTao) được bổ sung đủ ô một lần.
+      // Sửa: ngày tạo không đổi; đồng ý lại điều khoản thì thời điểm do máy chủ ghi.
+      // Tài khoản cũ (còn hoTen/email) được ghi đè một lần khi đồng ý lại Chính sách 2026-12-03: hai ô này mất đi.
       allow update: if dangNhapLa(uid)
         && hopLeTaiKhoan(request.resource.data)
-        && request.resource.data.email == resource.data.email
         && request.resource.data.ngayTao == resource.data.ngayTao
         && (request.resource.data.dongYLuc == request.time
             || request.resource.data.dongYLuc == resource.data.get('dongYLuc', null));
 
       allow delete: if dangNhapLa(uid);
 
-      // ================= Hồ sơ học viên (mỗi tài khoản đúng 1 hồ sơ: "chinh") =================
-      function duoi13(d) {
-        return d.nhomTuoi in ['duoi-6', '6-9', '10-12'];
+      // ================= Thông tin riêng: CHỈ chủ tài khoản (bản 4) =================
+      // rieng/caNhan = { tenGoi } (không bắt buộc). Quản trị viên KHÔNG đọc được (CLAUDE.md, NGOẠI LỆ trang quan-tri).
+      match /rieng/{ten} {
+        allow read, delete: if dangNhapLa(uid);
+        allow create, update: if dangNhapLa(uid) && ten == 'caNhan'
+          && request.resource.data.keys().hasOnly(['tenGoi'])
+          && chuoi(request.resource.data.tenGoi, 40);
       }
+
+      // ================= Hồ sơ học viên (mỗi tài khoản đúng 1 hồ sơ: "chinh") =================
       function bietDanhSach(b) {
         return chuoi(b, 20)
           && !b.matches('.*@.*')                              // không chứa email
@@ -81,22 +116,23 @@ service cloud.firestore {
           && !b.matches('.*(https?:|www[.]).*');               // không chứa đường link
       }
       function hopLeHoSo(d) {
-        return d.keys().hasOnly(['tenGoi', 'bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
+        // Bản 4: tên gọi không còn nằm trong hồ sơ (chuyển sang rieng/caNhan); thêm duoiNguong.
+        return d.keys().hasOnly(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'duoiNguong', 'ngayTao', 'capNhat'])
           && d.keys().hasAll(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
-          // Tên gọi không bắt buộc (bình duyệt 01-12-2026): có thể thiếu hoặc là chuỗi rỗng
-          && (!('tenGoi' in d) || (d.tenGoi is string && d.tenGoi.size() <= 40))
           && bietDanhSach(d.bietDanh)
           && d.conVat in ['trau', 'meo', 'cho', 'tho', 'ga', 'vit', 'ca', 'voi', 'khi', 'gau', 'cu', 'rua']
           && d.nhomTuoi in ['duoi-6', '6-9', '10-12', '13-17', '18-34', '35-54', '55+']
           && d.doiTuong in ['con-em-kieu-bao', 'nguoi-viet-o-nuoc-ngoai', 'hoc-sinh-viet-nam', 'nguoi-nuoc-ngoai', 'khac']
           && maNuoc(d.nuoc)
           && d.choXepHang is bool
-          // Hồ sơ dưới 13 tuổi không được bật bảng xếp hạng (bình duyệt 01-12-2026)
-          && (!duoi13(d) || d.choXepHang == false)
+          // Câu hỏi "dưới 14/16 tuổi?" chỉ có (và bắt buộc có) với nhóm 13–17 ở Canada, EU/EEA, Anh
+          && (canHoiTuoi(d) ? d.duoiNguong is bool : !('duoiNguong' in d))
+          // Hồ sơ cần cha mẹ đồng ý không được bật bảng xếp hạng (bình duyệt 01-12-2026; mở rộng 03-12-2026)
+          && (!canChaMe(d) || d.choXepHang == false)
           && d.maCongKhai is string && d.maCongKhai.matches('^[A-Za-z0-9]{20}$')
           && d.capNhat == request.time
-          // Hồ sơ dưới 13 tuổi: bắt buộc cha mẹ/người giám hộ đồng ý, và chủ tài khoản phải từ 18 tuổi
-          && (duoi13(d)
+          // Hồ sơ cần cha mẹ đồng ý: bắt buộc cha mẹ/người giám hộ đồng ý, và chủ tài khoản phải từ 18 tuổi
+          && (canChaMe(d)
               ? (d.dongYGiamHoLuc is timestamp
                  && getAfter(/databases/$(database)/documents/users/$(uid)).data.nhomTuoi == '18+')
               : d.dongYGiamHoLuc == null);
@@ -201,6 +237,7 @@ service cloud.firestore {
           let coTruoc = exists(duongDanBai);
           let baiTruoc = coTruoc ? get(duongDanBai).data : { 'tongSao': 0, 'xong': false };
           let baiSau = getAfter(duongDanBai).data;
+          // "chuoiNgay" giữ tên cũ để không mất dữ liệu, nhưng là SỐ NGÀY HỌC TRONG TUẦN (1–7), không phải chuỗi ngày học.
           return d.keys().hasOnly(['soBaiXong', 'tongSao', 'tongGiay', 'soHoatDong', 'chuoiNgay', 'ngayHocCuoi', 'theoChuongTrinh', 'baiCuoi', 'capNhat'])
             && d.capNhat == request.time
             && d.baiCuoi is string && d.baiCuoi.matches('^[a-z0-9-]{1,30}__[a-z0-9-]{1,40}$')
@@ -244,6 +281,7 @@ service cloud.firestore {
     // Mã dòng = maCongKhai của hồ sơ (ngẫu nhiên), không lộ mã tài khoản.
     // Chỉ biệt danh, con vật, nước, số bài xong, số sao. Không tên thật, không email.
     // Bình duyệt 01-12-2026: bỏ nhóm tuổi khỏi dòng xếp hạng; hồ sơ dưới 13 tuổi không ghi được lên bảng.
+    // Bản 4: hồ sơ cần cha mẹ đồng ý theo nơi ở (canChaMe) cũng không ghi được lên bảng.
     match /bangXepHang/{ky}/hoSo/{maCongKhai} {
       allow read: if true;
 
@@ -277,7 +315,7 @@ service cloud.firestore {
       allow create, update: if laChu()
         && ky.matches('^(tat-ca|thang-[0-9]{4}-[0-9]{2}|tuan-[0-9]{4}-W[0-9]{2})$')
         && hoSoSau().choXepHang == true
-        && !(hoSoSau().nhomTuoi in ['duoi-6', '6-9', '10-12'])
+        && !canChaMe(hoSoSau())
         && request.resource.data.keys().hasOnly(['bietDanh', 'conVat', 'nuoc', 'soBaiXong', 'tongSao', 'capNhat'])
         && request.resource.data.bietDanh == hoSoSau().bietDanh
         && request.resource.data.conVat == hoSoSau().conVat
