@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Tạo lại giong-ai/can-doc.tsv (danh sách câu robot giọng đọc AI cần đọc cho trang Luyện nói)
-   từ luyen-noi/noi-dung.txt (từ, câu, hội thoại) và Bảng âm (luyen-noi/bang-am.js).
+   từ luyen-noi/noi-dung.txt (từ, câu, hội thoại), Bảng âm (luyen-noi/bang-am.js)
+   và các tiếng của trò Nghe phân biệt (luyen-noi/nghe-phan-biet.js, 03-12-2026).
    Chạy sau khi sửa noi-dung.txt:  node tools/tao-can-doc.js
    Câu mới hoặc câu đã sửa chữ có mã mới (FNV-1a của chữ) nên robot sẽ đọc ở lần chạy sau;
    tệp của câu cũ vẫn giữ trong luyen-noi/audio/kore/ (không xoá tự động). */
@@ -9,6 +10,7 @@ var fs = require("fs"), path = require("path");
 var GOC = path.join(__dirname, "..");
 var ChamCau = require(path.join(GOC, "luyen-noi/cham-cau.js"));
 var BangAm = require(path.join(GOC, "luyen-noi/bang-am.js"));
+var NghePhanBiet = require(path.join(GOC, "luyen-noi/nghe-phan-biet.js"));
 
 var nd = ChamCau.docNoiDung(fs.readFileSync(path.join(GOC, "luyen-noi/noi-dung.txt"), "utf8"));
 if (nd.loi.length) {
@@ -26,6 +28,8 @@ function them(ma, chu, nhom, cach) {
 // cach "van" = đọc theo âm (chữ cái, vần, đánh vần); từ trùng với một mục Bảng âm cũng đọc theo cách đó
 ChamCau.tatCaCau(nd).forEach(function (x) { them(x.ma, x.chu, x.chuDe, laAm[x.ma] ? "van" : ""); });
 am.forEach(function (x) { them(x.ma, x.chu, "bang-am", "van"); });
+// Nghe phân biệt: mỗi tiếng đọc riêng, rõ, như đọc một từ (không đánh vần)
+NghePhanBiet.tatCaTieng().forEach(function (chu) { them(ChamCau.maCau(chu), chu, "nghe-phan-biet", ""); });
 
 fs.writeFileSync(path.join(GOC, "giong-ai/can-doc.tsv"), dong.join("\n") + "\n");
 console.log("Đã ghi giong-ai/can-doc.tsv: " + (dong.length - 1) + " câu.");
