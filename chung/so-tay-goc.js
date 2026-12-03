@@ -99,7 +99,7 @@ window.CONG_SO_TAY = {
     "en": "The poem “Lên Sáu”"
    },
    "html": {
-    "vi": "<p>Nhà thơ Tản Đà viết bài thơ “Lên Sáu” năm 1919 cho các bạn nhỏ sáu tuổi mới đi học. Mỗi khổ thơ là một bài học cuộc sống: yêu chữ nước mình, biết ơn cha mẹ, lễ phép, giữ gìn sức khỏe và tìm hiểu thế giới quanh em.</p>",
+    "vi": "<p>Nhà thơ Tản Đà viết bài thơ “Lên Sáu” năm 1919 cho các bạn nhỏ sáu tuổi mới đi học. Mỗi khổ thơ là một bài học cuộc sống: yêu chữ nước mình, biết ơn cha mẹ, lễ phép, giữ gìn sức khoẻ và tìm hiểu thế giới quanh em.</p>",
     "en": "<p>“Lên Sáu” (Turning Six) is a poem the poet Tản Đà wrote in 1919 for six-year-olds starting school. Each lesson teaches a life lesson: loving your language, thanking your parents, being polite, keeping healthy and exploring the world. Choose a lesson to listen to cô Hà, follow her words and answer the questions.</p>"
    }
   },

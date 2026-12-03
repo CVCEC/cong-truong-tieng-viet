@@ -15,7 +15,7 @@
 #   MỨC: 1 – Mầm (dưới 6 tuổi): từ 1–2 tiếng, câu 3–5 tiếng, hội thoại 4 lượt.
 #   MỨC: 2 – Chồi (6–9 tuổi): câu 4–7 tiếng, hội thoại 6 lượt.
 #   MỨC: 3 – Lá (10–12 tuổi): câu 7–12 tiếng, có từ nối (vì, nên, khi, sau khi…), hội thoại 8 lượt.
-#   MỨC: 4 – Cây (13 tuổi trở lên): câu ghép, nêu ý kiến, chủ đề văn hóa – xã hội, hội thoại 8 lượt.
+#   MỨC: 4 – Cây (13 tuổi trở lên): câu ghép, nêu ý kiến, chủ đề văn hoá – xã hội, hội thoại 8 lượt.
 #
 # Lưu ý:
 #   - Phần tiếng Anh sau dấu | có thể bỏ trống.
@@ -546,7 +546,7 @@ BẠN: Họ rất thích, nhất là bánh mì và gỏi cuốn. | They love it,
 TRÂU CON: Nếu mở một quán ăn, các bạn sẽ bán món gì? | If you opened a restaurant, what would you sell?
 BẠN: Mình sẽ bán bún chả, vì ở đây ít người biết món này. | I'd sell bún chả, because few people here know this dish.
 
-CHỦ ĐỀ: Học hỏi văn hóa | Learning about cultures
+CHỦ ĐỀ: Học hỏi văn hoá | Learning about cultures
 MỨC: 4
 ẢNH: thinking.png
 TỪ: văn hóa | culture
@@ -562,7 +562,7 @@ CÂU: Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các
 CÂU: Lớp em vừa học về Tết Nguyên Đán, vừa học về lễ Tạ ơn. | My class learns about both Lunar New Year and Thanksgiving.
 CÂU: Biết hai nền văn hóa giúp em hiểu và tôn trọng người khác hơn. | Knowing two cultures helps me understand and respect others more.
 CÂU: Cộng đồng người Việt ở Toronto thường tổ chức hội chợ Tết. | The Vietnamese community in Toronto often holds a Tết fair.
-HỘI THOẠI: Văn hóa mới | A new culture
+HỘI THOẠI: Văn hoá mới | A new culture
 TRÂU CON: Các bạn thấy học về một nền văn hóa mới thế nào? | What's it like learning about a new culture?
 BẠN: Mình thấy thú vị, vì mình được học hỏi nhiều điều mới. | I find it interesting, because I learn lots of new things.
 TRÂU CON: Có lúc nào các bạn thấy khó khăn không? | Is it ever hard for you?
