@@ -6,6 +6,7 @@
  *   khoa: tong-quan | muc-tieu | hoc-xong | dong-hanh | cha-me | khac (tiêu đề trống thì Guide book dùng nhãn theo khoa)
  *   html: chỉ các thẻ p, ul, li, b, strong, em, img (đã lọc khi gom). Thiếu một bản ngôn ngữ thì Guide book hiện bản còn lại,
  *   gắn lang tương ứng; không tự dịch.
+ * Kho báu: mục "Bảy trò chơi" chuyển từ trang chủ Kho báu về đây (Đợt H, CVCEC 04-12-2026; chép nguyên văn từ app.js của khobautiengviet).
  * Kho báu: mục "Ba anh em khác nhau thế nào?" vẫn ở trang Kho báu (CVCEC giữ, 30-11-2026), nên không chép vào đây.
  * Không ghi tên trẻ, phụ huynh.
  */
@@ -215,6 +216,17 @@ window.CONG_SO_TAY = {
    "html": {
     "vi": "<p>Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!</p>",
     "en": "<p>Hello everyone! I am Trâu Con. Let’s explore our grandparents’ sayings together!</p>"
+   }
+  },
+  {
+   "khoa": "khac",
+   "tieuDe": {
+    "vi": "Bảy trò chơi",
+    "en": "Seven games"
+   },
+   "html": {
+    "vi": "<p>Mỗi trò có 8 đến 12 câu. Trả lời đúng ngay lần đầu được tính điểm. Hết lượt, các bạn nhận tới 3 ngôi sao.</p><ul><li><b>Điền từ</b>: Chọn tiếng còn thiếu để câu đúng như lời ông bà.</li><li><b>Xếp chữ</b>: Bấm các tiếng theo đúng thứ tự để xếp lại câu.</li><li><b>Nối câu</b>: Bấm nửa đầu bên trái, rồi bấm nửa sau bên phải.</li><li><b>Thám tử tình huống</b>: Đọc câu chuyện nhỏ rồi chọn câu hợp nhất.</li><li><b>Phân loại</b>: Câu này là thành ngữ, tục ngữ hay ca dao?</li><li><b>Tìm vần</b>: Tìm tiếng có vần giống tiếng được tô màu trong thơ lục bát.</li><li><b>Lật thẻ</b>: Lật hai thẻ một lượt, ghép tranh với câu.</li><li><b>Sổ sưu tầm</b>: Xem các viên ngọc, ngôi sao và huy hiệu các bạn đã có.</li></ul>",
+    "en": "<p>Each game has 8 to 12 questions. Answers that are right the first time score a point. At the end of a round you earn up to 3 stars.</p><ul><li><b>Fill the gap</b>: Choose the missing word so the saying is complete.</li><li><b>Word order</b>: Tap the words in the right order to rebuild the saying.</li><li><b>Match the halves</b>: Tap a first half on the left, then its second half on the right.</li><li><b>Story detective</b>: Read a short story, then choose the saying that fits it best.</li><li><b>Sort it out</b>: Is it an idiom (thành ngữ), a proverb (tục ngữ) or a folk poem (ca dao)?</li><li><b>Find the rhyme</b>: Find the word that rhymes with the highlighted word in the lục bát poem.</li><li><b>Memory cards</b>: Flip two cards at a time and match each picture with its saying.</li><li><b>Collection book</b>: See the gems, stars and badges you have collected.</li></ul>"
    }
   }
  ],
