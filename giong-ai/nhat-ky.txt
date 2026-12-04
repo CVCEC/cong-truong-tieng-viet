@@ -8,3 +8,6 @@
 1.00  Mình đi Việt Nam du lịch cùng gia đình.  |  Mình đi Việt Nam, du lịch cùng gia đình
 1.00  Mình thích nhất là được ăn món ăn đường phố.  |  Mình thích nhất là được ăn món ăn đường phố
 1.00  Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa.  |  Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa.
+1.00  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.  |  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.
+1.00  Các bạn đã bao giờ đến Việt Nam chưa?  |  Các bạn đã bao giờ đến Việt Nam chưa?
+1.00  Mình đến rồi, mình đã đi thăm miền Trung.  |  Mình đến rồi! Mình đã đi thăm miền Trung!
