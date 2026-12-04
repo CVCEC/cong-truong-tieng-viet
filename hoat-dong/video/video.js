@@ -10,7 +10,8 @@ window.HD_VIDEO = {
   },
   "giay": 67,
   "giong": "cho",
-  "ngay": "2026-12-04"
+  "ngay": "2026-12-04",
+  "ban": "f45df126bd"
  },
  "chinh-ta-tiep-suc": {
   "mp4": "video/chinh-ta-tiep-suc.mp4",
@@ -21,7 +22,8 @@ window.HD_VIDEO = {
   },
   "giay": 67,
   "giong": "cho",
-  "ngay": "2026-12-04"
+  "ngay": "2026-12-04",
+  "ban": "aaac32fda0"
  },
  "bowling-van": {
   "mp4": "video/bowling-van.mp4",
@@ -32,6 +34,7 @@ window.HD_VIDEO = {
   },
   "giay": 54,
   "giong": "cho",
-  "ngay": "2026-12-04"
+  "ngay": "2026-12-04",
+  "ban": "6012ad30e9"
  }
 };

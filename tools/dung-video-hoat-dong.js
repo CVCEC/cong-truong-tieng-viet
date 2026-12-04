@@ -85,12 +85,23 @@ function gioVtt(x) {
   var ms = Math.round(x * 1000), h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
   return ("0" + h).slice(-2) + ":" + ("0" + m).slice(-2) + ":" + ("0" + s).slice(-2) + "." + ("00" + (ms % 1000)).slice(-3);
 }
+// Ngắt câu phụ đề dài thành các dòng ≤ 48 ký tự (trình duyệt điện thoại không tự xuống dòng ổn định)
+function ngatDong(chu, toiDa) {
+  var dong = [], cur = "";
+  chu.split(/\s+/).forEach(function (t) {
+    if (cur && (cur + " " + t).length > toiDa) { dong.push(cur); cur = t; } else cur = cur ? cur + " " + t : t;
+  });
+  if (cur) dong.push(cur);
+  return dong.join("\n");
+}
+
 function vietVtt(kb, khoa) {
   var dong = ["WEBVTT", ""], n = 0;
   kb.canh.forEach(function (c) {
     c[khoa].forEach(function (d) {
       n++;
-      dong.push(String(n), gioVtt(c.bd + d.bd) + " --> " + gioVtt(c.bd + d.kt), d.chu, "");
+      // phụ đề nằm sát đáy khung (dải đồi xanh), không đè cảnh lớp học
+      dong.push(String(n), gioVtt(c.bd + d.bd) + " --> " + gioVtt(c.bd + d.kt) + " line:97%,end align:center size:94%", ngatDong(d.chu, 48), "");
     });
   });
   return dong.join("\n");
@@ -190,7 +201,9 @@ async function dung(pw, hd, kbHd, ds) {
       mp4: "video/" + slug + ".mp4", poster: "video/" + slug + ".jpg",
       vtt: { vi: "video/" + slug + ".vi.vtt", en: "video/" + slug + ".en.vtt" },
       giay: Math.round(kb.tong), giong: kb.coGiong === kb.soCau ? "du" : kb.coGiong ? "mot-phan" : "cho",
-      ngay: new Date().toISOString().slice(0, 10)
+      ngay: new Date().toISOString().slice(0, 10),
+      // mã bản dựng (theo nội dung MP4 và phụ đề) để máy người dùng tải lại khi video được dựng lại
+      ban: [ra, path.join(THU_MUC, slug + ".vi.vtt"), path.join(THU_MUC, slug + ".en.vtt")].reduce(function (h, f) { return h.update(fs.readFileSync(f)); }, require("crypto").createHash("sha1")).digest("hex").slice(0, 10)
     };
   } finally {
     await t.trinh.close();
