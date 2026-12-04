@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <script>window.CONG_CHU = {
-  vi: { tieuDe: "Gợi ý hoạt động học", phuDe: "Lớp tiếng Việt như ngôn ngữ thứ hai · Mô hình lớp học trực tiếp" },
-  en: { tieuDe: "Classroom Activity Ideas", phuDe: "Vietnamese as a second language · In-person classes" }
+  vi: { danhCho: "Dành cho giáo viên", tieuDe: "Gợi ý hoạt động học", phuDe: "Lớp tiếng Việt như ngôn ngữ thứ hai · Mô hình lớp học trực tiếp" },
+  en: { danhCho: "For teachers", tieuDe: "Classroom Activity Ideas", phuDe: "Vietnamese as a second language · In-person classes" }
 };</script>
 <link rel="stylesheet" href="/chung/cong.css?v=19">
 <link rel="stylesheet" href="/hoat-dong/hoat-dong.css?v=2">
@@ -22,6 +22,9 @@
 <script type="module" src="/js/tai-khoan.js?v=12"></script>
 <script src="/hoat-dong/du-lieu.js?v=1" defer></script>
 <script src="/hoat-dong/hoat-dong.js?v=3" defer></script>
+<style>
+  .hd-danh-cho { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; padding: 6px 16px; border-radius: var(--ttv-bo-nut); background: var(--ttv-chu); color: #FFFFFF; font-weight: 800; font-size: 1.05rem; position: relative; z-index: 1; }
+</style>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="hoat-dong" data-tieu-de="tieuDe">
 
@@ -30,6 +33,8 @@
 <main id="hd-chinh">
   <section class="trang-dau co-canh hd-banner" data-canh="dinh-lang" aria-labelledby="tieu-de-trang">
     <div class="cong-ruot">
+      <!-- Đợt H (CVCEC 04-12-2026): ghi rõ trang dành cho giáo viên -->
+      <p class="hd-danh-cho"><span aria-hidden="true">🧑‍🏫</span> <span data-chu="danhCho">Dành cho giáo viên</span></p>
       <h1 id="tieu-de-trang" data-chu="tieuDe">Gợi ý hoạt động học</h1>
       <p class="trang-phu-de" data-chu="phuDe">Lớp tiếng Việt như ngôn ngữ thứ hai · Mô hình lớp học trực tiếp</p>
     </div>
