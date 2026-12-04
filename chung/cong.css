@@ -755,3 +755,54 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 .hd-banner.co-canh-phang > .cong-ruot { order: 1; }
 .trang-dau.co-canh.co-canh-phang.hd-banner .canh-phang { order: 2; position: relative; inset: auto; flex: none; height: 256px; margin: 0 0 28px; }
 @media (max-width: 760px) { .trang-dau.co-canh.co-canh-phang.hd-banner .canh-phang { height: 150px; margin: 6px 0 20px; } }
+
+/* ================= Đợt 5 (CVCEC 04-12-2026): nút "Về trang chủ CVCEC" (link ra ngoài, mở tab mới) ================= */
+.chan-cvcec {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--ttv-cham-toi-thieu);
+  margin: 0 0 16px; padding: 0 18px; border-radius: var(--ttv-bo-nut);
+  background: var(--ttv-chu); color: #FFFFFF; font-weight: 800; text-decoration: none;
+}
+.chan-cvcec:hover { background: var(--ttv-chinh-dam); }
+.chan-cvcec svg, .cong-muc-cvcec svg { width: 18px; height: 18px; flex: 0 0 auto; }
+/* Mục "Trang chủ CVCEC" trong lưới Mục lục: chỉ hiện ở điện thoại (menu thả), không làm chật menu trên màn rộng */
+.cong-dau-nav > ul > li.cong-muc-cvcec-li { display: none; }
+@media (max-width: 760px) {
+  .cong-dau-nav > ul > li.cong-muc-cvcec-li { display: block; grid-column: 1 / -1; }
+  .cong-dau-nav > ul a.cong-muc-cvcec { gap: 8px; background: var(--ttv-nen); }
+}
+.tk-menu a.tk-cvcec svg { width: 18px; height: 18px; }
+
+/* ================= Đợt 5: biểu đồ "Hành trình phát triển" (/gioi-thieu/) ================= */
+.bdpt-the { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 24px; max-width: 880px; margin: 0 auto; box-sizing: border-box; }
+.bdpt-chu-giai { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-weight: 800; color: var(--ttv-chu); }
+.bdpt-chu-giai li { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.bdpt-o-mau { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.bdpt-don-vi { font-weight: 600; color: var(--ttv-chu-phu); }
+.bdpt-nhan-trong { font-size: .85rem; font-weight: 700; color: var(--ttv-chu-phu); background: var(--ttv-nen); border: 1px dashed var(--ttv-chu-phu); border-radius: 999px; padding: 2px 10px; }
+.bdpt-hinh { position: relative; }
+.bdpt-svg { display: block; width: 100%; height: auto; }
+.bdpt-luoi { stroke: var(--ttv-vien); stroke-width: 1; }
+.bdpt-day { stroke: var(--ttv-chu-phu); stroke-width: 1.5; }
+.bdpt-truc { fill: var(--ttv-chu-phu); font: 600 13px var(--ttv-phong); }
+.bdpt-gia-tri { fill: var(--ttv-chu); font: 800 13px var(--ttv-phong); }
+.bdpt-cot { stroke: var(--ttv-the); stroke-width: 1; }
+.bdpt-trong .bdpt-luoi, .bdpt-trong .bdpt-day { stroke-dasharray: 6 6; }
+.bdpt-trong-chu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
+.bdpt-trong-tieu-de { margin: 0; padding: 6px 16px; border-radius: 999px; background: var(--ttv-nen); border: 2px dashed var(--ttv-chu-phu); font-weight: 800; color: var(--ttv-chu); }
+.bdpt-trong-mo-ta { margin: 8px 0 0; max-width: 32em; font-size: .92rem; color: var(--ttv-chu-phu); background: var(--ttv-the); }
+.bdpt-bang-cuon { overflow-x: auto; margin-top: 16px; }
+.bdpt-bang { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.bdpt-bang caption { text-align: left; font-weight: 800; color: var(--ttv-chu); padding-bottom: 6px; }
+.bdpt-bang th, .bdpt-bang td { padding: 8px 10px; border-bottom: 1px solid var(--ttv-vien); text-align: left; }
+.bdpt-bang thead th { color: var(--ttv-chu-phu); font-weight: 700; }
+.bdpt-o-trong { color: var(--ttv-chu-phu); font-style: italic; }
+.bdpt-phu { margin: 20px 0 6px; font-family: var(--ttv-phong-tieu-de); font-size: 1.05rem; color: var(--ttv-chu); }
+.bdpt-moc { margin: 0; padding-left: 20px; }
+.bdpt-moc li { margin: 0 0 6px; }
+.bdpt-the a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+.bdpt-nguon { margin: 12px 0 0; font-size: .92rem; color: var(--ttv-chu-phu); }
+.bdpt-an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .bdpt-the { padding: 16px; }
+  .bdpt-trong-mo-ta { display: none; }
+}
