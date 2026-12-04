@@ -743,3 +743,15 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   .trang-dau.co-canh .canh-doi { height: 34px; }
   .trang-dau.co-canh .canh-trau { left: 8px; bottom: 4px; height: 84px; }
 }
+/* Chữ trên trời, tranh ở dưới, không đè cảnh chính (04-12-2026):
+   điện thoại – mọi trang; Hoạt động – mọi cỡ (thêm nhãn "Dành cho giáo viên" nên khối chữ cao). */
+@media (max-width: 760px) {
+  .trang-dau.co-canh.co-canh-phang { display: flex; flex-direction: column; min-height: 0; padding: 16px 0 0; }
+  .co-canh-phang > .cong-ruot { order: 1; }
+  .trang-dau.co-canh.co-canh-phang .canh-phang { order: 2; position: relative; inset: auto; flex: none; height: 150px; margin: 6px 0 20px; }
+  .co-canh-phang .trang-phu-de { line-height: 1.35; }
+}
+.trang-dau.co-canh.co-canh-phang.hd-banner { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
+.hd-banner.co-canh-phang > .cong-ruot { order: 1; }
+.trang-dau.co-canh.co-canh-phang.hd-banner .canh-phang { order: 2; position: relative; inset: auto; flex: none; height: 256px; margin: 0 0 28px; }
+@media (max-width: 760px) { .trang-dau.co-canh.co-canh-phang.hd-banner .canh-phang { height: 150px; margin: 6px 0 20px; } }
