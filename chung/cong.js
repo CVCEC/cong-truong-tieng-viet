@@ -528,37 +528,26 @@
     nhan.innerHTML = ICON_GHIM + '<span data-chu="' + khoa + '"></span>';
     noi.appendChild(nhan);
   }
+  // Đợt H (CVCEC 04-12-2026): "Tất cả banner, thay lại bằng ảnh vẽ 2D cho đồng nhất."
+  // Cảnh vẽ phẳng kiểu sách tranh (bỏ lớp lọc sáp màu 29-11-2026), thêm dải đồi xanh ở chân banner
+  // và Trâu Con (ảnh chính thức, không vẽ lại) khi section có data-canh-trau="<tên ảnh trong /assets/trau/>".
+  var DOI_CANH = '<svg class="canh-doi" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<path class="lua-sang" d="M0 22 C160 2 320 4 470 18 C640 34 820 6 980 10 C1080 12 1150 20 1200 16 V60 H0 Z"/>' +
+    '<path class="lua" d="M0 38 C200 24 380 30 560 36 C760 42 960 26 1200 32 V60 H0 Z"/>' +
+    '<path class="lua-dam" d="M0 52 C260 44 520 50 760 48 C960 46 1100 48 1200 50 V60 H0 Z"/></svg>';
   function dungCanh() {
-    var BO_LOC_SAP = '<defs>' +
-      // Lớp màu: lem nhẹ ra ngoài viền, tô kín (không hở giấy), thêm hạt sáp sẫm rất nhẹ như lực tay đậm nhạt
-      '<filter id="ttv-sap-to" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="lem"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="lem" scale="6" xChannelSelector="R" yChannelSelector="G" result="mau"/>' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.06 0.45" numOctaves="3" seed="11" result="hat"/>' +
-      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -0.45" result="hatA"/>' +
-      '<feComposite in="hatA" in2="mau" operator="in" result="dom"/>' +
-      '<feComponentTransfer in="dom" result="domNhe"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>' +
-      '<feMerge><feMergeNode in="mau"/><feMergeNode in="domNhe"/></feMerge></filter>' +
-      // Lớp viền: nét sáp run tay, hơi đứt quãng
-      '<filter id="ttv-sap-vien" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="run"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="run" scale="3" xChannelSelector="R" yChannelSelector="G" result="net"/>' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="hat"/>' +
-      '<feColorMatrix in="hat" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.6"/>' +
-      '<feComposite in="net" operator="in"/></filter></defs>';
     var CANH = window.CONG_CANH || {};
     var ds = document.querySelectorAll("[data-canh]");
     for (var i = 0; i < ds.length; i++) {
       var c = CANH[ds[i].getAttribute("data-canh")];
       if (!c || ds[i].querySelector(".canh-trang-svg")) continue;
       var tam = document.createElement("div");
-      // Tranh sáp màu (29-11-2026, CVCEC duyệt): lớp màu tô lem ra ngoài viền, chỗ đậm chỗ nhạt, sần giấy;
-      // lớp viền sáp vẽ lệch nhẹ so với lớp màu. Bộ lọc SVG chạy trong trình duyệt, không cần ảnh.
-      tam.innerHTML = '<svg class="vn-hero-canh canh-trang-svg canh-sap" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
-        BO_LOC_SAP + '<rect class="giay" x="0" y="0" width="1200" height="300"/>' +
-        '<g class="sap-to" filter="url(#ttv-sap-to)">' + c.svg + '</g>' +
-        (c.be ? '<g class="sap-vien" filter="url(#ttv-sap-vien)" transform="translate(2 -1.5)">' + c.svg + '</g>' : '') + '</svg>';
-      ds[i].insertBefore(tam.firstChild, ds[i].firstChild);
+      tam.innerHTML = '<svg class="vn-hero-canh canh-trang-svg canh-phang" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' + c.svg + '</svg>';
+      tam.innerHTML += DOI_CANH;
+      var trau = ds[i].getAttribute("data-canh-trau");
+      if (trau && /^[a-z-]+$/.test(trau)) tam.innerHTML += '<img class="canh-trau" src="/assets/trau/' + trau + '.png" alt="" aria-hidden="true" decoding="async">';
+      while (tam.lastChild) ds[i].insertBefore(tam.lastChild, ds[i].firstChild);
+      ds[i].classList.add("co-canh-phang");
       themNhanCanh(ds[i], c.ten);
     }
     var nhanTinh = document.querySelectorAll("[data-canh-ten]");
