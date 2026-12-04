@@ -3,11 +3,15 @@
  * Tự viết cho Trường Tiếng Việt Của Em (CVCEC).
  *
  * - Nội dung lấy từ luyen-noi/noi-dung.txt (đọc bằng ChamCau.docNoiDung).
- * - Giọng mẫu: chỉ dùng tệp giọng Trâu Con (giọng AI Kore do robot giong-ai tạo, window.LUYEN_NOI_GIONG). KHÔNG dùng giọng máy.
- * - Chấm câu: nhận dạng giọng nói của trình duyệt (Web Speech API, vi-VN). Trình duyệt gửi giọng đọc tới dịch vụ
- *   nhận dạng của Google (Chrome, Edge) hoặc Apple (Safari). CVCEC không ghi lại, không lưu âm thanh.
- *   Micro chỉ mở với tài khoản đã biết chắc KHÔNG cần cha mẹ đồng ý theo nơi ở (lyDoKhoa; js/dong-y.js canChaMeDongY:
- *   Canada từ 14, EU/EEA/Anh từ 16, nơi khác từ 13 tuổi).
+ * - Giọng mẫu: ưu tiên tệp giọng Trâu Con (giọng AI Kore do robot giong-ai tạo, window.LUYEN_NOI_GIONG); câu chưa có tệp
+ *   thì tạm đọc bằng giọng máy qua bộ mẫu TTV.phat({ chu }) (04-12-2026, quy tắc 7).
+ * - Luyện nói từng mục (04-12-2026): nghe mẫu → bấm 🎤 nói theo → nhận 1–3 sao (ChamCau.saoCau: 3 = khớp hẳn,
+ *   2 = gần đúng, 1 = có cố gắng). Nhận dạng giọng nói của trình duyệt (Web Speech API, vi-VN): trình duyệt gửi giọng
+ *   tới Google (Chrome, Edge) hoặc Apple (Safari) để đổi thành chữ. CVCEC không nhận, không lưu âm thanh.
+ * - Hội thoại: lượt của các bạn ghi âm thêm bằng MediaRecorder để nghe lại giọng mình; bản ghi chỉ ở trong bộ nhớ trang,
+ *   không lưu, không gửi đi, xoá khi rời trang.
+ * - Micro: mở với tài khoản không cần cha mẹ đồng ý theo nơi ở (js/dong-y.js canChaMeDongY), hoặc cần nhưng cha mẹ đã
+ *   bật “Cho dùng micro ở Luyện nói” (hồ sơ: dongYMicro === true; Chính sách bảo mật 2026-12-04).
  * - Không có micro (khách, người học cần cha mẹ đồng ý theo nơi ở, trình duyệt không hỗ trợ): TỰ LUYỆN – nghe mẫu → tự nói → nghe mẫu chậm
  *   → tự đánh giá bằng 3 mặt cười. Không ghi âm, không gửi gì đi; tự đánh giá chỉ giữ trong trang, không tính vào kỹ năng Nói.
  * - Hai hướng (03-12-2026, bình duyệt): "lang" (Làng Trâu Con, dưới 15 tuổi) xếp chủ đề theo 4 mức tuổi (dòng MỨC:);
@@ -16,7 +20,8 @@
  *   đã lưu, không có thì theo nhóm tuổi trong hồ sơ (khách và chưa rõ: Làng).
  * - Ghi kết quả (03-12-2026): Luyện từ, Luyện câu (đọc đủ mọi mục của chủ đề) và Hội thoại (xong một đoạn) gọi
  *   TTV.ghiKetQua qua LuyenNoi.guiKetQua với hoatDong "luyen-tu" / "luyen-cau" / "hoi-thoai"; mã bài
- *   "b<bậc>-<chủ đề>" (Lộ trình) hoặc "lang-<chủ đề>" (Làng). Chỉ gửi điểm số, không gửi âm thanh hay chữ máy nghe được.
+ *   "b<bậc>-<chủ đề>" (Lộ trình) hoặc "lang-<chủ đề>" (Làng). sao = trung bình sao các mục (làm tròn), diem = trung bình
+ *   điểm khớp. Chỉ gửi điểm số, không gửi âm thanh hay chữ máy nghe được.
  *
  * Khoá localStorage (mới, chỉ trang này dùng):
  *   "luyen-noi-chu-de"  – chủ đề đang chọn
@@ -33,6 +38,7 @@
   var KHOA_CHU_DE = "luyen-noi-chu-de", KHOA_ANH = "luyen-noi-hien-anh", KHOA_THE = "luyen-noi-the", KHOA_MUC = "luyen-noi-muc";
   var KHOA_HUONG = "luyen-noi-huong", KHOA_BAC = "luyen-noi-bac";
   // Bốn mức, từ bé tới lớn (khớp nhóm tuổi trong hồ sơ học viên). Mức của mỗi chủ đề ghi ở dòng "MỨC:" trong noi-dung.txt.
+  // Từ 04-12-2026 trang chỉ hiện "Mức N"; tên và tuổi giữ trong dữ liệu để soạn bài.
   var CAC_MUC = [
     { so: 1, vi: "Mầm", en: "Sprout", tuoi: { vi: "Dưới 6 tuổi", en: "Under 6" }, anh: "peeking.png" },
     { so: 2, vi: "Chồi", en: "Bud", tuoi: { vi: "6–9 tuổi", en: "Ages 6–9" }, anh: "reading.png" },
@@ -54,18 +60,19 @@
       loiTai: "Mình chưa lấy được bài luyện nói. Các bạn kiểm tra mạng rồi tải lại trang nhé.",
       chonChuDe: "Chọn chủ đề", hienAnh: "Hiện nghĩa tiếng Anh", chonMuc: "Chọn mức", nhanMuc: "Mức",
       mucTrong: "Mức này chưa có chủ đề. Các bạn chọn mức khác nhé.",
-      ngheMau: "Nghe mẫu", doc: "Đọc", dangNghe: "Mình đang nghe…", docLai: "Đọc lại",
-      chuaCoGiong: "Câu này chưa có giọng mẫu của Trâu Con.",
-      tuHuongDan: "Bấm “Nghe mẫu”, rồi bấm “Đọc” và đọc to từ đó.",
-      cauHuongDan: "Bấm “Nghe mẫu”, rồi bấm “Đọc” và đọc cả câu thật rõ.",
-      ghiChuNghe: "Máy nghe và chấm câu",
-      ghiChuNgheNd: "Micro chỉ mở với tài khoản không cần cha mẹ đồng ý theo nơi ở (từ 13 tuổi; từ 14 tuổi ở Canada; từ 16 tuổi ở EU/EEA/Anh). Khi các bạn bấm “Đọc”, trình duyệt gửi giọng đọc tới dịch vụ nhận dạng giọng nói của Google (Chrome, Edge) hoặc Apple (Safari) để viết lại câu. CVCEC không ghi lại và không lưu âm thanh; chỉ điểm số được lưu vào Góc học tập của các bạn.",
+      ngheMau: "Nghe mẫu", doc: "Nói theo", dangNghe: "Mình đang nghe…", docLai: "Nói lại",
+      tuHuongDan: "Nghe mẫu → bấm 🎤 nói theo → nhận sao.",
+      cauHuongDan: "Nghe mẫu → bấm 🎤 nói cả câu → nhận sao.",
+      saoDung: "Đúng rồi!", saoThu: "Thử lại nhé", sao: "sao",
+      goiYSao: { 3: "Các bạn nói rất rõ.", 2: "Gần đúng rồi! Xem chữ màu cam, đỏ rồi nói lại.", 1: "Các bạn đã cố gắng! Nghe mẫu rồi nói chậm từng tiếng nhé." },
+      ghiChuNghe: "Máy nghe và chấm sao",
+      ghiChuNgheNd: "Micro mở với tài khoản không cần cha mẹ đồng ý theo nơi ở, hoặc khi cha mẹ đã bật “Cho dùng micro ở Luyện nói” trong trang Hồ sơ. Khi các bạn bấm 🎤, trình duyệt gửi giọng nói tới dịch vụ nhận dạng giọng nói của Google (Chrome, Edge) hoặc Apple (Safari) để viết lại câu. CVCEC không nhận và không lưu âm thanh; chỉ sao và điểm được lưu vào Góc học tập. Bản ghi để nghe lại ở Hội thoại chỉ nằm trên máy này, không lưu, không gửi đi.",
       ghiChuTuLuyen: "Tự luyện, không cần micro",
       ghiChuTuLuyenNd: "Nghe mẫu, tự nói theo, nghe mẫu chậm, rồi tự chọn mặt cười. Không có âm thanh nào được ghi lại hay gửi đi.",
       ghiChuCham: "Điểm chỉ để tham khảo",
       ghiChuChamNd: "Máy có thể nghe nhầm, nhất là khi phòng ồn. Thầy cô vẫn là người nghe giỏi nhất.",
       khongHoTro: "Trình duyệt này chưa nghe và chấm được câu. Các bạn dùng Chrome, Edge hoặc Safari nhé. Các bạn vẫn tự luyện theo mẫu được.",
-      tatDuoi13: "Với người học cần cha mẹ đồng ý theo nơi ở (dưới 13 tuổi; dưới 14 tuổi ở Canada; dưới 16 tuổi ở EU/EEA/Anh), micro được tắt để giọng nói không ra khỏi máy. Hồ sơ 13–17 tuổi chưa trả lời câu hỏi tuổi ở trang Hồ sơ cũng được tính như vậy. Các bạn tự luyện theo mẫu ở đây, chơi “Nghe phân biệt” và luyện thanh ở thẻ Luyện thanh nhé.",
+      tatDuoi13: "Với người học cần cha mẹ đồng ý theo nơi ở (dưới 13 tuổi; dưới 14 tuổi ở Canada; dưới 16 tuổi ở EU/EEA/Anh), micro chỉ bật khi cha mẹ đồng ý: cha mẹ vào trang Hồ sơ và bật “Cho dùng micro ở Luyện nói” (tắt lại được bất cứ lúc nào). Hồ sơ 13–17 tuổi chưa trả lời câu hỏi tuổi ở trang Hồ sơ cũng được tính như vậy. Trong lúc chờ, các bạn tự luyện theo mẫu ở đây, chơi “Nghe phân biệt” và luyện thanh ở thẻ Luyện thanh nhé.",
       canDangNhap: "Cần đăng nhập tài khoản không cần cha mẹ đồng ý theo nơi ở để dùng micro. Các bạn vẫn tự luyện theo mẫu và chơi “Nghe phân biệt” được.",
       mayNghe: "Máy nghe được:", khongNghe: "(chưa nghe thấy gì)",
       chuGiai: { dung: "Đúng", "sai-thanh": "Sai dấu", sai: "Chưa đúng", thieu: "Chưa đọc" },
@@ -87,7 +94,11 @@
       },
       htChon: "Chọn đoạn hội thoại", htBatDau: "Bắt đầu nói chuyện", htTiep: "Tiếp", htLamLai: "Nói chuyện lại",
       htLuotBan: "Đến lượt các bạn đọc:", htTrau: "Trâu Con", htBan: "Các bạn",
-      htXong: function (d) { return "Mình nói chuyện xong rồi! Điểm trung bình của các bạn: " + d + " điểm."; },
+      htXong: function (d) { return "Mình nói chuyện xong rồi! Các bạn được " + d + " sao. Cảm ơn các bạn nhé."; },
+      htGhi: "Ghi âm và nói", htGhiLai: "Ghi âm lại", htNgheLai: "Nghe lại giọng mình", htNgheCau: "Nghe câu mẫu",
+      htBuoc: "Nghe câu mẫu → ghi âm và nói → nghe lại giọng mình.",
+      htBanGhi: "Bản ghi chỉ nằm trên máy này, không lưu, không gửi đi, và mất khi rời trang.",
+      htKhongGhi: "Máy chưa ghi âm được để nghe lại, nhưng vẫn chấm sao.",
       htXongKhongDiem: "Mình nói chuyện xong rồi! Cảm ơn các bạn nhé.",
       htGoiY: "Các bạn đọc xong thì bấm “Tiếp” nhé.",
       tuTrong: "Chủ đề này chưa có từ.", cauTrong: "Chủ đề này chưa có câu.", htTrong: "Chủ đề này chưa có hội thoại.",
@@ -101,26 +112,26 @@
         vua: "Tốt lắm! Nghe mẫu chậm thêm một lần rồi nói lại nhé.",
         kho: "Không sao đâu! Mình nghe mẫu chậm, nói từng tiếng một, rồi thử lại nhé."
       },
-      tuBuoc: "Nghe mẫu → nói theo → nghe chậm → chọn mặt cười.",
-      chuaCoGiongTu: "Câu này chưa có giọng mẫu. Các bạn đọc chậm từng tiếng theo chữ nhé."
+      tuBuoc: "Nghe mẫu → nói theo → nghe chậm → chọn mặt cười."
     },
     en: {
       dangTai: "Loading the lessons…",
       loiTai: "I couldn't load the speaking lessons. Please check your internet and reload the page.",
       chonChuDe: "Choose a topic", hienAnh: "Show English meaning", chonMuc: "Choose a level", nhanMuc: "Level",
       mucTrong: "This level has no topics yet. Please choose another level.",
-      ngheMau: "Listen", doc: "Read", dangNghe: "I'm listening…", docLai: "Read again",
-      chuaCoGiong: "Trâu Con hasn't recorded this one yet.",
-      tuHuongDan: "Press “Listen”, then press “Read” and say the word out loud.",
-      cauHuongDan: "Press “Listen”, then press “Read” and say the whole sentence clearly.",
-      ghiChuNghe: "The browser listens and scores",
-      ghiChuNgheNd: "The microphone is only on for accounts that do not need parental consent where they live (13+; 14+ in Canada; 16+ in the EU/EEA/UK). When you press “Read”, your browser sends your voice to Google’s (Chrome, Edge) or Apple’s (Safari) speech recognition service to write down what you said. CVCEC does not record or keep any audio; only your score is saved to your learning corner.",
+      ngheMau: "Listen", doc: "Say it", dangNghe: "I'm listening…", docLai: "Say it again",
+      tuHuongDan: "Listen → press 🎤 and say it → get stars.",
+      cauHuongDan: "Listen → press 🎤 and say the sentence → get stars.",
+      saoDung: "Correct!", saoThu: "Try again", sao: "stars",
+      goiYSao: { 3: "You said it very clearly.", 2: "Almost! Look at the orange and red words, then say it again.", 1: "Good effort! Listen to the model, then say it slowly, one syllable at a time." },
+      ghiChuNghe: "The browser listens and gives stars",
+      ghiChuNgheNd: "The microphone is on for accounts that do not need parental consent where they live, or when a parent has turned on “Allow the microphone in Speaking” on the Profile page. When you press 🎤, your browser sends your voice to Google’s (Chrome, Edge) or Apple’s (Safari) speech recognition service to write down what you said. CVCEC does not receive or keep any audio; only stars and scores are saved to your learning corner. In Conversation, the recording you play back stays on this device only: it is not saved or sent anywhere.",
       ghiChuTuLuyen: "Practise on your own, no microphone",
       ghiChuTuLuyenNd: "Listen to the model, say it, listen slowly, then pick a face. No audio is recorded or sent anywhere.",
       ghiChuCham: "Scores are for reference only",
       ghiChuChamNd: "The computer can mishear, especially in a noisy room. Your teacher is still the best listener.",
       khongHoTro: "This browser can't listen and score yet. Please use Chrome, Edge or Safari. You can still practise with the model.",
-      tatDuoi13: "For learners who need parental consent where they live (under 13; under 14 in Canada; under 16 in the EU/EEA/UK), the microphone is turned off so that no voice leaves the device. A 13–17 profile that has not answered the age question on the Profile page counts the same way. You can practise with the model here, play “Listen and choose”, and practise tones on the Tones card.",
+      tatDuoi13: "For learners who need parental consent where they live (under 13; under 14 in Canada; under 16 in the EU/EEA/UK), the microphone only turns on with a parent's consent: the parent opens the Profile page and turns on “Allow the microphone in Speaking” (it can be turned off at any time). A 13–17 profile that has not answered the age question on the Profile page counts the same way. Until then, you can practise with the model here, play “Listen and choose”, and practise tones on the Tones card.",
       canDangNhap: "Sign in with an account that does not need parental consent where you live to use the microphone. You can still practise with the model and play “Listen and choose”.",
       mayNghe: "The computer heard:", khongNghe: "(nothing heard yet)",
       chuGiai: { dung: "Correct", "sai-thanh": "Wrong tone", sai: "Not quite", thieu: "Not read" },
@@ -142,7 +153,11 @@
       },
       htChon: "Choose a conversation", htBatDau: "Start talking", htTiep: "Next", htLamLai: "Talk again",
       htLuotBan: "Your turn to read:", htTrau: "Trâu Con", htBan: "You",
-      htXong: function (d) { return "We finished talking! Your average score: " + d + " points."; },
+      htXong: function (d) { return "We finished talking! You got " + d + " stars. Thank you!"; },
+      htGhi: "Record and speak", htGhiLai: "Record again", htNgheLai: "Play my voice", htNgheCau: "Hear the model",
+      htBuoc: "Hear the model → record and speak → play your voice back.",
+      htBanGhi: "The recording stays on this device only: it is not saved or sent, and it is gone when you leave the page.",
+      htKhongGhi: "This device couldn't record for playback, but your stars are still counted.",
       htXongKhongDiem: "We finished talking! Thank you.",
       htGoiY: "When you've finished reading, press “Next”.",
       tuTrong: "This topic has no words yet.", cauTrong: "This topic has no sentences yet.", htTrong: "This topic has no conversation yet.",
@@ -156,8 +171,7 @@
         vua: "Good! Listen slowly once more, then say it again.",
         kho: "That's okay! Listen slowly, say it one syllable at a time, then try again."
       },
-      tuBuoc: "Listen → say it → listen slowly → pick a face.",
-      chuaCoGiongTu: "There's no model voice for this one yet. Read it slowly, one syllable at a time."
+      tuBuoc: "Listen → say it → listen slowly → pick a face."
     }
   };
   function ngonNgu() { return (window.CONG && window.CONG.ngonNgu && window.CONG.ngonNgu() === "en") ? "en" : "vi"; }
@@ -265,9 +279,15 @@
     if (dangPhat) { try { dangPhat.am.pause(); } catch (e) {} clearTimeout(dangPhat.hen); if (dangPhat.xong) dangPhat.xong(); dangPhat = null; }
   }
   /** Phát một câu trong gói giọng. toc: tốc độ (1 = thường, 0.75 = chậm). Trả về Promise xong khi phát hết (hoặc khi bị dừng). */
-  function phatGiong(ma, toc) {
+  function phatGiong(ma, toc, chu) {
     dungPhat();
-    if (!coGiong(ma)) return Promise.resolve();
+    if (!coGiong(ma)) {
+      // 04-12-2026: câu chưa có tệp giọng Kore thì tạm đọc bằng giọng máy qua bộ mẫu (quy tắc 7), không gọi speechSynthesis trực tiếp
+      if (chu && window.TTV && typeof window.TTV.phat === "function") {
+        try { return Promise.resolve(window.TTV.phat({ chu: chu }, toc && toc < 1 ? { toc: 0.6 } : undefined)).then(function () {}, function () {}); } catch (e) {}
+      }
+      return Promise.resolve();
+    }
     toc = toc > 0 && toc <= 1 ? toc : 1;
     var g = window.LUYEN_NOI_GIONG, f = g.files[ma];
     var src = "/luyen-noi/" + g.sprites[f[0]];
@@ -305,7 +325,8 @@
       var tom = tt.tomTat && !tt.tomTat.chuaXong ? tt.tomTat : null;
       var n = tom ? tom.nhomTuoi : null;
       if (!n) return "can-dang-nhap";
-      if (tom.canChaMe !== false) return "tat-duoi-13";
+      // 04-12-2026 (CVCEC, Chính sách bảo mật 2026-12-04): cha mẹ đồng ý dùng micro (ô dongYMicro của hồ sơ) thì mở micro.
+      if (tom.canChaMe !== false && tom.dongYMicro !== true) return "tat-duoi-13";
       return null;
     } catch (e) { return "can-dang-nhap"; }
   }
@@ -362,16 +383,18 @@
     if (!cd) return;
     var ds = loai === "tu" ? cd.tu : cd.cau;
     if (!ds.length) return;
-    var tong = 0;
+    var tong = 0, tongSao = 0;
     for (var i = 0; i < ds.length; i++) {
       var r = S.ketQua[ds[i].ma];
       if (!r) return;
       tong += r.diemCao != null ? r.diemCao : r.diem;
+      tongSao += r.saoCao != null ? r.saoCao : ChamCau.saoCau(r);
     }
+    var saoTb = Math.round(tongSao / ds.length);
     var tb = Math.round(tong / ds.length), bai = maBaiCua(cd), hd = loai === "tu" ? "luyen-tu" : "luyen-cau", khoa = bai + "|" + hd;
     if (S.daGui[khoa] != null && S.daGui[khoa] >= tb) return;
     S.daGui[khoa] = tb;
-    guiKetQua({ bai: bai, hoatDong: hd, soTroChoi: 3, diem: tb, diemToiDa: 100, sao: saoTheoDiem(tb), thoiGianGiay: giayTu(khoa) });
+    guiKetQua({ bai: bai, hoatDong: hd, soTroChoi: 3, diem: tb, diemToiDa: 100, sao: saoTb, thoiGianGiay: giayTu(khoa) });
   }
   function ghiBatDau(cd, hd) { var k = maBaiCua(cd) + "|" + hd; if (!S.batDau[k]) S.batDau[k] = Date.now(); }
 
@@ -593,8 +616,7 @@
       b.appendChild(imgTrau(m.anh));
       var chuMuc = tao("span", "ln-muc-chu");
       chuMuc.appendChild(tao("span", "ln-muc-so", T("nhanMuc") + " " + m.so));
-      chuMuc.appendChild(tao("span", "ln-muc-ten", m[nn]));
-      chuMuc.appendChild(tao("span", "ln-muc-tuoi", m.tuoi[nn]));
+      // 04-12-2026 (CVCEC): chỉ ghi "Mức 1, Mức 2…" (EN "Level 1…"), không còn tên Mầm, Chồi, Lá, Cây
       b.appendChild(chuMuc);
       hangMuc.appendChild(b);
     });
@@ -649,18 +671,22 @@
     return p;
   }
 
+  function chuoiSao(n) { var t = ""; for (var i = 0; i < 3; i++) t += i < n ? "★" : "☆"; return t; }
+  /** Kết quả một lần nói (04-12-2026): sao 1–3 + "Đúng rồi!" / "Thử lại nhé" + gợi ý ngắn; không hiện điểm số. */
   function veKetQuaCau(hop, m, r) {
     hop.textContent = "";
     if (!r) return;
-    var muc = ChamCau.mucDiem(r.diem);
-    var o = tao("div", "ln-diem ln-diem-" + muc);
-    o.appendChild(imgTrau({ tot: "cheer.png", "gan-dung": "thumbs-up.png", "can-luyen": "thinking.png" }[muc]));
+    var sao = r.sao != null ? r.sao : ChamCau.saoCau(r);
+    var o = tao("div", "ln-diem ln-diem-" + (sao >= 3 ? "tot" : sao === 2 ? "gan-dung" : "can-luyen"));
+    o.appendChild(imgTrau(sao >= 3 ? "cheer.png" : sao === 2 ? "thumbs-up.png" : "thinking.png"));
     var chu = tao("div");
     var dong = tao("p", "ln-diem-so");
-    dong.appendChild(tao("strong", null, String(r.diem)));
-    dong.appendChild(document.createTextNode(" " + T("diem") + " · " + T("muc")[muc]));
+    var ss = tao("span", "ln-sao", chuoiSao(sao));
+    ss.setAttribute("role", "img"); ss.setAttribute("aria-label", sao + " " + T("sao"));
+    dong.appendChild(ss);
+    dong.appendChild(tao("strong", "ln-nhan-sao", sao >= 3 ? T("saoDung") : T("saoThu")));
     chu.appendChild(dong);
-    chu.appendChild(tao("p", "ln-khen", T("khen")[muc]));
+    if (sao > 0) chu.appendChild(tao("p", "ln-khen", T("goiYSao")[sao]));
     var ng = tao("p", "ln-may-nghe");
     ng.appendChild(tao("span", null, T("mayNghe") + " "));
     var q = tao("q", null, r.nghe || T("khongNghe")); q.lang = "vi";
@@ -695,8 +721,46 @@
     for (var i = 0; i < ds.length; i++) { if (khoa) ds[i].setAttribute("disabled", ""); else ds[i].removeAttribute("disabled"); }
   }
 
-  /** Thẻ đọc: m = { chu, en, ma }; loai = "tu" | "cau" | "ban"; xongCham(r) khi chấm xong. */
+  /* ---------- Ghi âm để nghe lại (chỉ Hội thoại, 04-12-2026) ----------
+     MediaRecorder ghi song song với nhận dạng giọng nói của trình duyệt. Bản ghi chỉ là một đối tượng Blob trong bộ nhớ
+     của trang (URL blob:), không lưu vào máy, không gửi đi; xoá khi ghi lại, khi nói chuyện lại và khi rời trang. */
+  var banGhi = {};   // mã câu → URL blob
+  function xoaBanGhi(ma) {
+    Object.keys(banGhi).forEach(function (k) {
+      if (ma && k !== ma) return;
+      try { URL.revokeObjectURL(banGhi[k]); } catch (e) {}
+      delete banGhi[k];
+    });
+  }
+  window.addEventListener("pagehide", function () { xoaBanGhi(); });
+  function batGhiAm() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return Promise.resolve(null);
+    return navigator.mediaDevices.getUserMedia({ audio: true }).then(function (luong) {
+      var manh = [], may;
+      try { may = new MediaRecorder(luong); } catch (e) { luong.getTracks().forEach(function (t) { t.stop(); }); return null; }
+      may.ondataavailable = function (e) { if (e.data && e.data.size) manh.push(e.data); };
+      try { may.start(); } catch (e) { luong.getTracks().forEach(function (t) { t.stop(); }); return null; }
+      return {
+        dung: function () {
+          return new Promise(function (xong) {
+            var ket = function () {
+              luong.getTracks().forEach(function (t) { t.stop(); });
+              xong(manh.length ? new Blob(manh, { type: may.mimeType || manh[0].type || "audio/webm" }) : null);
+            };
+            if (may.state === "inactive") { ket(); return; }
+            may.onstop = ket;
+            try { may.stop(); } catch (e) { ket(); }
+          });
+        }
+      };
+    }, function () { return null; });
+  }
+
+  /** Thẻ đọc: m = { chu, en, ma }; loai = "tu" | "cau" | "ban"; xongCham(r) khi chấm xong.
+   *  Luyện nói (04-12-2026): nghe mẫu → bấm 🎤 nói theo → chấm sao (ChamCau.saoCau). Lượt "ban" của Hội thoại
+   *  ghi âm thêm để các bạn nghe lại giọng mình. */
   function theDoc(m, loai, xongCham) {
+    var ghiAm = loai === "ban";
     var the = tao("article", "ln-the-cau ln-the-" + loai);
     var chuHop = tao("div", "ln-cau-chu-hop");
     chuHop.appendChild(chuMau(m, "ln-cau-chu" + (loai === "tu" ? " ln-cau-chu-to" : "")));
@@ -704,20 +768,36 @@
     the.appendChild(chuHop);
 
     var hang = tao("div", "ln-the-nut");
-    if (coGiong(m.ma)) {
-      var bNghe = nut("ttv-nut-phu ln-nut-nghe", "▶ " + T("ngheMau"), function () {
-        if (S.dangNghe) return;
-        bNghe.classList.add("ln-dang-phat");
-        phatGiong(m.ma).then(function () { bNghe.classList.remove("ln-dang-phat"); });
-      });
-      hang.appendChild(bNghe);
-    }
+    var bNghe = nut("ttv-nut-phu ln-nut-nghe", "🔈 " + (ghiAm ? T("htNgheCau") : T("ngheMau")), function () {
+      if (S.dangNghe) return;
+      bNghe.classList.add("ln-dang-phat");
+      phatGiong(m.ma, 1, m.chu).then(function () { bNghe.classList.remove("ln-dang-phat"); });
+    });
+    hang.appendChild(bNghe);
     if (!NhanDang) return theTuLuyen(the, m, loai, hang);
-    var bDoc = nut("ttv-nut ln-nut-doc", "🎤 " + (S.ketQua[m.ma] ? T("docLai") : T("doc")));
-    if (!NhanDang) bDoc.disabled = true;
+    var nhanNut = function () { return "🎤 " + (ghiAm ? (S.ketQua[m.ma] ? T("htGhiLai") : T("htGhi")) : (S.ketQua[m.ma] ? T("docLai") : T("doc"))); };
+    var bDoc = nut("ttv-nut ln-nut-doc", nhanNut());
     hang.appendChild(bDoc);
+    var bNgheLai = null;
+    function veNutNgheLai() {
+      if (!ghiAm) return;
+      if (bNgheLai) { bNgheLai.remove(); bNgheLai = null; }
+      if (!banGhi[m.ma]) return;
+      bNgheLai = nut("ttv-nut-phu ln-nut-nghe ln-nut-nghe-lai", "▶ " + T("htNgheLai"), function () {
+        if (S.dangNghe || !banGhi[m.ma]) return;
+        dungPhat();
+        var am = new Audio(banGhi[m.ma]);
+        dangPhat = { am: am, hen: 0, xong: null };
+        var r = am.play(); if (r && r.catch) r.catch(function () {});
+      });
+      hang.appendChild(bNgheLai);
+    }
+    veNutNgheLai();
     the.appendChild(hang);
-    if (!coGiong(m.ma) && loai !== "ban") the.appendChild(tao("p", "ln-ghi-chu-nho", T("chuaCoGiong")));
+    if (ghiAm) {
+      the.appendChild(tao("p", "ln-ghi-chu-nho ln-ht-buoc", T("htBuoc")));
+      the.appendChild(tao("p", "ln-ghi-chu-nho ln-ht-ban-ghi", "🔒 " + T("htBanGhi")));
+    }
 
     var tam = tao("p", "ln-nghe-tam"); tam.lang = "vi"; tam.setAttribute("aria-live", "polite");
     the.appendChild(tam);
@@ -731,32 +811,51 @@
       S.dangNghe = true; khoaNutDoc(true);
       bDoc.textContent = "🎤 " + T("dangNghe"); bDoc.classList.add("ln-dang-ghi");
       tam.textContent = "";
-      nghe(ChamCau.tachTieng(m.chu).length, function (s) { tam.textContent = s; })
+      // Nhận dạng bắt đầu ngay trong cú chạm; ghi âm để nghe lại (Hội thoại) chạy song song
+      var nghePromise = nghe(ChamCau.tachTieng(m.chu).length, function (s) { tam.textContent = s; });
+      var ghi = ghiAm ? batGhiAm() : Promise.resolve(null);
+      function dungGhi() {
+        return ghi.then(function (g) { return g ? g.dung() : null; }).then(function (blob) {
+          if (!ghiAm) return;
+          xoaBanGhi(m.ma);
+          if (blob) banGhi[m.ma] = URL.createObjectURL(blob);
+        }, function () {});
+      }
+      nghePromise
         .then(function (ds) {
           var r = ChamCau.chamTotNhat(m.chu, ds);
+          r.sao = ChamCau.saoCau(r);
           var cu = S.ketQua[m.ma];
           r.diemCao = Math.max(r.diem, cu ? (cu.diemCao != null ? cu.diemCao : cu.diem) : 0);
+          r.saoCao = Math.max(r.sao, cu ? (cu.saoCao || 0) : 0);
           S.ketQua[m.ma] = r;
           if (window.LuyenNoi && typeof window.LuyenNoi.khiChamCau === "function") {
-            try { window.LuyenNoi.khiChamCau({ cau: m.chu, loai: loai, diem: r.diem }); } catch (e) {}
+            try { window.LuyenNoi.khiChamCau({ cau: m.chu, loai: loai, diem: r.diem, sao: r.sao }); } catch (e) {}
           }
-          xongNghe();
-          chuHop.replaceChild(chuMau(m, "ln-cau-chu" + (loai === "tu" ? " ln-cau-chu-to" : "")), chuHop.firstChild);
-          tam.textContent = "";
-          veKetQuaCau(kq, m, r);
-          if (xongCham) xongCham(r);
+          return dungGhi().then(function () {
+            xongNghe();
+            chuHop.replaceChild(chuMau(m, "ln-cau-chu" + (loai === "tu" ? " ln-cau-chu-to" : "")), chuHop.firstChild);
+            tam.textContent = "";
+            veKetQuaCau(kq, m, r);
+            if (ghiAm && !banGhi[m.ma]) kq.appendChild(tao("p", "ln-ghi-chu-nho", T("htKhongGhi")));
+            veNutNgheLai();
+            if (xongCham) xongCham(r);
+          });
         })
         .catch(function (e) {
-          xongNghe();
-          tam.textContent = "";
-          if (e && e.ma === "aborted") return;
-          kq.textContent = "";
-          kq.appendChild(tao("p", "ln-tin ln-tin-sai", loiNghe(e)));
+          dungGhi().then(function () {
+            xongNghe();
+            tam.textContent = "";
+            veNutNgheLai();
+            if (e && e.ma === "aborted") return;
+            kq.textContent = "";
+            kq.appendChild(tao("p", "ln-tin ln-tin-sai", loiNghe(e)));
+          });
         });
       function xongNghe() {
         S.dangNghe = false; khoaNutDoc(false);
         bDoc.classList.remove("ln-dang-ghi");
-        bDoc.textContent = "🎤 " + T("docLai");
+        bDoc.textContent = nhanNut();
         if (!NhanDang) bDoc.disabled = true;
       }
     });
@@ -770,16 +869,13 @@
    */
   function theTuLuyen(the, m, loai, hang) {
     the.classList.add("ln-tu-luyen");
-    if (coGiong(m.ma)) {
-      var bCham = nut("ttv-nut-phu ln-nut-nghe ln-nut-cham", "🐢 " + T("ngheCham"), function () {
-        bCham.classList.add("ln-dang-phat");
-        phatGiong(m.ma, 0.75).then(function () { bCham.classList.remove("ln-dang-phat"); });
-      });
-      hang.appendChild(bCham);
-    }
+    var bCham = nut("ttv-nut-phu ln-nut-nghe ln-nut-cham", "🐢 " + T("ngheCham"), function () {
+      bCham.classList.add("ln-dang-phat");
+      phatGiong(m.ma, 0.75, m.chu).then(function () { bCham.classList.remove("ln-dang-phat"); });
+    });
+    hang.appendChild(bCham);
     the.appendChild(hang);
-    if (!coGiong(m.ma)) the.appendChild(tao("p", "ln-ghi-chu-nho", T("chuaCoGiongTu")));
-    else if (loai !== "ban") the.appendChild(tao("p", "ln-ghi-chu-nho ln-tu-buoc", T("tuBuoc")));
+    if (loai !== "ban") the.appendChild(tao("p", "ln-ghi-chu-nho ln-tu-buoc", T("tuBuoc")));
     var hoi = tao("p", "ln-tu-hoi", T("tuHoi"));
     the.appendChild(hoi);
     var mat = tao("div", "ln-mat-hang");
@@ -894,10 +990,8 @@
     if (cho) { var p = tao("p", "ln-cau-chu", "…"); b.appendChild(p); d.appendChild(b); return d; }
     var c = tao("p", "ln-cau-chu", l.chu); c.lang = "vi"; b.appendChild(c);
     if (l.en) { var en = tao("p", "ln-cau-en", l.en); en.lang = "en"; b.appendChild(en); }
-    if (coGiong(l.ma)) {
-      var bn = nut("ttv-nut-phu ln-nut-nho", "▶ " + T("ngheMau"), function () { if (!S.dangNghe) phatGiong(l.ma); });
-      b.appendChild(bn);
-    }
+    var bn = nut("ttv-nut-phu ln-nut-nho", "🔈 " + T("ngheMau"), function () { if (!S.dangNghe) phatGiong(l.ma, 1, l.chu); });
+    b.appendChild(bn);
     d.appendChild(b);
     return d;
   }
@@ -908,7 +1002,7 @@
     while (S.ht.buoc < L.length) {
       var l = L[S.ht.buoc];
       S.ht.buoc++;
-      if (l.ai === "trau") phatDs.push(l.ma);
+      if (l.ai === "trau") phatDs.push(l);
       else break; // dừng ở lượt của các bạn (đã hiện)
     }
     veHoiThoai();
@@ -916,7 +1010,7 @@
     if (khung && khung.lastChild && khung.lastChild.scrollIntoView) khung.lastChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
     if (phat && phatDs.length) {
       var chuoi = Promise.resolve();
-      phatDs.forEach(function (ma) { chuoi = chuoi.then(function () { return phatGiong(ma); }); });
+      phatDs.forEach(function (l) { chuoi = chuoi.then(function () { return phatGiong(l.ma, 1, l.chu); }); });
     }
   }
 
@@ -932,6 +1026,8 @@
         b.appendChild(theDoc(l, "ban", function (r) {
           ghiBatDau(chuDeDangChon(), "hoi-thoai");
           S.ht.diem[vt] = r.diem;
+          S.ht.sao = S.ht.sao || {};
+          S.ht.sao[vt] = r.sao;
           var bt = $(".ln-ht-tiep");
           if (bt) { bt.disabled = false; bt.classList.add("ln-nhac"); }
         }));
@@ -945,19 +1041,22 @@
       // Xong đoạn hội thoại
       var dsDiem = Object.keys(S.ht.diem).map(function (k) { return S.ht.diem[k]; }).filter(function (d) { return d >= 0; });
       var tb = dsDiem.length ? Math.round(dsDiem.reduce(function (a, b) { return a + b; }, 0) / dsDiem.length) : null;
+      var dsSao = Object.keys(S.ht.diem).filter(function (k) { return S.ht.diem[k] >= 0 && S.ht.sao && S.ht.sao[k] != null; }).map(function (k) { return S.ht.sao[k]; });
+      var saoTb = dsSao.length ? Math.round(dsSao.reduce(function (a, b) { return a + b; }, 0) / dsSao.length) : (tb != null ? saoTheoDiem(tb) : 0);
       // Gửi kết quả một lần cho mỗi lượt nói chuyện có điểm (chỉ khi có micro chấm, không gửi tự đánh giá)
       if (tb != null && !S.ht.daGui) {
         S.ht.daGui = true;
         var cdHt = chuDeDangChon(), baiHt = maBaiCua(cdHt), khoaHt = baiHt + "|hoi-thoai";
-        guiKetQua({ bai: baiHt, hoatDong: "hoi-thoai", soTroChoi: 3, diem: tb, diemToiDa: 100, sao: saoTheoDiem(tb), thoiGianGiay: giayTu(khoaHt) });
+        guiKetQua({ bai: baiHt, hoatDong: "hoi-thoai", soTroChoi: 3, diem: tb, diemToiDa: 100, sao: saoTb, thoiGianGiay: giayTu(khoaHt) });
         delete S.batDau[khoaHt];
       }
       var xong = tao("div", "ln-trau");
       xong.appendChild(imgTrau("cheer.png"));
-      xong.appendChild(tao("p", "ln-bong", tb == null ? T("htXongKhongDiem") : T("htXong")(tb)));
+      xong.appendChild(tao("p", "ln-bong", tb == null ? T("htXongKhongDiem") : T("htXong")(saoTb)));
       cuoi.appendChild(xong);
       cuoi.appendChild(nut("ttv-nut-phu ln-nut-to ln-ht-nut", "↻ " + T("htLamLai"), function () {
         S.ht = { chuDe: S.ht.chuDe, so: S.ht.so, buoc: 0, diem: {} };
+        L.forEach(function (l) { delete S.ketQua[l.ma]; xoaBanGhi(l.ma); });
         tienLen(doan, true);
       }));
       return;

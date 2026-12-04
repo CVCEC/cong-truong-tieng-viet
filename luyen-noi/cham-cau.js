@@ -117,6 +117,18 @@
 
   function mucDiem(d) { return d >= 85 ? "tot" : (d >= 60 ? "gan-dung" : "can-luyen"); }
 
+  /**
+   * Sao cho một lần nói (CVCEC 04-12-2026, dùng chung cho Luyện từ, Luyện câu, Hội thoại):
+   * 3 sao = khớp đúng mọi tiếng (đã chuẩn hoá NFC, bỏ dấu câu, không phân biệt hoa thường);
+   * 2 sao = gần đúng (từ 60 điểm); 1 sao = có cố gắng (máy nghe được ít nhất một tiếng); 0 = chưa nghe thấy gì.
+   */
+  function saoCau(r) {
+    if (!r || !tachTieng(r.nghe || "").length) return 0;
+    if (r.diem >= 100) return 3;
+    if (r.diem >= 60) return 2;
+    return 1;
+  }
+
   /* ---------- Mã của từng câu (để gắn tệp giọng mẫu) ---------- */
   // FNV-1a 32 bit trên chữ đã chuẩn hoá NFC. Sửa chữ của câu → mã đổi → câu cần tạo lại giọng.
   function maCau(chu) {
@@ -212,6 +224,6 @@
 
   return {
     tachThanh: tachThanh, tachTieng: tachTieng, soRaChu: soRaChu, soCau: soCau, chamTotNhat: chamTotNhat,
-    mucDiem: mucDiem, maCau: maCau, docNoiDung: docNoiDung, tatCaCau: tatCaCau
+    mucDiem: mucDiem, saoCau: saoCau, maCau: maCau, docNoiDung: docNoiDung, tatCaCau: tatCaCau
   };
 });

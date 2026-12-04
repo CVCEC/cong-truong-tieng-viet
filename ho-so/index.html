@@ -56,6 +56,11 @@
   "bxhGoiY": "Bảng xếp hạng chỉ hiện biệt danh, con vật, cờ nước, số bài đã xong và số sao. Không bao giờ hiện tên thật hay email. Tắt đi thì dòng của bạn bị xoá khỏi mọi bảng.",
   "bxhBat": "Đã bật: biệt danh của bạn sẽ hiện trên bảng xếp hạng.",
   "bxhTat": "Đã tắt: dòng của bạn đã được xoá khỏi bảng xếp hạng.",
+  "micTieuDe": "Micro ở Luyện nói",
+  "micDongY": "Cho dùng micro ở Luyện nói",
+  "micGoiY": "Dành cho cha mẹ hoặc người giám hộ. Khi bật, con nói theo mẫu và được chấm sao: trình duyệt gửi giọng nói tới Google hoặc Apple để đổi thành chữ; CVCEC không nhận, không lưu âm thanh. Ở Hội thoại, bản ghi để con nghe lại chỉ ở trên máy, không lưu, không gửi đi. Tắt bất cứ lúc nào.",
+  "micBat": "Đã bật micro ở Luyện nói.",
+  "micTat": "Đã tắt micro ở Luyện nói.",
   "dlTieuDe": "Dữ liệu của tôi",
   "dlMoTa": "Tải về một tệp chứa toàn bộ thông tin tài khoản, hồ sơ, tên gọi, tiến độ học và các mục cổng lưu trên máy này.",
   "taiDuLieu": "Tải dữ liệu của tôi",
@@ -141,6 +146,11 @@
   "bxhGoiY": "The leaderboard shows only the nickname, animal, country flag, number of lessons completed and stars. It never shows a real name or email. Turning it off removes your row from every leaderboard.",
   "bxhBat": "On: your nickname will appear on the leaderboard.",
   "bxhTat": "Off: your row has been removed from the leaderboard.",
+  "micTieuDe": "Microphone in Speaking practice",
+  "micDongY": "Allow the microphone in Speaking practice",
+  "micGoiY": "For parents or guardians. When on, your child repeats the model and gets stars: the browser sends the voice to Google or Apple to turn it into text; CVCEC does not receive or store any audio. In Conversation, the recording your child plays back stays on the device only, is not saved and is not sent. Turn it off at any time.",
+  "micBat": "The microphone in Speaking practice is on.",
+  "micTat": "The microphone in Speaking practice is off.",
   "dlTieuDe": "My data",
   "dlMoTa": "Download one file with all your account details, learner profile, name, learning progress and what the portal keeps on this device.",
   "taiDuLieu": "Download my data",
@@ -186,7 +196,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=17" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=12"></script>
+<script type="module" src="/js/tai-khoan.js?v=13"></script>
 
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="ho-so" data-tieu-de="tieuDe">
@@ -246,6 +256,12 @@
             <label class="bm-cong-tac" id="o-xep-hang"><input type="checkbox" role="switch" id="cho-xep-hang"><span><strong data-chu="choXepHang"></strong><br><span class="bm-goi-y" data-chu="bxhGoiY"></span></span></label>
           </div>
 
+          <!-- Micro ở Luyện nói: chỉ hồ sơ cần cha mẹ đồng ý (04-12-2026) -->
+          <div class="bm-the" id="the-micro" hidden>
+            <h2 data-chu="micTieuDe">Micro ở Luyện nói</h2>
+            <label class="bm-cong-tac"><input type="checkbox" role="switch" id="dong-y-micro"><span><strong data-chu="micDongY"></strong><br><span class="bm-goi-y" data-chu="micGoiY"></span></span></label>
+          </div>
+
           <!-- Nghiên cứu (không bắt buộc) -->
           <div class="bm-the">
             <h2 data-chu="ncTieuDe">Nghiên cứu về việc học tiếng Việt</h2>
@@ -290,7 +306,7 @@ import { doc, setDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase
 import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, nhan, dsNuoc, kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu,
   luuHoSo, layDuLieu, taiTep, xoaHoSo, xoaTaiKhoan, luuTam, docDongYNghienCuu, luuDongYNghienCuu, bietDanhTuDong,
-  docTenGoi, nguongDongY, canHoiTuoi, canChaMeDongY, TAI_KHOAN_DU } from "/js/tai-khoan.js?v=12";
+  docTenGoi, nguongDongY, canHoiTuoi, canChaMeDongY, TAI_KHOAN_DU } from "/js/tai-khoan.js?v=13";
 
 const $ = (id) => document.getElementById(id);
 const c = () => window.CONG.chu();
@@ -358,6 +374,7 @@ function capNhatGiamHo() {
   // Bình duyệt 01-12-2026: hồ sơ cần cha mẹ đồng ý không có lựa chọn bảng xếp hạng
   $("o-xep-hang").hidden = duoi; $("bxh-duoi-13").hidden = !duoi;
   if (duoi) $("cho-xep-hang").checked = false;
+  $("the-micro").hidden = !duoi;   // 04-12-2026: cha mẹ cho dùng micro ở Luyện nói
   $("loi-nguoi-lon").hidden = !(duoi && taiKhoan && taiKhoan.nhomTuoi !== "18+");
   document.querySelectorAll('input[name="nhomTuoi"]').forEach((i) => { i.closest("label").hidden = taiKhoan && taiKhoan.nhomTuoi !== "18+" && DUOI_13.includes(i.value) && !(hoSo && hoSo.nhomTuoi === i.value); });
 }
@@ -373,6 +390,7 @@ function dienForm() {
   if (typeof hoSo.duoiNguong === "boolean") chonRadio("duoiNguong", hoSo.duoiNguong ? "co" : "khong");
   $("dy-giam-ho").checked = !!hoSo.dongYGiamHoLuc;
   $("cho-xep-hang").checked = !!hoSo.choXepHang;
+  $("dong-y-micro").checked = hoSo.dongYMicro === true;
   docDongYNghienCuu(nguoiDung.uid).then((d) => { $("dong-y-nc").checked = !!(d && d.dongY); });
   capNhatGiamHo(); veDongY();
 }
@@ -387,6 +405,7 @@ function duLieuHoSo() {
   const tl = radio("duoiNguong");
   if (canHoiTuoi(d) && tl) d.duoiNguong = tl === "co";
   d.choXepHang = $("cho-xep-hang").checked && !canChaMeDongY(d);
+  d.dongYMicro = $("dong-y-micro").checked && canChaMeDongY(d);
   return d;
 }
 async function luuHs(d) {
@@ -417,6 +436,11 @@ $("cho-xep-hang").addEventListener("change", () => ban($("cho-xep-hang"), async 
   const bat = $("cho-xep-hang").checked;
   const ok = await luuHs({ ...duLieuHoSo(), choXepHang: bat });
   if (ok) bao(bat ? c().bxhBat : c().bxhTat, "dung"); else $("cho-xep-hang").checked = !bat;
+}));
+$("dong-y-micro").addEventListener("change", () => ban($("dong-y-micro"), async () => {
+  const bat = $("dong-y-micro").checked;
+  const ok = await luuHs({ ...duLieuHoSo(), dongYMicro: bat });
+  if (ok) bao(bat ? c().micBat : c().micTat, "dung"); else $("dong-y-micro").checked = !bat;
 }));
 $("dong-y-nc").addEventListener("change", () => ban($("dong-y-nc"), async () => {
   const bat = $("dong-y-nc").checked;

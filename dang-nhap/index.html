@@ -62,6 +62,8 @@
   "dongYGiamHo": "Tôi là cha/mẹ hoặc người giám hộ và đồng ý cho con tôi sử dụng nền tảng.",
   "canGiamHo": "Hồ sơ này cần cha/mẹ hoặc người giám hộ đồng ý.",
   "bxhDuoi13": "Bảng xếp hạng không dành cho hồ sơ cần cha mẹ đồng ý.",
+  "dongYMicro": "Cho con tôi dùng micro ở Luyện nói (không bắt buộc).",
+  "dongYMicroGoiY": "Trình duyệt gửi giọng nói tới Google hoặc Apple để đổi thành chữ và chấm sao; CVCEC không nhận, không lưu âm thanh. Bản ghi để con nghe lại chỉ ở trên máy, không lưu, không gửi đi. Bật hoặc tắt bất cứ lúc nào ở trang Hồ sơ.",
   "chiNguoiLon": "Hồ sơ cần cha mẹ đồng ý chỉ được tạo bởi tài khoản của người từ 18 tuổi trở lên (cha mẹ hoặc người giám hộ).",
   "choXepHang": "Cho phép hiện biệt danh trên bảng xếp hạng.",
   "ncTieuDe": "Nghiên cứu về việc học tiếng Việt",
@@ -162,6 +164,8 @@
   "dongYGiamHo": "I am the parent or guardian and I agree to let my child use the platform.",
   "canGiamHo": "This profile needs a parent or guardian's consent.",
   "bxhDuoi13": "The leaderboard is not available for profiles that need parental consent.",
+  "dongYMicro": "Let my child use the microphone in Speaking practice (optional).",
+  "dongYMicroGoiY": "The browser sends the voice to Google or Apple to turn it into text and give stars; CVCEC does not receive or store any audio. The recording your child plays back stays on the device only, is not saved and is not sent. Turn this on or off at any time on the Profile page.",
   "chiNguoiLon": "A profile that needs parental consent can only be created by an account holder aged 18 or older (a parent or guardian).",
   "choXepHang": "Allow my nickname to appear on the leaderboard.",
   "ncTieuDe": "Research on learning Vietnamese",
@@ -216,7 +220,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=17" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=12"></script>
+<script type="module" src="/js/tai-khoan.js?v=13"></script>
 <style>
   .dn-tab { display: flex; gap: 8px; margin: 0 0 18px; }
   .dn-tab button { flex: 1; }
@@ -318,6 +322,7 @@
             <p class="bm-goi-y" id="goi-y-nguong-hs"></p>
           </fieldset>
           <label class="bm-dong-y" id="o-giam-ho" hidden><input type="checkbox" id="dy-giam-ho"><span data-chu="dongYGiamHo"></span></label>
+          <label class="bm-dong-y" id="o-dong-y-micro" hidden><input type="checkbox" id="dy-micro"><span><span data-chu="dongYMicro"></span><br><small class="bm-goi-y" data-chu="dongYMicroGoiY"></small></span></label>
           <p class="bm-goi-y" id="bxh-duoi-13" data-chu="bxhDuoi13" hidden></p>
           <label class="bm-dong-y" id="o-xep-hang"><input type="checkbox" id="cho-xep-hang"><span><span data-chu="choXepHang"></span><br><small class="bm-goi-y" data-chu="choXepHangGoiY"></small></span></label>
           <label class="bm-dong-y"><input type="checkbox" id="dong-y-nc"><span><span data-chu="ncDongY"></span><br><small class="bm-goi-y" data-chu="ncGoiY"></small></span></label>
@@ -353,7 +358,7 @@ import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs
 import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, PHIEN_BAN_DIEU_KHOAN, nhan, dsNuoc, doanNuoc,
   kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu, luuHoSo, dangXuat, luuTam, luuDongYNghienCuu, bietDanhTuDong,
-  nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "/js/tai-khoan.js?v=12";
+  nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "/js/tai-khoan.js?v=13";
 
 const $ = (id) => document.getElementById(id);
 const KHOA_TUOI = "cvcec-dk-tuoi";   // sessionStorage: nhóm tuổi chọn ở bước đăng ký
@@ -543,6 +548,8 @@ function capNhatGiamHo() {
   // Cần cha mẹ đồng ý: dưới 13 tuổi, hoặc 13–17 đã trả lời "dưới 14/16"
   const duoi = !!d.nhomTuoi && canChaMeDongY(d) && (!hoi || d.duoiNguong === true);
   $("o-giam-ho").hidden = !duoi;
+  $("o-dong-y-micro").hidden = !duoi;   // 04-12-2026: cha mẹ cho dùng micro ở Luyện nói (không bắt buộc)
+  if (!duoi) $("dy-micro").checked = false;
   // Bình duyệt 01-12-2026: hồ sơ cần cha mẹ đồng ý không có lựa chọn bảng xếp hạng
   $("o-xep-hang").hidden = duoi; $("bxh-duoi-13").hidden = !duoi;
   if (duoi) $("cho-xep-hang").checked = false;
@@ -586,6 +593,7 @@ $("khung-hs").addEventListener("submit", (e) => {
     if (canChaMe) {
       if (taiKhoan.nhomTuoi !== "18+") { bao(c().chiNguoiLon); return; }
       if (!$("dy-giam-ho").checked) { bao(c().canGiamHo); return; }
+      if ($("dy-micro").checked) d.dongYMicro = true;
     }
     hoSo = await luuHoSo(nguoiDung.uid, d, null);
     // Đồng ý nghiên cứu (không bắt buộc): chỉ ghi khi người dùng chọn; lỗi thì bỏ qua, chỉnh lại được ở trang Hồ sơ

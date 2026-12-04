@@ -233,10 +233,10 @@ window.CONG_GT = {
     buoc: [
       { e: "🔈", vi: "Mở Bảng âm: nghe từng âm, xem cách ghép và đánh vần", en: "Open the Sound chart: hear each sound, see how to blend and spell" },
       { e: "🎵", vi: "Luyện thanh: đi cùng Trâu Con qua 6 nhân vật dấu thanh, nói theo và thu sao", en: "Tones: walk with Trâu Con past the 6 tone-mark characters, speak along and collect stars" },
-      { e: "🌱", vi: "Chọn mức: Mầm, Chồi, Lá hoặc Cây (vào từ Học theo bậc: chọn Bậc 0–2)", en: "Choose a level: Sprout, Bud, Leaf or Tree (from Learn by level: choose Level 0–2)" },
+      { e: "🌱", vi: "Chọn mức: Mức 1, 2, 3 hoặc 4 (vào từ Học theo bậc: chọn Bậc 0–2)", en: "Choose a level: Level 1, 2, 3 or 4 (from Learn by level: choose Level 0–2)" },
       { e: "📚", vi: "Chọn chủ đề: chào hỏi, gia đình, Tết…", en: "Choose a topic: greetings, family, Tết…" },
       { e: "👂", vi: "Nghe Trâu Con đọc mẫu", en: "Listen to Trâu Con read the model" },
-      { e: "🎤", vi: "Bấm Đọc và đọc to, máy chấm điểm", en: "Press Read and say it out loud; the computer scores it" },
+      { e: "🎤", vi: "Bấm 🎤 nói theo, nhận 1–3 sao", en: "Press 🎤, say it and get 1–3 stars" },
       { e: "🎵", vi: "Sai dấu thì sang Luyện thanh tiếng đó", en: "Wrong tone? Practise that syllable's tone" },
       { e: "💬", vi: "Nói chuyện cùng Trâu Con theo lượt", en: "Take turns talking with Trâu Con" }
     ],

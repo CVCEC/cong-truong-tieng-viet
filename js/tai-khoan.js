@@ -3,7 +3,7 @@
  * - Nút "Đăng nhập" / con vật + biệt danh ở góc phải thanh trên, kèm menu.
  * - Danh mục chọn (con vật, nhóm tuổi, đối tượng, nước), kiểm tra biệt danh.
  * - Đọc tài khoản và hồ sơ; bật/tắt bảng xếp hạng; tải dữ liệu; xoá hồ sơ, xoá tài khoản.
- * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=12"></script>
+ * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=13"></script>
  * Mỗi tài khoản (một email) có đúng 1 hồ sơ học viên: users/{uid}/hoSo/chinh. Xem docs/firestore.rules.
  * Quyền riêng tư (03-12-2026): Firestore KHÔNG lưu họ tên, email (email chỉ nằm ở Firebase Authentication).
  * Tên gọi (không bắt buộc) nằm riêng ở users/{uid}/rieng/caNhan, chỉ chủ tài khoản đọc được; quản trị viên không đọc được.
@@ -17,8 +17,8 @@ import {
 import { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "./dong-y.js?v=1";
 export { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy };
 
-// Đổi phiên bản thì mọi người phải đọc và đồng ý lại khi đăng nhập (taiKhoanDu). 2026-12-03: Chính sách bảo mật mới.
-export const PHIEN_BAN_DIEU_KHOAN = "2026-12-03";
+// Đổi phiên bản thì mọi người phải đọc và đồng ý lại khi đăng nhập (taiKhoanDu). 2026-12-03: Chính sách bảo mật mới. 2026-12-04: micro Luyện nói có cha mẹ đồng ý.
+export const PHIEN_BAN_DIEU_KHOAN = "2026-12-04";   // 04-12-2026: micro Luyện nói có cha mẹ đồng ý, ghi âm nghe lại trên máy
 const KHOA_TAM = "cvcec-tk-tam"; // sessionStorage: tóm tắt hồ sơ để đỡ đọc lại mỗi trang
 
 /* ================= Danh mục ================= */
@@ -142,7 +142,7 @@ export function luuTam(uid, hs) {
 // Tóm tắt hồ sơ cho các trang. canChaMe (03-12-2026): true khi người học cần cha mẹ đồng ý theo nơi ở
 // (dưới 13; dưới 14 ở Canada; dưới 16 ở EU/EEA/Anh) – Luyện nói dùng cờ này để tắt micro.
 function tomTatHoSo(uid, hs) {
-  return { uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null, canChaMe: canChaMeDongY(hs) };
+  return { uid, bietDanh: hs.bietDanh, conVat: hs.conVat, nhomTuoi: hs.nhomTuoi || null, canChaMe: canChaMeDongY(hs), dongYMicro: hs.dongYMicro === true };
 }
 export function xoaTam() { try { sessionStorage.removeItem(KHOA_TAM); } catch (e) {} }
 function docTam(uid) {
@@ -152,7 +152,8 @@ function docTam(uid) {
 /* Trạng thái đăng nhập cho các trang: goi(trangThai) mỗi khi đổi.
    trangThai = { user, tomTat: {bietDanh, conVat, nhomTuoi} | {chuaXong:true} | null }
    nhomTuoi (từ 29-11-2026) để Luyện nói tắt micro cho hồ sơ dưới 13 tuổi.
-   canChaMe (từ 03-12-2026): người học cần cha mẹ đồng ý theo nơi ở → Luyện nói nên tắt micro khi canChaMe !== false. */
+   canChaMe (từ 03-12-2026): người học cần cha mẹ đồng ý theo nơi ở → Luyện nói nên tắt micro khi canChaMe !== false.
+   dongYMicro (từ 04-12-2026): cha mẹ đã bật "Cho dùng micro ở Luyện nói" → Luyện nói mở micro dù canChaMe. */
 const nghe = [];
 let trangThai = { daBiet: false, user: null, tomTat: null };
 export function theoDoi(fn) { nghe.push(fn); if (trangThai.daBiet) fn(trangThai); }
@@ -172,7 +173,7 @@ setTimeout(() => {
 onAuthStateChanged(auth, async (user) => {
   if (!user) { xoaTam(); trangThai = { daBiet: true, user: null, tomTat: null }; bao(); return; }
   let tomTat = docTam(user.uid);
-  if (tomTat && !tomTat.chuaXong && !("canChaMe" in tomTat)) tomTat = null; // bản lưu tạm cũ chưa có cờ cha mẹ đồng ý
+  if (tomTat && !tomTat.chuaXong && (!("canChaMe" in tomTat) || !("dongYMicro" in tomTat))) tomTat = null; // bản lưu tạm cũ chưa có cờ cha mẹ đồng ý / micro
   if (!tomTat) {
     try {
       const [tk, hs] = await Promise.all([docTaiKhoan(user.uid), docHoSo(user.uid)]);
@@ -236,6 +237,10 @@ export async function luuHoSo(uid, duLieu, hsCu) {
   else delete hs.duoiNguong;
   const canChaMe = canChaMeDongY(hs);
   if (canChaMe) hs.choXepHang = false;   // cần cha mẹ đồng ý: luôn tắt xếp hạng
+  // 04-12-2026: cha mẹ cho dùng micro ở Luyện nói (rules bản 5: trường bool, không bắt buộc). Chỉ ghi khi bật và hồ sơ
+  // cần cha mẹ đồng ý; tắt hoặc không cần thì bỏ trường. Dữ liệu không kèm trường này thì giữ lựa chọn cũ.
+  const micro = ("dongYMicro" in hs) ? hs.dongYMicro : (hsCu ? hsCu.dongYMicro : false);
+  if (canChaMe && micro === true) hs.dongYMicro = true; else delete hs.dongYMicro;
   if (!hsCu) {
     hs.ngayTao = serverTimestamp();
     hs.maCongKhai = maNgauNhien(20);

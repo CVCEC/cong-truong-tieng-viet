@@ -255,7 +255,6 @@
       sg: "Giọng Sài Gòn", nghe: "Nghe", viDu: "Ví dụ",
       vanMau: "vần", dangThu: "đang thu âm",
       khongBat: "Âm cuối p, t, c, ch: miệng hoặc lưỡi đóng lại rồi dừng, không bật hơi ra như tiếng Anh. Dấu nhỏ ở góc trên bên phải trong phiên âm (p̚, t̚, k̚) nghĩa là không bật hơi.",
-      thanhCot: ["Thanh", "Dấu", "Ví dụ", "Hướng giọng", ""],
       luyenThanh: "Luyện thanh", khongDau: "không dấu",
       ghepHuongDan: "Chọn âm đầu, vần, âm cuối và thanh. Trâu Con ghép thành tiếng, ghi phiên âm và đánh vần cho các bạn.",
       ghepDau: "Âm đầu", ghepVan: "Vần", ghepCuoi: "Âm cuối", ghepThanh: "Thanh", khongCo: "không có",
@@ -273,7 +272,6 @@
       sg: "Sài Gòn accent", nghe: "Listen", viDu: "Example",
       vanMau: "rhyme", dangThu: "recording soon",
       khongBat: "Final p, t, c, ch: close your lips or tongue and stop, with no puff of air as in English. The small corner mark in the transcription (p̚, t̚, k̚) means \"unreleased\".",
-      thanhCot: ["Tone", "Mark", "Example", "Voice goes", ""],
       luyenThanh: "Practise tone", khongDau: "no mark",
       ghepHuongDan: "Choose an initial, rhyme, final and tone. Trâu Con blends them into a syllable, writes the IPA and spells it out for you.",
       ghepDau: "Initial", ghepVan: "Rhyme", ghepCuoi: "Final", ghepThanh: "Tone", khongCo: "none",
@@ -366,38 +364,7 @@
       return s;
     }
 
-    /* ---------- Bảng thanh ---------- */
-    function phanThanh() {
-      var s = tao("section", "ln-the ba-phan");
-      s.appendChild(tao("h2", null, T("thanh")));
-      var bang = tao("table", "ba-bang-thanh");
-      var tr = tao("tr");
-      T("thanhCot").forEach(function (c) { tr.appendChild(tao("th", null, c)); });
-      var thead = tao("thead"); thead.appendChild(tr); bang.appendChild(thead);
-      var tb = tao("tbody");
-      THANH.forEach(function (t) {
-        var r = tao("tr");
-        var c1 = tao("td"); c1.appendChild(nutLoa(t.doc, t.ten)); r.appendChild(c1);
-        var oDau = tao("td", "ba-dau", t.dau || T("khongDau"));
-        if (t.dau) oDau.lang = "vi";
-        r.appendChild(oDau);
-        var c3 = tao("td"); c3.appendChild(nutLoa(t.vd, t.vd)); r.appendChild(c3);
-        // Mũi tên chỉ hướng giọng (giọng phổ thông), cùng hình với Bước 3 Luyện thanh
-        var cmt = tao("td", "cd-the-" + t.ma);
-        if (window.ConDuong) cmt.appendChild(window.ConDuong.veMuiTen(t.ma));
-        r.appendChild(cmt);
-        var c6 = tao("td");
-        var a = tao("button", "ttv-nut-phu ba-nut-nho", "🎵 " + T("luyenThanh"));
-        a.type = "button";
-        a.addEventListener("click", function () { sangLuyenThanh("m", "a", ""); });
-        c6.appendChild(a); r.appendChild(c6);
-        tb.appendChild(r);
-      });
-      bang.appendChild(tb);
-      var cuon = tao("div", "ba-cuon"); cuon.appendChild(bang);
-      s.appendChild(cuon);
-      return s;
-    }
+    /* ---------- Bảng thanh: từ 04-12-2026 (CVCEC) chuyển sang Bước 3 của thẻ Luyện thanh (luyen-noi.js, veBangThanh) ---------- */
 
     /* ---------- Bảng vần ---------- */
     function phanVan() {
@@ -522,7 +489,7 @@
       hop.appendChild(gt);
       // Mục lục nhanh
       var ml = tao("nav", "ln-chip-hang ba-muc-luc");
-      [["ba-dau", T("amDau")], ["ba-nguyen-am", T("nguyenAm")], ["ba-cuoi", T("amCuoi")], ["ba-thanh", T("thanh")], ["ba-ghep", T("ghep")]].forEach(function (m) {
+      [["ba-dau", T("amDau")], ["ba-nguyen-am", T("nguyenAm")], ["ba-cuoi", T("amCuoi")], ["ba-ghep", T("ghep")]].forEach(function (m) {
         var a = tao("a", "ln-chip", m[1]); a.href = "#" + m[0];
         a.addEventListener("click", function (e) {
           e.preventDefault();
@@ -543,7 +510,6 @@
       ac.appendChild(tao("h3", "ln-nho", T("amDem")));
       var l3 = tao("div", "ba-luoi"); AM_DEM.forEach(function (a) { l3.appendChild(oAm(a, false)); }); ac.appendChild(l3);
       hop.appendChild(ac);
-      var th = phanThanh(); th.id = "ba-thanh"; hop.appendChild(th);
       hop.appendChild(phanVan());
       hop.appendChild(phanGhep());
     }
