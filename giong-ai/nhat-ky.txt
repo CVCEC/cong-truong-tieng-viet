@@ -40,3 +40,20 @@
 1.00  Tôi cũng rất vui.  |  Tôi cũng rất vui
 1.00  Hẹn gặp lại các bạn nhé!  |  Hẹn gặp lại các bạn nhé!
 1.00  Vâng, tạm biệt.  |  Vâng, tạm biệt.
+1.00  học viên  |  Học viên!
+0.00  câu hỏi  |  Go high
+1.00  bài tập  |  Bài tập
+1.00  nhắc lại  |  nhắc lại
+1.00  Tôi học tiếng Việt.  |  Tôi học tiếng Việt
+1.00  Tôi là học viên mới.  |  Tôi là học viên mới.
+1.00  Tôi có một câu hỏi.  |  Tôi có một câu hỏi
+1.00  Từ này nghĩa là gì?  |  Từ này nghĩa là gì?
+1.00  Cái này tiếng Việt là gì?  |  Cái này tiếng Việt là gì?
+1.00  Xin nhắc lại một lần nữa.  |  Xin nhắc lại một lần nữa
+1.00  Vâng, tôi hiểu rồi.  |  Vâng, tôi hiểu rồi.
+1.00  Chào các bạn! Hôm nay chúng ta học từ mới.  |  Chào các bạn! Hôm nay chúng ta học từ mới!
+1.00  Xin lỗi, tôi có một câu hỏi.  |  Xin lỗi, tôi có một câu hỏi
+1.00  Vâng, các bạn hỏi đi.  |  Vâng, các bạn hỏi đi.
+1.00  Từ "quyển sách" nghĩa là gì?  |  Từ quyển sách nghĩa là gì?
+1.00  "Quyển sách" nghĩa là "book".  |  quyển sách, nghĩa là book
+1.00  Vâng, tôi hiểu rồi. Cảm ơn.  |  Vâng, tôi hiểu rồi. Cảm ơn.
