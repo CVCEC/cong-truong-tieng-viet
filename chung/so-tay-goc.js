@@ -8,6 +8,8 @@
  *   gắn lang tương ứng; không tự dịch.
  * Kho báu: mục "Bảy trò chơi" chuyển từ trang chủ Kho báu về đây (Đợt H, CVCEC 04-12-2026; chép nguyên văn từ app.js của khobautiengviet).
  * Kho báu: mục "Ba anh em khác nhau thế nào?" vẫn ở trang Kho báu (CVCEC giữ, 30-11-2026), nên không chép vào đây.
+ * Ẩm thực Việt: khối "Tổng quan · Overview and goals" (What's inside, By the end, you can) chuyển từ trang chủ venhaem (Đợt H, 04-12-2026; chỉ có bản tiếng Anh).
+ * Khám phá Việt Nam: câu ghi chú của mục "Dành cho bố mẹ / thầy cô" trong Cài đặt (js/app.js) chuyển về cuối khối "Hướng dẫn cho cha mẹ & thầy cô" (Đợt H, 04-12-2026).
  * Không ghi tên trẻ, phụ huynh.
  */
 window.CONG_SO_TAY = {
@@ -340,6 +342,28 @@ window.CONG_SO_TAY = {
    "khoa": "tong-quan",
    "tieuDe": {
     "vi": "",
+    "en": "What's inside"
+   },
+   "html": {
+    "vi": "",
+    "en": "<ul><li><b>Home dishes</b> we cook with families on the trip: two with pork, two with chicken, two with beef and two vegetarian, from Hanoi, Hội An and central Vietnam.</li><li>Every lesson is explained in English, with Vietnamese steps read in the school's recorded voice.</li><li>A pronunciation guide for the six tones, and three games per dish.</li></ul>"
+   }
+  },
+  {
+   "khoa": "hoc-xong",
+   "tieuDe": {
+    "vi": "",
+    "en": "By the end, you can"
+   },
+   "html": {
+    "vi": "",
+    "en": "<ul><li>Name the ingredients you'll see at the market and in the kitchen.</li><li>Follow, and say, simple cooking steps in Vietnamese.</li><li>Hear the six tones and read our pronunciation guide.</li><li>Join in when your host family cooks, and start on your short video with confidence.</li></ul>"
+   }
+  },
+  {
+   "khoa": "tong-quan",
+   "tieuDe": {
+    "vi": "",
     "en": "Vào Bếp Nhà Em"
    },
    "html": {
@@ -400,8 +424,8 @@ window.CONG_SO_TAY = {
     "en": "🧭 Tips for parents & teachers"
    },
    "html": {
-    "vi": "<ul><li><b>Mỗi lần 1 trạm</b>, khoảng 10–15 phút, 2–3 lần một tuần. Đi hết 31 trạm trong khoảng 3 tháng.</li><li><b>Xem phim cùng bé</b>, cho bé đọc to từ mới theo Trâu Con.</li><li><b>Đố vui cần đúng 2/3 câu.</b> Nếu bé chưa đạt, bấm 💡 Gợi ý rồi làm lại.</li><li>Nút <b>EN · Explain in English</b> giải thích ngắn bằng tiếng Anh cho bé còn yếu tiếng Việt.</li><li><b>Hộ chiếu và huy hiệu</b>: mỗi chặng xong được một huy hiệu, cùng 3 huy hiệu đặc biệt (4 điểm cực, Biển đảo quê hương, Nguồn cội giáo dục).</li><li><b>Với thầy cô:</b> có thể dạy theo chặng, mỗi tuần một chặng ngắn, rồi cho cả lớp tìm các trạm trên bản đồ.</li></ul>",
-    "en": "<ul><li><b>One stop at a time</b>, about 10–15 minutes, 2–3 times a week. All 31 stops take about 3 months.</li><li><b>Watch the video together</b> and read the new words aloud with Trâu Con.</li><li><b>The quiz needs 2 of 3 correct answers.</b> If not yet, tap 💡 Hint and try again.</li><li>In English mode, short English explanations are shown under each part. The words to learn stay in Vietnamese, and Trâu Con speaks Vietnamese.</li><li><b>Passport and badges</b>: finish each leg to get a badge, plus 3 special badges (4 extreme points, Our seas and islands, Roots of learning).</li><li><b>For teachers:</b> you can teach one short leg per week, then ask the class to find the stops on the map.</li></ul>"
+    "vi": "<ul><li><b>Mỗi lần 1 trạm</b>, khoảng 10–15 phút, 2–3 lần một tuần. Đi hết 31 trạm trong khoảng 3 tháng.</li><li><b>Xem phim cùng bé</b>, cho bé đọc to từ mới theo Trâu Con.</li><li><b>Đố vui cần đúng 2/3 câu.</b> Nếu bé chưa đạt, bấm 💡 Gợi ý rồi làm lại.</li><li>Nút <b>EN · Explain in English</b> giải thích ngắn bằng tiếng Anh cho bé còn yếu tiếng Việt.</li><li><b>Hộ chiếu và huy hiệu</b>: mỗi chặng xong được một huy hiệu, cùng 3 huy hiệu đặc biệt (4 điểm cực, Biển đảo quê hương, Nguồn cội giáo dục).</li><li><b>Với thầy cô:</b> có thể dạy theo chặng, mỗi tuần một chặng ngắn, rồi cho cả lớp tìm các trạm trên bản đồ.</li></ul><p>Tiến trình và sao vàng được lưu trên trình duyệt của máy này. Đổi máy thì bố mẹ dùng nút \"Mở khoá\" để bé học tiếp.</p>",
+    "en": "<ul><li><b>One stop at a time</b>, about 10–15 minutes, 2–3 times a week. All 31 stops take about 3 months.</li><li><b>Watch the video together</b> and read the new words aloud with Trâu Con.</li><li><b>The quiz needs 2 of 3 correct answers.</b> If not yet, tap 💡 Hint and try again.</li><li>In English mode, short English explanations are shown under each part. The words to learn stay in Vietnamese, and Trâu Con speaks Vietnamese.</li><li><b>Passport and badges</b>: finish each leg to get a badge, plus 3 special badges (4 extreme points, Our seas and islands, Roots of learning).</li><li><b>For teachers:</b> you can teach one short leg per week, then ask the class to find the stops on the map.</li></ul><p>Progress and gold stars are saved in this device’s browser. On a new device, parents can use “Unlock” to continue.</p>"
    }
   }
  ],
