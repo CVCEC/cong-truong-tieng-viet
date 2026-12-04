@@ -33,6 +33,10 @@
       b2Mo: "Âm bị làm mờ là âm không ghép được với lựa chọn hiện tại.",
       b2DangChon: "Tiếng đang luyện:",
       b2Tac: "Tiếng này kết thúc bằng p, t, c hoặc ch (tiếng tắc), nên chỉ có thanh sắc và thanh nặng.",
+      loa: "Nghe", ngheDanhVan: "Nghe đánh vần",
+      b2CongThuc: "Ghép âm thành tiếng", b2CongThucGoiY: "Phụ âm + vần = tiếng. Bấm 🔈 để nghe đọc từng phần.",
+      dauTen: function (t) { return "dấu " + t; },
+      b3Thanh: "Sáu thanh của tiếng Việt", thanhCot: ["Thanh", "Dấu", "Mẫu chữ", "Hướng giọng"], khongDau: "không dấu",
       b3Giong: "Giọng mẫu", hanoi: "Hà Nội", saigon: "Sài Gòn",
       b3HuongDan: "Bấm “Nghe mẫu” để xem Trâu Con đi, rồi bấm “Em nói” và đọc theo. Dấu chân Trâu Con là giọng của em!",
       ngheMau: "Nghe mẫu", xemTrauDi: "Xem Trâu Con đi", emNoi: "Em nói", tongSao: "Sao của em", sao: "sao",
@@ -73,6 +77,10 @@
       b2Mo: "Faded sounds can't be combined with your current choice.",
       b2DangChon: "Practising:",
       b2Tac: "This syllable ends in p, t, c or ch (a checked syllable), so it only takes the sắc and nặng tones.",
+      loa: "Listen", ngheDanhVan: "Hear it spelled out",
+      b2CongThuc: "Put sounds together", b2CongThucGoiY: "Consonant + rhyme = syllable. Press 🔈 to hear each part.",
+      dauTen: function (t) { return t + " mark"; },
+      b3Thanh: "The six Vietnamese tones", thanhCot: ["Tone", "Mark", "Example", "Voice goes"], khongDau: "no mark",
       b3Giong: "Model accent", hanoi: "Hà Nội", saigon: "Sài Gòn",
       b3HuongDan: "Press “Listen” to watch Trâu Con walk, then press “I speak” and say it. The hoofprints are your voice!",
       ngheMau: "Listen", xemTrauDi: "Watch Trâu Con walk", emNoi: "I speak", tongSao: "Your stars", sao: "stars",
@@ -334,6 +342,163 @@
   }
 
   /* =====================================================================
+     LOA ĐỌC MẪU (04-12-2026)
+     Ưu tiên tệp giọng Trâu Con (giọng AI Kore, window.LUYEN_NOI_GIONG). Câu chưa có tệp thì tạm đọc bằng giọng máy
+     qua bộ mẫu TTV.phat({ chu }) (quy tắc 7; không gọi speechSynthesis trực tiếp). Câu mới đã có trong danh sách
+     robot giọng đọc (BangAm.tatCaAm: tiếng gợi ý, đủ thanh, các bước đánh vần).
+     ===================================================================== */
+  var amLoa = null;
+  function dungLoa() {
+    if (!amLoa) return;
+    var a = amLoa; amLoa = null;
+    try { a.am.pause(); } catch (e) {}
+    clearTimeout(a.hen);
+    if (a.xong) a.xong();
+  }
+  function phatMot(chu) {
+    dungLoa();
+    if (coGiongMau(chu)) {
+      var g = window.LUYEN_NOI_GIONG, f = g.files[maGiong(chu)];
+      return new Promise(function (xong) {
+        var am = new Audio(); am.preload = "auto"; am.src = "/luyen-noi/" + g.sprites[f[0]];
+        var p = { am: am, hen: 0, xong: xong };
+        amLoa = p;
+        var ket = function () { if (amLoa === p) { amLoa = null; try { am.pause(); } catch (e) {} clearTimeout(p.hen); xong(); } };
+        var batDau = function () {
+          try { am.currentTime = f[1]; } catch (e) {}
+          var r = am.play();
+          if (r && r.catch) r.catch(ket);
+          p.hen = setTimeout(ket, f[2] * 1000 + 150);
+        };
+        if (am.readyState >= 1) batDau(); else am.addEventListener("loadedmetadata", batDau, { once: true });
+        am.addEventListener("error", ket, { once: true });
+      });
+    }
+    if (window.TTV && typeof window.TTV.phat === "function") {
+      try { return Promise.resolve(window.TTV.phat({ chu: chu })).then(function () {}, function () {}); } catch (e) {}
+    }
+    return Promise.resolve();
+  }
+  /** Đọc lần lượt nhiều phần (đánh vần), nghỉ ngắn giữa các phần. moiPhan(i) báo phần đang đọc. */
+  var luotDoc = 0;
+  function phatChuoi(ds, moiPhan) {
+    var luot = ++luotDoc, chuoi = Promise.resolve();
+    ds.forEach(function (chu, i) {
+      chuoi = chuoi.then(function () {
+        if (luot !== luotDoc) return;
+        if (moiPhan) moiPhan(i);
+        return phatMot(chu).then(function () { return new Promise(function (x) { setTimeout(x, 280); }); });
+      });
+    });
+    return chuoi.then(function () { if (luot === luotDoc && moiPhan) moiPhan(-1); });
+  }
+  function nutLoa(chu, nhan) {
+    var b = tao("button", "ln-loa ln-khoa-khi-ghi");
+    b.type = "button";
+    b.appendChild(tao("span", "ln-loa-icon", "🔈"));
+    if (nhan) { var c = tao("span", "ln-loa-chu", nhan); c.lang = "vi"; b.appendChild(c); }
+    b.setAttribute("aria-label", T("loa") + ": " + chu);
+    b.addEventListener("click", function () {
+      if (S.dangGhi) return;
+      luotDoc++; dungMau();
+      b.classList.add("ln-dang-phat");
+      phatMot(chu).then(function () { b.classList.remove("ln-dang-phat"); });
+    });
+    return b;
+  }
+
+  /** Bảng ghép kiểu công thức: t + a = ta; m + e + dấu nặng = mẹ. Mỗi hàng một nút loa đọc từng phần (tờ – a – ta). */
+  function hangCongThuc(dau, van, cuoi, thanh, dangChon) {
+    var BA = window.BangAm;
+    var tieng = GhepTieng.ghep(dau, van, cuoi, thanh);
+    if (!BA || !tieng.hopLe) return null;
+    var buoc = BA.danhVan(dau, van, cuoi, thanh);
+    if (!buoc.length) return null;
+    var vanChu = "", tenDau = "";
+    buoc.forEach(function (b) { if (b.loai === "van" && !vanChu) vanChu = b.chu; if (b.loai === "dau") tenDau = b.chu; });
+    var ngang = GhepTieng.ghep(dau, van, cuoi, "ngang").chu || "";
+    var dauChu = "";
+    if (dau) {
+      dauChu = ngang && vanChu && ngang.slice(-vanChu.length) === vanChu ? ngang.slice(0, ngang.length - vanChu.length) : dau;
+      if (dau === "gi" && dauChu !== "gi") dauChu = "gi";
+    }
+    var hang = tao("div", "ln-ct-hang" + (dangChon ? " ln-ct-dang-chon" : ""));
+    var bLoa = tao("button", "ln-loa ln-khoa-khi-ghi");
+    bLoa.type = "button";
+    bLoa.appendChild(tao("span", "ln-loa-icon", "🔈"));
+    bLoa.setAttribute("aria-label", T("ngheDanhVan") + ": " + buoc.map(function (b) { return b.chu; }).join(" – "));
+    hang.appendChild(bLoa);
+    var ct = tao("span", "ln-ct"); ct.lang = "vi";
+    var o = {};
+    function phan(loai, chu, lop) { var e = tao("span", "ln-ct-o " + lop, chu); o[loai] = e; ct.appendChild(e); }
+    function dauCong(k) { ct.appendChild(tao("span", "ln-ct-dau-cong", k)); }
+    if (dauChu) { phan("am", dauChu, "ln-ct-am"); dauCong("+"); }
+    phan("van", vanChu, "ln-ct-van");
+    if (tenDau) { dauCong("+"); phan("dau", T("dauTen")(tenDau), "ln-ct-thanh"); o.dau.lang = ngonNgu(); }
+    dauCong("=");
+    phan("tieng", tieng.chu, "ln-ct-tieng");
+    hang.appendChild(ct);
+    bLoa.addEventListener("click", function () {
+      if (S.dangGhi) return;
+      dungMau();
+      hang.classList.add("ln-dang-phat");
+      phatChuoi(buoc.map(function (b) { return b.chu; }), function (i) {
+        for (var k in o) if (o.hasOwnProperty(k)) o[k].classList.remove("ln-ct-sang");
+        if (i < 0) { hang.classList.remove("ln-dang-phat"); return; }
+        var b = buoc[i], el = b.loai === "tieng" ? (i === buoc.length - 1 ? o.tieng : null) : o[b.loai];
+        if (el) el.classList.add("ln-ct-sang");
+      });
+    });
+    return hang;
+  }
+  function veCongThuc() {
+    var khoi = tao("div", "ln-cong-thuc");
+    khoi.appendChild(tao("h3", "ln-nho", T("b2CongThuc")));
+    khoi.appendChild(tao("p", "ln-ghi-chu-nho", T("b2CongThucGoiY")));
+    var luoi = tao("div", "ln-ct-luoi");
+    var thanhChon = GhepTieng.laTac(S.chon.cuoi) ? "sac" : "ngang";
+    var dsHang = [[S.chon.dau, S.chon.van, S.chon.cuoi, thanhChon, true]];
+    GhepTieng.GOI_Y.forEach(function (g) {
+      if (g.dau === S.chon.dau && g.van === S.chon.van && g.cuoi === S.chon.cuoi && g.thanh === thanhChon) return;
+      dsHang.push([g.dau, g.van, g.cuoi, g.thanh, false]);
+    });
+    dsHang.forEach(function (h) { var r = hangCongThuc(h[0], h[1], h[2], h[3], h[4]); if (r) luoi.appendChild(r); });
+    khoi.appendChild(luoi);
+    return khoi;
+  }
+
+  /** Sáu thanh (chuyển từ thẻ Bảng âm sang Bước 3, 04-12-2026): loa đọc tên thanh và mẫu chữ theo dấu; không còn nút "Luyện thanh". */
+  function veBangThanh() {
+    var BA = window.BangAm;
+    if (!BA || !BA.THANH) return null;
+    var khoi = tao("section", "ln-bang-thanh");
+    khoi.setAttribute("aria-labelledby", "ln-tieu-de-thanh");
+    var h = tao("h3", "ln-nho", T("b3Thanh")); h.id = "ln-tieu-de-thanh";
+    khoi.appendChild(h);
+    var bang = tao("table", "ba-bang-thanh ln-bang-6-thanh");
+    var tr = tao("tr");
+    T("thanhCot").forEach(function (c) { var th = tao("th", null, c); th.scope = "col"; tr.appendChild(th); });
+    var thead = tao("thead"); thead.appendChild(tr); bang.appendChild(thead);
+    var tb = tao("tbody");
+    BA.THANH.forEach(function (t) {
+      var r = tao("tr");
+      var c1 = tao("td"); c1.appendChild(nutLoa(t.doc, t.ten)); r.appendChild(c1);
+      var oDau = tao("td", "ba-dau", t.dau || T("khongDau"));
+      if (t.dau) oDau.lang = "vi";
+      r.appendChild(oDau);
+      var c3 = tao("td"); c3.appendChild(nutLoa(t.vd, t.vd)); r.appendChild(c3);
+      var c4 = tao("td", "cd-the-" + t.ma);
+      if (ConDuong && ConDuong.veMuiTen) c4.appendChild(ConDuong.veMuiTen(t.ma));
+      r.appendChild(c4);
+      tb.appendChild(r);
+    });
+    bang.appendChild(tb);
+    var cuon = tao("div", "ba-cuon"); cuon.appendChild(bang);
+    khoi.appendChild(cuon);
+    return khoi;
+  }
+
+  /* =====================================================================
      BƯỚC 2 – CHỌN TIẾNG
      ===================================================================== */
   function chonHopLe(slot, ma) {
@@ -364,6 +529,8 @@
     hop.appendChild(tao("h3", "ln-nho", T("b2GoiY")));
     var goiY = tao("div", "ln-chip-hang");
     GhepTieng.GOI_Y.forEach(function (g) {
+      // Mỗi tiếng gợi ý: nút chọn + nút loa đọc mẫu (04-12-2026)
+      var nhom = tao("span", "ln-chip-nhom");
       var b = tao("button", "ln-chip ln-chip-to ln-khoa-khi-ghi", g.chu);
       b.type = "button"; b.lang = "vi";
       var dangChon = g.dau === S.chon.dau && g.van === S.chon.van && g.cuoi === S.chon.cuoi;
@@ -372,9 +539,12 @@
         S.chon = { dau: g.dau, van: g.van, cuoi: g.cuoi };
         veBuoc2(); veBuoc3();
       });
-      goiY.appendChild(b);
+      nhom.appendChild(b);
+      nhom.appendChild(nutLoa(g.chu));
+      goiY.appendChild(nhom);
     });
     hop.appendChild(goiY);
+    hop.appendChild(veCongThuc());
 
     hop.appendChild(tao("h3", "ln-nho", T("b2Ghep")));
     var bo = tao("div", "ln-bo-ghep");
@@ -401,6 +571,7 @@
     xem.appendChild(document.createTextNode(T("b2DangChon") + " "));
     var to = tao("strong", "ln-chu-to", chu.chu); to.lang = "vi";
     xem.appendChild(to);
+    xem.appendChild(nutLoa(chu.chu));
     hop.appendChild(xem);
     hop.appendChild(tao("p", "ln-ghi-chu-nho", T("b2GhiChu") + " " + T("b2Mo")));
   }
@@ -427,6 +598,7 @@
     return !!(ma && g && g.files && g.files[ma] && g.sprites && g.sprites[g.files[ma][0]]);
   }
   function dungMau() {
+    if (typeof dungLoa === "function") dungLoa();
     if (!dangPhatMau) return;
     var d = dangPhatMau; dangPhatMau = null;
     cancelAnimationFrame(d.raf);
@@ -458,7 +630,8 @@
       if (am.readyState >= 1) batDau(); else am.addEventListener("loadedmetadata", batDau, { once: true });
       am.addEventListener("error", ketThuc, { once: true });
     } else {
-      // Chưa có giọng mẫu: Trâu Con vẫn chạy cho bé xem (không có tiếng)
+      // Chưa có tệp giọng mẫu: tạm đọc bằng giọng máy qua bộ mẫu (gọi ngay trong cú chạm), Trâu Con chạy cùng lúc
+      if (window.TTV && typeof window.TTV.phat === "function") { try { window.TTV.phat({ chu: chu }); } catch (e) {} }
       var dai = 1600 * (m.dai || 1) + 300, t0 = performance.now();
       (function buoc(now) {
         if (dangPhatMau !== p) return;
@@ -474,6 +647,8 @@
     dungMau();
     var hop = $("#ln-buoc-3-noi-dung");
     hop.textContent = "";
+    var bt = veBangThanh();
+    if (bt) hop.appendChild(bt);
     var dau = tao("div", "cd-dau-buoc");
     dau.appendChild(tao("p", "cd-huong-dan", T("b3HuongDan")));
     var tong = tao("p", "cd-tong-sao");
@@ -518,7 +693,7 @@
     dau.appendChild(giua);
     dau.appendChild(ConDuong.veMuiTen(th));
     the.appendChild(dau);
-    the.appendChild(tao("p", "cd-gioi-thieu", nn === "en" ? nv.gioiThieu.en : nv.gioiThieu.vi));
+    // 04-12-2026 (CVCEC): bỏ câu giới thiệu ngắn ("Trâu Con đi thong thả trên đường bằng…") để tập trung bài học; giữ làm nhãn cho trình đọc màn hình.
 
     // Con đường
     var duong = tao("div", "cd-duong");
@@ -529,8 +704,8 @@
 
     // Nút: Nghe mẫu / Xem Trâu Con đi, Em nói
     var nut = tao("div", "cd-nut");
-    var coMau = coGiongMau(chu);
-    var bMau = tao("button", "ttv-nut-phu cd-nut-to", coMau ? "🔈 " + T("ngheMau") : "👀 " + T("xemTrauDi"));
+    // Loa đọc mẫu từng thanh (ta, tà, tả, tã, tá, tạ): tệp giọng Kore, chưa có thì giọng máy qua TTV.phat
+    var bMau = tao("button", "ttv-nut-phu cd-nut-to", "🔈 " + T("ngheMau"));
     bMau.type = "button";
     bMau.addEventListener("click", function () {
       if (S.dangGhi) return;
@@ -644,6 +819,12 @@
   function khoiDong() {
     if (!CaoDo || !GhepTieng || !window.ConDuong) return;
     veHet();
+    // Bảng công thức (Bước 2) và bảng 6 thanh (Bước 3) cần bang-am.js, tải sau tệp này: chưa có thì vẽ lại khi có.
+    if (!window.BangAm) {
+      var daVeLai = false, veLai = function () { if (window.BangAm && !daVeLai) { daVeLai = true; veHet(); } };
+      document.addEventListener("DOMContentLoaded", veLai);
+      window.addEventListener("load", veLai);
+    }
     if (window.CONG && window.CONG.khiDoiChu) window.CONG.khiDoiChu(function () { veHet(); });
   }
 

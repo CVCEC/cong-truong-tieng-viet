@@ -132,6 +132,30 @@ test('hồ sơ dưới 13 tuổi: bắt buộc cha mẹ đồng ý và chủ tà
   await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo()));
   await assertSucceeds(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ nhomTuoi: '13-17', dongYGiamHoLuc: null, duoiNguong: false })));
 });
+// Bản 5 (04-12-2026): cha mẹ cho dùng micro ở Luyện nói – trường dongYMicro không bắt buộc, chỉ nhận bool
+test('bản 5: dongYMicro (bool, không bắt buộc) – bật, tắt, bỏ trường; sai kiểu bị chặn; ràng buộc cũ giữ nguyên', async () => {
+  const a = nguoi('a', 'a@x.org');
+  await setDoc(doc(a, 'users', 'a'), taiKhoan());
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYMicro: 'co' })));
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYMicro: 1 })));
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYMicro: true, dongYGiamHoLuc: null })));   // vẫn bắt buộc cha mẹ đồng ý
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYMicro: true, viTri: 'x' })));             // vẫn chặn trường lạ
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), hoSo({ dongYMicro: true })));
+  const cu = (await getDoc(doc(a, 'users/a/hoSo/chinh'))).data();
+  const sua = (o) => ({ ...cu, capNhat: serverTimestamp(), ...o });
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), sua({ dongYMicro: false })));
+  const { dongYMicro, ...khongCo } = cu;
+  await assertSucceeds(setDoc(doc(a, 'users/a/hoSo/chinh'), { ...khongCo, capNhat: serverTimestamp() }));
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh'), sua({ dongYMicro: null })));
+  // tài khoản 13–17 vẫn không tạo được hồ sơ cần cha mẹ đồng ý, dù có dongYMicro
+  const t = nguoi('t', 't@x.org');
+  await setDoc(doc(t, 'users', 't'), taiKhoan({ nhomTuoi: '13-17', vaiTro: 'nguoi-hoc' }));
+  await assertFails(setDoc(doc(t, 'users/t/hoSo/chinh'), hoSo({ dongYMicro: true })));
+  // người lớn: hồ sơ có dongYMicro vẫn hợp lệ (cổng không ghi, nhưng kiểu bool được nhận)
+  const l = nguoi('l', 'l@x.org');
+  await setDoc(doc(l, 'users', 'l'), taiKhoan());
+  await assertSucceeds(setDoc(doc(l, 'users/l/hoSo/chinh'), hoSo({ ...LON, choXepHang: false, maCongKhai: ma20('L'), dongYMicro: false })));
+});
 test('biệt danh: tối đa 20 ký tự, không email, không số điện thoại', async () => {
   const a = nguoi('a', 'a@x.org');
   await setDoc(doc(a, 'users', 'a'), taiKhoan());

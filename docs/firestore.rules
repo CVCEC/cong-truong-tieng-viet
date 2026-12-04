@@ -1,7 +1,10 @@
 rules_version = '2';
 // Security Rules – Trường Tiếng Việt Của Em (dự án truong-tieng-viet-cvcec)
-// Bản 4 (03-12-2026, Chính sách bảo mật 2026-12-03): tài khoản + hồ sơ học viên + tiến độ học + bảng xếp hạng
+// Bản 5 (04-12-2026, Chính sách bảo mật 2026-12-04): tài khoản + hồ sơ học viên + tiến độ học + bảng xếp hạng
 // + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 5 thay đổi (so với bản 4, chỉ một chỗ):
+//  - Hồ sơ học viên có thêm trường KHÔNG bắt buộc dongYMicro (bool): cha mẹ cho dùng micro ở Luyện nói.
+//    Mọi ràng buộc khác giữ nguyên như bản 4.
 // Bản 4 thay đổi:
 //  - Không lưu họ tên, email trong Firestore (email chỉ ở Firebase Authentication).
 //  - Tên gọi (không bắt buộc) ở users/{uid}/rieng/caNhan: CHỈ chủ tài khoản đọc/ghi; quản trị viên không đọc được.
@@ -117,7 +120,8 @@ service cloud.firestore {
       }
       function hopLeHoSo(d) {
         // Bản 4: tên gọi không còn nằm trong hồ sơ (chuyển sang rieng/caNhan); thêm duoiNguong.
-        return d.keys().hasOnly(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'duoiNguong', 'ngayTao', 'capNhat'])
+        // Bản 5: thêm dongYMicro (không bắt buộc, bool) – cha mẹ cho dùng micro ở Luyện nói.
+        return d.keys().hasOnly(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'duoiNguong', 'dongYMicro', 'ngayTao', 'capNhat'])
           && d.keys().hasAll(['bietDanh', 'conVat', 'nhomTuoi', 'doiTuong', 'nuoc', 'choXepHang', 'maCongKhai', 'dongYGiamHoLuc', 'ngayTao', 'capNhat'])
           && bietDanhSach(d.bietDanh)
           && d.conVat in ['trau', 'meo', 'cho', 'tho', 'ga', 'vit', 'ca', 'voi', 'khi', 'gau', 'cu', 'rua']
@@ -125,6 +129,7 @@ service cloud.firestore {
           && d.doiTuong in ['con-em-kieu-bao', 'nguoi-viet-o-nuoc-ngoai', 'hoc-sinh-viet-nam', 'nguoi-nuoc-ngoai', 'khac']
           && maNuoc(d.nuoc)
           && d.choXepHang is bool
+          && (!('dongYMicro' in d) || d.dongYMicro is bool)
           // Câu hỏi "dưới 14/16 tuổi?" chỉ có (và bắt buộc có) với nhóm 13–17 ở Canada, EU/EEA, Anh
           && (canHoiTuoi(d) ? d.duoiNguong is bool : !('duoiNguong' in d))
           // Hồ sơ cần cha mẹ đồng ý không được bật bảng xếp hạng (bình duyệt 01-12-2026; mở rộng 03-12-2026)

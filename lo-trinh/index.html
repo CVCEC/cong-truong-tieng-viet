@@ -145,7 +145,7 @@
 <script src="https://mau.cvcec.org/v1/ttv-lo-trinh.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=17" defer></script>
-<script type="module" src="/js/tai-khoan.js?v=12"></script>
+<script type="module" src="/js/tai-khoan.js?v=13"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="lo-trinh" data-tieu-de="tieuDe">
   <header class="cong-dau" data-cong-dau></header>
@@ -372,7 +372,7 @@
 // Đã đăng nhập: đếm bài Lộ trình đã xong theo bậc và kỹ năng (chỉ đọc dữ liệu của chính người học), rồi vẽ lại biểu đồ.
 import { db } from "/js/firebase-cvcec.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { theoDoi } from "/js/tai-khoan.js?v=12";
+import { theoDoi } from "/js/tai-khoan.js?v=13";
 let uidCu = null;
 theoDoi(async (tt) => {
   if (!tt.daBiet) return;

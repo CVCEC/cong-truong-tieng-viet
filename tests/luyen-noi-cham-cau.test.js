@@ -169,3 +169,14 @@ test("câu đã đổi sang trung tính: không còn giả định người họ
   ["về Việt Nam thăm ông bà", "tự hào là người Việt Nam", "cội nguồn", "Ở nhà em nói tiếng Việt", "sống giữa hai nền văn hóa", "sống xa quê"]
     .forEach(c => assert.ok(!tatCa.includes(c), "còn câu: " + c));
 });
+
+test("sao một lần nói: 3 khớp đúng, 2 gần đúng, 1 có cố gắng, 0 chưa nghe", () => {
+  const sao = (mau, nghe) => C.saoCau(C.chamTotNhat(mau, [nghe]));
+  assert.equal(sao("Em chào cô ạ.", "em chào cô ạ"), 3);
+  assert.equal(sao("Em chào cô ạ.", "EM CHÀO CÔ Ạ!"), 3);           // hoa thường, dấu câu
+  assert.equal(sao("hoà bình", "hòa bình"), 3);                     // kiểu bỏ dấu cũ (NFC)
+  assert.equal(sao("Em chào cô ạ.", "em chào cô a"), 2);            // sai một dấu thanh
+  assert.equal(sao("Em chào cô ạ.", "em chào"), 1);                 // mới nói được một phần
+  assert.equal(sao("Em chào cô ạ.", ""), 0);
+  assert.equal(C.saoCau(null), 0);
+});
