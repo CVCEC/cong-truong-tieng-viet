@@ -11,3 +11,6 @@
 1.00  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.  |  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.
 1.00  Các bạn đã bao giờ đến Việt Nam chưa?  |  Các bạn đã bao giờ đến Việt Nam chưa?
 1.00  Mình đến rồi, mình đã đi thăm miền Trung.  |  Mình đến rồi! Mình đã đi thăm miền Trung!
+0.93  Cuối tuần này, em sẽ thử nấu bún chả theo công thức của cô giáo.  |  Cuối tuần này, em sẽ thử nấu bún trà theo công thức của cô giáo
+1.00  Mình đã cùng các bạn làm gỏi cuốn ở lớp học.  |  Mình đã cùng các bạn làm gỏi cuốn ở lớp học
+1.00  Bạn bè của các bạn có thích món Việt không?  |  Bạn bè của các bạn có thích món Việt không?
