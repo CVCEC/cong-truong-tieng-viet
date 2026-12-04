@@ -108,7 +108,7 @@
    "auth/popup-blocked": "Trình duyệt đã chặn cửa sổ đăng nhập Google. Bạn cho phép cửa sổ bật lên rồi thử lại nhé.",
    "auth/account-exists-with-different-credential": "Email này đã đăng ký theo cách khác. Bạn thử cách đăng nhập còn lại nhé.",
    "auth/user-disabled": "Tài khoản này đang bị khoá. Liên hệ contact@cvcec.org nhé.",
-   "permission-denied": "Hệ thống chưa cho phép lưu (quy tắc bảo mật). Bạn kiểm tra lại các ô rồi thử lại nhé.",
+   "permission-denied": "Máy chủ chưa cho phép lưu thông tin này (quy tắc bảo mật). Bạn kiểm tra lại các ô rồi thử lại; nếu vẫn chưa được, báo contact@cvcec.org giúp mình nhé (tài khoản đăng nhập vẫn giữ, lần sau chỉ cần Đăng nhập để làm tiếp).",
    "macDinh": "Có lỗi xảy ra ({ma}). Bạn thử lại nhé."
   }
  },
@@ -208,7 +208,7 @@
    "auth/popup-blocked": "The browser blocked the Google sign-in window. Please allow pop-ups and try again.",
    "auth/account-exists-with-different-credential": "This email was registered another way. Please try the other sign-in option.",
    "auth/user-disabled": "This account is disabled. Please contact contact@cvcec.org.",
-   "permission-denied": "The system did not allow saving (security rules). Please check the fields and try again.",
+   "permission-denied": "The server did not allow saving this (security rules). Please check the fields and try again; if it still fails, please write to contact@cvcec.org (your sign-in account is kept, so next time just Sign in to continue).",
    "macDinh": "Something went wrong ({ma}). Please try again."
   }
  }
@@ -445,7 +445,16 @@ $("form-email").addEventListener("submit", (e) => {
   ban($("nut-email"), async () => {
     const email = $("email").value.trim(), mk = $("mat-khau").value;
     if (cheDo === "ky") {
-      const kq = await createUserWithEmailAndPassword(auth, email, mk);
+      let kq;
+      try { kq = await createUserWithEmailAndPassword(auth, email, mk); }
+      catch (e) {
+        // 04-12-2026: người đã tạo tài khoản đăng nhập nhưng chưa lưu xong bước 2–3 (ví dụ lúc quy tắc bảo mật
+        // trên máy chủ chưa khớp) bấm "Đăng ký" lại: thử đăng nhập bằng đúng email, mật khẩu đó để đi tiếp.
+        if (e && e.code === "auth/email-already-in-use") {
+          try { await signInWithEmailAndPassword(auth, email, mk); return; } catch (e2) { /* sai mật khẩu: báo lỗi cũ */ }
+        }
+        throw e;
+      }
       try { auth.languageCode = window.CONG.ngonNgu(); await sendEmailVerification(kq.user); } catch (e) {}
     } else await signInWithEmailAndPassword(auth, email, mk);
   });
