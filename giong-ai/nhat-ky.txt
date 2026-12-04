@@ -1,86 +1,24 @@
-1.00  Ông bà sống gần nhà em.  |  Ông bà sống gần nhà em
-1.00  Em mặc áo dài đi chúc Tết thầy cô.  |  Em mặc áo dài, đi chúc Tết thầy cô
-0.88  Người Việt gói bánh chưng bằng lá dong.  |  Người Việt gói bánh chưng bằng lá rong.
-1.00  Mình vui lắm, vì Tết có nhiều trò vui.  |  Mình vui lắm, vì Tết có nhiều trò vui
-1.00  Mình đi chúc Tết thầy cô và bạn bè.  |  Mình đi chúc Tết thầy cô và bạn bè.
-1.00  Các bạn chúc thầy cô thế nào?  |  Các bạn chúc thầy cô thế nào!
-1.00  Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ.  |  Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ!
-1.00  Mình đi Việt Nam du lịch cùng gia đình.  |  Mình đi Việt Nam, du lịch cùng gia đình
-1.00  Mình thích nhất là được ăn món ăn đường phố.  |  Mình thích nhất là được ăn món ăn đường phố
-1.00  Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa.  |  Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa.
-1.00  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.  |  Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.
-1.00  Các bạn đã bao giờ đến Việt Nam chưa?  |  Các bạn đã bao giờ đến Việt Nam chưa?
-1.00  Mình đến rồi, mình đã đi thăm miền Trung.  |  Mình đến rồi! Mình đã đi thăm miền Trung!
-0.93  Cuối tuần này, em sẽ thử nấu bún chả theo công thức của cô giáo.  |  Cuối tuần này, em sẽ thử nấu bún trà theo công thức của cô giáo
-1.00  Mình đã cùng các bạn làm gỏi cuốn ở lớp học.  |  Mình đã cùng các bạn làm gỏi cuốn ở lớp học
-1.00  Bạn bè của các bạn có thích món Việt không?  |  Bạn bè của các bạn có thích món Việt không?
-1.00  học hỏi  |  học hỏi
-1.00  Em sống ở Canada và đang học thêm tiếng Việt.  |  Em sống ở Canada và đang học thêm tiếng Việt.
-1.00  Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn.  |  Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn
-1.00  Lớp em vừa học về Tết Nguyên Đán, vừa học về lễ Tạ ơn.  |  lớp em vừa học về tết nguyên đán, vừa học về lễ tạ ơn.
-1.00  Các bạn thấy học về một nền văn hóa mới thế nào?  |  Các bạn thấy học về một nền văn hóa mới thế nào?
-1.00  Mình thấy thú vị, vì mình được học hỏi nhiều điều mới.  |  Mình thấy thú vị vì mình được học hỏi nhiều điều mới.
-1.00  Đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè.  |  đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè.
-1.00  Mình hỏi lại bạn và ghi từ mới vào sổ tay.  |  Mình hỏi lại bạn và ghi từ mới vào sổ tay.
-1.00  Các bạn thích phong tục nào của người Việt?  |  Các bạn thích phong tục nào của người Việt?
-0.92  Mình thích phong tục chúc Tết và lì xì cho các em nhỏ.  |  Mình thích phong tụp chúc Tết và lì xì cho các em nhỏ.
-1.00  rất vui  |  Rất vui!
-1.00  vâng ạ  |  Vâng ạ.
-1.00  hẹn gặp lại  |  Hẹn gặp lại!
-1.00  Xin chào.  |  Xin chào!
-1.00  Chào anh, chào chị.  |  Chào anh! Chào chị!
-1.00  Tôi tên là An.  |  Tôi tên là An
-1.00  Cảm ơn anh nhiều.  |  Cảm ơn anh nhiều!
-1.00  Xin lỗi, tôi không hiểu.  |  Xin lỗi, tôi không hiểu
-1.00  Xin chị nói chậm lại.  |  Xin chị nói chậm lại.
-1.00  Tạm biệt, hẹn gặp lại.  |  Tạm biệt, hẹn gặp lại!
-0.83  Xin chào! Mình là Trâu Con.  |  Xin chào! Mình là châu con!
-0.86  Chào Trâu Con. Tôi tên là An.  |  Chào châu con! Tôi tên là An.
-1.00  Rất vui được gặp các bạn.  |  Rất vui được gặp các bạn!
-1.00  Tôi cũng rất vui.  |  Tôi cũng rất vui
-1.00  Hẹn gặp lại các bạn nhé!  |  Hẹn gặp lại các bạn nhé!
-1.00  Vâng, tạm biệt.  |  Vâng, tạm biệt.
-1.00  học viên  |  Học viên!
-0.00  câu hỏi  |  Go high
-1.00  bài tập  |  Bài tập
-1.00  nhắc lại  |  nhắc lại
-1.00  Tôi học tiếng Việt.  |  Tôi học tiếng Việt
-1.00  Tôi là học viên mới.  |  Tôi là học viên mới.
-1.00  Tôi có một câu hỏi.  |  Tôi có một câu hỏi
-1.00  Từ này nghĩa là gì?  |  Từ này nghĩa là gì?
-1.00  Cái này tiếng Việt là gì?  |  Cái này tiếng Việt là gì?
-1.00  Xin nhắc lại một lần nữa.  |  Xin nhắc lại một lần nữa
-1.00  Vâng, tôi hiểu rồi.  |  Vâng, tôi hiểu rồi.
-1.00  Chào các bạn! Hôm nay chúng ta học từ mới.  |  Chào các bạn! Hôm nay chúng ta học từ mới!
-1.00  Xin lỗi, tôi có một câu hỏi.  |  Xin lỗi, tôi có một câu hỏi
-1.00  Vâng, các bạn hỏi đi.  |  Vâng, các bạn hỏi đi.
-1.00  Từ "quyển sách" nghĩa là gì?  |  Từ quyển sách nghĩa là gì?
-1.00  "Quyển sách" nghĩa là "book".  |  quyển sách, nghĩa là book
-1.00  Vâng, tôi hiểu rồi. Cảm ơn.  |  Vâng, tôi hiểu rồi. Cảm ơn.
-Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-1.00  sinh viên  |  Sinh viên
-1.00  nhân viên  |  nhân viên
-1.00  công ty  |  Công ty
-0.50  thành phố  |  Tình phố
-0.00  quốc tịch  |  Cuộc tích
-1.00  làm quen  |  làm quen
-1.00  Tôi là sinh viên năm thứ hai.  |  Tôi là sinh viên năm thứ hai.
-1.00  Tôi làm việc ở một công ty du lịch.  |  Tôi làm việc ở một công ty du lịch
-1.00  Tôi đang sống ở thành phố Toronto.  |  Tôi đang sống ở thành phố Toronto.
-1.00  Tôi học tiếng Việt được ba tháng.  |  Tôi học tiếng Việt được 3 tháng
-Lô 10 câu – Gemini không trả tiếng: 402: {
+Lô 7 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 10 câu – Gemini không trả tiếng: 402: {
+Lô 7 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 5 câu – Gemini không trả tiếng: 402: {
+Lô 3 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 5 câu – Gemini không trả tiếng: 402: {
+Lô 3 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
@@ -108,11 +46,47 @@ Lô 1 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
+Lô 4 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
+Lô 4 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 2 câu – Gemini không trả tiếng: 402: {
+  "error": {
+    "code": 402,
+    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Lô 1 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
