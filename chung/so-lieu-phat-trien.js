@@ -12,8 +12,8 @@
  * Lấy ngày 04-12-2026 từ:
  *   https://leadingurbanchange.cvcec.org/ (Final report · Leading Urban Change 2026)
  *   https://www.cvcec.org/programs/viet-youth-readiness-hub
- * Lưu ý cho CVCEC: báo cáo Leading Urban Change ghi "1 of 15 projects (16 participants)", còn cvcec.org ghi
- * "1 of 16 initiatives/projects". Trang này chép theo báo cáo Leading Urban Change; CVCEC thống nhất lại nếu cần.
+ * CVCEC xác nhận 04-12-2026: "1 trong 15 dự án" là đúng (có dự án hai người chung); số bài học dùng 436
+ * (tổng bài học và hoạt động trên các góc, theo cvcec.org) thay cho số 70 của báo cáo Leading Urban Change.
  */
 (function () {
   var LUC = { ten: "leadingurbanchange.cvcec.org", url: "https://leadingurbanchange.cvcec.org/", ngayLay: "04-12-2026" };
@@ -30,7 +30,7 @@
         the: [
           { so: "1/15", vi: "dự án (16 người tham gia) trong khoá Leading Urban Change 2026", en: "1 of 15 projects (16 participants) in the Leading Urban Change 2026 cohort" },
           { so: "300+", vi: "học sinh, thanh niên và phụ huynh được tiếp cận qua cẩm nang định hướng", en: "students, youth and parents reached with orientation guides" },
-          { so: "70", vi: "bài học tiếng Việt trực tuyến miễn phí", en: "free online Vietnamese lessons" },
+          { so: "436", vi: "bài học và hoạt động miễn phí trên các góc học của Trường Tiếng Việt Của Em", en: "free lessons and activities across the corners of Trường Tiếng Việt Của Em", nguon: { ten: "cvcec.org", url: "https://www.cvcec.org/", ngayLay: "04-12-2026" } },
           { so: "15+", vi: "thủ lĩnh thanh niên được tập huấn trực tiếp", en: "youth leaders trained in person" },
           { so: "10+", vi: "đối tác tổ chức tại Canada và Việt Nam", en: "institutional partners in Canada and Vietnam" },
           { so: "3", vi: "tỉnh bang có giáo viên tình nguyện", en: "provinces with volunteer teachers" }
