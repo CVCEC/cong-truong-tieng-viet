@@ -772,37 +772,41 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 }
 .tk-menu a.tk-cvcec svg { width: 18px; height: 18px; }
 
-/* ================= Đợt 5: biểu đồ "Hành trình phát triển" (/gioi-thieu/) ================= */
-.bdpt-the { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 24px; max-width: 880px; margin: 0 auto; box-sizing: border-box; }
-.bdpt-chu-giai { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; padding: 0; list-style: none; font-weight: 800; color: var(--ttv-chu); }
-.bdpt-chu-giai li { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.bdpt-o-mau { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
-.bdpt-don-vi { font-weight: 600; color: var(--ttv-chu-phu); }
-.bdpt-nhan-trong { font-size: .85rem; font-weight: 700; color: var(--ttv-chu-phu); background: var(--ttv-nen); border: 1px dashed var(--ttv-chu-phu); border-radius: 999px; padding: 2px 10px; }
-.bdpt-hinh { position: relative; }
-.bdpt-svg { display: block; width: 100%; height: auto; }
-.bdpt-luoi { stroke: var(--ttv-vien); stroke-width: 1; }
-.bdpt-day { stroke: var(--ttv-chu-phu); stroke-width: 1.5; }
-.bdpt-truc { fill: var(--ttv-chu-phu); font: 600 13px var(--ttv-phong); }
-.bdpt-gia-tri { fill: var(--ttv-chu); font: 800 13px var(--ttv-phong); }
-.bdpt-cot { stroke: var(--ttv-the); stroke-width: 1; }
-.bdpt-trong .bdpt-luoi, .bdpt-trong .bdpt-day { stroke-dasharray: 6 6; }
-.bdpt-trong-chu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
-.bdpt-trong-tieu-de { margin: 0; padding: 6px 16px; border-radius: 999px; background: var(--ttv-nen); border: 2px dashed var(--ttv-chu-phu); font-weight: 800; color: var(--ttv-chu); }
-.bdpt-trong-mo-ta { margin: 8px 0 0; max-width: 32em; font-size: .92rem; color: var(--ttv-chu-phu); background: var(--ttv-the); }
-.bdpt-bang-cuon { overflow-x: auto; margin-top: 16px; }
+/* ================= Đợt 5: "Hành trình phát triển" (/gioi-thieu/): thẻ số liệu, cột theo hạng mục, mốc ================= */
+.bdpt { display: grid; gap: 20px; max-width: 960px; margin: 0 auto; }
+.bdpt-the { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 24px; box-sizing: border-box; min-width: 0; }
+.bdpt-nhom + .bdpt-nhom, .bdpt-nhom + .bdpt-bd { margin-top: 24px; padding-top: 20px; border-top: 2px solid var(--ttv-vien); }
+.bdpt-nhom-ten { margin: 0 0 12px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.2rem; color: var(--ttv-chu); }
+.bdpt-the-luoi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bdpt-so-the { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 18px; background: var(--ttv-nen); border: 2px solid var(--ttv-vien); }
+.bdpt-so { font-family: var(--ttv-phong-tieu-de); font-size: 2rem; line-height: 1.1; font-weight: 800; color: var(--ttv-chinh); }
+.bdpt-so-chu { font-weight: 700; color: var(--ttv-chu); line-height: 1.35; }
+.bdpt-so-nguon { font-size: .85rem; color: var(--ttv-chu-phu); }
+.bdpt-nhan-trong { display: inline-block; margin: 0; font-size: .95rem; font-weight: 700; color: var(--ttv-chu-phu); background: var(--ttv-nen); border: 2px dashed var(--ttv-chu-phu); border-radius: 999px; padding: 4px 14px; }
+.bdpt-bd { margin: 0; }
+.bdpt-ghi-chu { margin: -6px 0 10px; color: var(--ttv-chu-phu); font-size: .95rem; }
+.bdpt-cot-ds { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bdpt-cot-nhan { display: block; font-weight: 700; color: var(--ttv-chu); margin-bottom: 4px; }
+.bdpt-cot-hang { display: flex; align-items: center; gap: 10px; }
+.bdpt-ray { flex: 1 1 auto; height: 18px; border-radius: 4px; background: var(--ttv-nen); overflow: hidden; }
+.bdpt-cot { display: block; height: 100%; border-radius: 4px; background: var(--ttv-chu); }
+.bdpt-gia-tri { flex: 0 0 2.5em; font-weight: 800; color: var(--ttv-chu); }
+.bdpt-bang-cuon { overflow-x: auto; margin-top: 12px; }
 .bdpt-bang { width: 100%; border-collapse: collapse; font-size: .95rem; }
-.bdpt-bang caption { text-align: left; font-weight: 800; color: var(--ttv-chu); padding-bottom: 6px; }
-.bdpt-bang th, .bdpt-bang td { padding: 8px 10px; border-bottom: 1px solid var(--ttv-vien); text-align: left; }
+.bdpt-bang th, .bdpt-bang td { padding: 6px 10px; border-bottom: 1px solid var(--ttv-vien); text-align: left; }
 .bdpt-bang thead th { color: var(--ttv-chu-phu); font-weight: 700; }
-.bdpt-o-trong { color: var(--ttv-chu-phu); font-style: italic; }
-.bdpt-phu { margin: 20px 0 6px; font-family: var(--ttv-phong-tieu-de); font-size: 1.05rem; color: var(--ttv-chu); }
-.bdpt-moc { margin: 0; padding-left: 20px; }
-.bdpt-moc li { margin: 0 0 6px; }
-.bdpt-the a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
-.bdpt-nguon { margin: 12px 0 0; font-size: .92rem; color: var(--ttv-chu-phu); }
+.bdpt-bang td { text-align: right; font-weight: 800; color: var(--ttv-chu); }
+.bdpt-moc { margin: 0; padding: 0; list-style: none; border-left: 3px solid var(--ttv-vien); }
+.bdpt-moc li { position: relative; margin: 0 0 12px; padding-left: 18px; }
+.bdpt-moc li::before { content: ""; position: absolute; left: -8px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--ttv-chinh); }
+.bdpt-moc-ngay { display: block; color: var(--ttv-chu); }
+.bdpt a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
+.bdpt-nguon, .bdpt-cap-nhat { margin: 10px 0 0; font-size: .92rem; color: var(--ttv-chu-phu); }
 .bdpt-an { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) { .bdpt-the-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .bdpt-the { padding: 16px; }
-  .bdpt-trong-mo-ta { display: none; }
+  .bdpt-so { font-size: 1.6rem; }
+  .bdpt-so-the { padding: 12px; }
 }
+@media (max-width: 380px) { .bdpt-the-luoi { grid-template-columns: 1fr; } }
