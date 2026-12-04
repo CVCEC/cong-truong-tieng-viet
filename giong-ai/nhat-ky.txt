@@ -1,1 +1,7 @@
 1.00  Ông bà sống gần nhà em.  |  Ông bà sống gần nhà em
+1.00  Em mặc áo dài đi chúc Tết thầy cô.  |  Em mặc áo dài, đi chúc Tết thầy cô
+0.88  Người Việt gói bánh chưng bằng lá dong.  |  Người Việt gói bánh chưng bằng lá rong.
+1.00  Mình vui lắm, vì Tết có nhiều trò vui.  |  Mình vui lắm, vì Tết có nhiều trò vui
+1.00  Mình đi chúc Tết thầy cô và bạn bè.  |  Mình đi chúc Tết thầy cô và bạn bè.
+1.00  Các bạn chúc thầy cô thế nào?  |  Các bạn chúc thầy cô thế nào!
+1.00  Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ.  |  Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ!
