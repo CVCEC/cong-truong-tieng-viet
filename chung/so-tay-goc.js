@@ -8,7 +8,8 @@
  *   gắn lang tương ứng; không tự dịch.
  * Kho báu: mục "Bảy trò chơi" chuyển từ trang chủ Kho báu về đây (Đợt H, CVCEC 04-12-2026; chép nguyên văn từ app.js của khobautiengviet).
  * Kho báu: mục "Ba anh em khác nhau thế nào?" vẫn ở trang Kho báu (CVCEC giữ, 30-11-2026), nên không chép vào đây.
- * Ẩm thực Việt: khối "Tổng quan · Overview and goals" (What's inside, By the end, you can) chuyển từ trang chủ venhaem (Đợt H, 04-12-2026; chỉ có bản tiếng Anh).
+ * Ẩm thực Việt (Đợt H, 04-12-2026; chỉ có bản tiếng Anh): chuyển từ trang chủ venhaem các ý của "Tổng quan" và "Hướng dẫn · Study guide"
+ *   không trùng với khối sẵn có và không nhắc chương trình chuyến đi đang tạm ẩn (host family, video, coffee talk); bỏ các ý còn lại.
  * Khám phá Việt Nam: câu ghi chú của mục "Dành cho bố mẹ / thầy cô" trong Cài đặt (js/app.js) chuyển về cuối khối "Hướng dẫn cho cha mẹ & thầy cô" (Đợt H, 04-12-2026).
  * Không ghi tên trẻ, phụ huynh.
  */
@@ -339,17 +340,6 @@ window.CONG_SO_TAY = {
    }
   },
   {
-   "khoa": "tong-quan",
-   "tieuDe": {
-    "vi": "",
-    "en": "What's inside"
-   },
-   "html": {
-    "vi": "",
-    "en": "<ul><li><b>Home dishes</b> we cook with families on the trip: two with pork, two with chicken, two with beef and two vegetarian, from Hanoi, Hội An and central Vietnam.</li><li>Every lesson is explained in English, with Vietnamese steps read in the school's recorded voice.</li><li>A pronunciation guide for the six tones, and three games per dish.</li></ul>"
-   }
-  },
-  {
    "khoa": "hoc-xong",
    "tieuDe": {
     "vi": "",
@@ -357,7 +347,7 @@ window.CONG_SO_TAY = {
    },
    "html": {
     "vi": "",
-    "en": "<ul><li>Name the ingredients you'll see at the market and in the kitchen.</li><li>Follow, and say, simple cooking steps in Vietnamese.</li><li>Hear the six tones and read our pronunciation guide.</li><li>Join in when your host family cooks, and start on your short video with confidence.</li></ul>"
+    "en": "<ul><li>Name the ingredients you'll see at the market and in the kitchen.</li><li>Follow, and say, simple cooking steps in Vietnamese.</li><li>Hear the six tones and read our pronunciation guide.</li></ul>"
    }
   },
   {
@@ -380,6 +370,28 @@ window.CONG_SO_TAY = {
    "html": {
     "vi": "",
     "en": "<ul><li><b>Listen</b> Hear how to make the dish in English, then the steps read aloud in Vietnamese.</li><li><b>Learn the words</b> Key ingredients and verbs. Tap each word to hear it.</li><li><b>Follow the steps</b> Short Vietnamese steps you can hear, with a plain English line.</li><li><b>Play</b> Three games: put the steps in order, listen and choose, say it aloud. Up to 9 stars per dish.</li></ul>"
+   }
+  },
+  {
+   "khoa": "khac",
+   "tieuDe": {
+    "vi": "",
+    "en": "Each session"
+   },
+   "html": {
+    "vi": "",
+    "en": "<ul><li><b>Short and regular:</b> 20–30 minutes, two or three times a week. One dish a week is a good pace.</li><li><b>Sound on:</b> tap any Vietnamese word to hear it, then say it out loud. Speaking matters more than tapping the right answer.</li></ul>"
+   }
+  },
+  {
+   "khoa": "khac",
+   "tieuDe": {
+    "vi": "",
+    "en": "Good to know"
+   },
+   "html": {
+    "vi": "",
+    "en": "<ul><li>The grey line under each Vietnamese word spells it the English way, Hanoi style. The small arrow shows the tone.</li><li>The “say it aloud” game uses your microphone if your browser allows it. If not, you listen and check yourself.</li></ul>"
    }
   }
  ],
