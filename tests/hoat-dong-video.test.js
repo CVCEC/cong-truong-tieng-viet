@@ -21,10 +21,10 @@ function docVtt(f) {
   s.split(/\n\n+/).slice(1).forEach(k => {
     const d = k.trim().split("\n");
     if (d.length < 3) return;
-    const m = /^(\d\d):(\d\d):(\d\d)\.(\d{3}) --> (\d\d):(\d\d):(\d\d)\.(\d{3})$/.exec(d[1]);
+    const m = /^(\d\d):(\d\d):(\d\d)\.(\d{3}) --> (\d\d):(\d\d):(\d\d)\.(\d{3})( .*)?$/.exec(d[1]);
     assert.ok(m, "dòng thời gian sai: " + d[1]);
     const g = (a, b, c, e) => +a * 3600 + +b * 60 + +c + +e / 1000;
-    cue.push({ bd: g(m[1], m[2], m[3], m[4]), kt: g(m[5], m[6], m[7], m[8]), chu: d.slice(2).join("\n") });
+    cue.push({ bd: g(m[1], m[2], m[3], m[4]), kt: g(m[5], m[6], m[7], m[8]), chu: d.slice(2).join(" ") });
   });
   return cue;
 }
@@ -87,7 +87,8 @@ test("câu đọc của video có trong giong-ai/can-doc.tsv (robot giọng Kore
   KB.hoatDongCoVideo().forEach(({ hd }) => {
     KB.cauDoc(hd).forEach(c => {
       assert.ok(co.has(c.tep), "thiếu " + c.tep + " – chạy node tools/tao-can-doc.js");
-      assert.equal(co.get(c.tep)[1], c.chu);
+      assert.equal(co.get(c.tep)[1], c.chuDoc);
+      assert.doesNotMatch(c.chuDoc, /×/);
       assert.equal(co.get(c.tep)[2], "hoat-dong-video");
     });
   });
@@ -103,4 +104,13 @@ test("trang: thẻ video không có nút tải về, có phụ đề EN và VI",
   assert.doesNotMatch(js, /speechSynthesis/);
   const html = fs.readFileSync(path.join(GOC, "hoat-dong/index.html"), "utf8");
   assert.match(html, /\/hoat-dong\/video\/video\.js\?v=\d+/);
+});
+
+test("phụ đề: mỗi dòng không quá 48 ký tự để điện thoại hiện đủ", () => {
+  const ds = danhSach();
+  Object.keys(ds).forEach(slug => ["vi", "en"].forEach(nn => {
+    fs.readFileSync(path.join(GOC, "hoat-dong", ds[slug].vtt[nn]), "utf8").split("\n")
+      .filter(d => d && !/^\d+$/.test(d) && !/-->/.test(d) && d !== "WEBVTT")
+      .forEach(d => assert.ok(d.length <= 48 || !d.includes(" "), slug + "." + nn + ": " + d));
+  }));
 });

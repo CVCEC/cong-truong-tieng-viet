@@ -11,19 +11,19 @@
   html, body { margin: 0; padding: 0; background: var(--ttv-nen); }
   body { width: 1280px; height: 720px; overflow: hidden; font-family: var(--ttv-phong); color: var(--ttv-chu); }
   #khung { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ttv-nen); }
-  #canh { position: absolute; left: 16px; top: 16px; width: 912px; height: 513px; border-radius: 28px; overflow: hidden;
+  #canh { position: absolute; left: 16px; top: 16px; width: 832px; height: 468px; border-radius: 28px; overflow: hidden;
     background: var(--ttv-the); border: 3px solid var(--ttv-vien); box-sizing: border-box; }
   #canh svg { display: block; width: 100%; height: 100%; }
   /* học sinh vẽ cách điệu, không vẽ mặt chi tiết */
   #canh .hd-canh .mat, #canh .hd-canh .mieng { display: none; }
-  #ben { position: absolute; left: 944px; top: 16px; width: 320px; height: 513px; box-sizing: border-box; padding: 22px 22px 18px;
+  #ben { position: absolute; left: 864px; top: 16px; width: 400px; height: 468px; box-sizing: border-box; padding: 20px 22px 16px;
     background: var(--ttv-the); border: 3px solid var(--ttv-vien); border-radius: 28px; display: flex; flex-direction: column; gap: 10px; }
-  .nhan { margin: 0; font-weight: 800; font-size: 17px; color: var(--ttv-chu-phu); line-height: 1.25; }
+  .nhan { margin: 0; font-weight: 800; font-size: 21px; color: var(--ttv-chu-phu); line-height: 1.25; }
   .so-buoc { align-self: flex-start; margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--ttv-chinh); color: #FFFFFF;
-    font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 22px; line-height: 1.2; }
-  .tieu-de { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 31px; line-height: 1.12; color: var(--ttv-chu); }
-  .phu { margin: 0; font-weight: 700; font-size: 20px; color: var(--ttv-chu-phu); }
-  .noi-dung { margin: 0; flex: 1 1 auto; min-height: 0; overflow: hidden; font-weight: 700; line-height: 1.38; color: var(--ttv-chu); }
+    font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 27px; line-height: 1.2; }
+  .tieu-de { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 38px; line-height: 1.12; color: var(--ttv-chu); }
+  .phu { margin: 0; font-weight: 700; font-size: 25px; color: var(--ttv-chu-phu); }
+  .noi-dung { margin: 0; flex: 1 1 auto; min-height: 0; overflow: hidden; font-weight: 700; line-height: 1.3; color: var(--ttv-chu); }
   .noi-dung span { border-radius: 8px; padding: 1px 3px; margin: 0 -3px; transition: none; }
   .noi-dung span.dang { background: color-mix(in srgb, var(--ttv-sao) 38%, var(--ttv-the)); }
   .noi-dung span.qua { color: var(--ttv-chu); }
@@ -31,12 +31,12 @@
   .tien-do { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .tien-do li { flex: 1 1 0; height: 10px; border-radius: 5px; background: var(--ttv-vien); overflow: hidden; }
   .tien-do li i { display: block; height: 100%; background: var(--ttv-chinh); }
-  .thong-so { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 19px; }
+  .thong-so { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 23px; }
   .thong-so li { padding: 8px 14px; border-radius: 14px; background: var(--ttv-nen); }
-  .logo-lon { width: 270px; height: auto; align-self: center; margin: 8px 0 4px; }
-  .ket { font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0; }
-  .ban-quyen { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--ttv-chu-phu); opacity: .85; }
-  #dai { position: absolute; left: 0; top: 545px; width: 1280px; height: 175px; }
+  .logo-lon { width: 330px; height: auto; align-self: center; margin: 8px 0 4px; }
+  .ket { font-weight: 700; font-size: 23px; line-height: 1.4; margin: 0; }
+  .ban-quyen { margin-top: auto; font-size: 18px; font-weight: 700; color: var(--ttv-chu-phu); opacity: .85; }
+  #dai { position: absolute; left: 0; top: 500px; width: 1280px; height: 220px; }
   #dai svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   #dai .logo { position: absolute; left: 22px; bottom: 16px; width: 150px; height: auto; }
   #man { position: absolute; inset: 0; background: var(--ttv-nen); opacity: 0; pointer-events: none; }
@@ -107,7 +107,7 @@
     var h = "";
     if (c.loai === "mo") {
       h += '<p class="nhan">Gợi ý hoạt động học</p>';
-      h += '<h2 class="tieu-de" style="font-size:40px">' + esc(hd.ten) + "</h2>";
+      h += '<h2 class="tieu-de" style="font-size:46px">' + esc(hd.ten) + "</h2>";
       h += '<p class="phu" lang="en">' + esc(hd.ten_en) + "</p>";
       h += '<ul class="thong-so"><li>Bậc ' + esc(khoang([Math.min.apply(null, hd.bac), Math.max.apply(null, hd.bac)])) + " (Khung 6 bậc)</li>" +
         "<li>" + esc(khoang(hd.thoi_luong)) + " phút</li><li>" + esc(khoang(hd.si_so)) + " học viên</li><li>" + n + " bước</li></ul>";
@@ -126,10 +126,10 @@
     elBen.innerHTML = h;
     var nd = elBen.querySelector(".noi-dung");
     if (nd) { // chữ vừa khung
-      for (var fs = 25; fs >= 16; fs--) { nd.style.fontSize = fs + "px"; if (nd.scrollHeight <= nd.clientHeight + 1) break; }
+      for (var fs = 36; fs >= 22; fs--) { nd.style.fontSize = fs + "px"; if (nd.scrollHeight <= nd.clientHeight + 1) break; }
     }
     var td = elBen.querySelector(".tieu-de");
-    if (td && c.loai === "buoc") for (var f2 = 31; f2 >= 22 && td.scrollHeight > 2.3 * f2 * 1.12; f2--) td.style.fontSize = f2 + "px";
+    if (td && c.loai === "buoc") for (var f2 = 38; f2 >= 26 && td.scrollHeight > 2.3 * f2 * 1.12; f2--) td.style.fontSize = f2 + "px";
     canhDang = i;
   }
 

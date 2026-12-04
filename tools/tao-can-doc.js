@@ -38,7 +38,7 @@ NghePhanBiet.tatCaTieng().forEach(function (chu) { them(ChamCau.maCau(chu), chu,
 VideoHd.hoatDongCoVideo().forEach(function (x) {
   VideoHd.cauDoc(x.hd).forEach(function (c) {
     if (co[c.tep]) return; co[c.tep] = true;
-    dong.push(c.tep + "\t" + c.chu.replace(/\t|\n/g, " ") + "\thoat-dong-video\t");
+    dong.push(c.tep + "\t" + c.chuDoc.replace(/\t|\n/g, " ") + "\thoat-dong-video\t");
   });
 });
 

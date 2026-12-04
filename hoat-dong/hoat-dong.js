@@ -537,12 +537,12 @@
   // Thẻ <video>: phát sau khi người dùng chạm, không nút tải về, không ảnh-trong-ảnh. Chữ tiếng Việt nằm trong khung hình;
   // phụ đề tiếng Anh bật sẵn khi trang ở English, phụ đề tiếng Việt chọn được ở nút CC.
   function theVideo(hd, mp4, id) {
-    var en = nn() === "en";
+    var en = nn() === "en", v = mp4.ban || mp4.ngay;
     return '<video id="' + esc(id) + '" class="hd-mp4" lang="vi" controls playsinline preload="metadata" controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback' +
-      ' poster="' + esc(duongDan(mp4.poster, mp4.ngay)) + '" width="1280" height="720" aria-label="' + esc(c().mVideo + ": " + hd.ten) + '">' +
-      '<source src="' + esc(duongDan(mp4.mp4, mp4.ngay)) + '" type="video/mp4">' +
-      '<track kind="subtitles" srclang="en" label="English" src="' + esc(duongDan(mp4.vtt.en, mp4.ngay)) + '"' + (en ? " default" : "") + ">" +
-      '<track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(duongDan(mp4.vtt.vi, mp4.ngay)) + '">' +
+      ' poster="' + esc(duongDan(mp4.poster, v)) + '" width="1280" height="720" aria-label="' + esc(c().mVideo + ": " + hd.ten) + '">' +
+      '<source src="' + esc(duongDan(mp4.mp4, v)) + '" type="video/mp4">' +
+      '<track kind="subtitles" srclang="en" label="English" src="' + esc(duongDan(mp4.vtt.en, v)) + '"' + (en ? " default" : "") + ">" +
+      '<track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(duongDan(mp4.vtt.vi, v)) + '">' +
       '<p class="hd-mp4-khong">' + esc(c().mp4KhongPhat) + "</p></video>";
   }
   function datPhuDe(v) {
