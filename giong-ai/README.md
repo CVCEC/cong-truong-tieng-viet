@@ -10,3 +10,4 @@ Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai
 - **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp (cột `tep`) vào `bo.txt`, mỗi dòng một tệp.
 - **Tệp đã có không bị ghi đè**, kể cả bản thu giọng người thật đặt vào sau.
 - Cột `cach` trong `can-doc.tsv`: trống = câu thường · `van` = chữ cái, vần, đánh vần (đọc theo âm) · `truyen` = kể chuyện · `nhip` / `ca-bai` = đồng dao, vè đọc theo nhịp.
+- **Video hoạt hình trang Hoạt động (04-12-2026):** cuối `can-doc.tsv` có các câu nhóm `hoat-dong-video` (tệp `hoat-dong/am-thanh/<slug>-<số>.mp3`, lời nguyên văn tên và các bước trong `hoat-dong/du-lieu.js`). Muốn robot đọc nhóm này trước, ghi `CHI_NHOM=hoat-dong-video` vào `chay.txt`. Khi đã có tệp, chạy `node tools/dung-video-hoat-dong.js` để chèn giọng vào video.
