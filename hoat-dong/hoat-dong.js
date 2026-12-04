@@ -3,6 +3,10 @@
  * Dữ liệu: HOAT_DONG trong du-lieu.js. Địa chỉ: /hoat-dong/ (thư viện), /hoat-dong/#<slug> (một hoạt động).
  * Nạp SAU cvcec-chung.js và cong.js (đều defer). Không dùng giọng máy: video chỉ phát tệp
  * am-thanh/<slug>-<số bước>.mp3 nếu có; chưa có tệp thì chạy cảnh và phụ đề, không tiếng.
+ * Video hoạt hình MP4 (thí điểm 04-12-2026): hoạt động có mục trong hoat-dong/video/video.js (window.HD_VIDEO,
+ * do tools/dung-video-hoat-dong.js ghi ra) có nút "Xem video" trên thẻ (mở hộp video trong trang) và video MP4
+ * thay cho video 2D dựng bằng SVG ở trang chi tiết. Phụ đề: chữ tiếng Việt trong khung hình; tệp .vtt tiếng Anh
+ * bật sẵn khi trang ở English. Không có nút tải về.
  * Không tạo khoá localStorage nào.
  * Kho gốc: toàn bộ hoạt động của "Khơi nguồn sáng tạo hoạt động ESL" được đọc trực tiếp từ
  * hoat-dong/games.csv (bản chép từ esl.trangphan.org/data/games.csv, 03-12-2026; cập nhật thì chép tệp mới vào đây). Địa chỉ một hoạt động gốc: /hoat-dong/#goc-<slug>.
@@ -81,6 +85,10 @@
       denCanh: "Đến cảnh ",
       videoGhi: "Video 2D chạy cảnh và phụ đề tiếng Việt. Các bước đánh số bên dưới là lời của video; chạm vào một bước để xem cảnh đó. Giọng đọc chuẩn của trường sẽ được thêm sau.",
       videoGhiCoAm: "Video 2D có giọng đọc chuẩn của trường và phụ đề tiếng Việt. Các bước đánh số bên dưới là lời của video.",
+      xemVideo: "Xem video", xemVideoCua: "Xem video: ", dongVideo: "Đóng video", moHoatDong: "Xem các bước và giáo án",
+      mp4Ghi: "Video hoạt hình có nhạc, chữ tiếng Việt trong khung hình và phụ đề tiếng Anh (chọn ở nút CC). Giọng đọc chuẩn của trường sẽ được thêm sau. Các bước đánh số bên dưới là lời của video.",
+      mp4GhiCoAm: "Video hoạt hình có giọng đọc chuẩn của trường, nhạc, chữ tiếng Việt trong khung hình và phụ đề tiếng Anh (chọn ở nút CC). Các bước đánh số bên dưới là lời của video.",
+      mp4KhongPhat: "Trình duyệt này chưa phát được video. Các bước của hoạt động ở ngay bên dưới.",
       buoc: "Bước ",
       mucTieu: "Mục tiêu bài học", tieuChi: "Tiêu chí thành công",
       khoiDong: "Khởi động", chinh: "Hoạt động chính", cungCo: "Củng cố",
@@ -169,6 +177,10 @@
       denCanh: "Go to scene ",
       videoGhi: "The 2D video plays scenes with Vietnamese subtitles. The numbered steps below are its script; tap a step to see that scene. The school's narration will be added later.",
       videoGhiCoAm: "The 2D video has the school's narration and Vietnamese subtitles. The numbered steps below are its script.",
+      xemVideo: "Watch video", xemVideoCua: "Watch video: ", dongVideo: "Close video", moHoatDong: "See the steps and lesson plan",
+      mp4Ghi: "The animated video has music, Vietnamese on-screen text and English subtitles (CC button). The school's narration will be added later. The numbered steps below are its script.",
+      mp4GhiCoAm: "The animated video has the school's narration, music, Vietnamese on-screen text and English subtitles (CC button). The numbered steps below are its script.",
+      mp4KhongPhat: "This browser cannot play the video. The activity steps are right below.",
       buoc: "Step ",
       mucTieu: "Learning goals", tieuChi: "Success criteria",
       khoiDong: "Warm-up", chinh: "Main activity", cungCo: "Wrap-up",
@@ -411,6 +423,8 @@
     while ((m = re.exec(noiDung)) && ra.length < 2) if (ra.indexOf(m[1]) < 0) ra.push(m[1]);
     return ra;
   }
+  // Công cụ dựng video MP4 (tools/video-hoat-dong/khung.html) vẽ cảnh bằng chính các hàm này
+  window.HD_CANH = { veCanh: veCanh, loiTuBuoc: loiTuBuoc };
 
   /* ---------- Thư viện ---------- */
   var loc = { tim: "", ng: "", kn: "", bac: "", dt: "", tl: "", ss: "", tb: "" };
@@ -493,7 +507,9 @@
       '<h3 class="hd-the-ten">' + esc(tenChinh(hd)) + '</h3><p class="hd-the-phu">' + esc(tenPhu(hd)) + "</p>" +
       '<ul class="hd-nhan-hang">' + nhanKyNang(hd) + "</ul>" +
       '<p class="hd-the-thong-so"><span>' + esc(khoang(hd.thoi_luong, cc.phut)) + "</span><span>" + esc(khoang(hd.si_so, cc.hocVien)) + "</span><span>" +
-      esc(chuCap(hd.bac)) + "</span><span>" + esc(hd.thiet_bi ? cc.tbCo : cc.tbKhong) + "</span></p></span></a></li>";
+      esc(chuCap(hd.bac)) + "</span><span>" + esc(hd.thiet_bi ? cc.tbCo : cc.tbKhong) + "</span></p></span></a>" +
+      (videoCua(hd) ? '<button type="button" class="hd-nut-video" data-video="' + esc(hd.slug) + '" aria-label="' + esc(cc.xemVideoCua + tenChinh(hd)) + '">' +
+        BIEU_PHAT + "<span>" + esc(cc.xemVideo) + "</span></button>" : "") + "</li>";
   }
 
   function locLai() {
@@ -502,9 +518,87 @@
     if (!luoi) return;
     luoi.innerHTML = ds.length ? ds.map(theHd).join("") :
       '<li class="hd-trong"><div><img src="' + esc(anh("trau-thinking.png")) + '" width="333" height="340" alt="">' + esc(c().trong) + "</div></li>";
+    Array.prototype.forEach.call(luoi.querySelectorAll(".hd-nut-video"), function (b) {
+      b.addEventListener("click", function () { moHopVideo(timHd(b.getAttribute("data-video")), b); });
+    });
     var cc = c();
     document.getElementById("hd-dem").textContent = cc.dem(ds.length, DS.length) +
       (khoGoc === "dang-tai" ? cc.demTai : khoGoc === "loi" ? cc.demLoi : cc.demThem(SO_CHUYEN_THE));
+  }
+
+  /* ---------- Video hoạt hình MP4 (hoat-dong/video/, tools/dung-video-hoat-dong.js) ---------- */
+  var BIEU_PHAT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+  function videoCua(hd) {
+    var ds = window.HD_VIDEO;
+    return hd && !hd.goc && ds && Object.prototype.hasOwnProperty.call(ds, hd.slug) ? ds[hd.slug] : null;
+  }
+  function phutGiay(x) { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ":" + ("0" + (x % 60)).slice(-2); }
+  function duongDan(p, v) { return "/hoat-dong/" + p + (v ? "?v=" + encodeURIComponent(v) : ""); }
+  // Thẻ <video>: phát sau khi người dùng chạm, không nút tải về, không ảnh-trong-ảnh. Chữ tiếng Việt nằm trong khung hình;
+  // phụ đề tiếng Anh bật sẵn khi trang ở English, phụ đề tiếng Việt chọn được ở nút CC.
+  function theVideo(hd, mp4, id) {
+    var en = nn() === "en";
+    return '<video id="' + esc(id) + '" class="hd-mp4" lang="vi" controls playsinline preload="metadata" controlsList="nodownload noremoteplayback" disablePictureInPicture disableRemotePlayback' +
+      ' poster="' + esc(duongDan(mp4.poster, mp4.ngay)) + '" width="1280" height="720" aria-label="' + esc(c().mVideo + ": " + hd.ten) + '">' +
+      '<source src="' + esc(duongDan(mp4.mp4, mp4.ngay)) + '" type="video/mp4">' +
+      '<track kind="subtitles" srclang="en" label="English" src="' + esc(duongDan(mp4.vtt.en, mp4.ngay)) + '"' + (en ? " default" : "") + ">" +
+      '<track kind="subtitles" srclang="vi" label="Tiếng Việt" src="' + esc(duongDan(mp4.vtt.vi, mp4.ngay)) + '">' +
+      '<p class="hd-mp4-khong">' + esc(c().mp4KhongPhat) + "</p></video>";
+  }
+  function datPhuDe(v) {
+    if (!v || !v.textTracks) return;
+    var en = nn() === "en";
+    for (var k = 0; k < v.textTracks.length; k++) {
+      var tr = v.textTracks[k];
+      tr.mode = en && tr.language === "en" ? "showing" : "disabled";
+    }
+  }
+  function ganVideo(v) {
+    if (!v) return;
+    v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    v.addEventListener("loadedmetadata", function () { datPhuDe(v); });
+    datPhuDe(v);
+  }
+  var hop = null, hopSlug = "", hopTruoc = null;
+  function moHopVideo(hd, tuNut) {
+    var mp4 = videoCua(hd);
+    if (!mp4) return;
+    var cc = c();
+    if (!hop) {
+      hop = document.createElement("dialog");
+      hop.className = "hd-hop-video";
+      hop.setAttribute("aria-labelledby", "hd-hop-tieu-de");
+      document.body.appendChild(hop);
+      hop.addEventListener("close", function () {
+        var v = hop.querySelector("video");
+        if (v) try { v.pause(); } catch (e) {}
+        hop.innerHTML = ""; hopSlug = "";
+        if (hopTruoc) try { hopTruoc.focus(); } catch (e) {}
+      });
+      hop.addEventListener("click", function (e) { if (e.target === hop) hop.close(); }); // chạm ra ngoài để đóng
+    }
+    hopTruoc = tuNut || null;
+    hopSlug = hd.slug;
+    hop.innerHTML = '<div class="hd-hop-dau"><h2 id="hd-hop-tieu-de">' + esc(tenChinh(hd)) + ' <small>' + esc(phutGiay(mp4.giay)) + "</small></h2>" +
+      '<button type="button" class="hd-hop-dong" aria-label="' + esc(cc.dongVideo) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button></div>' +
+      '<div class="hd-hop-than">' + theVideo(hd, mp4, "hd-hop-mp4") + "</div>" +
+      '<div class="hd-hop-chan"><p class="hd-hop-ghi">' + esc(mp4.giong === "du" ? cc.mp4GhiCoAm.replace(/ [^.]*\.$/, "") : cc.mp4Ghi.replace(/ [^.]*\.$/, "")) + "</p>" +
+      '<a class="ttv-nut-phu" href="#' + esc(hd.slug) + '">' + esc(cc.moHoatDong) + "</a></div>";
+    hop.querySelector(".hd-hop-dong").addEventListener("click", function () { hop.close(); });
+    hop.querySelector(".hd-hop-chan a").addEventListener("click", function () { hopTruoc = null; hop.close(); });
+    ganVideo(hop.querySelector("video"));
+    if (typeof hop.showModal === "function") hop.showModal(); else hop.setAttribute("open", "");
+  }
+  function capNhatHop() { // đổi VI/EN khi hộp video đang mở: đổi chữ và phụ đề, không tải lại video
+    if (!hop || !hopSlug || !hop.open) return;
+    var hd = timHd(hopSlug), mp4 = videoCua(hd), cc = c();
+    if (!mp4) return;
+    var t = hop.querySelector("#hd-hop-tieu-de");
+    t.innerHTML = esc(tenChinh(hd)) + " <small>" + esc(phutGiay(mp4.giay)) + "</small>";
+    hop.querySelector(".hd-hop-dong").setAttribute("aria-label", cc.dongVideo);
+    hop.querySelector(".hd-hop-ghi").textContent = (mp4.giong === "du" ? cc.mp4GhiCoAm : cc.mp4Ghi).replace(/ [^.]*\.$/, "");
+    hop.querySelector(".hd-hop-chan a").textContent = cc.moHoatDong;
+    datPhuDe(hop.querySelector("video"));
   }
 
   /* ---------- Trang chi tiết ---------- */
@@ -560,19 +654,29 @@
 
     // 3. Video 2D
     var n = hd.cac_buoc.length;
-    h += '<section class="hd-muc" id="hd-m-video" aria-labelledby="hd-m-video-t"><h2 id="hd-m-video-t">' + esc(cc.mVideo) + ' <small id="hd-v-tong"></small></h2>';
-    h += '<div class="hd-video" id="hd-video"><div class="hd-san-khau" id="hd-v-san">' + veCanh(hd, { video: true, bang: hd.ten, phu: cc.buoc + "1 · " + hd.cac_buoc[0][0], loi: loiTuBuoc(hd.cac_buoc[0][1]) }) +
-      '<p class="hd-canh-so" id="hd-v-so"></p><p class="hd-phu-de" id="hd-v-phu-de" lang="vi"></p></div>';
-    h += '<div class="hd-dieu-khien"><button type="button" class="hd-nut-tron hd-chinh" id="hd-v-phat"></button>' +
-      '<button type="button" class="hd-nut-tron" id="hd-v-lai" aria-label="' + esc(cc.lai) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>' +
-      '<div class="hd-tien-do" id="hd-v-doan">' + hd.cac_buoc.map(function (b, k) {
-        return '<button type="button" class="hd-doan" data-canh="' + k + '" aria-label="' + esc(cc.denCanh + (k + 1) + ": " + b[0]) + '"><span><i></i></span></button>';
-      }).join("") + "</div>" +
-      '<span class="hd-gio" id="hd-v-gio">0:00</span><button type="button" class="hd-nut-phu-de" id="hd-v-pd" aria-pressed="true"></button></div></div>';
-    h += '<p class="hd-video-ghi" id="hd-v-ghi">' + esc(cc.videoGhi) + "</p>";
-    h += '<ol class="hd-buoc" id="hd-v-buoc">' + hd.cac_buoc.map(function (b, k) {
-      return '<li data-canh="' + k + '"><span class="hd-buoc-so" aria-hidden="true">' + (k + 1) + "</span><div><h3>" + esc(b[0]) + "</h3><p>" + esc(b[1]) + "</p></div></li>";
-    }).join("") + "</ol></section>";
+    var mp4 = videoCua(hd);
+    if (mp4) {
+      h += '<section class="hd-muc" id="hd-m-video" aria-labelledby="hd-m-video-t"><h2 id="hd-m-video-t">' + esc(cc.mVideo) + " <small>" + esc(phutGiay(mp4.giay)) + "</small></h2>";
+      h += '<div class="hd-video hd-video-mp4">' + theVideo(hd, mp4, "hd-v-mp4") + "</div>";
+      h += '<p class="hd-video-ghi">' + esc(mp4.giong === "du" ? cc.mp4GhiCoAm : cc.mp4Ghi) + "</p>";
+      h += '<ol class="hd-buoc hd-buoc-tinh">' + hd.cac_buoc.map(function (b, k) {
+        return '<li><span class="hd-buoc-so" aria-hidden="true">' + (k + 1) + "</span><div><h3>" + esc(b[0]) + "</h3><p>" + esc(b[1]) + "</p></div></li>";
+      }).join("") + "</ol></section>";
+    } else {
+      h += '<section class="hd-muc" id="hd-m-video" aria-labelledby="hd-m-video-t"><h2 id="hd-m-video-t">' + esc(cc.mVideo) + ' <small id="hd-v-tong"></small></h2>';
+      h += '<div class="hd-video" id="hd-video"><div class="hd-san-khau" id="hd-v-san">' + veCanh(hd, { video: true, bang: hd.ten, phu: cc.buoc + "1 · " + hd.cac_buoc[0][0], loi: loiTuBuoc(hd.cac_buoc[0][1]) }) +
+        '<p class="hd-canh-so" id="hd-v-so"></p><p class="hd-phu-de" id="hd-v-phu-de" lang="vi"></p></div>';
+      h += '<div class="hd-dieu-khien"><button type="button" class="hd-nut-tron hd-chinh" id="hd-v-phat"></button>' +
+        '<button type="button" class="hd-nut-tron" id="hd-v-lai" aria-label="' + esc(cc.lai) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>' +
+        '<div class="hd-tien-do" id="hd-v-doan">' + hd.cac_buoc.map(function (b, k) {
+          return '<button type="button" class="hd-doan" data-canh="' + k + '" aria-label="' + esc(cc.denCanh + (k + 1) + ": " + b[0]) + '"><span><i></i></span></button>';
+        }).join("") + "</div>" +
+        '<span class="hd-gio" id="hd-v-gio">0:00</span><button type="button" class="hd-nut-phu-de" id="hd-v-pd" aria-pressed="true"></button></div></div>';
+      h += '<p class="hd-video-ghi" id="hd-v-ghi">' + esc(cc.videoGhi) + "</p>";
+      h += '<ol class="hd-buoc" id="hd-v-buoc">' + hd.cac_buoc.map(function (b, k) {
+        return '<li data-canh="' + k + '"><span class="hd-buoc-so" aria-hidden="true">' + (k + 1) + "</span><div><h3>" + esc(b[0]) + "</h3><p>" + esc(b[1]) + "</p></div></li>";
+      }).join("") + "</ol></section>";
+    }
 
     // 4. Giáo án
     h += '<section class="hd-muc hd-ga" id="hd-m-giao-an" aria-labelledby="hd-m-giao-an-t"><h2 id="hd-m-giao-an-t">' + esc(cc.mGiaoAn) + "</h2>";
@@ -611,7 +715,11 @@
       });
     });
     theoDoiMuc();
-    videoDangMo = taoVideo(hd);
+    if (videoCua(hd)) {
+      var v = document.getElementById("hd-v-mp4");
+      ganVideo(v);
+      videoDangMo = { dung: function () { try { v.pause(); } catch (e) {} } };
+    } else videoDangMo = taoVideo(hd);
   }
 
   function chuyenDongIt() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -885,6 +993,7 @@
     try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) {}
     var hd = timHd(h);
     if (videoDangMo) { videoDangMo.dung(); videoDangMo = null; }
+    if (hop && hop.open) hop.close();
     if (hd) {
       document.body.setAttribute("data-hd-xem", "chi-tiet");
       phanCT.hidden = false;
@@ -920,6 +1029,7 @@
       window.CONG.khiDoiChu(function () {
         dungGioiThieu();
         dungThuVien();
+        capNhatHop();
         if (document.body.getAttribute("data-hd-xem") === "chi-tiet") {
           var hd = timHd(slugTruoc);
           if (videoDangMo) { videoDangMo.dung(); videoDangMo = null; }

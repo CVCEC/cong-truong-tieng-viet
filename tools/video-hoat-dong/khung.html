@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung dựng video hoạt động (công cụ, không phải trang cho người học)</title>
+<!-- tools/dung-video-hoat-dong.js mở trang này trong Chromium, gọi veKhung(t) cho từng khung hình rồi chụp lại.
+     Cảnh lớp học vẽ bằng chính hàm veCanh của hoat-dong.js (window.HD_CANH) nên giống hình minh hoạ trong trang. -->
+<link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
+<link rel="stylesheet" href="/hoat-dong/hoat-dong.css">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--ttv-nen); }
+  body { width: 1280px; height: 720px; overflow: hidden; font-family: var(--ttv-phong); color: var(--ttv-chu); }
+  #khung { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ttv-nen); }
+  #canh { position: absolute; left: 16px; top: 16px; width: 912px; height: 513px; border-radius: 28px; overflow: hidden;
+    background: var(--ttv-the); border: 3px solid var(--ttv-vien); box-sizing: border-box; }
+  #canh svg { display: block; width: 100%; height: 100%; }
+  /* học sinh vẽ cách điệu, không vẽ mặt chi tiết */
+  #canh .hd-canh .mat, #canh .hd-canh .mieng { display: none; }
+  #ben { position: absolute; left: 944px; top: 16px; width: 320px; height: 513px; box-sizing: border-box; padding: 22px 22px 18px;
+    background: var(--ttv-the); border: 3px solid var(--ttv-vien); border-radius: 28px; display: flex; flex-direction: column; gap: 10px; }
+  .nhan { margin: 0; font-weight: 800; font-size: 17px; color: var(--ttv-chu-phu); line-height: 1.25; }
+  .so-buoc { align-self: flex-start; margin: 0; padding: 6px 18px; border-radius: 999px; background: var(--ttv-chinh); color: #FFFFFF;
+    font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 22px; line-height: 1.2; }
+  .tieu-de { margin: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 31px; line-height: 1.12; color: var(--ttv-chu); }
+  .phu { margin: 0; font-weight: 700; font-size: 20px; color: var(--ttv-chu-phu); }
+  .noi-dung { margin: 0; flex: 1 1 auto; min-height: 0; overflow: hidden; font-weight: 700; line-height: 1.38; color: var(--ttv-chu); }
+  .noi-dung span { border-radius: 8px; padding: 1px 3px; margin: 0 -3px; transition: none; }
+  .noi-dung span.dang { background: color-mix(in srgb, var(--ttv-sao) 38%, var(--ttv-the)); }
+  .noi-dung span.qua { color: var(--ttv-chu); }
+  .noi-dung span.chua { color: color-mix(in srgb, var(--ttv-chu) 62%, var(--ttv-the)); }
+  .tien-do { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tien-do li { flex: 1 1 0; height: 10px; border-radius: 5px; background: var(--ttv-vien); overflow: hidden; }
+  .tien-do li i { display: block; height: 100%; background: var(--ttv-chinh); }
+  .thong-so { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 19px; }
+  .thong-so li { padding: 8px 14px; border-radius: 14px; background: var(--ttv-nen); }
+  .logo-lon { width: 270px; height: auto; align-self: center; margin: 8px 0 4px; }
+  .ket { font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0; }
+  .ban-quyen { margin-top: auto; font-size: 14px; font-weight: 700; color: var(--ttv-chu-phu); opacity: .85; }
+  #dai { position: absolute; left: 0; top: 545px; width: 1280px; height: 175px; }
+  #dai svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #dai .logo { position: absolute; left: 22px; bottom: 16px; width: 150px; height: auto; }
+  #man { position: absolute; inset: 0; background: var(--ttv-nen); opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="khung">
+  <div id="canh"></div>
+  <aside id="ben"></aside>
+  <div id="dai">
+    <svg viewBox="0 0 1280 175" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 C 200 20, 380 30, 560 64 S 900 110, 1280 40 L1280 175 L0 175 Z" fill="color-mix(in srgb, var(--ttv-lua-sang) 55%, var(--ttv-nen))"/>
+      <path d="M0 118 C 260 70, 520 96, 760 112 S 1100 120, 1280 92 L1280 175 L0 175 Z" fill="color-mix(in srgb, var(--ttv-lua) 45%, var(--ttv-nen))"/>
+    </svg>
+    <img class="logo" id="logo-nho" alt="">
+  </div>
+  <div id="man"></div>
+</div>
+<script>
+  // Ảnh chính thức của bộ mẫu, nạp sẵn thành data URL để mỗi khung hình vẽ ngay, không chờ tải
+  window.ANH = {};
+  window.CONG = { anhBoMau: function (t) { return window.ANH[t] || ("https://mau.cvcec.org/assets/" + t); } };
+  window.napAnh = function (ds) {
+    return Promise.all(ds.map(function (t) {
+      return fetch("https://mau.cvcec.org/assets/" + t).then(function (r) { return r.blob(); }).then(function (b) {
+        return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { window.ANH[t] = fr.result; ok(); }; fr.readAsDataURL(b); });
+      });
+    })).then(function () { return document.fonts.ready; });
+  };
+</script>
+<script src="/hoat-dong/du-lieu.js"></script>
+<script src="/hoat-dong/hoat-dong.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KB = null, canhDang = -1, svg = null;
+  var elCanh = document.getElementById("canh"), elBen = document.getElementById("ben"), elMan = document.getElementById("man");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (k) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[k]; }); }
+  function khoang(a) { return a[0] === a[1] ? String(a[0]) : a[0] + "–" + a[1]; }
+  function eo(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  // KB: { slug, canh: [{ loai: "mo"|"buoc"|"ket", k, bd, dai, doan: [{ chu, bd, kt }] }], tong }
+  window.napKichBan = function (kb) {
+    KB = kb;
+    KB.hd = (window.HOAT_DONG || []).filter(function (h) { return h.slug === kb.slug; })[0];
+    document.getElementById("logo-nho").src = window.CONG.anhBoMau("logo.png");
+    canhDang = -1;
+    return !!KB.hd;
+  };
+
+  function dungCanh(i) {
+    var c = KB.canh[i], hd = KB.hd, n = hd.cac_buoc.length, mh = hd.minh_hoa || {};
+    var o;
+    if (c.loai === "mo") o = { video: true, bang: hd.ten, phu: mh.phu || "", loi: [] };
+    else if (c.loai === "ket") o = { video: true, bang: "Trường Tiếng Việt Của Em", phu: "Copyrighted by CVCEC", loi: [] };
+    else o = { video: true, bang: hd.ten, phu: "Bước " + c.k + " · " + hd.cac_buoc[c.k - 1][0], loi: window.HD_CANH.loiTuBuoc(hd.cac_buoc[c.k - 1][1]) };
+    elCanh.innerHTML = window.HD_CANH.veCanh(hd, o);
+    svg = elCanh.querySelector("svg");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    var trau = svg.querySelector("image");
+    if (trau && c.loai === "ket") trau.setAttribute("href", window.CONG.anhBoMau("trau-wave.png"));
+    // bọc Trâu Con để nhún, xoay nhẹ (không lật, không kéo méo)
+    if (trau) {
+      var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "trau-boc");
+      trau.parentNode.insertBefore(g, trau); g.appendChild(trau);
+    }
+    var h = "";
+    if (c.loai === "mo") {
+      h += '<p class="nhan">Gợi ý hoạt động học</p>';
+      h += '<h2 class="tieu-de" style="font-size:40px">' + esc(hd.ten) + "</h2>";
+      h += '<p class="phu" lang="en">' + esc(hd.ten_en) + "</p>";
+      h += '<ul class="thong-so"><li>Bậc ' + esc(khoang([Math.min.apply(null, hd.bac), Math.max.apply(null, hd.bac)])) + " (Khung 6 bậc)</li>" +
+        "<li>" + esc(khoang(hd.thoi_luong)) + " phút</li><li>" + esc(khoang(hd.si_so)) + " học viên</li><li>" + n + " bước</li></ul>";
+    } else if (c.loai === "ket") {
+      h += '<img class="logo-lon" src="' + esc(window.CONG.anhBoMau("logo.png")) + '" alt="">';
+      h += '<p class="ket">' + esc(hd.ten) + " · " + n + " bước</p>";
+      h += '<p class="ket">Nhạc: CVCEC tự soạn</p>';
+      h += '<p class="ban-quyen">Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026</p>';
+    } else {
+      h += '<p class="nhan">' + esc(hd.ten) + "</p>";
+      h += '<p class="so-buoc">Bước ' + c.k + "/" + n + "</p>";
+      h += '<h2 class="tieu-de">' + esc(hd.cac_buoc[c.k - 1][0]) + "</h2>";
+      h += '<p class="noi-dung">' + c.doan.slice(1).map(function (d, j) { return '<span data-j="' + (j + 1) + '">' + esc(d.chu) + "</span>"; }).join(" ") + "</p>";
+      h += '<ol class="tien-do">' + hd.cac_buoc.map(function () { return "<li><i></i></li>"; }).join("") + "</ol>";
+    }
+    elBen.innerHTML = h;
+    var nd = elBen.querySelector(".noi-dung");
+    if (nd) { // chữ vừa khung
+      for (var fs = 25; fs >= 16; fs--) { nd.style.fontSize = fs + "px"; if (nd.scrollHeight <= nd.clientHeight + 1) break; }
+    }
+    var td = elBen.querySelector(".tieu-de");
+    if (td && c.loai === "buoc") for (var f2 = 31; f2 >= 22 && td.scrollHeight > 2.3 * f2 * 1.12; f2--) td.style.fontSize = f2 + "px";
+    canhDang = i;
+  }
+
+  window.veKhung = function (t) {
+    var i = 0;
+    while (i < KB.canh.length - 1 && t >= KB.canh[i + 1].bd) i++;
+    var c = KB.canh[i];
+    if (i !== canhDang) dungCanh(i);
+    var u = t - c.bd, hd = KB.hd;
+    // chuyển cảnh: mờ vào / mờ ra 0,35 giây
+    var mo = Math.min(1, u / 0.35, (c.dai - u) / 0.35);
+    if (i === 0) mo = Math.min(1, (c.dai - u) / 0.35); // khung đầu hiện rõ (ảnh dừng trước khi bấm phát)
+    if (i === KB.canh.length - 1) mo = Math.min(1, u / 0.35, (c.dai - u) / 0.8);
+    elMan.style.opacity = (1 - Math.max(0, Math.min(1, mo))).toFixed(3);
+
+    // Trâu Con: vào từ trái ở cảnh mở đầu; nhún và xoay nhẹ ≤ 2°
+    var trau = svg.querySelector(".trau-boc");
+    if (trau) {
+      var vao = c.loai === "mo" ? (1 - eo(u / 1.1)) * -200 : 0;
+      var nhun = -Math.abs(Math.sin(t * Math.PI / 0.9)) * 5;
+      var xoay = Math.sin(t * 1.7) * 2;
+      trau.setAttribute("transform", "translate(" + vao.toFixed(1) + " " + nhun.toFixed(1) + ") rotate(" + xoay.toFixed(2) + " 95 350)");
+    }
+    // học sinh: nhún theo nhịp, đi lại nhẹ; mỗi kiểu cảnh một chuyển động riêng
+    var be = svg.querySelectorAll(".hd-be-nhom > g");
+    var kieu = hd.canh;
+    Array.prototype.forEach.call(be, function (g, j) {
+      var tr = g.getAttribute("data-goc") || g.getAttribute("transform");
+      if (!g.getAttribute("data-goc")) g.setAttribute("data-goc", tr);
+      var m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(tr), x = +m[1], y = +m[2];
+      var pha = j * 1.3, dx = 0;
+      if (kieu === "di-lai") dx = Math.sin(t * 0.9 + pha) * (c.loai === "buoc" && c.k === 3 ? 26 : 10);
+      else if (kieu === "tiep-suc" && j === 0) {
+        var chu = (u % 5) / 5; // chạy ra tường đọc rồi về bàn đọc lại cho bạn viết
+        dx = chu < 0.5 ? 108 - 198 * eo(chu * 2) : -90 + 198 * eo((chu - 0.5) * 2);
+      } else dx = Math.sin(t * 0.8 + pha) * 4;
+      var dy = -Math.abs(Math.sin(t * Math.PI / 0.8 + pha)) * (kieu === "tiep-suc" && j === 0 ? 7 : 3.5);
+      g.setAttribute("transform", "translate(" + (x + dx).toFixed(1) + " " + (y + dy).toFixed(1) + ") scale(1)");
+    });
+    if (kieu === "bowling") { // bóng lăn tới ki, ki nghiêng đổ, rồi dựng lại
+      var bong = svg.querySelector("circle.bong[cx='444']");
+      var ki = svg.querySelectorAll("path.ki");
+      var p = (u % 4) / 4;
+      if (bong) { var bx = p < 0.55 ? 444 + 120 * eo(p / 0.55) : 564; bong.setAttribute("transform", "translate(" + (bx - 444).toFixed(1) + " 0)"); bong.style.opacity = p < 0.9 ? 1 : 0; }
+      var vet = svg.querySelector("path.net-chay");
+      if (vet && bong) { vet.setAttribute("transform", bong.getAttribute("transform")); vet.style.opacity = p < 0.55 ? 1 : 0; }
+      Array.prototype.forEach.call(ki, function (k, j) {
+        var nga = (j === 0 || j === 3) && p > 0.55 ? Math.min(1, (p - 0.55) / 0.15) : 0;
+        k.setAttribute("transform", "rotate(" + (nga * (j === 0 ? 58 : 40)).toFixed(1) + " " + (560 + (j === 3 ? 15 : 0)) + " 300)");
+      });
+    }
+    // bóng lời hiện lần lượt
+    var loi = svg.querySelectorAll(".hd-loi > g");
+    Array.prototype.forEach.call(loi, function (g, j) {
+      var bd = c.dai * (0.22 + 0.25 * j);
+      var a = Math.max(0, Math.min(1, (u - bd) / 0.4));
+      g.style.opacity = a.toFixed(3);
+      g.style.transform = "translateY(" + ((1 - a) * 8).toFixed(1) + "px)";
+    });
+    // chữ bên phải: tô câu đang đọc; thanh tiến độ các bước
+    if (c.loai === "buoc") {
+      Array.prototype.forEach.call(elBen.querySelectorAll(".noi-dung span"), function (s) {
+        var d = c.doan[+s.getAttribute("data-j")];
+        s.className = u >= d.kt ? "qua" : u >= d.bd ? "dang" : "chua";
+      });
+      Array.prototype.forEach.call(elBen.querySelectorAll(".tien-do i"), function (el, j) {
+        var p2 = j < c.k - 1 ? 1 : j > c.k - 1 ? 0 : Math.min(1, u / c.dai);
+        el.style.width = (p2 * 100).toFixed(1) + "%";
+      });
+    }
+    var tt = elBen.querySelector(".tieu-de");
+    if (c.loai === "mo" && tt) tt.style.opacity = eo((u - 0.4) / 0.6).toFixed(3);
+  };
+})();
+</script>
+</body>
+</html>
