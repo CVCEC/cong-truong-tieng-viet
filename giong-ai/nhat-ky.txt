@@ -14,3 +14,13 @@
 0.93  Cuối tuần này, em sẽ thử nấu bún chả theo công thức của cô giáo.  |  Cuối tuần này, em sẽ thử nấu bún trà theo công thức của cô giáo
 1.00  Mình đã cùng các bạn làm gỏi cuốn ở lớp học.  |  Mình đã cùng các bạn làm gỏi cuốn ở lớp học
 1.00  Bạn bè của các bạn có thích món Việt không?  |  Bạn bè của các bạn có thích món Việt không?
+1.00  học hỏi  |  học hỏi
+1.00  Em sống ở Canada và đang học thêm tiếng Việt.  |  Em sống ở Canada và đang học thêm tiếng Việt.
+1.00  Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn.  |  Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn
+1.00  Lớp em vừa học về Tết Nguyên Đán, vừa học về lễ Tạ ơn.  |  lớp em vừa học về tết nguyên đán, vừa học về lễ tạ ơn.
+1.00  Các bạn thấy học về một nền văn hóa mới thế nào?  |  Các bạn thấy học về một nền văn hóa mới thế nào?
+1.00  Mình thấy thú vị, vì mình được học hỏi nhiều điều mới.  |  Mình thấy thú vị vì mình được học hỏi nhiều điều mới.
+1.00  Đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè.  |  đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè.
+1.00  Mình hỏi lại bạn và ghi từ mới vào sổ tay.  |  Mình hỏi lại bạn và ghi từ mới vào sổ tay.
+1.00  Các bạn thích phong tục nào của người Việt?  |  Các bạn thích phong tục nào của người Việt?
+0.92  Mình thích phong tục chúc Tết và lì xì cho các em nhỏ.  |  Mình thích phong tụp chúc Tết và lì xì cho các em nhỏ.
