@@ -24,3 +24,19 @@
 1.00  Mình hỏi lại bạn và ghi từ mới vào sổ tay.  |  Mình hỏi lại bạn và ghi từ mới vào sổ tay.
 1.00  Các bạn thích phong tục nào của người Việt?  |  Các bạn thích phong tục nào của người Việt?
 0.92  Mình thích phong tục chúc Tết và lì xì cho các em nhỏ.  |  Mình thích phong tụp chúc Tết và lì xì cho các em nhỏ.
+1.00  rất vui  |  Rất vui!
+1.00  vâng ạ  |  Vâng ạ.
+1.00  hẹn gặp lại  |  Hẹn gặp lại!
+1.00  Xin chào.  |  Xin chào!
+1.00  Chào anh, chào chị.  |  Chào anh! Chào chị!
+1.00  Tôi tên là An.  |  Tôi tên là An
+1.00  Cảm ơn anh nhiều.  |  Cảm ơn anh nhiều!
+1.00  Xin lỗi, tôi không hiểu.  |  Xin lỗi, tôi không hiểu
+1.00  Xin chị nói chậm lại.  |  Xin chị nói chậm lại.
+1.00  Tạm biệt, hẹn gặp lại.  |  Tạm biệt, hẹn gặp lại!
+0.83  Xin chào! Mình là Trâu Con.  |  Xin chào! Mình là châu con!
+0.86  Chào Trâu Con. Tôi tên là An.  |  Chào châu con! Tôi tên là An.
+1.00  Rất vui được gặp các bạn.  |  Rất vui được gặp các bạn!
+1.00  Tôi cũng rất vui.  |  Tôi cũng rất vui
+1.00  Hẹn gặp lại các bạn nhé!  |  Hẹn gặp lại các bạn nhé!
+1.00  Vâng, tạm biệt.  |  Vâng, tạm biệt.
