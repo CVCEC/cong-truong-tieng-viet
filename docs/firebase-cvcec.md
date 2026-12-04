@@ -30,7 +30,7 @@ Cập nhật lần cuối: 14-11-2026
   - Hiện tại trang gửi email bằng mẫu tiếng Việt có sẵn (`auth.languageCode = "vi"`). Lời ký cuối thư là "Đội ngũ Trường Tiếng Việt Của Em".
   - Người gửi tạm thời là `noreply@truong-tieng-viet-cvcec.firebaseapp.com`.
   - **Việc cần làm:** khoảng một tuần sau, thử lại ở Authentication → Templates. Đặt tên người gửi là "Trường Tiếng Việt Của Em" và tiêu đề song ngữ cho email xác nhận và email đặt lại mật khẩu. Nội dung thư xác nhận do Firebase khoá, không sửa được.
-- **Firestore → Rules**: **bản 4** (03-12-2026, Chính sách bảo mật 2026-12-03) trong `docs/firestore.rules`: bỏ `hoTen`, `email` khỏi `users/{uid}`; tên gọi chuyển sang `users/{uid}/rieng/caNhan` (chỉ chủ tài khoản, quản trị viên không đọc được); ngưỡng đồng ý của cha mẹ theo nơi ở (ô `duoiNguong` của hồ sơ). **CHƯA xuất bản: CVCEC cần dán vào Firebase Console**, rồi chạy `tools/chuyen-du-lieu-rieng-tu.js` (docs/xoa-tai-khoan-cu.md). Việc còn lại: docs/quyen-rieng-tu-ke-hoach.md, mục 6.
+- **Firestore → Rules**: **bản 4** (03-12-2026, Chính sách bảo mật 2026-12-03) trong `docs/firestore.rules`: bỏ `hoTen`, `email` khỏi `users/{uid}`; tên gọi chuyển sang `users/{uid}/rieng/caNhan` (chỉ chủ tài khoản, quản trị viên không đọc được); ngưỡng đồng ý của cha mẹ theo nơi ở (ô `duoiNguong` của hồ sơ). **Đã xuất bản 04-12-2026** (CVCEC dán qua Firebase Console; trước đó trang mới chạy với rules bản 3 nên không đăng ký được, xem mục "Khi không đăng ký được"). Còn cần chạy `tools/chuyen-du-lieu-rieng-tu.js` (docs/xoa-tai-khoan-cu.md). Việc còn lại: docs/quyen-rieng-tu-ke-hoach.md, mục 6.
 - **Firestore → Rules**: **bản 3** trong `docs/firestore.rules` (thêm `hoSo/chinh/dongY/nghienCuu` cho ô đồng ý nghiên cứu) **đã xuất bản** (25-11-2026, dán qua Firebase Console; bản 2 còn trong lịch sử Rules). Đã chạy thử 18 tình huống trên trình giả lập (`docs/thu-rules/`).
 - **Firestore → Rules**: bản mới (bản 2: tài khoản, hồ sơ học viên, tiến độ học, bảng xếp hạng) lưu ở [`docs/firestore.rules`](firestore.rules). **Đã xuất bản** (15-11-2026). Đã chạy thử 15 tình huống trên trình giả lập (xem [`docs/thu-rules/`](thu-rules/)) và 14 tình huống trên dự án thật bằng một tài khoản thử tạm thời, đã xoá sạch sau khi thử.
 - Bản 1 (xuất bản 14-11-2026) dưới đây được thay bằng bản 2:
@@ -70,3 +70,18 @@ Gói Spark có hạn mức miễn phí mỗi ngày. Khi vượt hạn mức, d�
 - `dang-nhap/index.html`, `ho-so/index.html`: đăng nhập, đăng ký, hồ sơ (có `noindex`). `thu-dang-nhap/` chỉ còn chuyển hướng sang `dang-nhap/`.
 - `js/tai-khoan.js`: thư viện tài khoản dùng chung cho mọi trang của cổng.
 - `docs/firestore.rules`: bản sao Security Rules đang xuất bản. Sửa rules thì sửa trong console, thử bằng Rules Playground, xuất bản, rồi chép lại vào tệp này.
+
+## Khi không đăng ký được (ghi 04-12-2026)
+Sự cố 03–04-12-2026: trang /dang-nhap/ bản mới (không còn họ tên, email; có câu hỏi "dưới 14/16 tuổi?", tên gọi ở `rieng/caNhan`)
+lên mạng ngày 03-12, nhưng máy chủ vẫn chạy Security Rules bản 3 (bắt buộc `hoTen`, `email`). Bước 2 "Thông tin tài khoản" bị máy chủ từ chối
+(permission-denied), nên người mới không đăng ký xong và người cũ không đồng ý lại được. Đã thử trên trình giả lập: rules bản 3 + trang mới → lỗi;
+rules bản 4 + trang mới → đăng ký xong (cả Canada 13–17, cha mẹ tạo hồ sơ cho con, EU dưới 16, bật bảng xếp hạng, đồng ý nghiên cứu).
+
+Mỗi lần đổi trang đăng ký hay rules, kiểm tra theo thứ tự:
+1. Firebase Console → Firestore Database → Rules: dòng đầu là đúng bản trong `docs/firestore.rules` (hiện là "Bản 4"), đã bấm **Publish** (đợi khoảng 1 phút để luật mới có hiệu lực).
+2. Authentication → Sign-in method: Email/Password và Google đang **Enabled**.
+3. Authentication → Settings → User actions: ô **Enable create (sign-up)** đang bật (nếu tắt, người mới không tạo được tài khoản).
+4. Authentication → Settings → Authorized domains: có `vietclass.cvcec.org` (đã có ngày 04-12-2026).
+5. Đăng rules trước, rồi mới gộp trang dùng dữ liệu mới vào main (hoặc cùng lúc) để không có khoảng hở.
+
+Người đã tạo tài khoản đăng nhập trong lúc lỗi: chỉ cần **Đăng nhập** (hoặc bấm Đăng ký lại với đúng email, mật khẩu cũ – trang tự đăng nhập) rồi làm tiếp bước 2–3.

@@ -84,6 +84,26 @@ test('tài khoản cũ (còn họ tên, email) được ghi đè khi đồng ý 
   const moi = (await getDoc(doc(a, 'users', 'a'))).data();
   if ('hoTen' in moi || 'email' in moi) throw new Error('còn họ tên/email');
 });
+// 04-12-2026: đúng những gì trang /dang-nhap/ gửi lên (bước 2 tài khoản, bước 3 hồ sơ + tên gọi + nghiên cứu + bảng xếp hạng).
+// Lỗi "không đăng ký được" ngày 04-12-2026: trang đã bỏ họ tên/email nhưng máy chủ còn rules bản 3 (bắt buộc hoTen, email).
+test('đăng ký như trang /dang-nhap/: tài khoản, hồ sơ tự đặt biệt danh, tên gọi, nghiên cứu, bảng xếp hạng', async () => {
+  const a = nguoi('dk', 'dk@x.org');
+  const tk = { nuoc: 'VN', vaiTro: 'nguoi-hoc', nhomTuoi: '18+', ngayTao: serverTimestamp(), dongYLuc: serverTimestamp(), phienBanDieuKhoan: '2026-12-03' };
+  await assertFails(setDoc(doc(a, 'users', 'dk'), { ...tk, hoTen: 'A', email: 'dk@x.org' }));   // kiểu bản 3: bị chặn
+  await assertSucceeds(setDoc(doc(a, 'users', 'dk'), tk));
+  const hs = { bietDanh: 'Bạn Trâu 482', conVat: 'trau', nhomTuoi: '18-34', doiTuong: 'nguoi-nuoc-ngoai', nuoc: 'VN', choXepHang: true,
+    capNhat: serverTimestamp(), ngayTao: serverTimestamp(), maCongKhai: ma20('D'), dongYGiamHoLuc: null };
+  await assertSucceeds(setDoc(doc(a, 'users', 'dk', 'hoSo', 'chinh'), hs));
+  const b = writeBatch(a);
+  for (const ky of ['tat-ca', 'thang-2026-12', 'tuan-2026-W49']) b.set(doc(a, `bangXepHang/${ky}/hoSo/${ma20('D')}`), { bietDanh: hs.bietDanh, conVat: 'trau', nuoc: 'VN', soBaiXong: 0, tongSao: 0, capNhat: serverTimestamp() });
+  await assertSucceeds(b.commit());
+  await assertSucceeds(setDoc(doc(a, 'users', 'dk', 'hoSo', 'chinh', 'dongY', 'nghienCuu'), { dongY: true, luc: serverTimestamp(), phienBan: '2026-12-03' }));
+  await assertSucceeds(setDoc(doc(a, 'users', 'dk', 'rieng', 'caNhan'), { tenGoi: 'Lan' }));
+  // Canada 13–17 đã trả lời "không dưới 14": tự đăng ký được
+  const c = nguoi('ca', 'ca@x.org');
+  await assertSucceeds(setDoc(doc(c, 'users', 'ca'), { ...tk, nuoc: 'CA', nhomTuoi: '13-17' }));
+  await assertSucceeds(setDoc(doc(c, 'users', 'ca', 'hoSo', 'chinh'), { ...hs, nuoc: 'CA', nhomTuoi: '13-17', duoiNguong: false, choXepHang: false, maCongKhai: ma20('E') }));
+});
 test('A không đọc được tài khoản, hồ sơ, tổng hợp, lịch sử của B', async () => {
   const b = nguoi('b', 'b@x.org');
   await taoTaiKhoanVaHoSo(b, 'b', {}, { maCongKhai: ma20('B') });
