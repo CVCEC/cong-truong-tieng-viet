@@ -89,7 +89,6 @@
   "navHoc": "Các góc học",
   "khung": "Góc học: ",
   "veChao": "Về trang chủ Trường Tiếng Việt Của Em",
-  "timHieu": "Tìm hiểu thêm về trường",
   "u1Bac0": "Bậc 0",
   "u1Bac1": "Bậc 1",
   "u1Bac2": "Bậc 2",
@@ -117,6 +116,8 @@
   "xemThem": "Xem thêm",
   "tcTinNhan": "Tin tức",
   "tcTinTieuDe": "Báo chí viết về chúng tôi",
+  "bcTin": "Tin tức",
+  "bcPhongSu": "Phóng sự",
   "docBai": "Đọc bài",
   "xemTatCa": "Xem tất cả"
  },
@@ -181,7 +182,6 @@
   "navHoc": "Learning corners",
   "khung": "Learning corner: ",
   "veChao": "Back to the Trường Tiếng Việt Của Em home page",
-  "timHieu": "More about the school",
   "u1Bac0": "Level 0",
   "u1Bac1": "Level 1",
   "u1Bac2": "Level 2",
@@ -209,6 +209,8 @@
   "xemThem": "Read more",
   "tcTinNhan": "News",
   "tcTinTieuDe": "What the press says about us",
+  "bcTin": "News",
+  "bcPhongSu": "Features",
   "docBai": "Read the article",
   "xemTatCa": "See all news"
  }
@@ -321,9 +323,6 @@
   .cong-bat-dau { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 18px 0 8px; position: relative; z-index: 2; }
   /* Đợt 1 (29-11-2026): câu hỏi, nút Học tiếp và 3 cửa lớn */
   .cong-hoi { margin: 0; padding: 6px 20px; border-radius: var(--ttv-bo-nut); background: var(--ttv-the); font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.25; color: var(--ttv-chu); }
-  .cong-hoc-tiep { gap: 8px; max-width: 100%; box-sizing: border-box; }
-  .cong-hoc-tiep-ten { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cong-hoc-tiep-ten:not(:empty)::before { content: "· "; }
   .cong-cua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(940px, 100%); margin: 0; padding: 0; list-style: none; }
   .cong-cua > li { display: flex; min-width: 0; }
   .cong-cua-the {
@@ -361,7 +360,6 @@
     .tc-tin-luoi { grid-template-columns: 1fr; gap: 12px; }
     .tc-tin-luoi .tin-the-anh { display: none; }
   }
-  .vn-hero .cong-hero-logo { width: min(380px, 70%); }
   .cong-so-tay { margin: 0; }
   .cong-so-tay a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); padding: 0 16px; border-radius: var(--ttv-bo-nut); background: var(--ttv-the); color: var(--ttv-chu); font-weight: 800; }
   .hd3-so-tay { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); margin-top: 8px; color: var(--ttv-chu); font-weight: 800; }
@@ -375,24 +373,51 @@
     .cong-cua-the img { height: 64px; width: 64px; flex: 0 0 64px; }
     .cong-cua-ten { font-size: 1.25rem; }
     .cong-cua-phu { font-size: .9rem; }
-    .vn-hero .cong-trau-hang { display: none; }
-    .vn-hero, .vn-hero > .cong-ruot { min-height: 0; }
-    .vn-hero > .cong-ruot { padding-top: 16px; padding-bottom: 28px; }
-    .vn-hero .cong-hero-logo { width: min(260px, 70%); }
   }
   .cong-chon-nn { display: flex; gap: 8px; background: var(--ttv-the); padding: 4px; border-radius: var(--ttv-bo-nut); }
   .cong-chon-nn button[aria-pressed="true"] { background: var(--ttv-chu); border-color: var(--ttv-chu); color: #FFFFFF; }
-  .cong-tim-hieu { margin: 0; }
-  .cong-tim-hieu > summary { list-style: none; cursor: pointer; display: flex; justify-content: center; padding: 18px 16px; }
-  .cong-tim-hieu > summary::-webkit-details-marker { display: none; }
-  .cong-tim-hieu > summary span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-nut); background: var(--ttv-the); font-weight: 800; color: var(--ttv-chu); }
-  .cong-tim-hieu > summary span::after { content: " ▾"; margin-left: 6px; }
-  .cong-tim-hieu[open] > summary span::after { content: " ▴"; }
   #cac-trang .o-the-mo-ta { display: none; }
   #tong-quan .tq-nut { margin-top: 8px; }
   @media (max-width: 640px) { .cong-khoa { flex-direction: column; text-align: center; } .cong-khoa img { width: 110px; } .cong-khoa .cong-nut-nhom { justify-content: center; } }
   #tong-quan { background: var(--ttv-the); padding-bottom: 24px; }
   #cac-trang { background: var(--ttv-nen); }
+  /* Đợt H (04-12-2026): banner hiện trọn ảnh; khối bắt đầu dưới banner */
+  .vn-hero.tc-banner { min-height: 0; display: flex; flex-direction: column; background: var(--ttv-troi); }
+  .tc-banner .vn-hero-canh { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 1200 / 460; }
+  .tc-banner .canh-ten { position: static; align-self: flex-end; margin: 8px 16px; box-shadow: none; }
+  .tc-bat-dau { background: var(--ttv-nen); text-align: center; }
+  .tc-bat-dau > .cong-ruot { display: flex; flex-direction: column; align-items: center; padding-top: 28px; padding-bottom: 8px; }
+  .tc-bat-dau h1 { margin: 0; }
+  .tc-bat-dau .cong-hero-logo { width: min(320px, 60%); }
+  .tc-bat-dau .cong-trau-hang { margin-top: 24px; padding-bottom: 18px; }
+  /* Báo chí: 2 dòng chạy liên tục sang trái */
+  .bc-dong { margin: 0 0 18px; }
+  .bc-nhan { margin: 0 0 8px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.15rem; color: var(--ttv-chu); }
+  .bc-bang { display: flex; width: 100%; overflow: hidden; padding: 4px 0 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+  .bc-ray { display: flex; flex: 0 0 auto; gap: 16px; margin: 0; padding: 0 16px 0 0; list-style: none; animation: bc-chay var(--bc-giay, 60s) linear infinite; }
+  .bc-bang:hover .bc-ray, .bc-bang:focus-within .bc-ray, .bc-bang.bc-dung .bc-ray { animation-play-state: paused; }
+  @keyframes bc-chay { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  .bc-ray > li { display: flex; flex: 0 0 auto; }
+  .bc-the { position: relative; display: flex; flex-direction: column; width: 260px; box-sizing: border-box; overflow: hidden; background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: 20px; color: var(--ttv-chu); text-decoration: none; }
+  .bc-the:hover .bc-tieu-de, .bc-the:focus-visible .bc-tieu-de { text-decoration: underline; }
+  .bc-anh { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ttv-kem-rom); pointer-events: none; }
+  .bc-nguon { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 0; }
+  .bc-logo { display: block; height: 20px; width: auto; max-width: 60%; object-fit: contain; object-position: left center; }
+  .bc-ngay { color: var(--ttv-chu-phu); font-weight: 700; font-size: .85rem; white-space: nowrap; }
+  .bc-tieu-de { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding: 6px 14px 14px; font-weight: 800; font-size: 1rem; line-height: 1.35; }
+  @media (prefers-reduced-motion: reduce) {
+    .bc-bang { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scroll-snap-type: x proximity; }
+    .bc-ray { animation: none; }
+    .bc-ban { display: none; }
+    .bc-ray > li { scroll-snap-align: start; }
+  }
+  @media (max-width: 760px) {
+    .tc-bat-dau > .cong-ruot { padding-top: 16px; }
+    .tc-bat-dau .cong-hero-logo { width: min(220px, 60%); }
+    .tc-bat-dau .cong-trau-hang { display: none; }
+    .tc-banner .canh-ten { margin: 6px 10px; }
+    .bc-the { width: 230px; }
+  }
 </style>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="trang-chu" data-che-do="chao">
@@ -401,8 +426,9 @@
 <div id="man-chao">
   <header class="cong-dau" data-cong-dau></header>
   <main>
-    <section class="vn-hero" data-canh-ten="canhVanMieu">
-      <svg class="vn-hero-canh" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <!-- Đợt H (CVCEC 04-12-2026): banner hiện trọn cảnh vẽ (không cắt, không che); câu hỏi và 3 cửa nằm dưới banner -->
+    <section class="vn-hero tc-banner" data-canh-ten="canhVanMieu">
+      <svg class="vn-hero-canh" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
   <!-- Trời, mặt trời, mây -->
   <rect class="troi" x="0" y="0" width="1200" height="460"/>
   <circle class="mat-troi" cx="1010" cy="96" r="54"/>
@@ -491,12 +517,13 @@
   <path class="bo-ruong" d="M0 420 C220 406 440 418 640 414 C840 410 1020 408 1200 418"/>
   <path class="lua-dam" d="M0 442 C240 432 480 440 700 438 C900 436 1060 434 1200 440 L1200 460 L0 460 Z"/>
 </svg>
+    </section>
+    <section class="tc-bat-dau">
       <div class="cong-ruot">
         <h1><img class="cong-hero-logo" src="https://mau.cvcec.org/assets/logo.png" width="621" height="241" alt="Trường Tiếng Việt Của Em"></h1>
         <!-- Đợt 1 (29-11-2026): câu hỏi và 3 cửa lớn; chạm một lần là vào học -->
         <div class="cong-bat-dau">
           <h2 class="cong-hoi" id="cong-hoi" data-chu="hoiTieuDe">Hôm nay bạn muốn làm gì?</h2>
-          <a class="ttv-nut cong-hoc-tiep" id="cong-hoc-tiep" href="/" hidden><span data-chu="hocTiep">Học tiếp</span><span class="cong-hoc-tiep-ten" id="cong-hoc-tiep-ten"></span></a>
           <ul class="cong-cua" aria-labelledby="cong-hoi">
             <li><a class="cong-cua-the cua-choi" href="/hoc-tap/"><img src="/assets/trau/wave.png" width="297" height="342" alt=""><span class="cong-cua-chu"><span class="cong-cua-ten" data-chu="cuaChoiTen">Chơi và học</span><span class="cong-cua-phu" data-chu="cuaChoiPhu">Dưới 15 tuổi · chữ, vần, luyện nói</span></span></a></li>
             <li><a class="cong-cua-the cua-bac" href="/lo-trinh/"><img src="/assets/trau/reading.png" width="283" height="334" alt=""><span class="cong-cua-chu"><span class="cong-cua-ten" data-chu="cuaBacTen">Học theo bậc</span><span class="cong-cua-phu" data-chu="cuaBacPhu">Từ 15 tuổi · Bậc 0–5, luyện nói</span></span></a></li>
@@ -538,23 +565,24 @@
     <section class="cong-phan tc-tin" id="tc-tin" aria-labelledby="tc-tin-h">
       <div class="cong-ruot">
         <div class="cong-phan-dau"><p class="usp-nhan" data-chu="tcTinNhan">Tin tức</p><h2 id="tc-tin-h" data-chu="tcTinTieuDe">Báo chí viết về chúng tôi</h2></div>
-        <ul class="tc-tin-luoi tc-tin-vi">
-            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/ngay-van-hoa-lop-hoc-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="tin-ngay">23-11-2026</span></div><h3 class="tin-tieu-de">Giữ gìn nét đẹp văn hóa từ lớp tiếng Việt ở Canada</h3><a class="tin-doc" href="https://baotintuc.vn/giu-gin-net-dep-van-hoa-tu-lop-tieng-viet-o-canada-post1405216.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/van-hoa-gan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="tin-ngay">17-11-2026</span></div><h3 class="tin-tieu-de">Văn hóa Việt Nam gắn kết các thế hệ tại Canada</h3><a class="tin-doc" href="https://baotintuc.vn/van-hoa-viet-nam-gan-ket-cac-the-he-tai-canada-post1403407.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-            <li><article class="tin-the" lang="vi"><img class="tin-the-anh" src="/assets/bao/quoc-tu-giam-950-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="tin-ngay">12-11-2026</span></div><h3 class="tin-tieu-de">950 năm Quốc Tử Giám: Nối mạch hiếu học trên đất Canada</h3><a class="tin-doc" href="https://baotintuc.vn/950-nam-quoc-tu-giam-noi-mach-hieu-hoc-tren-dat-canada-post1402030.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-        </ul>
-        <ul class="tc-tin-luoi tc-tin-en">
-            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/nhan-dan-en-cover.webp" width="820" height="500" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/nhan-dan-logo.svg" alt="Nhan Dan Online" loading="lazy"><span class="tin-ngay">27-10-2026</span></div><h3 class="tin-tieu-de">Vietnamese language education network expanded across Canada</h3><a class="tin-doc" href="https://en.nhandan.vn/vietnamese-language-education-network-expanded-across-canada-post168279.html" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/vietnam-vn-ket-noi-cover.webp" width="810" height="500" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="tin-ngay">26-10-2026</span></div><h3 class="tin-tieu-de">Celebrating the Vietnamese language: Connecting communities to preserve it.</h3><a class="tin-doc" href="https://www.vietnam.vn/en/ton-vinh-tieng-viet-ket-noi-cong-dong-de-gin-giu-tieng-viet" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-            <li><article class="tin-the" lang="en"><img class="tin-the-anh" src="/assets/bao/vietnamplus-en-cover.webp" width="820" height="630" alt="" loading="lazy" decoding="async"><div class="tin-noi-dung"><div class="tin-nguon"><img class="tin-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="tin-ngay">28-07-2026</span></div><h3 class="tin-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</h3><a class="tin-doc" href="https://en.vietnamplus.vn/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture-post348995.vnp" target="_blank" rel="noopener"><span data-chu="docBai">Đọc bài</span><span class="cong-an" data-tab-moi></span></a></div></article></li>
-        </ul>
+        <!-- Đợt H (CVCEC 04-12-2026): 2 dòng chạy liên tục sang trái (dòng 1 tin tức, dòng 2 phóng sự); rê chuột/chạm thì dừng; giảm chuyển động thì cuộn tay -->
+        <div class="bc-dong">
+          <h3 class="bc-nhan" id="bc-tin-h" data-chu="bcTin"></h3>
+          <div class="bc-bang" style="--bc-giay: 84s">
+            <ul class="bc-ray" aria-labelledby="bc-tin-h"><li><a class="bc-the" href="https://baotintuc.vn/van-hoa-viet-nam-gan-ket-cac-the-he-tai-canada-post1403407.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/van-hoa-gan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">17-11-2026</span></span><span class="bc-tieu-de">Văn hóa Việt Nam gắn kết các thế hệ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://baotintuc.vn/950-nam-quoc-tu-giam-noi-mach-hieu-hoc-tren-dat-canada-post1402030.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/quoc-tu-giam-950-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">12-11-2026</span></span><span class="bc-tieu-de">950 năm Quốc Tử Giám: Nối mạch hiếu học trên đất Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://baotintuc.vn/ket-noi-cong-dong-gin-giu-tieng-viet-cho-the-he-tre-tai-canada-post1397316.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/bao-tin-tuc-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Kết nối cộng đồng gìn giữ tiếng Việt cho thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://scov.gov.vn/dong-bao-vnon/tin-cong-dong/ket-noi-cong-dong-nguoi-viet-o-canada-de-gin-giu-tieng-viet.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/ket-noi-cong-dong-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/scov-logo.png" alt="Ủy ban Nhà nước về người Việt Nam ở nước ngoài" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Kết nối cộng đồng người Việt ở Canada để gìn giữ tiếng Việt</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnamplus.vn/gin-giu-tieng-viet-trong-the-he-tre-tai-canada-post1134607.vnp" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/vietnamplus-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (TTXVN)" loading="lazy"><span class="bc-ngay">07-09-2026</span></span><span class="bc-tieu-de">Gìn giữ tiếng Việt trong thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnam.vnanet.vn/vietnamese/tin-van/ton-vinh-tieng-viet-boi-dap-coi-nguon-cho-the-he-tre-nguoi-viet-tai-canada-441338.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/bao-anh-viet-nam-cover.webp" width="960" height="612" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-anh-viet-nam-logo.svg" alt="Báo ảnh Việt Nam" loading="lazy"><span class="bc-ngay">19-04-2026</span></span><span class="bc-tieu-de">Tôn vinh tiếng Việt: Bồi đắp cội nguồn cho thế hệ trẻ người Việt tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.nhandan.vn/vietnamese-language-education-network-expanded-across-canada-post168279.html" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/nhan-dan-en-cover.webp" width="820" height="500" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/nhan-dan-logo.svg" alt="Nhan Dan Online" loading="lazy"><span class="bc-ngay">27-10-2026</span></span><span class="bc-tieu-de">Vietnamese language education network expanded across Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnam.vn/en/ton-vinh-tieng-viet-ket-noi-cong-dong-de-gin-giu-tieng-viet" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/vietnam-vn-ket-noi-cover.webp" width="810" height="500" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Celebrating the Vietnamese language: Connecting communities to preserve it.</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.vietnamplus.vn/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture-post348995.vnp" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/vietnamplus-en-cover.webp" width="820" height="630" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="bc-ngay">28-07-2026</span></span><span class="bc-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnamnews.vn/life-style/1796330/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture.html" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/viet-nam-news-cover.webp" width="640" height="390" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/viet-nam-news-logo.png" alt="Việt Nam News" loading="lazy"><span class="bc-ngay">28-07-2026</span></span><span class="bc-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnamnet.vn/en/vietnamese-canadian-youth-hub-launched-to-fight-mother-tongue-erosion-2508139.html" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/vietnamnet-cover.webp" width="820" height="523" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamnet-logo.png" alt="VietNamNet Global" loading="lazy"><span class="bc-ngay">20-04-2026</span></span><span class="bc-tieu-de">Vietnamese Canadian youth hub launched to fight mother tongue erosion</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.qdnd.vn/ovs/news/vietnamese-canadian-youth-hub-launched-to-fight-mother-tongue-erosion-590083" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/qdnd-cover.webp" width="665" height="424" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/qdnd-logo.png" alt="People's Army Newspaper (QĐND)" loading="lazy"><span class="bc-ngay">19-04-2026</span></span><span class="bc-tieu-de">Vietnamese Canadian youth hub launched to fight mother tongue erosion</span><span class="cong-an" data-tab-moi></span></a></li></ul><ul class="bc-ray bc-ban" aria-hidden="true"><li><a class="bc-the" href="https://baotintuc.vn/van-hoa-viet-nam-gan-ket-cac-the-he-tai-canada-post1403407.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/van-hoa-gan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">17-11-2026</span></span><span class="bc-tieu-de">Văn hóa Việt Nam gắn kết các thế hệ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://baotintuc.vn/950-nam-quoc-tu-giam-noi-mach-hieu-hoc-tren-dat-canada-post1402030.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/quoc-tu-giam-950-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">12-11-2026</span></span><span class="bc-tieu-de">950 năm Quốc Tử Giám: Nối mạch hiếu học trên đất Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://baotintuc.vn/ket-noi-cong-dong-gin-giu-tieng-viet-cho-the-he-tre-tai-canada-post1397316.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/bao-tin-tuc-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Kết nối cộng đồng gìn giữ tiếng Việt cho thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://scov.gov.vn/dong-bao-vnon/tin-cong-dong/ket-noi-cong-dong-nguoi-viet-o-canada-de-gin-giu-tieng-viet.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/ket-noi-cong-dong-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/scov-logo.png" alt="Ủy ban Nhà nước về người Việt Nam ở nước ngoài" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Kết nối cộng đồng người Việt ở Canada để gìn giữ tiếng Việt</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnamplus.vn/gin-giu-tieng-viet-trong-the-he-tre-tai-canada-post1134607.vnp" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/vietnamplus-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (TTXVN)" loading="lazy"><span class="bc-ngay">07-09-2026</span></span><span class="bc-tieu-de">Gìn giữ tiếng Việt trong thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnam.vnanet.vn/vietnamese/tin-van/ton-vinh-tieng-viet-boi-dap-coi-nguon-cho-the-he-tre-nguoi-viet-tai-canada-441338.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/bao-anh-viet-nam-cover.webp" width="960" height="612" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-anh-viet-nam-logo.svg" alt="Báo ảnh Việt Nam" loading="lazy"><span class="bc-ngay">19-04-2026</span></span><span class="bc-tieu-de">Tôn vinh tiếng Việt: Bồi đắp cội nguồn cho thế hệ trẻ người Việt tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.nhandan.vn/vietnamese-language-education-network-expanded-across-canada-post168279.html" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/nhan-dan-en-cover.webp" width="820" height="500" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/nhan-dan-logo.svg" alt="Nhan Dan Online" loading="lazy"><span class="bc-ngay">27-10-2026</span></span><span class="bc-tieu-de">Vietnamese language education network expanded across Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnam.vn/en/ton-vinh-tieng-viet-ket-noi-cong-dong-de-gin-giu-tieng-viet" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/vietnam-vn-ket-noi-cover.webp" width="810" height="500" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="bc-ngay">26-10-2026</span></span><span class="bc-tieu-de">Celebrating the Vietnamese language: Connecting communities to preserve it.</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.vietnamplus.vn/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture-post348995.vnp" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/vietnamplus-en-cover.webp" width="820" height="630" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="bc-ngay">28-07-2026</span></span><span class="bc-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnamnews.vn/life-style/1796330/learning-plaform-helps-young-ovs-connect-with-vietnamese-language-culture.html" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/viet-nam-news-cover.webp" width="640" height="390" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/viet-nam-news-logo.png" alt="Việt Nam News" loading="lazy"><span class="bc-ngay">28-07-2026</span></span><span class="bc-tieu-de">Learning plaform helps young OVs connect with Vietnamese language, culture</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnamnet.vn/en/vietnamese-canadian-youth-hub-launched-to-fight-mother-tongue-erosion-2508139.html" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/vietnamnet-cover.webp" width="820" height="523" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamnet-logo.png" alt="VietNamNet Global" loading="lazy"><span class="bc-ngay">20-04-2026</span></span><span class="bc-tieu-de">Vietnamese Canadian youth hub launched to fight mother tongue erosion</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://en.qdnd.vn/ovs/news/vietnamese-canadian-youth-hub-launched-to-fight-mother-tongue-erosion-590083" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/qdnd-cover.webp" width="665" height="424" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/qdnd-logo.png" alt="People's Army Newspaper (QĐND)" loading="lazy"><span class="bc-ngay">19-04-2026</span></span><span class="bc-tieu-de">Vietnamese Canadian youth hub launched to fight mother tongue erosion</span><span class="cong-an" data-tab-moi></span></a></li></ul>
+          </div>
+        </div>
+        <div class="bc-dong">
+          <h3 class="bc-nhan" id="bc-ps-h" data-chu="bcPhongSu"></h3>
+          <div class="bc-bang" style="--bc-giay: 48s">
+            <ul class="bc-ray" aria-labelledby="bc-ps-h"><li><a class="bc-the" href="https://baotintuc.vn/giu-gin-net-dep-van-hoa-tu-lop-tieng-viet-o-canada-post1405216.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/ngay-van-hoa-lop-hoc-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">23-11-2026</span></span><span class="bc-tieu-de">Giữ gìn nét đẹp văn hóa từ lớp tiếng Việt ở Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnamplus.vn/gieo-tieng-viet-vun-dap-tinh-que-huong-tai-canada-post1150070.vnp" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/vietnamplus-gieo-tieng-viet-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="bc-ngay">23-11-2026</span></span><span class="bc-tieu-de">Gieo tiếng Việt, vun đắp tình quê hương tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vtcnews.vn/hanh-trinh-gin-giu-tieng-viet-trong-the-he-tre-tai-canada-ar1048241.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/vtc-gin-giu-tieng-viet-cover.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vtc-news-logo.png" alt="VTC News" loading="lazy"><span class="bc-ngay">30-10-2026</span></span><span class="bc-tieu-de">Hành trình gìn giữ tiếng Việt trong thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://daidoanket.vn/mot-lop-tieng-viet-kieu-truyen-thong-do-cvcec-to-chuc-tai-toronto-canada.html" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/dai-doan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/dai-doan-ket-logo.png" alt="Báo Đại Đoàn Kết" loading="lazy"><span class="bc-ngay">27-07-2026</span></span><span class="bc-tieu-de">Một lớp tiếng Việt kiểu truyền thống do CVCEC tổ chức tại Toronto, Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnam.vn/en/mot-lop-tieng-viet-kieu-truyen-thong-do-cvcec-to-chuc-tai-toronto-canada" target="_blank" rel="noopener" lang="en"><img class="bc-anh" src="/assets/bao/vietnam-vn-class-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="bc-ngay">27-07-2026</span></span><span class="bc-tieu-de">A traditional Vietnamese language class organized by CVCEC in Toronto, Canada.</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnammedia.vnanet.vn/video/ket-noi-the-he-tre-kieu-bao-voi-coi-nguon-196132.htm" target="_blank" rel="noopener" lang="vi"><img class="bc-anh" src="/assets/bao/vna-ket-noi-coi-nguon-poster.webp" width="630" height="354" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-media-logo.png" alt="VietNam Media (TTXVN)" loading="lazy"><span class="bc-ngay">26-07-2026</span></span><span class="bc-tieu-de">▶ Kết nối thế hệ trẻ kiều bào với cội nguồn</span><span class="cong-an" data-tab-moi></span></a></li></ul><ul class="bc-ray bc-ban" aria-hidden="true"><li><a class="bc-the" href="https://baotintuc.vn/giu-gin-net-dep-van-hoa-tu-lop-tieng-viet-o-canada-post1405216.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/ngay-van-hoa-lop-hoc-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/bao-tin-tuc-logo.png" alt="Báo Tin tức và Dân tộc (TTXVN)" loading="lazy"><span class="bc-ngay">23-11-2026</span></span><span class="bc-tieu-de">Giữ gìn nét đẹp văn hóa từ lớp tiếng Việt ở Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnamplus.vn/gieo-tieng-viet-vun-dap-tinh-que-huong-tai-canada-post1150070.vnp" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/vietnamplus-gieo-tieng-viet-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnamplus-logo.png" alt="Vietnam+ (VietnamPlus)" loading="lazy"><span class="bc-ngay">23-11-2026</span></span><span class="bc-tieu-de">Gieo tiếng Việt, vun đắp tình quê hương tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vtcnews.vn/hanh-trinh-gin-giu-tieng-viet-trong-the-he-tre-tai-canada-ar1048241.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/vtc-gin-giu-tieng-viet-cover.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vtc-news-logo.png" alt="VTC News" loading="lazy"><span class="bc-ngay">30-10-2026</span></span><span class="bc-tieu-de">Hành trình gìn giữ tiếng Việt trong thế hệ trẻ tại Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://daidoanket.vn/mot-lop-tieng-viet-kieu-truyen-thong-do-cvcec-to-chuc-tai-toronto-canada.html" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/dai-doan-ket-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/dai-doan-ket-logo.png" alt="Báo Đại Đoàn Kết" loading="lazy"><span class="bc-ngay">27-07-2026</span></span><span class="bc-tieu-de">Một lớp tiếng Việt kiểu truyền thống do CVCEC tổ chức tại Toronto, Canada</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://www.vietnam.vn/en/mot-lop-tieng-viet-kieu-truyen-thong-do-cvcec-to-chuc-tai-toronto-canada" target="_blank" rel="noopener" tabindex="-1" lang="en"><img class="bc-anh" src="/assets/bao/vietnam-vn-class-cover.webp" width="960" height="504" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-vn-logo.png" alt="Vietnam.vn" loading="lazy"><span class="bc-ngay">27-07-2026</span></span><span class="bc-tieu-de">A traditional Vietnamese language class organized by CVCEC in Toronto, Canada.</span><span class="cong-an" data-tab-moi></span></a></li><li><a class="bc-the" href="https://vietnammedia.vnanet.vn/video/ket-noi-the-he-tre-kieu-bao-voi-coi-nguon-196132.htm" target="_blank" rel="noopener" tabindex="-1" lang="vi"><img class="bc-anh" src="/assets/bao/vna-ket-noi-coi-nguon-poster.webp" width="630" height="354" alt="" loading="lazy" decoding="async"><span class="bc-nguon"><img class="bc-logo" src="/assets/bao/vietnam-media-logo.png" alt="VietNam Media (TTXVN)" loading="lazy"><span class="bc-ngay">26-07-2026</span></span><span class="bc-tieu-de">▶ Kết nối thế hệ trẻ kiều bào với cội nguồn</span><span class="cong-an" data-tab-moi></span></a></li></ul>
+          </div>
+        </div>
         <p class="tc-tin-nut"><a class="ttv-nut-phu" href="/tin-tuc/" data-chu="xemTatCa">Xem tất cả</a></p>
       </div>
     </section>
 
-    <!-- Đợt 1: mọi phần còn lại của trang chủ gập vào "Tìm hiểu thêm về trường"; nội dung giữ nguyên -->
-    <details class="cong-tim-hieu">
-      <summary><span data-chu="timHieu">Tìm hiểu thêm về trường</span></summary>
+    <!-- Đợt H (CVCEC 04-12-2026): bỏ nút thu gọn "Tìm hiểu thêm về trường", hiện hết nội dung giới thiệu -->
     <section class="cong-phan tong-quan" id="tong-quan" aria-labelledby="tieu-de-tong-quan">
       <div class="cong-ruot">
         <h2 id="tieu-de-tong-quan" data-chu-html="tqTieuDe">Học tiếng Việt, hiểu người Việt, <span class="cong-nhan-manh">cảm mến văn hoá Việt</span></h2>
@@ -628,7 +656,6 @@
         <a class="ttv-nut-phu" href="/#luyennoi" data-chu="luyenNoi">Luyện nói</a>
       </div>
     </section>
-    </details>
   </main>
   <footer class="cong-chan" data-cong-chan>
     <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
@@ -1122,6 +1149,16 @@
     window.CONG.datNgonNgu(b.getAttribute("data-chon-nn")); ve();
   });
   document.addEventListener("DOMContentLoaded", function () { ve(); if (window.CONG && window.CONG.khiDoiChu) window.CONG.khiDoiChu(ve); });
+})();
+</script>
+<script>
+// Đợt H: băng báo chí dừng khi chạm (màn hình cảm ứng không có rê chuột); chạm ra ngoài thì chạy tiếp
+(function () {
+  document.addEventListener("pointerdown", function (e) {
+    var bang = e.target.closest && e.target.closest(".bc-bang");
+    document.querySelectorAll(".bc-bang.bc-dung").forEach(function (b) { if (b !== bang) b.classList.remove("bc-dung"); });
+    if (bang && e.pointerType !== "mouse") bang.classList.add("bc-dung");
+  });
 })();
 </script>
 </body>
