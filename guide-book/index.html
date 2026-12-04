@@ -26,6 +26,10 @@
   .gb-muc-luc h2 { margin: 0 0 8px; font-size: 1rem; font-weight: 800; color: var(--ttv-chu-phu); text-transform: uppercase; letter-spacing: .06em; }
   .gb-muc-luc ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .gb-muc-luc a { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); padding: 0 16px; border-radius: var(--ttv-bo-nut); border: 2px solid var(--ttv-vien); background: var(--ttv-the); color: var(--ttv-chu); font-weight: 800; text-decoration: none; }
+  .gb-luu-y { background: var(--ttv-kem-rom); border: 2px solid var(--ttv-vien); border-left: 8px solid var(--ttv-sao); border-radius: var(--ttv-bo-goc); padding: 14px 20px; margin: 0 0 20px; scroll-margin-top: 130px; }
+  .gb-luu-y h2 { margin: 0 0 6px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.2rem; color: var(--ttv-chu); }
+  .gb-luu-y p { margin: 0; line-height: 1.55; }
+  .gb-luu-y a { padding: 12px 0; font-weight: 800; color: var(--ttv-chu); }
   .gb-chuong { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 22px 24px; margin: 0 0 20px; scroll-margin-top: 130px; }
   .gb-chuong > h2 { margin: 0 0 14px; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--ttv-chu); text-align: left; }
   .gb-chuong p { margin: 0 0 10px; }
@@ -107,6 +111,8 @@
   "gbTieuDe": "Sổ tay học tập",
   "gbPhuDe": "Mọi hướng dẫn ở một chỗ",
   "gbMucLuc": "Các chương",
+  "luuYTieuDe": "Lưu ý sử dụng",
+  "luuYNd": "Bài học và tài liệu của trường để học và xem trực tuyến, phi lợi nhuận. Không dùng vào mục đích thương mại; không sao chép, tải xuống hay chia sẻ lại khi chưa có sự đồng ý bằng văn bản của CVCEC. Triển lãm và Ẩm thực Việt chỉ để xem. Xem đủ ở <a href=\"/bao-mat/#quyen-su-dung\">Chính sách bảo mật, mục 15 – Quyền sử dụng tài liệu</a>; xin phép: <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>.",
   "c1": "Bắt đầu trong 1 phút",
   "c2": "Cách chơi từng loại trò",
   "c3": "Ba con đường học",
@@ -231,6 +237,8 @@
   "gbTieuDe": "Guide book",
   "gbPhuDe": "All the help in one place",
   "gbMucLuc": "Chapters",
+  "luuYTieuDe": "Notes on use",
+  "luuYNd": "The school's lessons and materials are for learning and viewing online, on a non-profit basis. They may not be used commercially, or copied, downloaded or shared without written permission from CVCEC. The Exhibition and Vietnamese food pages are view only. Full details: <a href=\"/bao-mat/#quyen-su-dung\">Privacy policy, section 15 – Permission to use our materials</a>; to ask for permission: <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>.",
   "c1": "Get started in 1 minute",
   "c2": "How to play each game",
   "c3": "Three ways to learn",
@@ -370,6 +378,11 @@
     </section>
     <section class="cong-phan trang-than">
       <div class="cong-ruot">
+        <!-- Đợt H (CVCEC 04-12-2026): lưu ý sử dụng tài liệu chuyển từ chân các trang về đây và Chính sách bảo mật -->
+        <aside class="gb-luu-y" id="luu-y-su-dung" aria-labelledby="gb-luu-y-h">
+          <h2 id="gb-luu-y-h" data-chu="luuYTieuDe">Lưu ý sử dụng</h2>
+          <p data-chu-html="luuYNd"></p>
+        </aside>
         <nav class="gb-muc-luc" aria-labelledby="gb-muc-luc-h">
           <h2 id="gb-muc-luc-h" data-chu="gbMucLuc">Các chương</h2>
           <ul><li><a href="#bat-dau"><span data-chu="c1">Bắt đầu trong 1 phút</span></a></li><li><a href="#cach-choi"><span data-chu="c2">Cách chơi từng loại trò</span></a></li><li><a href="#hai-con-duong"><span data-chu="c3">Ba con đường học</span></a></li><li><a href="#cac-goc"><span data-chu="c8">Các góc học</span></a></li><li><a href="#sao-on-tap"><span data-chu="c4">Sao và ôn tập</span></a></li><li><a href="#cha-me-thay-co"><span data-chu="c5">Cha mẹ và thầy cô</span></a></li><li><a href="#thiet-bi"><span data-chu="c6">Thiết bị</span></a></li><li><a href="#rieng-tu"><span data-chu="c7">Riêng tư</span></a></li></ul>
