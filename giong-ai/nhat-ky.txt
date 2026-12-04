@@ -57,3 +57,14 @@
 1.00  Từ "quyển sách" nghĩa là gì?  |  Từ quyển sách nghĩa là gì?
 1.00  "Quyển sách" nghĩa là "book".  |  quyển sách, nghĩa là book
 1.00  Vâng, tôi hiểu rồi. Cảm ơn.  |  Vâng, tôi hiểu rồi. Cảm ơn.
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  sinh viên  |  Sinh viên
+1.00  nhân viên  |  nhân viên
+1.00  công ty  |  Công ty
+0.50  thành phố  |  Tình phố
+0.00  quốc tịch  |  Cuộc tích
+1.00  làm quen  |  làm quen
+1.00  Tôi là sinh viên năm thứ hai.  |  Tôi là sinh viên năm thứ hai.
+1.00  Tôi làm việc ở một công ty du lịch.  |  Tôi làm việc ở một công ty du lịch
+1.00  Tôi đang sống ở thành phố Toronto.  |  Tôi đang sống ở thành phố Toronto.
+1.00  Tôi học tiếng Việt được ba tháng.  |  Tôi học tiếng Việt được 3 tháng
