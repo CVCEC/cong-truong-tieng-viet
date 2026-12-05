@@ -36,8 +36,13 @@
   function chuNN(o, ma) { return (ma === "en" ? o.en : o.vi) || o.vi || o.en || ""; }
   function linkNgoai(nguon, ma) {
     var a = el("a", "", nguon.ten || nguon.url);
-    a.href = nguon.url; a.target = "_blank"; a.rel = "noopener";
-    a.appendChild(el("span", "bdpt-an", " " + CHU[ma].tabMoi));
+    a.href = nguon.url;
+    // Quy tắc 2: trang *.cvcec.org mở cùng tab; chỉ link ra ngoài mới mở tab mới.
+    var noiBo = /^https?:\/\/([a-z0-9-]+\.)*cvcec\.org(\/|$)/i.test(nguon.url);
+    if (!noiBo) {
+      a.target = "_blank"; a.rel = "noopener";
+      a.appendChild(el("span", "bdpt-an", " " + CHU[ma].tabMoi));
+    }
     return a;
   }
   function hopLe(nguon) { return nguon && /^https:\/\//.test(nguon.url || ""); }
