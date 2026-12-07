@@ -83,6 +83,13 @@
   .gb-goc-so { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; }
   .gb-goc-so li { margin: 0; padding: 6px 12px; border-radius: 14px; background: var(--ttv-the); }
   .gb-goc-so strong { font-family: var(--ttv-phong-tieu-de); font-weight: 800; color: var(--ttv-chu); margin-right: 6px; }
+  .gb-goi-y { margin: 14px 0 0; }
+  .gb-goi-y-muc { margin: 0 0 8px; overflow-wrap: anywhere; }
+  .gb-goi-y-muc p { margin: 2px 0 0; line-height: 1.55; }
+  .gb-goi-y-bai { border: 2px solid var(--ttv-vien); border-radius: 14px; margin: 0 0 8px; background: var(--ttv-the); }
+  .gb-goi-y-bai > summary { cursor: pointer; min-height: var(--ttv-cham-toi-thieu, 44px); display: flex; align-items: center; padding: 6px 14px; font-weight: 800; }
+  .gb-goi-y-bai > summary:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; border-radius: 12px; }
+  .gb-goi-y-trong { padding: 0 14px 6px; }
   .gb-goc-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 14px 0 0; }
   .gb-goc-nut a:not(.ttv-nut) { display: inline-flex; align-items: center; min-height: var(--ttv-cham-toi-thieu); color: var(--ttv-chu); font-weight: 800; }
   .gb-goc-chung { margin: 0; }
@@ -600,7 +607,8 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/gioi-thieu-goc.js?v=32" defer></script>
-<script src="/chung/so-tay-goc.js?v=11" defer></script>
+<script src="/chung/so-tay-goc.js?v=12" defer></script>
+<script src="/chung/goi-y-goc.js?v=1" defer></script>
 <script src="/chung/cong.js?v=19" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=14"></script>
 </head>
@@ -1052,6 +1060,29 @@
           them.appendChild(h5); them.appendChild(o);
         });
         the.appendChild(them);
+        // Gợi ý cho cha mẹ & thầy cô theo từng bài (07-12-2026, CVCEC: bỏ nút gợi ý trong bài Ngữ pháp, Hát cùng Trâu Con).
+        // Dữ liệu sinh tự động: chung/goi-y-goc.js (node tools/tao-goi-y-goc.js). Mỗi bài một mục gấp/mở, id goc-<id>-bai-…
+        var GY = (window.CONG_GOI_Y || {})[muc.id];
+        if (GY && GY.bai && GY.bai.length) {
+          var vung = tao("div", "gb-goi-y"), ma2 = en ? "en" : "vi";
+          vung.appendChild(tao("h5", "", chu(GY.tieuDe)));
+          var doan = function (hop, m) {
+            var dich = en && m.en && m.en.length, o = tao("div", "gb-goi-y-muc");
+            o.appendChild(tao("b", "", (m.nhan ? m.nhan[ma2] : "")));
+            (dich ? m.en : m.vi).forEach(function (x) { o.appendChild(tao("p", "", x)); });
+            if (en && !dich) o.lang = "vi";
+            hop.appendChild(o);
+          };
+          (GY.chung || []).forEach(function (m) { doan(vung, m); });
+          GY.bai.forEach(function (bai) {
+            var d = tao("details", "gb-goi-y-bai"); d.id = bai.id;
+            var s = tao("summary", "", chu(bai.ten)); d.appendChild(s);
+            var trong = tao("div", "gb-goi-y-trong");
+            bai.muc.forEach(function (m) { doan(trong, m); });
+            d.appendChild(trong); vung.appendChild(d);
+          });
+          the.appendChild(vung);
+        }
         var nut = tao("div", "gb-goc-nut");
         var vao = tao("a", "ttv-nut", g.congKhai ? C.gVaoXem : C.gVaoHoc); vao.href = window.CONG.gocTachRieng && window.CONG.gocTachRieng[muc.id] ? window.CONG.gocTachRieng[muc.id] : "/#" + muc.id; nut.appendChild(vao);
         var cc = tao("a", "", C.gtSoTay); cc.href = "#cach-choi"; nut.appendChild(cc);
