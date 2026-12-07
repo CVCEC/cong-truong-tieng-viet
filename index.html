@@ -935,12 +935,22 @@
     // urlVao: trang mở khi bấm "Vào học" (ví dụ Luyện nói mở thẳng thẻ đầu tiên, Luyện thanh)
     moIframe(muc, ghepChoSau(hocThu ? g.thu.url : (g.urlVao || muc.url), muc.id, choSauDangMo, hocThu));
   }
-  var NGUON_MICRO = ["https://vuihoctiengviet.cvcec.org", "https://vietnam.cvcec.org"];
+  // 07-12-2026: thêm Tiếng Việt cơ bản (baihoc) và Bài học cuộc sống (cuocsong) cho micro đọc thơ.
+  var NGUON_MICRO = ["https://vuihoctiengviet.cvcec.org", "https://vietnam.cvcec.org", "https://baihoc.cvcec.org", "https://cuocsong.cvcec.org"];
+  // Người học có được dùng micro ở góc học không (cùng quy tắc với Luyện từ/câu, luyen-noi/luyen-cau.js lyDoKhoa):
+  // tomTat.canChaMe do js/tai-khoan.js tính bằng canChaMeDongY (hồ sơ 13–17 chưa trả lời câu hỏi tuổi coi như cần).
+  function duocDungMicro() {
+    if (loaiTk() !== "hoc") return false;
+    var tom = ttTk && ttTk.tomTat;
+    if (!tom || tom.chuaXong || !tom.nhomTuoi) return false;
+    return tom.canChaMe === false || tom.dongYMicro === true;
+  }
   function moIframe(muc, url) {
     // Thay cả phần tử iframe (thay vì đặt lại src) để không tạo thêm mục lịch sử
     // trong khung: nút Quay lại của trình duyệt luôn về góc trước hoặc trang chủ.
     var moi = document.createElement("iframe");
-    // Micro chỉ trao cho các góc có ghi âm: Luyện nói (cùng nguồn với cổng), Vui học và Khám phá Việt Nam (nút Ghi âm).
+    // Micro chỉ trao cho các góc có ghi âm: Luyện nói (cùng nguồn với cổng), Vui học và Khám phá Việt Nam (nút Ghi âm),
+    // Tiếng Việt cơ bản và Bài học cuộc sống (đọc thơ, 07-12-2026). Góc vẫn chỉ mở micro khi cổng báo micro: true.
     // Danh sách nguồn trong thuộc tính allow: góc khác dù nằm trong khung cũng không dùng được micro.
     moi.setAttribute("allow", "autoplay; fullscreen; microphone 'self' " + NGUON_MICRO.join(" "));
     moi.setAttribute("allowfullscreen", "");
@@ -1078,6 +1088,9 @@
       var traLoi = { loai: "cvcec-cong-tra-loi", hopLe: false };
       var gg = gocDangMo ? gt(gocDangMo) : null;
       if (loaiTk() === "hoc" || (gg && gg.congKhai)) traLoi = { loai: "cvcec-cong-tra-loi", hopLe: true, cheDo: "hoc" };
+      // 07-12-2026 (CVCEC: micro cho đọc thơ): báo góc học có được dùng micro không (bộ mẫu: TTV.choMicro()).
+      // Cùng quy tắc Luyện từ/câu: đã đăng nhập, có hồ sơ, không cần cha mẹ đồng ý theo nơi ở hoặc cha mẹ đã bật dongYMicro.
+      if (traLoi.hopLe && traLoi.cheDo === "hoc" && duocDungMicro()) traLoi.micro = true;
       else if (gocDangMo && dangThu === gocDangMo && gg && gg.thu) traLoi = { loai: "cvcec-cong-tra-loi", hopLe: true, cheDo: "thu", duongThu: gg.thu.duong, baiThu: gg.thu.baiThu || null };
       // Báo luôn ngôn ngữ đang chọn ở cổng để góc học hiện hướng dẫn cùng ngôn ngữ (29-11-2026)
       traLoi.ngonNgu = window.CONG ? window.CONG.ngonNgu() : "vi";
