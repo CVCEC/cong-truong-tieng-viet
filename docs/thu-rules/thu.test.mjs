@@ -273,9 +273,10 @@ test('chủ tài khoản xoá được toàn bộ dữ liệu của mình', asyn
   const a = nguoi('a', 'a@x.org');
   await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
   await assertSucceeds(ghiLuot(a, 'a'));
+  await assertSucceeds(ghiBangCong(a, 'a', { chuongTrinh: 'nguphap', bai: 'bai-2', hoatDong: 'tro-1', soTroChoi: 3, diem: 1, diemToiDa: 2, sao: 2, thoiGianGiay: 30, cau: [{ ma: 'c1', dung: true }, { ma: 'c2', dung: false, loi: 'nghia' }] }));
   const b = writeBatch(a);
   for (const ky of ['tat-ca', 'thang-2026-11', 'tuan-2026-W47']) b.delete(doc(a, `bangXepHang/${ky}/hoSo/${ma20('A')}`));
-  for (const ten of ['lichSu', 'bai', 'thang', 'tongHop']) for (const d of (await getDocs(collection(a, `users/a/hoSo/chinh/${ten}`))).docs) b.delete(d.ref);
+  for (const ten of ['lichSu', 'chiTiet', 'bai', 'thang', 'tongHop']) for (const d of (await getDocs(collection(a, `users/a/hoSo/chinh/${ten}`))).docs) b.delete(d.ref);
   b.delete(doc(a, 'users/a/hoSo/chinh'));
   b.delete(doc(a, 'users/a'));
   await assertSucceeds(b.commit());
@@ -306,7 +307,7 @@ test('quản trị viên chỉ xem, không sửa; không ai tự thêm mình là
 
 // ---------------- Cổng ghi kết quả bằng js/luot-choi.js (đúng mã trang dùng) ----------------
 import { lamSachKetQua, tinhLuot, ganThoiGian } from '../../js/luot-choi.js';
-async function ghiBangCong(db, uid, tin, ky = { thang: '2026-11', tuan: '2026-W47' }, homNay = '2026-11-17') {
+async function ghiBangCong(db, uid, tin, ky = { thang: '2026-11', tuan: '2026-W47' }, homNay = '2026-11-17', suaChiTiet = {}) {
   const goc = `users/${uid}/hoSo/chinh`;
   const kq = lamSachKetQua(tin);
   if (!kq) throw new Error('kết quả không hợp lệ');
@@ -316,7 +317,9 @@ async function ghiBangCong(db, uid, tin, ky = { thang: '2026-11', tuan: '2026-W4
   const tuanBxh = hoSo.choXepHang ? await lay(`bangXepHang/tuan-${ky.tuan}/hoSo/${hoSo.maCongKhai}`) : null;
   const l = ganThoiGian(tinhLuot(kq, { hoSo, bai: await lay(`${goc}/bai/${maBai}`), tongHop: await lay(`${goc}/tongHop/tatCa`), thang: await lay(`${goc}/thang/${ky.thang}`), tuanBxh }, ky, homNay), serverTimestamp());
   const b = writeBatch(db);
-  b.set(doc(collection(db, `${goc}/lichSu`)), l.lichSu);
+  const refLuot = doc(collection(db, `${goc}/lichSu`));
+  b.set(refLuot, l.lichSu);
+  if (l.chiTiet) b.set(doc(db, `${goc}/chiTiet/${refLuot.id}`), { ...l.chiTiet, ...suaChiTiet });   // rules bản 6 (07-12-2026)
   b.set(doc(db, `${goc}/bai/${l.maBai}`), l.bai);
   b.set(doc(db, `${goc}/tongHop/tatCa`), l.tongHop);
   b.set(doc(db, `${goc}/thang/${ky.thang}`), l.thang);
@@ -418,4 +421,50 @@ test('js/dong-y.js khớp với rules', () => {
   const m = /function nuoc16\(n\) \{ return n in \[([^\]]+)\]/.exec(rules);
   const dsRules = m[1].match(/[A-Z]{2}/g).sort().join(',');
   return import('../../js/dong-y.js').then(({ NUOC_16 }) => { if ([...NUOC_16].sort().join(',') !== dsRules) throw new Error('danh sách nước 16 khác nhau'); });
+});
+
+// ---------------- Kết quả từng câu (rules bản 6, Chính sách bảo mật 2026-12-07) ----------------
+const tinCau = (o) => ({ loai: 'ttv-ket-qua', chuongTrinh: 'nguphap', bai: 'bai-5', hoatDong: 'tro-1', soTroChoi: 3, diem: 3, diemToiDa: 4, sao: 2, thoiGianGiay: 60, ketQua: 'hoan-thanh',
+  cau: [{ ma: 'cau-1', tu: 'xin chào', dung: true, mang: 'tu-vung' }, { ma: 'cau-2', tu: 'cảm ơn', dung: false, mang: 'tu-vung', loi: 'dau-thanh' }, { ma: 'cau-3', dung: false }], ...o });
+test('kết quả từng câu: ghi cùng lượt, chỉ mã câu/đúng sai/loại lỗi, chỉ chủ tài khoản đọc', async () => {
+  const a = nguoi('a', 'a@x.org');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);                       // có bảng xếp hạng: lượt ghi nhiều tài liệu nhất
+  await assertSucceeds(ghiBangCong(a, 'a', tinCau({})));
+  const ds = await assertSucceeds(getDocs(collection(a, 'users/a/hoSo/chinh/chiTiet')));
+  if (ds.size !== 1) throw new Error('phải có 1 dòng chiTiet');
+  const d = ds.docs[0].data();
+  if (d.cau !== 'cau-1:1;cau-2:0:dau-thanh;cau-3:0') throw new Error('chuỗi cau sai: ' + d.cau);
+  if (JSON.stringify(d).includes('xin chào') || 'tu' in d || 'mang' in d) throw new Error('lưu thừa chữ đích/mảng');
+  const ls = await getDocs(collection(a, 'users/a/hoSo/chinh/lichSu'));
+  if (ls.docs[0].id !== ds.docs[0].id) throw new Error('chiTiet phải cùng mã với lichSu');
+  // 40 câu (tối đa) vẫn ghi được
+  await assertSucceeds(ghiBangCong(a, 'a', tinCau({ hoatDong: 'tro-2', cau: Array.from({ length: 45 }, (_, i) => ({ ma: 'cau-dai-dai-dai-dai-dai-dai-dai-dai-' + i, dung: false, loi: 'ngu-phap' })) })));
+  // Người khác và quản trị viên không đọc được
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'admins', 'qt'), { ten: 'Quản trị' }); });
+  const qt = nguoi('qt', 'qt@x.org');
+  await assertSucceeds(getDocs(collection(qt, 'users/a/hoSo/chinh/lichSu')));
+  await assertFails(getDocs(collection(qt, 'users/a/hoSo/chinh/chiTiet')));
+  await assertFails(getDoc(doc(qt, 'users/a/hoSo/chinh/chiTiet/' + ds.docs[0].id)));
+  await assertFails(getDocs(collection(nguoi('b', 'b@x.org'), 'users/a/hoSo/chinh/chiTiet')));
+  // Không sửa được; chủ tài khoản xoá được
+  await assertFails(updateDoc(ds.docs[0].ref, { cau: 'cau-1:1' }));
+  await assertSucceeds(deleteDoc(ds.docs[0].ref));
+});
+test('kết quả từng câu: chặn chữ tự do, trường thừa, quá dài, ghi lẻ không có lượt chơi', async () => {
+  const a = nguoi('a', 'a@x.org');
+  await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
+  await assertFails(ghiBangCong(a, 'a', tinCau({}), undefined, undefined, { cau: 'cau-1:1;tôi muốn ăn phở' }));     // chữ người học
+  await assertFails(ghiBangCong(a, 'a', tinCau({}), undefined, undefined, { cau: 'cau-1:0:sai-gi-do' }));          // loại lỗi lạ
+  await assertFails(ghiBangCong(a, 'a', tinCau({}), undefined, undefined, { tu: 'xin chào' }));                    // trường thừa
+  await assertFails(ghiBangCong(a, 'a', tinCau({}), undefined, undefined, { cau: Array.from({ length: 41 }, (_, i) => 'c' + i + ':1').join(';') })); // 41 câu
+  await assertFails(ghiBangCong(a, 'a', tinCau({}), undefined, undefined, { bai: 'bai-khac' }));                  // không khớp lượt
+  // Ghi lẻ một dòng chiTiet không kèm lượt chơi
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh/chiTiet/x1'), { thoiDiem: serverTimestamp(), chuongTrinh: 'nguphap', bai: 'bai-5', hoatDong: 'tro-1', cau: 'cau-1:1' }));
+  // Ghi chồng lên lượt cũ đã có
+  await assertSucceeds(ghiBangCong(a, 'a', tinCau({ cau: undefined })));
+  const ls = await getDocs(collection(a, 'users/a/hoSo/chinh/lichSu'));
+  await assertFails(setDoc(doc(a, 'users/a/hoSo/chinh/chiTiet/' + ls.docs[0].id), { thoiDiem: serverTimestamp(), chuongTrinh: 'nguphap', bai: 'bai-5', hoatDong: 'tro-1', cau: 'cau-1:1' }));
+  // Không gửi cau thì không có dòng chiTiet
+  const ct = await getDocs(collection(a, 'users/a/hoSo/chinh/chiTiet'));
+  if (!ct.empty) throw new Error('không gửi cau mà vẫn có chiTiet');
 });

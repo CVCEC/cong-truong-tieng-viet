@@ -3,7 +3,7 @@
  * - Nút "Đăng nhập" / con vật + biệt danh ở góc phải thanh trên, kèm menu.
  * - Danh mục chọn (con vật, nhóm tuổi, đối tượng, nước), kiểm tra biệt danh.
  * - Đọc tài khoản và hồ sơ; bật/tắt bảng xếp hạng; tải dữ liệu; xoá hồ sơ, xoá tài khoản.
- * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=15"></script>
+ * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=16"></script>
  * Mỗi tài khoản (một email) có đúng 1 hồ sơ học viên: users/{uid}/hoSo/chinh. Xem docs/firestore.rules.
  * Quyền riêng tư (03-12-2026): Firestore KHÔNG lưu họ tên, email (email chỉ nằm ở Firebase Authentication).
  * Tên gọi (không bắt buộc) nằm riêng ở users/{uid}/rieng/caNhan, chỉ chủ tài khoản đọc được; quản trị viên không đọc được.
@@ -18,7 +18,8 @@ import { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNgu
 export { DUOI_13, NUOC_16, nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy };
 
 // Đổi phiên bản thì mọi người phải đọc và đồng ý lại khi đăng nhập (taiKhoanDu). 2026-12-03: Chính sách bảo mật mới. 2026-12-04: micro Luyện nói có cha mẹ đồng ý.
-export const PHIEN_BAN_DIEU_KHOAN = "2026-12-04";   // 04-12-2026: micro Luyện nói có cha mẹ đồng ý, ghi âm nghe lại trên máy
+// 2026-12-07: lưu kết quả từng câu (chiTiet: mã câu, đúng/sai, loại lỗi) để gợi ý ôn tập; micro ở phần đọc thơ.
+export const PHIEN_BAN_DIEU_KHOAN = "2026-12-07";   // 07-12-2026: kết quả từng câu (chiTiet), micro đọc thơ (cuocsong, baihoc)
 const KHOA_TAM = "cvcec-tk-tam"; // sessionStorage: tóm tắt hồ sơ để đỡ đọc lại mỗi trang
 
 /* ================= Danh mục ================= */
@@ -294,8 +295,10 @@ export async function layDuLieu(uid, user) {
   const kq = { taiXuong: new Date().toISOString(), nguon: "Trường Tiếng Việt Của Em – vietclass.cvcec.org", taiKhoan: await docTaiKhoan(uid), hoSo: await docHoSo(uid) };
   if (user) kq.dangNhap = { email: user.email || null, cachDangNhap: (user.providerData || []).map((p) => p.providerId), taoLuc: user.metadata && user.metadata.creationTime || null, dangNhapGanNhat: user.metadata && user.metadata.lastSignInTime || null };
   kq.tenGoi = await docTenGoi(uid);
-  for (const ten of ["tongHop", "thang", "bai", "lichSu", "dongY"]) {
-    const s = await getDocs(collection(db, `${goc}/${ten}`));
+  for (const ten of ["tongHop", "thang", "bai", "lichSu", "dongY", "chiTiet"]) {
+    let s;
+    // chiTiet (kết quả từng câu, từ 2026-12-07): rules cũ chưa cho đọc thì bỏ qua
+    try { s = await getDocs(collection(db, `${goc}/${ten}`)); } catch (e) { if (ten === "chiTiet") continue; throw e; }
     kq[ten] = s.docs.map((d) => ({ id: d.id, ...d.data() }));
   }
   if (kq.hoSo && kq.hoSo.choXepHang) {
@@ -331,8 +334,9 @@ export async function xoaHoSo(uid) {
   const hs = await docHoSo(uid);
   const ds = [];
   if (hs && hs.maCongKhai) xoaDongBxh({ delete: (r) => ds.push(r) }, hs);
-  for (const ten of ["lichSu", "bai", "thang", "tongHop", "dongY"]) {
-    const s = await getDocs(collection(db, `${goc}/${ten}`));
+  for (const ten of ["lichSu", "chiTiet", "bai", "thang", "tongHop", "dongY"]) {
+    let s;
+    try { s = await getDocs(collection(db, `${goc}/${ten}`)); } catch (e) { if (ten === "chiTiet") continue; throw e; }
     s.docs.forEach((d) => ds.push(d.ref));
   }
   await xoaTheoLo(ds);                                  // bảng xếp hạng phải xoá khi hồ sơ còn

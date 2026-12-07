@@ -1,6 +1,6 @@
 # Quyền riêng tư: kế hoạch sự cố, sổ ghi, đánh giá tác động và việc CVCEC cần làm
 
-Đi kèm Chính sách bảo mật bản **2026-12-03** (`bao-mat/`). Chính sách theo 10 nguyên tắc của PIPEDA và hướng dẫn của OPC về quyền riêng tư của trẻ em; tham chiếu Luật 25 của Quebec, GDPR / UK GDPR, COPPA và UK Age Appropriate Design Code.
+Đi kèm Chính sách bảo mật bản **2026-12-07** (`bao-mat/`; bản trước 2026-12-04, 2026-12-03). Chính sách theo 10 nguyên tắc của PIPEDA và hướng dẫn của OPC về quyền riêng tư của trẻ em; tham chiếu Luật 25 của Quebec, GDPR / UK GDPR, COPPA và UK Age Appropriate Design Code.
 
 > **Quan trọng:** kho này công khai. **Không** ghi sổ sự cố thật, email, mã tài khoản đầy đủ hay thông tin của người học vào kho. Sổ thật để ở thư mục riêng của CVCEC (ví dụ Google Drive chỉ ban điều hành xem được). Tệp này chỉ là quy trình và mẫu.
 
@@ -58,8 +58,10 @@
 
 ### Sổ lưu giữ (mỗi lần chạy `tools/xoa-tai-khoan-cu.js`)
 
-| Ngày chạy | Người chạy | Số tài khoản đã xoá | Số dòng lịch sử đã xoá | Ghi chú |
-|---|---|---|---|---|
+| Ngày chạy | Người chạy (chức danh) | Số tài khoản đã xoá | Số dòng lịch sử đã xoá | Số dòng kết quả từng câu đã xoá | Ghi chú |
+|---|---|---|---|---|---|
+
+Nhật ký mỗi lần chạy trên GitHub Actions nằm ở mục Artifacts của lần chạy (giữ 90 ngày); chép các con số vào bảng này.
 
 Không ghi email hay mã tài khoản đầy đủ.
 
@@ -70,6 +72,8 @@ Không ghi email hay mã tài khoản đầy đủ.
 | Đăng nhập (email, mật khẩu băm) | Firebase Authentication | đến khi xoá tài khoản; 24 tháng không dùng | người dùng xoá ở Hồ sơ; `tools/xoa-tai-khoan-cu.js` |
 | Tài khoản, hồ sơ, tên gọi, tổng hợp, đồng ý nghiên cứu | Firestore (Toronto) | như trên | như trên (xoá đệ quy `users/{uid}`) |
 | Lịch sử từng lượt chơi | Firestore `…/lichSu` | 24 tháng | `tools/xoa-tai-khoan-cu.js` |
+| Kết quả từng câu (mã câu, đúng/sai, loại lỗi; từ 2026-12-07) | Firestore `…/chiTiet` (chỉ chủ tài khoản đọc) | 24 tháng | người dùng xoá hồ sơ/tài khoản; `tools/xoa-tai-khoan-cu.js` |
+| Nhật ký chạy xoá | GitHub Actions (Artifacts) | 90 ngày | GitHub tự xoá |
 | Dòng bảng xếp hạng | Firestore `bangXepHang` | đến khi tắt xếp hạng / xoá | xoá ngay khi tắt; xoá cùng tài khoản |
 | Dữ liệu nghiên cứu đã xuất | máy của nhóm nghiên cứu | theo quyết định của hội đồng đạo đức | nhóm nghiên cứu huỷ, báo CVCEC |
 | Thư từ yêu cầu quyền riêng tư | hộp thư contact@cvcec.org | 24 tháng | xoá thư |
@@ -78,7 +82,7 @@ Không ghi email hay mã tài khoản đầy đủ.
 
 Hướng dẫn chạy xoá: `docs/xoa-tai-khoan-cu.md`.
 
-## 5. Đánh giá tác động quyền riêng tư (PIA ngắn, 03-12-2026)
+## 5. Đánh giá tác động quyền riêng tư (PIA ngắn, 03-12-2026; cập nhật 07-12-2026)
 
 Cập nhật mỗi khi thêm tính năng thu dữ liệu mới.
 
@@ -91,9 +95,11 @@ Cập nhật mỗi khi thêm tính năng thu dữ liệu mới.
 | Hồ sơ | biệt danh, con vật, nhóm tuổi, đối tượng, nước, có/không dưới ngưỡng, đồng ý của cha mẹ | Firestore | chủ tài khoản; quản trị viên (biệt danh, nhóm tuổi, đối tượng, nước) |
 | Tên gọi | tên gọi | Firestore `rieng/caNhan` | chỉ chủ tài khoản |
 | Kết quả học | lượt chơi, điểm, sao, thời gian | Firestore | chủ tài khoản; quản trị viên (tổng hợp) |
+| Kết quả từng câu (07-12-2026) | mã câu, đúng/sai, loại lỗi (không có chữ người học gõ, không âm thanh; tối đa 40 câu một lượt) | Firestore `…/chiTiet` | chỉ chủ tài khoản; quản trị viên và nhóm nghiên cứu không đọc |
 | Bảng xếp hạng | biệt danh, con vật, nước, số bài, sao | Firestore | công khai (chỉ khi bật, không cho hồ sơ cần cha mẹ đồng ý) |
 | Nghiên cứu | dữ liệu đã khử định danh | tệp xuất | nhà nghiên cứu (đã được hội đồng đạo đức duyệt) |
 | Luyện nói (micro) | âm thanh | trình duyệt → Google/Apple | không ai ở CVCEC |
+| Đọc thơ có micro (Lên Sáu, Lên Tám ở Bài học cuộc sống; thơ ở Tiếng Việt cơ bản; 07-12-2026) | âm thanh | trình duyệt → Google/Apple, như Luyện từ/Luyện câu | không ai ở CVCEC; tắt với người cần cha mẹ đồng ý, trừ khi cha mẹ đã bật `dongYMicro` |
 
 | Rủi ro | Mức | Biện pháp | Còn lại |
 |---|---|---|---|
@@ -103,28 +109,38 @@ Cập nhật mỗi khi thêm tính năng thu dữ liệu mới.
 | Giữ dữ liệu quá lâu | Trung bình | xoá 24 tháng không dùng; xoá lịch sử 24 tháng | Thấp nếu chạy đều hằng tháng |
 | Dữ liệu ra ngoài Canada | Trung bình | Firestore ở Toronto; nêu rõ trong Chính sách | Trung bình (Auth, GitHub, Google) |
 | Bên thứ ba nhận IP | Thấp | tự lưu phông; nêu từng dịch vụ | Thấp; còn esl.trangphan.org, Google Fonts ở một số góc |
-| Gửi giọng nói ra ngoài | Trung bình | tắt micro cho dưới 13 và khi chưa đăng nhập; CVCEC không nhận âm thanh | Trung bình cho 13–15 ở Canada/EU (xem mục 6) |
+| Gửi giọng nói ra ngoài (Luyện nói, đọc thơ) | Trung bình | tắt micro cho người cần cha mẹ đồng ý theo nơi ở (`canChaMeDongY`) trừ khi cha mẹ bật; tắt khi chưa đăng nhập; CVCEC không nhận, không lưu âm thanh | Thấp–Trung bình (phụ thuộc Google/Apple) |
+| Kết quả từng câu cho thấy điểm yếu của người học | Thấp | chỉ mã câu, đúng/sai, loại lỗi; chỉ chủ tài khoản đọc (rules bản 6); không xuất cho nghiên cứu; xoá sau 24 tháng | Thấp |
 
 ## 6. Việc CVCEC phải tự làm
 
 Bắt buộc, theo thứ tự:
 
-1. [ ] **Dán luật Firestore bản 4**: Firebase Console → Firestore Database → Rules → dán toàn bộ `docs/firestore.rules` → Publish. (Agent không triển khai luật.)
-2. [ ] **Thêm secret** `FIREBASE_SERVICE_ACCOUNT` cho kho cổng (docs/xoa-tai-khoan-cu.md). Bật xác minh 2 bước cho mọi tài khoản Owner của dự án Firebase và tài khoản GitHub của CVCEC.
+1. [x] Dán luật Firestore bản 4 (đã xuất bản 04-12-2026). [ ] **Dán bản 6** (07-12-2026, kết quả từng câu): Firebase Console → Firestore Database → Rules → dán toàn bộ `docs/firestore.rules` → Publish. Chưa dán thì trang vẫn chạy nhưng không lưu kết quả từng câu. (Agent không triển khai luật.)
+2. [ ] **Thêm secret** `FIREBASE_SERVICE_ACCOUNT` cho kho cổng (hướng dẫn từng bước: docs/xoa-tai-khoan-cu.md, "Hướng dẫn cho chị Trang"). Bật xác minh 2 bước cho mọi tài khoản Owner của dự án Firebase và tài khoản GitHub của CVCEC.
 3. [ ] **Chạy chuyển dữ liệu** một lần: Actions → "Xoá tài khoản không dùng" → `chuyen-thu`, rồi `chuyen-ghi`.
-4. [ ] **Đẩy nhánh lên** (merge `claude/rieng-tu-canada` của cổng và của mau-chung) **sau** bước 1. Khi trang có phiên bản 2026-12-03, mọi người được hỏi đồng ý lại.
-5. [ ] **Mỗi tháng**: chạy xoá tài khoản không dùng (lần đầu tạo chỉ mục `lichSu.thoiDiem`), ghi sổ lưu giữ.
-6. [ ] **Cử Người phụ trách quyền riêng tư** và người dự phòng; ghi trong hồ sơ nội bộ.
+4. [x] Đẩy nhánh `claude/rieng-tu-canada` (phiên bản 2026-12-03). [ ] Gộp nhánh `claude/ghi-tung-cau-0712` (phiên bản 2026-12-07): mọi người được hỏi đồng ý lại một lần.
+5. [ ] **Mỗi tháng**: workflow tự chạy thử ngày 3 (mã đã có); CVCEC đọc nhật ký, bấm chế độ `xoa`, ghi sổ lưu giữ. Lần đầu tạo chỉ mục `lichSu.thoiDiem` và `chiTiet.thoiDiem` (collection group).
+6. [ ] **Cử Người phụ trách quyền riêng tư** và người dự phòng; ghi trong hồ sơ nội bộ. (Cần người thật quyết định; agent không điền tên.)
 7. [ ] **Chấp nhận Điều khoản xử lý dữ liệu** của Firebase / Google Cloud: Firebase Console → Project settings → General → Data processing terms (nếu chưa).
 8. [ ] **Giới hạn khoá API** theo tên miền: Google Cloud Console → APIs & Services → Credentials → khoá trình duyệt → Website restrictions: `vietclass.cvcec.org/*`, `*.cvcec.org/*`. Cân nhắc bật Firebase App Check.
 9. [ ] **Rà danh sách `admins`** mỗi quý; gỡ người không còn làm.
 
 Nên làm sớm:
 
-10. [ ] **Chép `games.csv`** của tab Hoạt động về kho cổng (hiện tải từ esl.trangphan.org, trang ngoài CVCEC), rồi bỏ dòng esl.trangphan.org khỏi Chính sách.
+10. [x] **Chép `games.csv`** (đã có `hoat-dong/games.csv`; trang vẫn có link "trang gốc" tới esl.trangphan.org, mở tab mới, không tải gì khi chưa bấm) của tab Hoạt động về kho cổng (hiện tải từ esl.trangphan.org, trang ngoài CVCEC), rồi bỏ dòng esl.trangphan.org khỏi Chính sách.
 11. [ ] **Tự lưu hls.js** ở trang Tin tức (bỏ jsDelivr).
 12. [ ] **Bỏ Google Fonts ở các góc còn gọi**: truong-tieng-viet (`chung/khung.html`, `chung/mau/phieu-*.html`, các trang `site/bai-*/`), trien-lam-em-hoc-tieng-viet (`index.html`), khampha-vietnam (`index.html`, `studio.html`), khobautiengviet (`index.html`), truyencotich (`index.html`). Bộ mẫu đã có phông tự lưu (`https://mau.cvcec.org/v1/cvcec-chung.css`). Xong thì bỏ dòng Google Fonts khỏi mục 6 của Chính sách.
-13. [ ] **Luyện nói**: dùng `canChaMeDongY(hoSo)` (xuất từ `js/tai-khoan.js`, hoặc trường `canChaMe` trong bản tóm tắt hồ sơ) để tắt micro cho mọi hồ sơ cần cha mẹ đồng ý (Canada dưới 14, EU/Anh dưới 16), không chỉ dưới 13; rồi sửa câu trong Chính sách mục 3 và 9.
+13. [x] **Luyện nói** (đã làm; Chính sách 2026-12-03 mục 3 và 9): dùng `canChaMeDongY(hoSo)` (xuất từ `js/tai-khoan.js`, hoặc trường `canChaMe` trong bản tóm tắt hồ sơ) để tắt micro cho mọi hồ sơ cần cha mẹ đồng ý (Canada dưới 14, EU/Anh dưới 16), không chỉ dưới 13; rồi sửa câu trong Chính sách mục 3 và 9.
 14. [ ] **Xác minh cha mẹ bằng email** (COPPA "email plus"): hồ sơ trẻ chỉ kích hoạt khi cha mẹ bấm link xác nhận.
 15. [ ] **Tên hiển thị và ảnh của Google** trong Firebase Authentication: cổng không dùng; có thể xoá bằng Admin SDK nếu muốn thu ít hơn nữa.
 16. [ ] **Nhờ luật sư hoặc chuyên gia quyền riêng tư đọc lại** Chính sách (VI và EN) nếu có điều kiện; quyết định có cần đại diện ở EU / Anh (GDPR Điều 27) khi số người học ở đó tăng.
+
+### Cần người thật làm hoặc quyết định (agent không làm được, không điền thay)
+
+- Tên Người phụ trách quyền riêng tư và người dự phòng (mục 1, việc 6).
+- Tạo khoá service account và thêm secret GitHub (việc 2) – cần tài khoản Owner Firebase và Admin GitHub.
+- Dán và Publish rules bản 6 (việc 1).
+- Chấp nhận Điều khoản xử lý dữ liệu (việc 7), giới hạn khoá API (việc 8), rà `admins` (việc 9).
+- Gửi thư báo trước 30 ngày trước khi xoá tài khoản (docs/xoa-tai-khoan-cu.md, "Mỗi tháng" bước 2).
+- Luật sư / chuyên gia đọc lại Chính sách; quyết định đại diện EU/Anh (việc 16).
