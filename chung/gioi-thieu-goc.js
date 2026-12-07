@@ -78,7 +78,7 @@ window.CONG_GT = {
     thu: { url: "https://vuihoctiengviet.cvcec.org/", duong: ["/", "/quyen-1/bai-01/"], ten: { vi: "Quyển 1 · Bài 1: Đây là ai?", en: "Book 1 · Lesson 1: Đây là ai? (Who is this?)" } }
   },
   vietnam: {
-    gioiThieu: { vi: "Cùng Trâu Con đi dọc dải đất chữ S qua 31 trạm, từ Cột cờ Lũng Cú tới Đất Mũi Cà Mau, ghé cả quần đảo Hoàng Sa và Trường Sa.", en: "Travel the S-shaped land with Trâu Con through 31 stops, from the Lũng Cú flag tower to Cà Mau Cape, including the Hoàng Sa and Trường Sa islands." },
+    gioiThieu: { vi: "Cùng Trâu Con đi dọc dải đất chữ S qua 31 trạm, từ Lũng Cú tới Đất Mũi Cà Mau, ghé cả quần đảo Hoàng Sa và Trường Sa.", en: "Travel the S-shaped land with Trâu Con through 31 stops, from Lũng Cú to Cà Mau Cape, including the Hoàng Sa and Trường Sa islands." },
     buoc: [
       { e: "🎬", vi: "Xem phim giới thiệu địa danh", en: "Watch a film about the place" },
       { e: "🔑", vi: "Ghi nhớ 3–4 ý chính", en: "Remember 3–4 key ideas" },
@@ -98,7 +98,7 @@ window.CONG_GT = {
       { vi: "Nút EN giải thích ngắn bằng tiếng Anh", en: "EN button for short English explanations" }
     ],
     vaoThang: true, // trang Khám phá Việt Nam có bản đồ, Tổng quan và Hướng dẫn: mở thẳng để khách thấy ngay bản đồ
-    thu: { url: "https://vietnam.cvcec.org/", duong: ["/"], baiThu: "lung-cu", ten: { vi: "Trạm 1: Cột cờ Lũng Cú", en: "Stop 1: Lũng Cú flag tower" } }
+    thu: { url: "https://vietnam.cvcec.org/", duong: ["/"], baiThu: "lung-cu", ten: { vi: "Trạm 1: Lũng Cú – Điểm cực Bắc", en: "Stop 1: Lũng Cú, the northern tip" } }
   },
   venhaem: {
     gioiThieu: { vi: "Ẩm thực Việt: học tiếng Việt qua 8 món ăn. Nghe giới thiệu món, học từ, vào bếp nấu từng bước cùng Trâu Con rồi chơi trò ôn từ.", en: "Vietnamese Food: learn Vietnamese through 8 dishes. Hear about each dish, learn its words, cook step by step with Trâu Con, then play word games." },

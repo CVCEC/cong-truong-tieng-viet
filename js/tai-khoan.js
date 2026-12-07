@@ -3,7 +3,7 @@
  * - Nút "Đăng nhập" / con vật + biệt danh ở góc phải thanh trên, kèm menu.
  * - Danh mục chọn (con vật, nhóm tuổi, đối tượng, nước), kiểm tra biệt danh.
  * - Đọc tài khoản và hồ sơ; bật/tắt bảng xếp hạng; tải dữ liệu; xoá hồ sơ, xoá tài khoản.
- * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=15"></script>
+ * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=16"></script>
  * Mỗi tài khoản (một email) có đúng 1 hồ sơ học viên: users/{uid}/hoSo/chinh. Xem docs/firestore.rules.
  * Quyền riêng tư (03-12-2026): Firestore KHÔNG lưu họ tên, email (email chỉ nằm ở Firebase Authentication).
  * Tên gọi (không bắt buộc) nằm riêng ở users/{uid}/rieng/caNhan, chỉ chủ tài khoản đọc được; quản trị viên không đọc được.
@@ -60,10 +60,6 @@ export function bietDanhTuDong(idConVat) {
   return "Bạn " + cv.vi + " " + (100 + Math.floor(Math.random() * 900));
 }
 export function conVat(id) { return CON_VAT.find((c) => c.id === id) || CON_VAT[0]; }
-export function coNuoc(ma) {
-  if (!/^[A-Z]{2}$/.test(ma || "")) return "";
-  return String.fromCodePoint(...[...ma].map((ch) => 0x1F1E6 + ch.charCodeAt(0) - 65));
-}
 export function tenNuoc(ma) {
   try { return new Intl.DisplayNames([nn() === "en" ? "en" : "vi"], { type: "region" }).of(ma) || ma; } catch (e) { return ma; }
 }

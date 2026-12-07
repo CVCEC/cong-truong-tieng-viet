@@ -102,3 +102,5 @@ Tên mới = tên cũ bỏ đoạn mã 8 ký tự sau dấu gạch cuối.
 | nguyen-thi-thanh-binh-MEXRFnad.webp | assets/giao-vien/nguyen-thi-thanh-binh.webp |
 | ngo-nguyen-ngoc-dieu-anh-BEstDerj.webp | assets/giao-vien/ngo-nguyen-ngoc-dieu-anh.webp |
 | cvcec-emblem-COV_jnu3.webp | assets/giao-vien/cvcec-emblem.webp |
+
+> **07-12-2026 – bỏ lá cờ (CVCEC):** để dùng rộng ở các school board Canada, trang không dùng hình, chữ hay biểu tượng lá cờ. Đã xoá `assets/trau/flag.png`, 11 ảnh bìa báo có cờ (`*-cover.webp` của Báo ảnh Việt Nam, Đại Đoàn Kết, Kết nối cộng đồng, Nhân Dân EN, QĐND, Việt Nam News, vietnam.vn ×2, VietNamNet, VietnamPlus ×2; tin dùng ảnh bìa trung tính `assets/bao/bia-bao-chung.webp`) và ảnh lớp `toronto-1, 4, 5, 6, 7` (phần Giới thiệu còn 6 ảnh). Ảnh og-image (og-image-2026.jpg, og-image.png) dựng lại 1200×630: nền màu --ttv-troi / --ttv-lua, logo chữ và 7 ảnh Trâu Con chính thức không cầm cờ (giữ nguyên ảnh, không kéo méo); ảnh giáo viên phan-thi-quynh-trang đã cắt bỏ phần cờ. Các dòng tương ứng ở bảng trên chỉ còn để tra cứu.

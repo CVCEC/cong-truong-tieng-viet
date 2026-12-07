@@ -390,7 +390,7 @@ BẠN: Cháu gửi cô tiền ạ. Cháu cảm ơn cô! | Here's the money. Than
 
 CHỦ ĐỀ: Tết Nguyên Đán | Lunar New Year
 MỨC: 3
-ẢNH: flag.png
+ẢNH: cheer.png
 TỪ: Tết Nguyên Đán | Lunar New Year
 TỪ: lì xì | lucky money
 TỪ: bánh chưng | square sticky rice cake

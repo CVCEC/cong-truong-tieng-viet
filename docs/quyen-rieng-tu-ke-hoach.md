@@ -96,7 +96,7 @@ Cập nhật mỗi khi thêm tính năng thu dữ liệu mới.
 | Tên gọi | tên gọi | Firestore `rieng/caNhan` | chỉ chủ tài khoản |
 | Kết quả học | lượt chơi, điểm, sao, thời gian | Firestore | chủ tài khoản; quản trị viên (tổng hợp) |
 | Kết quả từng câu (07-12-2026) | mã câu, đúng/sai, loại lỗi (không có chữ người học gõ, không âm thanh; tối đa 40 câu một lượt) | Firestore `…/chiTiet` | chỉ chủ tài khoản; quản trị viên và nhóm nghiên cứu không đọc |
-| Bảng xếp hạng | biệt danh, con vật, cờ, số bài, sao | Firestore | công khai (chỉ khi bật, không cho hồ sơ cần cha mẹ đồng ý) |
+| Bảng xếp hạng | biệt danh, con vật, nước, số bài, sao | Firestore | công khai (chỉ khi bật, không cho hồ sơ cần cha mẹ đồng ý) |
 | Nghiên cứu | dữ liệu đã khử định danh | tệp xuất | nhà nghiên cứu (đã được hội đồng đạo đức duyệt) |
 | Luyện nói (micro) | âm thanh | trình duyệt → Google/Apple | không ai ở CVCEC |
 | Đọc thơ có micro (Lên Sáu, Lên Tám ở Bài học cuộc sống; thơ ở Tiếng Việt cơ bản; 07-12-2026) | âm thanh | trình duyệt → Google/Apple, như Luyện từ/Luyện câu | không ai ở CVCEC; tắt với người cần cha mẹ đồng ý, trừ khi cha mẹ đã bật `dongYMicro` |
