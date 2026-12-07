@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /*!
- * Xoá tài khoản không dùng quá 24 tháng và lịch sử chi tiết cũ hơn 24 tháng – Chính sách bảo mật 2026-12-03, mục "Thời hạn lưu".
- * Dự án dùng gói Spark (không có Cloud Functions theo lịch) nên CVCEC chạy script này bằng tay, mỗi tháng một lần
- * (GitHub Actions → "Xoá tài khoản không dùng" → Run workflow, hoặc trên máy). Hướng dẫn: docs/xoa-tai-khoan-cu.md
+ * Xoá tài khoản không dùng quá 24 tháng, lịch sử từng lượt chơi và kết quả từng câu cũ hơn 24 tháng
+ * – Chính sách bảo mật 2026-12-07, mục 10 "Lưu bao lâu, xoá thế nào".
+ * Dự án dùng gói Spark (không có Cloud Functions theo lịch) nên script chạy trên GitHub Actions:
+ * tự chạy mỗi tháng ở chế độ CHỈ LIỆT KÊ (để CVCEC đọc nhật ký), và CVCEC bấm tay chế độ "xoa" để xoá thật
+ * (Actions → "Xoá tài khoản không dùng" → Run workflow), hoặc chạy trên máy. Hướng dẫn: docs/xoa-tai-khoan-cu.md
  *
  * MẶC ĐỊNH CHỈ LIỆT KÊ, không xoá gì. Thêm cờ --xoa mới xoá thật.
  *
@@ -10,7 +12,8 @@
  *   node tools/xoa-tai-khoan-cu.js --xoa                # xoá thật
  *   node tools/xoa-tai-khoan-cu.js --bao-truoc=bao.csv  # ghi tệp email của tài khoản sắp tới hạn (còn ≤ 30 ngày)
  *                                                       # để CVCEC gửi thư báo trước; tệp này KHÔNG được đưa vào kho
- *   Tuỳ chọn: --thang=24 (số tháng không dùng), --khong-lich-su (bỏ qua việc xoá lịch sử cũ)
+ *   node tools/xoa-tai-khoan-cu.js --nhat-ky=nhat-ky.txt  # ghi thêm nhật ký ra tệp (workflow lưu tệp này 90 ngày)
+ *   Tuỳ chọn: --thang=24 (số tháng không dùng), --khong-lich-su (bỏ qua việc xoá lịch sử và kết quả từng câu cũ)
  *
  * Khoá quản trị: biến môi trường FIREBASE_SERVICE_ACCOUNT (nội dung JSON của khoá service account) hoặc
  * GOOGLE_APPLICATION_CREDENTIALS (đường dẫn tới tệp khoá). TUYỆT ĐỐI không đưa khoá vào kho.
@@ -19,6 +22,7 @@
  * "Lần dùng cuối" = mốc mới nhất trong: đăng nhập / làm mới phiên (Firebase Authentication), ngày tạo tài khoản,
  * lần đồng ý điều khoản, lần sửa hồ sơ, lần ghi kết quả học gần nhất. Quản trị viên (admins/{uid}) không bị xoá.
  * Nhật ký chỉ in 6 ký tự đầu của mã tài khoản, không in email, biệt danh hay tên.
+ * "Lịch sử cũ" gồm hai bộ sưu tập con của hồ sơ: lichSu (từng lượt chơi) và chiTiet (kết quả từng câu, từ 2026-12-07).
  */
 "use strict";
 
@@ -26,12 +30,13 @@ const DU_AN = "truong-tieng-viet-cvcec";
 const NGAY = 86400000;
 
 function docCo(argv) {
-  const co = { xoa: false, thang: 24, lichSu: true, baoTruoc: null };
+  const co = { xoa: false, thang: 24, lichSu: true, baoTruoc: null, nhatKy: null };
   for (const a of argv) {
     if (a === "--xoa") co.xoa = true;
     else if (a === "--khong-lich-su") co.lichSu = false;
     else if (a.startsWith("--thang=")) co.thang = Math.max(1, parseInt(a.slice(8), 10) || 24);
     else if (a.startsWith("--bao-truoc=")) co.baoTruoc = a.slice(12);
+    else if (a.startsWith("--nhat-ky=")) co.nhatKy = a.slice(10);
     else if (a === "-h" || a === "--help") co.troGiup = true;
     else throw new Error("Cờ không hiểu: " + a);
   }
@@ -115,15 +120,17 @@ async function xoaMot(auth, db, x, kyBxh) {
   if (x.coAuth) { try { await auth.deleteUser(x.uid); } catch (e) { if (e.code !== "auth/user-not-found") throw e; } }
 }
 
-async function xoaLichSuCu(db, cat, thatSu) {
-  const q = db.collectionGroup("lichSu").where("thoiDiem", "<", new Date(cat));
+// Bộ sưu tập con có ô thoiDiem, xoá khi cũ hơn mốc cắt (cần chỉ mục "collection group" cho từng bộ)
+const LICH_SU_CU = ["lichSu", "chiTiet"];
+async function xoaLichSuCu(db, cat, thatSu, ten = "lichSu", ghi = console.log) {
+  const q = db.collectionGroup(ten).where("thoiDiem", "<", new Date(cat));
   let dem = 0;
   for (;;) {
     let s;
     try { s = await q.limit(400).get(); }
     catch (e) {
-      // Lần đầu: Firestore cần chỉ mục "collection group" cho lichSu.thoiDiem; thông báo lỗi có sẵn đường link tạo chỉ mục.
-      if (e.code === 9 || /index/i.test(e.message)) { console.log("Cần tạo chỉ mục cho lichSu.thoiDiem (xem docs/xoa-tai-khoan-cu.md, bước 3):\n  " + e.message); return -1; }
+      // Lần đầu: Firestore cần chỉ mục "collection group" cho <ten>.thoiDiem; thông báo lỗi có sẵn đường link tạo chỉ mục.
+      if (e.code === 9 || /index/i.test(e.message)) { ghi(`Cần tạo chỉ mục cho ${ten}.thoiDiem (xem docs/xoa-tai-khoan-cu.md, bước 3):\n  ` + e.message); return -1; }
       throw e;
     }
     if (s.empty) break;
@@ -137,28 +144,39 @@ async function xoaLichSuCu(db, cat, thatSu) {
 async function chay(argv = process.argv.slice(2)) {
   const co = docCo(argv);
   if (co.troGiup) { console.log(require("fs").readFileSync(__filename, "utf8").split("*/")[0]); return; }
-  const { auth, db } = await khoiTao();
-  const nay = new Date();
-  const ds = await thuThap(auth, db);
-  const { xoa, baoTruoc, cat } = phanLoai(ds, co.thang, nay);
-  console.log(`Mốc cắt: không dùng từ trước ${new Date(cat).toISOString().slice(0, 10)} (${co.thang} tháng). Tổng ${ds.length} tài khoản.`);
-  console.log(`${co.xoa ? "XOÁ" : "Sẽ xoá (chạy lại với --xoa để xoá thật)"}: ${xoa.length} tài khoản.`);
-  xoa.forEach((x) => console.log(`  - ${rutGon(x.uid)}…  dùng lần cuối ${x.lanCuoi ? new Date(x.lanCuoi).toISOString().slice(0, 10) : "(không rõ)"}`));
-  if (co.baoTruoc) {
-    const dong = ["email,han_xoa"].concat(baoTruoc.map((x) => `${x.email},${new Date(x.lanCuoi + (nay.getTime() - cat)).toISOString().slice(0, 10)}`));
-    require("fs").writeFileSync(co.baoTruoc, dong.join("\n") + "\n", { mode: 0o600 });
-    console.log(`Đã ghi ${baoTruoc.length} email cần báo trước vào ${co.baoTruoc}. Gửi thư xong thì xoá tệp này; không đưa vào kho.`);
-  } else if (baoTruoc.length) console.log(`${baoTruoc.length} tài khoản sẽ tới hạn trong 30 ngày tới (dùng --bao-truoc=tệp.csv để lấy email gửi thư báo).`);
-  if (co.xoa && xoa.length) {
-    const kyBxh = (await db.collection("bangXepHang").listDocuments()).map((r) => r.id);
-    for (const x of xoa) { await xoaMot(auth, db, x, kyBxh); console.log(`  đã xoá ${rutGon(x.uid)}…`); }
-  }
-  if (co.lichSu) {
-    const n = await xoaLichSuCu(db, cat, co.xoa);
-    if (n >= 0) console.log(co.xoa ? `Đã xoá ${n} dòng lịch sử cũ hơn ${co.thang} tháng.` : (n ? `Có dòng lịch sử cũ hơn ${co.thang} tháng (ít nhất ${n}); --xoa sẽ xoá.` : "Không có dòng lịch sử quá hạn."));
-  }
-  console.log("Xong. Ghi lại ngày chạy và số tài khoản đã xoá vào sổ (docs/quyen-rieng-tu-ke-hoach.md, mục Lưu giữ).");
+  // Nhật ký: in ra màn hình và (nếu có --nhat-ky) ghi vào tệp. Không bao giờ ghi email hay mã tài khoản đầy đủ.
+  const dong = [];
+  const ghi = (t) => { console.log(t); dong.push(t); };
+  const luuNhatKy = () => { if (co.nhatKy) require("fs").writeFileSync(co.nhatKy, dong.join("\n") + "\n"); };
+  try {
+    const { auth, db } = await khoiTao();
+    const nay = new Date();
+    ghi(`Nhật ký xoá dữ liệu cũ – ${nay.toISOString()} – chế độ ${co.xoa ? "XOÁ THẬT" : "chỉ liệt kê (chạy thử)"}`);
+    const ds = await thuThap(auth, db);
+    const { xoa, baoTruoc, cat } = phanLoai(ds, co.thang, nay);
+    ghi(`Mốc cắt: không dùng từ trước ${new Date(cat).toISOString().slice(0, 10)} (${co.thang} tháng). Tổng ${ds.length} tài khoản.`);
+    ghi(`${co.xoa ? "XOÁ" : "Sẽ xoá (chạy lại với --xoa để xoá thật)"}: ${xoa.length} tài khoản.`);
+    xoa.forEach((x) => ghi(`  - ${rutGon(x.uid)}…  dùng lần cuối ${x.lanCuoi ? new Date(x.lanCuoi).toISOString().slice(0, 10) : "(không rõ)"}`));
+    if (co.baoTruoc) {
+      const dongCsv = ["email,han_xoa"].concat(baoTruoc.map((x) => `${x.email},${new Date(x.lanCuoi + (nay.getTime() - cat)).toISOString().slice(0, 10)}`));
+      require("fs").writeFileSync(co.baoTruoc, dongCsv.join("\n") + "\n", { mode: 0o600 });
+      ghi(`Đã ghi ${baoTruoc.length} email cần báo trước vào tệp riêng (không ghi vào nhật ký). Gửi thư xong thì xoá tệp này; không đưa vào kho.`);
+    } else if (baoTruoc.length) ghi(`${baoTruoc.length} tài khoản sẽ tới hạn trong 30 ngày tới (dùng --bao-truoc=tệp.csv để lấy email gửi thư báo).`);
+    if (co.xoa && xoa.length) {
+      const kyBxh = (await db.collection("bangXepHang").listDocuments()).map((r) => r.id);
+      for (const x of xoa) { await xoaMot(auth, db, x, kyBxh); ghi(`  đã xoá ${rutGon(x.uid)}…`); }
+    }
+    if (co.lichSu) {
+      for (const ten of LICH_SU_CU) {
+        const nhan = ten === "lichSu" ? "dòng lịch sử từng lượt chơi" : "dòng kết quả từng câu";
+        const n = await xoaLichSuCu(db, cat, co.xoa, ten, ghi);
+        if (n >= 0) ghi(co.xoa ? `Đã xoá ${n} ${nhan} cũ hơn ${co.thang} tháng.` : (n ? `Có ${nhan} cũ hơn ${co.thang} tháng (ít nhất ${n}); --xoa sẽ xoá.` : `Không có ${nhan} quá hạn.`));
+      }
+    }
+    ghi("Xong. Ghi lại ngày chạy và số đã xoá vào sổ lưu giữ (docs/quyen-rieng-tu-ke-hoach.md, mục 3).");
+  } catch (e) { ghi("Lỗi: " + e.message); luuNhatKy(); throw e; }
+  luuNhatKy();
 }
 
-module.exports = { docCo, ms, lanDungCuoi, mocCat, phanLoai, rutGon, chay };
+module.exports = { docCo, ms, lanDungCuoi, mocCat, phanLoai, rutGon, chay, LICH_SU_CU };
 if (require.main === module) chay().catch((e) => { console.error("Lỗi:", e.message); process.exit(1); });

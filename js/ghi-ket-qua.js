@@ -4,11 +4,15 @@
  * kiểm tra nguồn và phát sự kiện "cvcec-ket-qua" → module này ghi một lượt (docs/firestore.rules).
  * Mất mạng hoặc lỗi: giữ kết quả trong hàng chờ trên máy (khoá localStorage "cvcec-ket-qua-cho")
  * và gửi lại khi có mạng. Ghi lần lượt từng kết quả để số liệu tổng hợp luôn khớp.
- * Nạp SAU /js/tai-khoan.js:  <script type="module" src="/js/ghi-ket-qua.js?v=3"></script>
+ * Kết quả từng câu (từ 07-12-2026, Chính sách bảo mật 2026-12-07, rules bản 6): khi góc học gửi kq.cau, cổng ghi
+ * thêm users/{uid}/hoSo/chinh/chiTiet/{cùng mã dòng lichSu} = { thoiDiem, chuongTrinh, bai, hoatDong, cau } với cau là
+ * chuỗi "ma:1;ma:0:loi…" (chỉ mã câu, đúng/sai, loại lỗi; xem lamSachChiTiet ở luot-choi.js). Chỉ chủ tài khoản đọc.
+ * Rules chưa có bản 6 (Firestore từ chối): ghi lại lượt đó KHÔNG kèm chiTiet để không mất sao.
+ * Nạp SAU /js/tai-khoan.js:  <script type="module" src="/js/ghi-ket-qua.js?v=4"></script>
  */
 import { auth, db } from "./firebase-cvcec.js";
 import { doc, getDoc, collection, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js?v=3";
+import { lamSachKetQua, tinhLuot, ganThoiGian, ngayCucBo, kyThang, kyTuan } from "./luot-choi.js?v=4";
 
 const KHOA_CHO = "cvcec-ket-qua-cho";   // hàng chờ trên máy (đã ghi trong Chính sách bảo mật)
 const TOI_DA_CHO = 200;
@@ -23,7 +27,7 @@ function ghiCho(ds) {
   } catch (e) {}
 }
 
-async function ghiMotLuot(uid, kq, luc) {
+async function ghiMotLuot(uid, kq, luc, kemChiTiet = true) {
   const goc = `users/${uid}/hoSo/chinh`;
   const thoiDiem = new Date(luc || Date.now());
   const ky = { thang: kyThang(thoiDiem), tuan: kyTuan(thoiDiem) };
@@ -46,7 +50,9 @@ async function ghiMotLuot(uid, kq, luc) {
   }, ky, homNay), serverTimestamp());
 
   const b = writeBatch(db);
-  b.set(doc(collection(db, `${goc}/lichSu`)), l.lichSu);
+  const refLuot = doc(collection(db, `${goc}/lichSu`));
+  b.set(refLuot, l.lichSu);
+  if (kemChiTiet && l.chiTiet) b.set(doc(db, `${goc}/chiTiet/${refLuot.id}`), l.chiTiet);
   b.set(doc(db, `${goc}/bai/${l.maBai}`), l.bai);
   b.set(doc(db, `${goc}/tongHop/tatCa`), l.tongHop);
   b.set(doc(db, `${goc}/thang/${ky.thang}`), l.thang);
@@ -68,7 +74,14 @@ async function guiHangCho() {
       const muc = ds[0];
       if (muc.uid !== user.uid) { ds.shift(); continue; }   // kết quả của tài khoản khác trên cùng máy: bỏ
       let kq;
-      try { kq = await ghiMotLuot(user.uid, muc.kq, muc.luc); }
+      try {
+        try { kq = await ghiMotLuot(user.uid, muc.kq, muc.luc); }
+        catch (e) {
+          // Rules cũ (chưa có bản 6) từ chối chiTiet: ghi lại không kèm kết quả từng câu, giữ sao và tiến độ
+          if (e && e.code === "permission-denied" && muc.kq && muc.kq.chiTiet) kq = await ghiMotLuot(user.uid, muc.kq, muc.luc, false);
+          else throw e;
+        }
+      }
       catch (e) {
         // Rules từ chối (dữ liệu không hợp lệ): bỏ kết quả này; lỗi mạng: để lần sau gửi lại
         if (e && e.code === "permission-denied") { console.warn("Bỏ kết quả không hợp lệ", muc.kq, e); kq = "bo"; }
