@@ -3,7 +3,7 @@
   "private": true,
   "description": "Chạy thử Security Rules trên trình giả lập Firestore (không đụng tới dự án thật)",
   "scripts": {
-    "thu": "firebase emulators:exec --only firestore --project truong-tieng-viet-cvcec \"node --test --test-concurrency=1 thu.test.mjs\""
+    "thu": "firebase emulators:exec --config firebase-thu.json --only firestore --project truong-tieng-viet-cvcec \"node --test --test-concurrency=1 thu.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "5.0.0",

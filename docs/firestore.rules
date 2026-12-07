@@ -1,7 +1,14 @@
 rules_version = '2';
 // Security Rules – Trường Tiếng Việt Của Em (dự án truong-tieng-viet-cvcec)
-// Bản 5 (04-12-2026, Chính sách bảo mật 2026-12-04): tài khoản + hồ sơ học viên + tiến độ học + bảng xếp hạng
-// + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 6 (07-12-2026, Chính sách bảo mật 2026-12-07): tài khoản + hồ sơ học viên + tiến độ học + kết quả từng câu
+// + bảng xếp hạng + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 6 thay đổi (so với bản 5, chỉ thêm một bộ sưu tập):
+//  - users/{uid}/hoSo/chinh/chiTiet/{maLuot}: kết quả từng câu của một lượt chơi, ghi CÙNG LƯỢT với dòng
+//    lichSu/{maLuot} (cùng mã). Chỉ 5 trường: thoiDiem, chuongTrinh, bai, hoatDong, cau.
+//    cau là chuỗi "ma:1;ma:0:loi;…" (chỉ mã câu, đúng/sai, loại lỗi; tối đa 40 câu, tối đa 2200 ký tự),
+//    kiểm từng ký tự bằng biểu thức chính quy, nên không chứa được chữ người học gõ.
+//  - CHỈ chủ tài khoản đọc/xoá; quản trị viên KHÔNG đọc được; không sửa được sau khi ghi.
+//    Mọi ràng buộc khác giữ nguyên như bản 5.
 // Bản 5 thay đổi (so với bản 4, chỉ một chỗ):
 //  - Hồ sơ học viên có thêm trường KHÔNG bắt buộc dongYMicro (bool): cha mẹ cho dùng micro ở Luyện nói.
 //    Mọi ràng buộc khác giữ nguyên như bản 4.
@@ -11,6 +18,7 @@ rules_version = '2';
 //  - Đồng ý của cha mẹ theo nơi ở: dưới 13 mọi nơi; dưới 14 ở Canada; dưới 16 ở EU/EEA/Anh (ô duoiNguong của hồ sơ).
 //    Phải khớp với js/dong-y.js.
 // CVCEC DÁN TỆP NÀY VÀO Firebase Console → Firestore Database → Rules rồi bấm Publish (trang web không tự triển khai luật).
+// Cổng vẫn chạy khi chưa dán bản 6: lượt chơi được ghi không kèm kết quả từng câu (js/ghi-ket-qua.js).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -212,6 +220,29 @@ service cloud.firestore {
             && soNguyen(request.resource.data.diem, 0, request.resource.data.diemToiDa)
             && soNguyen(request.resource.data.sao, 0, 3)
             && soNguyen(request.resource.data.thoiGianGiay, 0, 7200);
+        }
+
+        // ---------- Kết quả từng câu (bản 6, từ 2026-12-07; Chính sách bảo mật 2026-12-07) ----------
+        // Mỗi dòng đi kèm đúng một dòng lichSu cùng mã, ghi cùng lượt. Chỉ chủ tài khoản đọc; quản trị viên không đọc.
+        // cau: "ma:1" (đúng ngay lần đầu) | "ma:0" | "ma:0:loi", nối bằng ";", tối đa 40 câu (khớp js/luot-choi.js).
+        match /chiTiet/{maLuot} {
+          allow read, delete: if dangNhapLa(uid);
+          allow update: if false;
+          allow create: if dangNhapLa(uid) && maHoSo == 'chinh'
+            && request.resource.data.keys().hasOnly(['thoiDiem', 'chuongTrinh', 'bai', 'hoatDong', 'cau'])
+            && request.resource.data.keys().hasAll(['thoiDiem', 'chuongTrinh', 'bai', 'hoatDong', 'cau'])
+            && request.resource.data.thoiDiem == request.time
+            && chuoi(request.resource.data.chuongTrinh, 30)
+            && chuoi(request.resource.data.bai, 40)
+            && chuoi(request.resource.data.hoatDong, 40)
+            && chuoi(request.resource.data.cau, 2200)
+            && request.resource.data.cau.matches('^[a-z0-9-]{1,40}:(1|0(:(dau-thanh|dau-chu|chinh-ta|am-van|nghia|trat-tu|ngu-phap|khac))?)(;[a-z0-9-]{1,40}:(1|0(:(dau-thanh|dau-chu|chinh-ta|am-van|nghia|trat-tu|ngu-phap|khac))?)){0,39}$')
+            // phải ghi cùng lượt với dòng lịch sử cùng mã, cùng góc học, bài, hoạt động
+            && !exists(/databases/$(database)/documents/users/$(uid)/hoSo/chinh/lichSu/$(maLuot))
+            && getAfter(/databases/$(database)/documents/users/$(uid)/hoSo/chinh/lichSu/$(maLuot)).data.thoiDiem == request.time
+            && getAfter(/databases/$(database)/documents/users/$(uid)/hoSo/chinh/lichSu/$(maLuot)).data.chuongTrinh == request.resource.data.chuongTrinh
+            && getAfter(/databases/$(database)/documents/users/$(uid)/hoSo/chinh/lichSu/$(maLuot)).data.bai == request.resource.data.bai
+            && getAfter(/databases/$(database)/documents/users/$(uid)/hoSo/chinh/lichSu/$(maLuot)).data.hoatDong == request.resource.data.hoatDong;
         }
 
         // ---------- Đồng ý cho nghiên cứu (không bắt buộc; bản 3, từ 2026-12) ----------

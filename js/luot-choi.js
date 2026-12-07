@@ -2,7 +2,8 @@
  * Tính một lượt chơi (module ES, không phụ thuộc Firebase – dùng được cả trong bộ thử rules).
  * Đầu vào: kết quả trò chơi do góc học gửi (qua TTV.ghiKetQua của bộ mẫu) và trạng thái hiện tại
  * của hồ sơ. Đầu ra: nội dung các tài liệu cần ghi CÙNG MỘT LƯỢT, đúng như docs/firestore.rules đòi:
- *   lichSu (thêm 1 dòng), bai/{chuongTrinh__bai}, tongHop/tatCa, thang/{yyyy-mm}, và các dòng bảng xếp hạng.
+ *   lichSu (thêm 1 dòng), bai/{chuongTrinh__bai}, tongHop/tatCa, thang/{yyyy-mm}, các dòng bảng xếp hạng,
+ *   và chiTiet/{cùng mã lichSu} khi góc học gửi kết quả từng câu (từ 07-12-2026).
  * Trường thời điểm để giá trị DAU_THOI_GIAN; trang thay bằng serverTimestamp() khi ghi.
  */
 import { canChaMeDongY } from "./dong-y.js?v=1";
@@ -11,6 +12,41 @@ export const DAU_THOI_GIAN = "__thoiDiemMayChu__";
 
 const MA = /^[a-z0-9-]{1,40}$/;
 const MA_CT = /^[a-z0-9-]{1,30}$/;
+
+// KẾT QUẢ TỪNG CÂU (chiTiet, Chính sách bảo mật 2026-12-07): góc học gửi kq.cau = [{ ma, tu, dung, mang, loi }]
+// (hợp đồng của bộ mẫu chung). Cổng CHỈ giữ mã câu, đúng/sai và loại lỗi; bỏ tu (chữ đích), mang và mọi
+// trường khác. Không bao giờ lưu chữ người học gõ hay âm thanh. Gói thành một chuỗi ngắn để Firestore Rules
+// kiểm được từng ký tự bằng biểu thức chính quy (rules bản 6):
+//   "ma:1"            đúng ngay lần đầu
+//   "ma:0" / "ma:0:loi" sai (loi là một mã trong LOI_CAU)
+// các câu nối bằng ";", tối đa TOI_DA_CAU câu, mỗi mã tối đa 40 ký tự [a-z0-9-] → chuỗi tối đa 2119 ký tự.
+export const LOI_CAU = ["dau-thanh", "dau-chu", "chinh-ta", "am-van", "nghia", "trat-tu", "ngu-phap", "khac"];
+export const TOI_DA_CAU = 40;
+export const TOI_DA_CHI_TIET = 2200;   // phải khớp với docs/firestore.rules (bản 6)
+export function lamSachChiTiet(ds) {
+  if (!Array.isArray(ds)) return null;
+  const da = new Set(), phan = [];
+  for (const c of ds) {
+    if (phan.length >= TOI_DA_CAU) break;
+    if (!c || typeof c !== "object") continue;
+    const ma = typeof c.ma === "string" ? c.ma : "";
+    if (!MA.test(ma) || da.has(ma)) continue;     // bộ mẫu đã làm sạch mã; mã lạ thì bỏ câu đó
+    da.add(ma);
+    if (c.dung === true) phan.push(ma + ":1");
+    else phan.push(ma + ":0" + (LOI_CAU.includes(c.loi) ? ":" + c.loi : ""));
+  }
+  return phan.length ? phan.join(";") : null;
+}
+// Đọc lại chuỗi chiTiet → [{ ma, dung, loi }] (cho Góc học tập, tải dữ liệu về)
+export function docChiTiet(chuoi) {
+  if (typeof chuoi !== "string" || !chuoi) return [];
+  return chuoi.split(";").map((p) => {
+    const [ma, d, loi] = p.split(":");
+    const c = { ma, dung: d === "1" };
+    if (!c.dung && loi) c.loi = loi;
+    return c;
+  });
+}
 
 function soNguyen(v, tu, den) {
   v = Math.round(Number(v));
@@ -33,7 +69,8 @@ export function lamSachKetQua(d) {
     diem: soNguyen(d.diem, 0, diemToiDa),
     sao: soNguyen(d.sao, 0, 3),
     thoiGianGiay: soNguyen(d.thoiGianGiay, 0, 7200),
-    ketQua: d.ketQua === "chua-xong" ? "chua-xong" : "hoan-thanh"
+    ketQua: d.ketQua === "chua-xong" ? "chua-xong" : "hoan-thanh",
+    chiTiet: lamSachChiTiet(d.cau)     // null khi góc học không gửi kết quả từng câu
   };
 }
 
@@ -150,7 +187,10 @@ export function tinhLuot(kq, cu, ky, homNay) {
       ["tuan-" + ky.tuan]: dong(tuanCu.soBaiXong + coThemBai, tuanCu.tongSao + tang)
     };
   }
-  return { maBai, lichSu, bai: baiMoi, tongHop, thang, bxh };
+  // Kết quả từng câu: tài liệu riêng users/{uid}/hoSo/chinh/chiTiet/{cùng mã với dòng lichSu}, CHỈ chủ tài khoản
+  // đọc được (quản trị viên không đọc). Không có thì null.
+  const chiTiet = kq.chiTiet ? { thoiDiem: DAU_THOI_GIAN, chuongTrinh: ct, bai, hoatDong: hd, cau: kq.chiTiet } : null;
+  return { maBai, lichSu, bai: baiMoi, tongHop, thang, bxh, chiTiet };
 }
 
 // Thay DAU_THOI_GIAN bằng giá trị thật (serverTimestamp() của Firebase)
