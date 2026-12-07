@@ -91,7 +91,7 @@ Cập nhật mỗi khi thêm tính năng thu dữ liệu mới.
 | Hồ sơ | biệt danh, con vật, nhóm tuổi, đối tượng, nước, có/không dưới ngưỡng, đồng ý của cha mẹ | Firestore | chủ tài khoản; quản trị viên (biệt danh, nhóm tuổi, đối tượng, nước) |
 | Tên gọi | tên gọi | Firestore `rieng/caNhan` | chỉ chủ tài khoản |
 | Kết quả học | lượt chơi, điểm, sao, thời gian | Firestore | chủ tài khoản; quản trị viên (tổng hợp) |
-| Bảng xếp hạng | biệt danh, con vật, cờ, số bài, sao | Firestore | công khai (chỉ khi bật, không cho hồ sơ cần cha mẹ đồng ý) |
+| Bảng xếp hạng | biệt danh, con vật, nước, số bài, sao | Firestore | công khai (chỉ khi bật, không cho hồ sơ cần cha mẹ đồng ý) |
 | Nghiên cứu | dữ liệu đã khử định danh | tệp xuất | nhà nghiên cứu (đã được hội đồng đạo đức duyệt) |
 | Luyện nói (micro) | âm thanh | trình duyệt → Google/Apple | không ai ở CVCEC |
 
