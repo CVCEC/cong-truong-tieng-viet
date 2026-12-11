@@ -32,7 +32,9 @@
     { id: "tin-tuc", href: "/tin-tuc/", chu: "navTinTuc" },
     { id: "gioi-thieu", href: "/gioi-thieu/", chu: "navGioiThieu" },
     { id: "chung-tay", href: "/chung-tay/", chu: "navChungTay" },
-    { id: "giao-vien", href: "/giao-vien/", chu: "navGiaoVien" }
+    { id: "giao-vien", href: "/giao-vien/", chu: "navGiaoVien" },
+    // Từ điển Việt – Anh (CVCEC duyệt 11-12-2026): chỉ ở chân trang và Sổ tay, không có ở menu trên
+    { id: "tu-dien", href: "/tu-dien/", chu: "navTuDien" }
   ];
   // Thanh dưới cố định trên điện thoại: 3 cửa học và Sổ tay
   var THANH_DUOI = [
@@ -59,7 +61,7 @@
   var CHU = {
     vi: {
       menuMucLuc: "Mục lục",
-      navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên",
+      navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên", navTuDien: "Từ điển Việt – Anh",
       navChoiHoc: "Chơi và học", navHocBac: "Học theo bậc", navVanHoa: "Văn hoá Việt", navGuide: "Sổ tay học tập",
       duoiChoiHoc: "Chơi học", duoiHocBac: "Theo bậc", duoiVanHoa: "Văn hoá", duoiGuide: "Sổ tay", duoiNhan: "Lối vào nhanh",
       navChao: "Điều hướng chính", ngonNgu: "Ngôn ngữ", veCong: "Về trang chủ Trường Tiếng Việt Của Em",
@@ -76,7 +78,7 @@
     },
     en: {
       menuMucLuc: "Menu",
-      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers",
+      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers", navTuDien: "Vietnamese – English dictionary",
       navChoiHoc: "Play & learn", navHocBac: "Learn by level", navVanHoa: "Vietnamese culture", navGuide: "Guide book",
       duoiChoiHoc: "Play", duoiHocBac: "Levels", duoiVanHoa: "Culture", duoiGuide: "Guide", duoiNhan: "Quick links",
       navChao: "Main navigation", ngonNgu: "Language", veCong: "Back to the Trường Tiếng Việt Của Em home page",

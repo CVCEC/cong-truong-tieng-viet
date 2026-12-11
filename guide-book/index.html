@@ -34,6 +34,8 @@
   .gb-buoc li::before { content: counter(b); position: absolute; top: -10px; left: -6px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ttv-chu); color: #FFFFFF; font-family: var(--ttv-phong-tieu-de); }
   .gb-buoc img { height: 96px; width: auto; max-width: 100%; object-fit: contain; }
   .gb-ghi-chu { color: var(--ttv-chu-phu); font-weight: 700; }
+  .gb-tu-dien { background: var(--ttv-the); border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-goc); padding: 10px 16px; line-height: 1.55; scroll-margin-top: 130px; }
+  .gb-tu-dien a { display: inline-block; padding: 10px 0; font-weight: 800; color: var(--ttv-chu); }
   .gb-tro-ds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .gb-tro { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: var(--ttv-nen); scroll-margin-top: 130px; }
   .gb-tro:target { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
@@ -227,6 +229,8 @@
   "b2": "Chạm loa để nghe. Chạm để chọn.",
   "b3": "Đúng thì nhận sao. Đăng nhập để Trâu Con lưu sao cho bạn.",
   "bGhiChu": "Chưa đăng nhập vẫn học thử được một bài, nhưng kết quả học thử không được lưu.",
+  "bTuDien": "Gặp từ mới? Tra nghĩa tiếng Anh, nghe đọc và xem câu ví dụ ở",
+  "bTuDienNut": "Từ điển Việt – Anh",
   "bNut": "Về trang chủ",
   "cGioiThieu": "Mỗi góc học có nhiều loại trò. Đây là cách chơi chung.",
   "coO": "Có ở: ",
@@ -425,6 +429,8 @@
   "b2": "Tap the speaker to listen. Tap to choose.",
   "b3": "Get it right, earn a star. Sign in so Trâu Con can save your stars.",
   "bGhiChu": "You can try one lesson without signing in, but trial results are not saved.",
+  "bTuDien": "New word? Look up its English meaning, hear it and see an example in the",
+  "bTuDienNut": "Vietnamese – English dictionary",
   "bNut": "Go to the home page",
   "cGioiThieu": "Each learning corner has several kinds of games. Here is how they work.",
   "coO": "Found in: ",
@@ -611,7 +617,7 @@
 <script src="/chung/gioi-thieu-goc.js?v=33" defer></script>
 <script src="/chung/so-tay-goc.js?v=12" defer></script>
 <script src="/chung/goi-y-goc.js?v=1" defer></script>
-<script src="/chung/cong.js?v=19" defer></script>
+<script src="/chung/cong.js?v=20" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=16"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="guide-book" data-tieu-de="gbTieuDe">
@@ -695,6 +701,8 @@
                   <li><img src="/assets/trau/cheer.png" width="318" height="384" alt=""><span data-chu="b3">Đúng thì nhận sao. Đăng nhập để Trâu Con lưu sao cho bạn.</span></li>
                 </ol>
                 <p class="gb-ghi-chu" data-chu="bGhiChu">Chưa đăng nhập vẫn học thử được một bài, nhưng kết quả học thử không được lưu.</p>
+                <!-- Từ điển Việt – Anh (CVCEC duyệt 11-12-2026): một câu giới thiệu, link cùng tab -->
+                <p class="gb-tu-dien" id="tu-dien"><span class="gb-tu-dien-bt" aria-hidden="true">📖</span> <span data-chu="bTuDien">Gặp từ mới? Tra nghĩa tiếng Anh, nghe đọc và xem câu ví dụ ở</span> <a href="/tu-dien/" data-chu="bTuDienNut">Từ điển Việt – Anh</a>.</p>
                 <a class="ttv-nut" href="/" data-chu="bNut">Về trang chủ</a>
               </section>
             </div>
