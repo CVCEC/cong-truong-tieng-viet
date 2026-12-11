@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-/* Sinh chung/tu-dien.js (Từ điển Việt – Anh, BẢN THỬ – CVCEC duyệt hướng làm 10-12-2026) và docs/tu-dien-bang-tu-mau.md.
+/* Sinh chung/tu-dien.js (Từ điển Việt – Anh, bản đầy đủ – CVCEC duyệt bản thử 11-12-2026), docs/tu-dien-bang-tu-mau.md
+   (số liệu và bảng từ) và docs/tu-dien-can-soat.md (mục bỏ ra vì nghi ghép sai, cho CVCEC xem).
    Chỉ GOM từ ĐÃ CÓ trong bài của trường, kèm nghĩa tiếng Anh đã có trong bài. Không chép từ điển ngoài, không tự dịch:
    từ chưa có nghĩa tiếng Anh thì bỏ qua. Nguồn vẫn ở kho góc, KHÔNG chép tay vào cổng (như tools/tao-goi-y-goc.js).
 
    Nguồn (kho góc đặt cạnh kho cổng):
      - cổng       luyen-noi/noi-dung.txt          dòng "TỪ: từ | nghĩa", chủ đề theo "CHỦ ĐỀ:"; giọng: luyen-noi/giong-elio.js
-     - vuihoc     chuong-trinh/<mã>/data.js       tuMoi [{chu, nhan:{vi,en}}] và lượt chơi có en "từ = nghĩa"; giọng: <mã>/am-ai.js
+     - vuihoc     chuong-trinh/<mã>/data.js       tuMoi [{chu, nhan:{vi,en}, en?}] và lượt chơi có en "từ = nghĩa"; giọng: <mã>/am-ai.js
+                  (tuMoi có en riêng: en là nghĩa, nhan là nhãn miền Bắc/Nam; en dạng "từ = nghĩa · …" là bảng từ của bài)
      - venhaem    vao-bep/index.html (MON_AN)     words [[từ, nghĩa]] của từng món; giọng: vao-bep/am-ai.js
      - vietnam    js/stops.js (STOPS)             thẻ từ words [{w, ex, en}] của từng trạm; giọng: js/audio-manifest.js
      - hatca      data/bai-hat.js (HAT_CA)        tuKho [{tu, nghia, en}] – chỉ bài trangThai "san-sang"
@@ -16,9 +18,10 @@
    cho thẻ Khám phá và hướng dẫn trò chơi), trien-lam.
 
    Cách chạy (từ thư mục kho cổng):
-     node tools/tao-tu-dien.js [--goc <thư mục chứa các kho góc>] [--ref origin/main] [--mau 100]
+     node tools/tao-tu-dien.js [--goc <thư mục chứa các kho góc>] [--ref origin/main]
    --ref: đọc kho góc bằng "git show <ref>:<tệp>" (không cần checkout). Mặc định đọc tệp trên đĩa, thư mục ../<kho>.
-   --mau N: số từ của bản thử (mặc định 100); --mau 0 = ghi hết.
+   Ghi mọi từ gom được (bản thử 10-12-2026 chỉ ghi 100 từ).
+   Soát ghép sai: xem soatNghiNgo() và bảng SOAT; mục nghi ngờ chưa có quyết định thì BỎ (thà thiếu còn hơn sai).
    IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, cùng quy ước Bảng âm luyen-noi/bang-am.js, không ghi ʔ). */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
@@ -27,11 +30,10 @@ const CONG = path.resolve(__dirname, "..");
 
 /* ---------- Đọc tham số ---------- */
 function thamSo(argv) {
-  const o = { goc: path.join(CONG, ".."), ref: null, mau: 100 };
+  const o = { goc: path.join(CONG, ".."), ref: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--goc") o.goc = path.resolve(argv[++i]);
     else if (argv[i] === "--ref") o.ref = argv[++i];
-    else if (argv[i] === "--mau") o.mau = parseInt(argv[++i], 10) || 0;
   }
   return o;
 }
@@ -212,9 +214,20 @@ function vuiHoc(kho) {
     const chung = { goc: "vuihoc", bai: bai, url: "https://vuihoctiengviet.cvcec.org/chuong-trinh/" + ma + "/",
       chuDe: CHU_DE_VUIHOC[B.chuDiem] || "sinh-hoat", cau: cauTrong(B) };
     ((B.mau && B.mau.tuMoi) || []).forEach(t => {
-      const en = t.nhan && typeof t.nhan === "object" ? gon(t.nhan.en) : "";
-      if (!t.chu || !en || en === gon(t.nhan.vi)) return; // Bậc 5: chỉ có tiếng Việt (en = vi) → bỏ qua
-      ra.push(Object.assign({ tu: gon(t.chu), en: en, tep: tep(t.chu) }, chung));
+      // Thẻ từ mới có hai dạng (12-2026):
+      //  (1) { chu, nhan: { vi: giải nghĩa tiếng Việt, en: nghĩa } }                       → nghĩa = nhan.en
+      //  (2) { chu, nhan: { vi: "miền Bắc", en: "North" }, en: "1 kilo" } (cv-b2-02, cv-b2-07) → nhan là NHÃN, nghĩa = en.
+      //      Bản thử đọc nhan.en cho cả dạng này nên ghép sai "cân = North", "ký = South" (sửa 11-12-2026).
+      //  (3) { chu, nhan: {vi, en: nghĩa}, en: "từ = nghĩa · từ = nghĩa …" } (Bậc 4)         → nghĩa = nhan.en, en là bảng từ của bài.
+      const bang = typeof t.en === "string" && / = /.test(t.en);
+      const nhanEn = t.nhan && typeof t.nhan === "object" ? gon(t.nhan.en) : "";
+      const en = typeof t.en === "string" && !bang ? gon(t.en) : nhanEn;
+      if (t.chu && en && !(en === gon(t.nhan && t.nhan.vi) && !t.en)) // Bậc 5: chỉ có tiếng Việt (en = vi) → bỏ qua
+        ra.push(Object.assign({ tu: gon(t.chu), en: en, tep: tep(t.chu) }, chung));
+      if (bang) t.en.split(/\s+·\s+/).forEach(cap => {
+        const m = cap.match(/^\s*([^=]+?)\s*=\s*(.+?)\s*$/);
+        if (m && khoa(m[1]) !== khoa(t.chu)) ra.push(Object.assign({ tu: gon(m[1]), en: gon(m[2]), tep: tep(m[1]) }, chung));
+      });
     });
     // lượt chơi ghi nghĩa ngắn: { tu: 'chào', en: 'chào = hello' }
     (function di(o) {
@@ -331,6 +344,162 @@ function khoBau(kho) {
   return ra;
 }
 
+/* ================= Soát: mục không phải từ, nghĩa nghi ghép sai =================
+   Bản thử có "nước = coat", "cân = North". Cách soát (11-12-2026):
+   1. Mục không phải một từ (dòng bảng chính tả, nhóm nhiều từ, dấu câu, âm đầu lẻ) → bỏ.
+   2. Nghĩa nghi ngờ, máy tự tìm:
+      - "khac-nguon": một nghĩa không có chữ nào chung với mọi nghĩa khác của cùng từ (ở nguồn khác hoặc câu khác);
+      - "lech-thu-tu": trong cùng một bài, nghĩa của từ A trùng nghĩa của từ B đứng cạnh, mà ở nơi khác A lại có nghĩa khác
+        (dấu hiệu đọc lệch cột, lệch chỉ số);
+      - "manh-tu": nghĩa là một mảnh từ ("dragon-", "-fly").
+      Mỗi mục nghi ngờ cần quyết định trong SOAT_TU (cả từ: đã soát, giữ mọi nghĩa) hoặc SOAT_NGHIA (một cặp từ|nghĩa:
+      "giu" / "bo"). Chưa có quyết định thì BỎ và ghi vào docs/tu-dien-can-soat.md (thà thiếu còn hơn sai).
+   Lỗi đọc nguồn thật sự (lệch trường) sửa ở hàm đọc nguồn, không vá ở đây: xem vuiHoc() (nhãn miền Bắc/Nam). */
+const AM_DAU = new Set("b c ch d đ g gh gi h k kh l m n ng ngh nh p ph q qu r s t th tr v x".split(" "));
+const ngoaiNgoac = s => String(s).replace(/\([^)]*\)/g, "");
+function lyDoKhongPhaiTu(tu, en) {
+  if (!/\p{L}/u.test(tu)) return "chỉ có dấu câu";
+  if (/…|\.\.\./.test(tu)) return "dãy từ có dấu “…”, không phải một mục từ";
+  if (/=/.test(tu)) return "dòng so sánh hai miền (“a = b”), không phải một mục từ";
+  if (/[,;·]/.test(ngoaiNgoac(tu))) return "nhóm nhiều từ (có dấu phẩy hoặc dấu ·), không tách được thành từng cặp từ – nghĩa";
+  if (AM_DAU.has(khoa(tu))) return "chữ cái, âm đầu trong bảng chính tả, không phải từ";
+  // Dòng bảng thanh điệu (cv-b0-02: ma, mà, má, mả, mã, mạ): "nghĩa" là lời tả thanh, không phải nghĩa của từ
+  // (bản thử ghép "má = sắc: the voice rises").
+  if (en && /^\s*(level tone|ngang|huyền|sắc|hỏi|ngã|nặng)\s*:/i.test(en)) return "dòng bảng thanh điệu: “nghĩa” là lời tả thanh, không phải nghĩa của từ";
+  return null;
+}
+// Nhóm "bố · mẹ" = "father · mother (South: ba · má)": tách thành từng cặp khi số phần của từ và của nghĩa bằng nhau
+// (bỏ ghi chú trong ngoặc ở cuối nghĩa). Không bằng nhau thì không tách (lyDoKhongPhaiTu sẽ bỏ).
+function tachNhom(x) {
+  const tu = ngoaiNgoac(x.tu);
+  const dau = /·/.test(tu) ? /\s*·\s*/ : /,/.test(tu) ? /\s*,\s*/ : null;
+  if (!dau || /\(/.test(x.tu)) return null;
+  const enGon = x.en.replace(/\s*\([^)]*\)\s*$/, "");
+  if (/\(/.test(enGon)) return null;
+  const a = x.tu.split(dau).map(gon).filter(Boolean), b = enGon.split(dau).map(gon).filter(Boolean);
+  if (a.length < 2 || a.length !== b.length) return null;
+  return a.map((t, i) => Object.assign({}, x, { tu: t, en: b[i], tep: null, tach: x.tu + " = " + x.en }));
+}
+// Đã soát tay, giữ mọi nghĩa: các nghĩa khác nhau nhưng đều đúng (nghĩa gần nhau, từ nhiều nghĩa, nghĩa ngữ pháp).
+const SOAT_TU = {
+  "không sao": "it's okay / no problem: cùng nghĩa",
+  "lớp học": "classroom / class: từ hai nghĩa",
+  "bánh mì": "bread, sandwich / baguette: cùng một món",
+  "trời mưa": "rainy / it's raining: cùng nghĩa",
+  "ô nhiễm": "pollution / polluted: cùng nghĩa, khác từ loại",
+  "nghề nghiệp": "career / occupation: cùng nghĩa",
+  "ngã tư": "intersection / crossroads: cùng nghĩa",
+  "anh": "người đàn ông lớn tuổi hơn / ngôi “you” gọi người ấy: hai cách dùng của cùng từ",
+  "chị": "như “anh”",
+  "chào": "hello / greeting (lời chào): cùng nghĩa",
+  "khoẻ": "well, healthy / strong: từ hai nghĩa",
+  "không": "zero / no / not / without: từ nhiều nghĩa, đều có trong bài",
+  "con": "loại từ chỉ con vật (hai cách ghi) / child (con cái): từ hai nghĩa, đều có trong bài",
+  "chiếc": "loại từ: hai cách ghi của cùng nghĩa",
+  "cái": "loại từ: hai cách ghi của cùng nghĩa",
+  "đi": "go / tiểu từ cuối câu: từ hai nghĩa, đều có trong bài",
+  "gia tài": "inheritance / all one's possessions: cùng nghĩa",
+  "công": "công lao / effort: cùng nghĩa",
+  "nghĩa": "love and duty (tình nghĩa) / the meaning or reason: từ hai nghĩa",
+  "cô": "aunt, teacher / a young woman: từ nhiều nghĩa",
+  "quê": "home town / hometown: cùng nghĩa",
+  "rán": "to fry / fried: cùng nghĩa, khác từ loại",
+  "bánh phở": "flat rice noodles / pho noodle sheet: cùng một thứ",
+  "phố cổ": "old quarter / ancient town: cùng nghĩa",
+  "mày": "you (informal): cùng nghĩa",
+  "rình": "to lie in wait / to secretly watch: cùng nghĩa",
+  "làm lụng": "to toil / to work hard: cùng nghĩa",
+  "ơn": "a kindness / to be grateful for: hai cách dùng của cùng từ",
+  "khôn": "wise / wisdom: cùng nghĩa, khác từ loại",
+  "suy": "hai nghĩa đều ghi trong cùng bài thơ",
+  "chân": "leg / foot: tiếng Việt dùng chung một từ",
+  "cẳng": "legs: đúng; cùng câu với “chân”",
+  "học": "learn / study: cùng nghĩa",
+  "nắng": "sunshine / sunny: cùng nghĩa, khác từ loại",
+  "nên": "becomes / succeed / success: đúng theo từng câu tục ngữ",
+  "lành": "whole (lá lành) / good (điều lành): từ hai nghĩa",
+  "điều": "thing / things: cùng nghĩa",
+  "cô giáo": "teacher (female): đúng; trùng nghĩa với “giáo viên” vì là từ gần nghĩa",
+  "học sinh": "student: đúng; gần nghĩa với “học viên”",
+  "học viên": "student: đúng; gần nghĩa với “học sinh”",
+  "rẻ": "cheap: đúng; cùng bài với “giá rẻ”",
+  "giá rẻ": "cheap: đúng; cùng bài với “rẻ”",
+  "khỏe": "như “khoẻ”",
+  "bố": "father / Dad: cùng nghĩa", "mẹ": "mother / Mum: cùng nghĩa",
+  "ba": "three (số) / Dad (miền Nam): hai từ đồng âm, đều đúng",
+  "có": "have / trả lời “có” (yes): từ hai nghĩa, đều có trong bài"
+};
+// Quyết định cho từng cặp từ|nghĩa (chữ thường, NFC).
+const SOAT_NGHIA = {
+  "nước|coat": ["bo", "Kho báu, câu “Tốt gỗ hơn tốt nước sơn”: “coat” là nghĩa của cả cụm “nước sơn” (lớp sơn), không phải của “nước” đứng riêng (water). Nguồn ghi đúng thứ tự, không lệch cột; đứng riêng trong từ điển thì sai."],
+  "chuồn|dragon-": ["bo", "Kho báu, câu “Chuồn chuồn bay thấp thì mưa…”: nghĩa ghi theo từng tiếng của “chuồn chuồn” (dragonfly), là mảnh từ, không phải nghĩa của “chuồn”."],
+  "chuồn|-fly": ["bo", "Như trên: mảnh từ của “dragonfly”."],
+  "này|near": ["bo", "Vui học cv-b1-02, nhóm “này · kia · đó” = “near · far · the one just mentioned”: là nhãn gần/xa của từ chỉ định; tách riêng thì “này = near” dễ hiểu thành “gần”. Nghĩa “this” (Kho báu) vẫn giữ."],
+  "kia|far": ["bo", "Như trên: “kia = far” dễ hiểu thành “xa”."],
+  "đó|the one just mentioned": ["bo", "Như trên: nhãn của từ chỉ định trong nhóm, chưa phải nghĩa đứng riêng; cần CVCEC soạn nghĩa ngắn."]
+};
+
+function toksEn(s) {
+  const BO = new Set("a an the to of in on at for and or with your you one some be is it this that here".split(" "));
+  return new Set(String(s).toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z ]/g, " ").split(/\s+/)
+    .filter(w => w && !BO.has(w)).map(w => w.replace(/(ies|es|s|ing|ed|er|ly)$/, "")));
+}
+function soatNghiNgo(ds) {
+  const daBo = d => { const q = SOAT_NGHIA[khoa(d.tu) + "|" + khoaEn(d.en)]; return !!q && q[0] === "bo"; };
+  const theoTu = new Map(), theoBai = new Map(), nghi = [];
+  ds.forEach(d => {
+    if (daBo(d)) return;
+    const k = khoa(d.tu);
+    if (!theoTu.has(k)) theoTu.set(k, []);
+    theoTu.get(k).push(d);
+    if (!theoBai.has(d.url)) theoBai.set(d.url, []);
+    theoBai.get(d.url).push(d);
+  });
+  const keEn = s => khoaEn(s).replace(/\([^)]*\)/g, "").replace(/^(to|a|an|the) /, "").trim();
+  const danhDau = (d, loai, ghiChu) => { if (!d.nghi) { d.nghi = { loai: loai, ghiChu: ghiChu }; nghi.push(d); } };
+  // Cặp đã quyết định bỏ: bỏ trước, không đem ra so với các nghĩa khác.
+  ds.forEach(d => { if (daBo(d)) danhDau(d, "da-soat", "đã soát"); });
+  ds = ds.filter(d => !daBo(d));
+  ds.forEach(d => {
+    const k = khoa(d.tu), cung = theoTu.get(k);
+    if (/^-|-$/.test(d.en.trim())) danhDau(d, "manh-tu", "nghĩa là một mảnh từ");
+    // khác nguồn: không chung chữ nào với mọi nghĩa khác của cùng từ
+    const khac = cung.filter(x => khoaEn(x.en) !== khoaEn(d.en));
+    if (khac.length) {
+      const t = toksEn(d.en);
+      if (![...t].some(w => khac.some(x => toksEn(x.en).has(w))))
+        danhDau(d, "khac-nguon", "khác mọi nghĩa khác: " + [...new Set(khac.map(x => x.en))].join("; "));
+    }
+    // lệch thứ tự: nghĩa trùng nghĩa của từ khác trong cùng bài, mà nơi khác từ này có nghĩa khác
+    const noiKhac = cung.filter(x => x !== d).map(x => keEn(x.en));
+    if (noiKhac.length && noiKhac.indexOf(keEn(d.en)) < 0) {
+      const ben = theoBai.get(d.url).find(o => khoa(o.tu) !== k &&
+        (theoTu.get(khoa(o.tu)) || []).some(x => keEn(x.en) === keEn(d.en)));
+      if (ben) danhDau(d, "lech-thu-tu", "trùng nghĩa của “" + ben.tu + "” cùng bài");
+    }
+  });
+  const bo = [], giu = [];
+  nghi.forEach(d => {
+    const kTu = khoa(d.tu), kNghia = kTu + "|" + khoaEn(d.en);
+    const qd = SOAT_NGHIA[kNghia] || (SOAT_TU[kTu] ? ["giu", SOAT_TU[kTu]] : null);
+    if (qd && qd[0] === "giu") { giu.push({ d: d, lyDo: qd[1] }); return; }
+    d.bo = true;
+    bo.push({ d: d, lyDo: qd ? qd[1] : "Chưa soát (máy tìm thấy, chưa có quyết định trong SOAT_TU / SOAT_NGHIA): " + d.nghi.ghiChu });
+  });
+  return { bo: bo, giu: giu };
+}
+
+/* ---------- Loại nghĩa (CVCEC 11-12-2026) ----------
+   0 = nghĩa ngắn (hiện trên thẻ); 1 = câu giải thích dài (để trong phần mở rộng của thẻ, giữ nguyên chữ của bài);
+   2 = nghĩa trong câu ca dao (Kho báu: nghĩa dịch sát từng tiếng; ghi "nghĩa trong câu ca dao" / "as used in this folk verse"). */
+// Câu giải thích: phần chính (bỏ ngoặc, bỏ to/a/an/the ở đầu) quá 4 chữ, hoặc có dấu ":" / nhiều câu, hoặc dài quá 40 ký tự.
+// Ví dụ "a man a little older than you" (anh) là câu giải thích; "you (to a man a little older)" là nghĩa ngắn.
+function laGiaiThich(en) {
+  const chinh = ngoaiNgoac(en).replace(/^\s*(to|a|an|the)\s+/i, "").trim();
+  return chinh.split(/\s+/).length > 4 || en.length > 40 || /:/.test(en) || /[.!?]\s/.test(en);
+}
+function loaiNghia(n) { return n.nghiaTheoCau ? 2 : laGiaiThich(n.en) ? 1 : 0; }
+
 /* ================= Gộp ================= */
 function napIpa(o) {
   const kho = taoKho(path.join(o.goc, "venhaem"), o.ref);
@@ -369,8 +538,27 @@ function chonViDu(tu, nguon, kho) {
 
 function gop(o) {
   const IPA = napIpa(o);
-  const { ds, thieu } = gomTho(o);
-  const bang = new Map(), boQua = { khongIpa: [] };
+  const tho = gomTho(o), thieu = tho.thieu;
+  const boQua = { khongIpa: [], khongPhaiTu: [] };
+  // 1. mục không phải từ (nhóm tách được thì tách; "Không." → "không")
+  let ds = [];
+  tho.ds.forEach(x => {
+    if (/[.!?]$/.test(x.tu) && /\p{L}/u.test(x.tu)) {
+      const t = x.tu.replace(/[.!?]+$/, "");
+      x = Object.assign({}, x, { tu: t === t.charAt(0) + t.slice(1).toLowerCase() ? t.toLowerCase() : t });
+    }
+    const tach = tachNhom(x);
+    if (tach) ds.push(...tach); else ds.push(x);
+  });
+  ds = ds.filter(x => {
+    const ly = lyDoKhongPhaiTu(x.tu, x.en);
+    if (ly) { boQua.khongPhaiTu.push({ d: x, lyDo: ly }); return false; }
+    return true;
+  });
+  // 2. nghĩa nghi ghép sai
+  const soat = soatNghiNgo(ds);
+  ds = ds.filter(x => !x.bo);
+  const bang = new Map();
   ds.forEach(x => {
     x.uuTien = GOC[x.goc].uuTien;
     const k = khoa(x.tu);
@@ -387,30 +575,34 @@ function gop(o) {
   });
   const tu = [];
   for (const [k, nguon] of bang) {
-    if (/…|\.\.\./.test(nguon[0].tu)) { boQua.khongIpa.push(nguon[0].tu); continue; }
     nguon.sort((a, b) => a.uuTien - b.uuTien);
     const chinh = nguon.find(n => !n.trich) || nguon[0];
     const hien = chinh.trich ? nfc(chinh.tu) : dauMoi(chinh.tu);
     if (IPA.khongDoc(hien).length) { boQua.khongIpa.push(hien); continue; }
-    // nghĩa: giữ các nghĩa khác nhau, theo thứ tự ưu tiên của nguồn
-    const en = [], daCo = new Set();
-    nguon.forEach(n => { const ke = khoaEn(n.en); if (!daCo.has(ke)) { daCo.add(ke); en.push(n.en); } });
-    // nguồn: mỗi bài – mỗi nghĩa một lần
+    // Nghĩa: giữ mọi nghĩa khác nhau. Thứ tự: nghĩa ngắn → câu giải thích → nghĩa trong câu ca dao;
+    // cùng loại thì theo thứ tự ưu tiên của nguồn. Nghĩa trùng chữ với nghĩa thông thường thì coi là nghĩa thông thường.
+    const nghia = [], viTri = new Map();
+    nguon.forEach(n => {
+      const ke = khoaEn(n.en), l = loaiNghia(n);
+      if (!viTri.has(ke)) { viTri.set(ke, nghia.length); nghia.push({ en: n.en, l: l }); }
+      else { const c = nghia[viTri.get(ke)]; if (l < c.l) c.l = l; }
+    });
+    nghia.sort((a, b) => a.l - b.l); // sort ổn định: giữ thứ tự nguồn trong cùng loại
+    nghia.forEach((x, i) => viTri.set(khoaEn(x.en), i));
+    // Nguồn: mỗi bài – mỗi nghĩa một lần
     const nn = [], daBai = new Set();
     nguon.forEach(n => {
       const kb = n.url + "|" + khoaEn(n.en);
       if (daBai.has(kb)) return;
       daBai.add(kb);
-      const m = { goc: n.goc, bai: n.bai, url: n.url, en: n.en };
-      if (n.nghiaTheoCau) m.nghiaTheoCau = true;
-      nn.push(m);
+      nn.push({ goc: n.goc, bai: n.bai, url: n.url, n: viTri.get(khoaEn(n.en)), cau: !!n.nghiaTheoCau });
     });
     const vd = chonViDu(hien, nguon, khoCau);
     const tep = (nguon.find(n => n.tep) || {}).tep || null;
     const tieng = khoa(hien).split(" ");
     const chuDe = (tieng.length === 1 && CHU_DE_TU[tieng[0]]) || chinh.chuDe;
-    const m = { id: idCua(hien), tu: hien, en: en, chuDe: chuDe, ipa: IPA.ipa(hien), nguon: nn };
-    if (vd) { m.vd = { vi: vd.vi }; if (vd.en) m.vd.en = vd.en; m.vd.goc = vd.goc; m.vd.bai = vd.bai; m.vd.url = vd.url; }
+    const m = { id: idCua(hien), tu: hien, nghia: nghia, chuDe: chuDe, ipa: IPA.ipa(hien), nguon: nn };
+    if (vd) m.vd = { vi: vd.vi, en: vd.en || "", goc: vd.goc, bai: vd.bai, url: vd.url };
     if (tep) m.tep = tep;
     tu.push(m);
   }
@@ -418,139 +610,130 @@ function gop(o) {
   const daId = new Map();
   tu.forEach(m => { const n = daId.get(m.id) || 0; daId.set(m.id, n + 1); if (n) m.id += "-" + (n + 1); });
   tu.sort((a, b) => boDau(a.tu).localeCompare(boDau(b.tu)) || a.tu.localeCompare(b.tu));
-  return { tu: tu, tho: ds, thieu: thieu, boQua: boQua };
+  return { tu: tu, tho: tho.ds, thieu: thieu, boQua: boQua, soat: soat };
 }
 
-/* ---------- Bản thử: chọn đều các chủ đề ---------- */
-// Từ trọng tâm nên có trong bản thử (để CVCEC xem đủ kiểu nguồn); chỉ lấy khi đã có trong bài.
-const UU_TIEN = ["xin chào", "cảm ơn", "phở", "bánh mì", "mẹ", "bố", "bà", "ông", "màu đỏ", "bánh chưng", "lì xì", "cô giáo", "quyển vở"];
-const HAN_MUC = { "chao-hoi": 8, "gia-dinh": 8, "con-so": 7, "mau-sac": 7, "mon-an": 9, "le-tet": 8, "truong-hoc": 8, "thien-nhien": 8,
-  "con-vat": 6, "co-the": 5, "cam-xuc": 4, "sinh-hoat": 5, "thoi-gian": 3, "mua-ban": 3, "cong-viec": 3, "dat-nuoc": 4, "van-hoa": 4, "xa-hoi": 0 };
-function diem(m) {
-  let d = 0;
-  if (m.tep) d += 3;
-  if (m.vd) d += 2 + (m.vd.en ? 1 : 0);
-  d += Math.min(m.nguon.length, 3);
-  if (m.tu.split(" ").length <= 2) d += 2;
-  if (m.nguon.some(n => n.goc === "luyennoi")) d += 1;
-  if (m.nguon.every(n => n.nghiaTheoCau)) d -= 3;
-  if (UU_TIEN.indexOf(m.tu) >= 0) d += 20;
-  return d;
-}
-function chonMau(tu, so) {
-  if (!so || so >= tu.length) return tu.slice();
-  const chon = new Set(), xep = tu.slice().sort((a, b) => diem(b) - diem(a) || boDau(a.tu).localeCompare(boDau(b.tu)));
-  const goc = new Map();
-  // Lượt 1: mỗi góc tối đa khoảng 60% hạn mức của chủ đề (để mỗi chủ đề có nhiều nguồn); lượt 2: bù cho đủ hạn mức.
-  [true, false].forEach(gioiHan => Object.keys(HAN_MUC).forEach(cd => {
-    let n = tu.filter(m => chon.has(m) && m.chuDe === cd).length;
-    for (const m of xep) {
-      if (n >= HAN_MUC[cd]) break;
-      if (m.chuDe !== cd || chon.has(m)) continue;
-      const kg = cd + "|" + m.nguon[0].goc, sg = goc.get(kg) || 0;
-      if (gioiHan && sg >= Math.ceil(HAN_MUC[cd] * 0.6)) continue;
-      goc.set(kg, sg + 1); chon.add(m); n++;
-    }
-  }));
-  // Còn thiếu thì lấy lần lượt từng chủ đề (không dồn vào một chủ đề)
-  while (chon.size < so) {
-    let them = false;
-    for (const cd of Object.keys(HAN_MUC)) {
-      if (chon.size >= so) break;
-      const m = xep.find(x => x.chuDe === cd && !chon.has(x));
-      if (m) { chon.add(m); them = true; }
-    }
-    if (!them) break;
-  }
-  return tu.filter(m => chon.has(m)).slice(0, Math.max(so, 0));
-}
-
-/* ---------- Ghi tệp ---------- */
-function ghiDuLieu(kq, mau, o) {
-  const cdCo = new Set(mau.map(m => m.chuDe));
+/* ---------- Ghi tệp ----------
+   Dạng gọn (giữ chung/tu-dien.js nhỏ): bảng bài dùng chung, mỗi từ trỏ tới bài bằng số thứ tự.
+   window.CONG_TU_DIEN = { soTu, chuDe:[{id,vi,en}], goc:{id:{vi,en}}, bai:[[goc, vi, en, url]],
+     tu:[{ i: id, t: từ, n: [nghĩa], l?: "loại từng nghĩa" (0/1/2, bỏ khi toàn 0), c: chủ đề, p: IPA,
+           s: [[số bài, số nghĩa]] (nguồn), v?: [câu Việt, câu Anh, số bài] (ví dụ), a?: tệp giọng }] }
+   tu-dien/tim.js (TuDienTim.moRong) đổi về dạng đầy đủ khi trang mở. */
+function ghiDuLieu(kq) {
+  const bai = [], soBai = new Map();
+  const layBai = (goc, b, url) => {
+    const k = goc + "|" + url + "|" + b.vi;
+    if (!soBai.has(k)) { soBai.set(k, bai.length); bai.push([goc, b.vi, b.en && b.en !== b.vi ? b.en : "", url]); }
+    return soBai.get(k);
+  };
+  const cdCo = new Set(kq.tu.map(m => m.chuDe));
   const theoGoc = {};
-  kq.tu.forEach(m => m.nguon.forEach(n => { theoGoc[n.goc] = (theoGoc[n.goc] || 0) + 1; }));
+  const tu = kq.tu.map(m => {
+    m.nguon.forEach(n => { theoGoc[n.goc] = (theoGoc[n.goc] || 0) + 1; });
+    const o = { i: m.id, t: m.tu, n: m.nghia.map(x => x.en) };
+    const l = m.nghia.map(x => x.l).join("");
+    if (/[12]/.test(l)) o.l = l;
+    o.c = m.chuDe; o.p = m.ipa;
+    o.s = m.nguon.map(n => [layBai(n.goc, n.bai, n.url), n.n]);
+    if (m.vd) o.v = [m.vd.vi, m.vd.en, layBai(m.vd.goc, m.vd.bai, m.vd.url)];
+    if (m.tep) o.a = m.tep;
+    return o;
+  });
   const DL = {
-    banThu: true,
-    soTu: mau.length,
-    tongCoThe: kq.tu.length,
+    soTu: tu.length,
     chuDe: CHU_DE.filter(c => cdCo.has(c.id)),
     goc: Object.fromEntries(Object.keys(GOC).map(k => [k, { vi: GOC[k].vi, en: GOC[k].en }])),
-    tu: mau
+    bai: bai,
+    tu: tu
   };
   const dau = "/*! Sinh tự động bằng node tools/tao-tu-dien.js – KHÔNG sửa tay. Sửa từ, nghĩa ở kho góc rồi chạy lại.\n" +
-    " * Từ điển Việt – Anh (BẢN THỬ, CVCEC 10-12-2026): chỉ gom từ đã có trong bài của trường, kèm nghĩa tiếng Anh đã có.\n" +
-    " * Mỗi từ: { id, tu (NFC, dấu kiểu mới; văn bản trích giữ nguyên), en: [nghĩa], chuDe, ipa (giọng Hà Nội),\n" +
-    " *   vd?: {vi, en?} (câu trong bài), tep? (tệp giọng của trường), nguon: [{goc, bai:{vi,en}, url, en, nghiaTheoCau?}] }. */\n";
-  const json = JSON.stringify(DL).replace(/,\{"id":/g, ",\n{\"id\":").replace(/"tu":\[\{"id":/, "\"tu\":[\n{\"id\":");
+    " * Từ điển Việt – Anh (bản đầy đủ, CVCEC duyệt 11-12-2026): chỉ gom từ đã có trong bài của trường, kèm nghĩa tiếng Anh đã có.\n" +
+    " * Dạng gọn: xem ghiDuLieu() trong tools/tao-tu-dien.js; tu-dien/tim.js (TuDienTim.moRong) đổi về dạng đầy đủ. */\n";
+  const json = JSON.stringify(DL).replace(/,\{"i":/g, ",\n{\"i\":").replace(/"tu":\[\{"i":/, "\"tu\":[\n{\"i\":")
+    .replace(/\],\[/g, function (x, vt, s) { return s.lastIndexOf('"bai":[', vt) > s.lastIndexOf('"tu":[', vt) ? "],\n[" : x; });
   fs.writeFileSync(path.join(CONG, "chung/tu-dien.js"), dau + "window.CONG_TU_DIEN = " + json + ";\n");
   return { theoGoc: theoGoc };
 }
 
-function ghiBang(kq, mau, tk) {
-  const esc = s => String(s || "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+const esc = s => String(s || "").replace(/\|/g, "\\|").replace(/\n/g, " ");
+const TEP_NGUON = { luyennoi: "cong-truong-tieng-viet · luyen-noi/noi-dung.txt (TỪ:)", vuihoc: "vuihoctiengviet · chuong-trinh/*/data.js (tuMoi, lượt chơi \"từ = nghĩa\")",
+  venhaem: "venhaem · vao-bep/index.html (MON_AN.words)", vietnam: "khampha-vietnam · js/stops.js (words)", hatca: "hatca · data/bai-hat.js (tuKho, bài đã mở)",
+  cotich: "truyencotich · truyen-*.js (words)", cuocsong: "baihoccuocsong · data/lensau, data/lentam (tuKho)", khobau: "khobautiengviet · data.js (words: nghĩa từng tiếng)" };
+
+function ghiBang(kq, tk) {
   const tenCd = Object.fromEntries(CHU_DE.map(c => [c.id, c.vi]));
   const L = [];
-  L.push("# Từ điển Việt – Anh: bảng từ mẫu (bản thử) để CVCEC duyệt", "");
-  L.push("Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang xem thử: https://vietclass.cvcec.org/tu-dien/ (chưa gắn link ở chân trang, Sổ tay).", "");
-  L.push("- Chỉ gom từ **đã có trong bài** của trường, kèm nghĩa tiếng Anh **đã có trong bài**. Không chép từ điển ngoài, không tự dịch; từ chưa có nghĩa tiếng Anh thì bỏ qua.");
-  L.push("- Chủ đề do máy gán theo nguồn (chủ đề của Luyện nói, chủ điểm của bài Vui học, góc học); vài nhóm từ rõ chủ đề (người trong nhà, số đếm) gán đè.");
-  L.push("- IPA giọng Hà Nội sinh bằng tools/ipa.js của venhaem (cùng quy ước Bảng âm), chỉ hiện khi bấm mở thẻ từ.");
-  L.push("- Chữ: chuẩn NFC, dấu kiểu mới; từ lấy từ văn bản trích (lời đồng dao, thơ Tản Đà, ca dao tục ngữ) giữ nguyên chữ.", "");
+  L.push("# Từ điển Việt – Anh: số liệu và bảng từ", "");
+  L.push("Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang: https://vietclass.cvcec.org/tu-dien/ (link ở chân trang cổng và chương “Bắt đầu” của Sổ tay).", "");
+  L.push("- CVCEC duyệt bản thử 100 từ ngày 11-12-2026 và cho đưa bản đầy đủ lên trang thật.");
+  L.push("- Chỉ gom từ **đã có trong bài** của trường, kèm nghĩa tiếng Anh **đã có trong bài**. Không chép từ điển ngoài, không tự dịch, không viết lại nghĩa.");
+  L.push("- Từ có nhiều nghĩa: giữ mọi nghĩa, mỗi nghĩa ghi bài nguồn. Thứ tự: nghĩa ngắn → câu giải thích (để trong phần mở rộng của thẻ) → nghĩa trong câu ca dao (Kho báu, ghi rõ “nghĩa trong câu ca dao” / “as used in this folk verse”).");
+  L.push("- Mục nghi ghép sai đã bỏ ra: docs/tu-dien-can-soat.md.");
+  L.push("- Chủ đề do máy gán theo nguồn; IPA giọng Hà Nội sinh bằng tools/ipa.js của venhaem; chữ NFC, dấu kiểu mới (văn bản trích giữ nguyên chữ).", "");
   L.push("## Số liệu", "");
-  L.push("| | Số từ |", "|---|---|");
-  L.push("| Trong bản thử | " + mau.length + " |");
-  L.push("| **Có thể gom nếu chạy hết** (sau khi gộp trùng) | **" + kq.tu.length + "** |");
+  L.push("| | Số |", "|---|---|");
+  L.push("| **Từ trong từ điển** (sau khi gộp trùng) | **" + kq.tu.length + "** |");
   L.push("| Cặp từ – nghĩa đọc được từ các kho (trước khi gộp) | " + kq.tho.length + " |");
-  L.push("| Bỏ qua vì không chuyển được IPA (tên riêng, chữ cái lẻ…) | " + kq.boQua.khongIpa.length + " |", "");
+  L.push("| Bỏ: không phải một mục từ (dòng bảng chính tả, nhóm nhiều từ…) | " + kq.boQua.khongPhaiTu.length + " |");
+  L.push("| Bỏ: nghĩa nghi ghép sai (docs/tu-dien-can-soat.md) | " + kq.soat.bo.length + " |");
+  L.push("| Bỏ: không chuyển được IPA (tên riêng, chữ cái lẻ…) | " + kq.boQua.khongIpa.length + " |");
+  L.push("| Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | " + kq.tu.filter(m => !m.nghia.some(x => x.l === 0) && m.nghia.some(x => x.l === 1)).length + " |");
+  L.push("| Từ chỉ có nghĩa trong câu ca dao | " + kq.tu.filter(m => m.nghia.every(x => x.l === 2)).length + " |");
+  L.push("| Từ có tệp giọng của trường | " + kq.tu.filter(m => m.tep).length + " |", "");
   L.push("Theo nguồn (một từ có thể có nhiều nguồn):", "", "| Góc | Kho, tệp | Số từ |", "|---|---|---|");
-  const TEP = { luyennoi: "cong-truong-tieng-viet · luyen-noi/noi-dung.txt (TỪ:)", vuihoc: "vuihoctiengviet · chuong-trinh/*/data.js (tuMoi, lượt chơi \"từ = nghĩa\")",
-    venhaem: "venhaem · vao-bep/index.html (MON_AN.words)", vietnam: "khampha-vietnam · js/stops.js (words)", hatca: "hatca · data/bai-hat.js (tuKho, bài đã mở)",
-    cotich: "truyencotich · truyen-*.js (words)", cuocsong: "baihoccuocsong · data/lensau, data/lentam (tuKho)", khobau: "khobautiengviet · data.js (words: nghĩa từng tiếng)" };
-  Object.keys(GOC).forEach(g => L.push("| " + GOC[g].vi + " | " + TEP[g] + " | " + (tk.theoGoc[g] || 0) + " |"));
+  Object.keys(GOC).forEach(g => L.push("| " + GOC[g].vi + " | " + TEP_NGUON[g] + " | " + (tk.theoGoc[g] || 0) + " |"));
   L.push("", "Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Vui học Quyển 1–2 (chỉ dịch lời hướng dẫn), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).");
   if (kq.thieu.length) L.push("", "Không đọc được kho: " + kq.thieu.join(", ") + ".");
-  // Cần CVCEC quyết
-  const khac = kq.tu.filter(m => m.en.length > 1);
-  L.push("", "## Điểm cần CVCEC quyết", "");
-  L.push("1. **Từ có nghĩa tiếng Anh khác nhau giữa các góc** (cả bộ: " + khac.length + " từ). Trang hiện tất cả các nghĩa, nghĩa của nguồn ưu tiên trước (Luyện nói → Vui học → Ẩm thực Việt → Khám phá Việt Nam → Hát cùng Trâu Con → Truyện cổ tích → Bài học cuộc sống → Kho báu). Ví dụ:", "");
-  L.push("| Từ | Các nghĩa (nguồn) |", "|---|---|");
-  khac.slice().sort((a, b) => b.en.length - a.en.length || boDau(a.tu).localeCompare(boDau(b.tu))).slice(0, 25).forEach(m => {
-    L.push("| " + esc(m.tu) + " | " + m.nguon.map(n => esc(n.en) + " (" + GOC[n.goc].vi + ")").filter((x, i, a) => a.indexOf(x) === i).join("; ") + " |");
-  });
-  const kb = kq.tu.filter(m => m.nguon.every(n => n.nghiaTheoCau)).length;
-  L.push("", "2. **Kho báu ca dao, tục ngữ** ghi nghĩa tiếng Anh từng tiếng theo câu (ví dụ \"ngồi: sits\", \"đáy: bottom\"), là nghĩa đen trong câu, không phải mục từ điển. " + kb + " từ chỉ có nguồn này. Đề xuất: giữ (ghi rõ \"nghĩa trong câu\") hay bỏ khỏi từ điển?");
-  L.push("3. **Nghĩa dạng giải thích** (ví dụ anh: \"a man a little older than you\"; từ khó của truyện, đồng dao) chứ không phải từ tương đương. Giữ nguyên chữ của bài hay CVCEC soạn lại nghĩa ngắn cho từ điển?");
-  L.push("4. **Chủ đề**: bảng chủ đề máy gán (" + CHU_DE.length + " chủ đề) cần CVCEC xem lại; từ của Khám phá Việt Nam đang xếp chung \"Đất nước, quê hương\", từ của đồng dao, truyện, thơ, ca dao xếp \"Văn hoá dân gian\".");
-  L.push("5. **Từ loại**: các nguồn hiện chưa ghi từ loại, nên bản thử chưa có từ loại.");
-  L.push("6. **Tên riêng, chữ cái lẻ** (" + kq.boQua.khongIpa.length + " mục, ví dụ: " + kq.boQua.khongIpa.slice(0, 8).join(", ") + ") bị bỏ qua vì không chuyển được IPA.");
-  L.push("7. **Tệp giọng**: " + mau.filter(m => m.tep).length + "/" + mau.length + " từ của bản thử có tệp giọng của trường; từ còn lại tạm đọc bằng giọng máy qua bộ mẫu (TTV.phat). Cần thêm câu vào kịch bản thu âm khi làm hết.", "");
-  L.push("## Bảng từ của bản thử (" + mau.length + " từ)", "");
+  L.push("", "## Bảng từ (" + kq.tu.length + " từ)", "");
+  L.push("Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. 🔊 = có tệp giọng của trường.", "");
   CHU_DE.forEach(c => {
-    const ds = mau.filter(m => m.chuDe === c.id);
+    const ds = kq.tu.filter(m => m.chuDe === c.id);
     if (!ds.length) return;
-    L.push("### " + c.vi + " (" + ds.length + ")", "", "| Từ | Nghĩa | Ví dụ | Nguồn |", "|---|---|---|---|");
+    L.push("### " + tenCd[c.id] + " (" + ds.length + ")", "", "| Từ | Nghĩa | Góc |", "|---|---|---|");
     ds.forEach(m => {
-      const vd = m.vd ? esc(m.vd.vi) + (m.vd.en ? " – *" + esc(m.vd.en) + "*" : "") : "";
-      const ng = m.nguon.map(n => "[" + GOC[n.goc].vi + " · " + esc(n.bai.vi) + "](" + n.url + ")").join("<br>");
-      L.push("| " + esc(m.tu) + (m.tep ? " 🔊" : "") + " | " + esc(m.en.join("; ")) + " | " + vd + " | " + ng + " |");
+      const ng = m.nghia.map(x => x.l === 1 ? "*" + esc(x.en) + "*" : x.l === 2 ? esc(x.en) + " (ca dao)" : esc(x.en)).join("; ");
+      const goc = [...new Set(m.nguon.map(n => GOC[n.goc].vi))].join(", ");
+      L.push("| " + esc(m.tu) + (m.tep ? " 🔊" : "") + " | " + ng + " | " + goc + " |");
     });
     L.push("");
   });
-  L.push("🔊 = đã có tệp giọng của trường.", "");
   fs.writeFileSync(path.join(CONG, "docs/tu-dien-bang-tu-mau.md"), L.join("\n"));
-  void tenCd;
+}
+
+function ghiCanSoat(kq) {
+  const L = [];
+  const dong = (d, lyDo) => "| " + esc(d.tu) + " | " + esc(d.en) + " | [" + GOC[d.goc].vi + " · " + esc(d.bai.vi) + "](" + d.url + ") | " + esc(lyDo) + " |";
+  L.push("# Từ điển Việt – Anh: mục cần CVCEC soát", "");
+  L.push("Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Các mục dưới đây **không có** trên trang /tu-dien/ (thà thiếu còn hơn sai).");
+  L.push("Muốn đưa lại một mục: sửa từ, nghĩa ở kho góc (nếu nguồn sai) hoặc ghi quyết định “giu” trong `SOAT_NGHIA` / `SOAT_TU` của tools/tao-tu-dien.js, rồi chạy lại script.", "");
+  L.push("## Cách soát (11-12-2026)", "");
+  L.push("1. **Lỗi đọc nguồn đã sửa trong script** (không sửa tay dữ liệu): ở Vui học, thẻ từ mới của cv-b2-02 và cv-b2-07 có `nhan` là nhãn miền (“North”, “South”) và nghĩa nằm ở trường `en`. Bản thử đọc nhầm `nhan.en` nên ghép “cân = North”, “ký = South”, “bố, mẹ = North”, “ba, má = South”. Nay đọc đúng: cân, ký = “1 kilo”. Thẻ Bậc 4 có `en` là bảng từ “từ = nghĩa · …” của bài: nay gom thêm các cặp này.");
+  L.push("2. **Kho báu**: đã so từng câu, thứ tự tiếng trong `words` khớp thứ tự chữ trong câu ở cả 40 câu (không lệch cột, lệch chỉ số). “nước = coat” là nghĩa của cụm “nước sơn” chứ không phải lỗi lệch.");
+  L.push("3. **Máy tìm nghĩa nghi ngờ** rồi soát tay: nghĩa không có chữ nào chung với các nghĩa khác của cùng từ ở nguồn khác (“khác nguồn”), nghĩa trùng nghĩa của từ đứng cạnh trong cùng bài mà nơi khác từ đó có nghĩa khác (“lệch thứ tự”), nghĩa là mảnh từ. " +
+    kq.soat.giu.length + " cặp đã soát và giữ (nghĩa gần nhau hoặc từ nhiều nghĩa, ghi lý do trong `SOAT_TU`), " + kq.soat.bo.length + " cặp bỏ (bảng 1).");
+  L.push("4. **Mục không phải một từ** (dòng bảng chính tả, nhóm nhiều từ có dấu phẩy, dấu câu): bỏ (bảng 2).", "");
+  L.push("## 1. Nghĩa nghi ghép sai – đã bỏ (" + kq.soat.bo.length + ")", "", "| Từ | Nghĩa trong nguồn | Bài nguồn | Lý do |", "|---|---|---|---|");
+  kq.soat.bo.forEach(x => L.push(dong(x.d, x.lyDo)));
+  L.push("", "## 2. Không phải một mục từ – đã bỏ (" + kq.boQua.khongPhaiTu.length + ")", "", "| Mục | Nghĩa trong nguồn | Bài nguồn | Lý do |", "|---|---|---|---|");
+  kq.boQua.khongPhaiTu.forEach(x => L.push(dong(x.d, x.lyDo)));
+  L.push("", "## 3. Không chuyển được IPA – đã bỏ (" + kq.boQua.khongIpa.length + ")", "", kq.boQua.khongIpa.join(", ") + ".", "");
+  L.push("## 4. Đã soát, giữ (" + new Set(kq.soat.giu.map(x => x.d.tu + "|" + x.d.en + "|" + x.d.goc)).size + " cặp)", "", "| Từ | Nghĩa | Góc | Máy báo | Lý do giữ |", "|---|---|---|---|---|");
+  const daGiu = new Set();
+  kq.soat.giu.forEach(x => { const k = x.d.tu + "|" + x.d.en + "|" + x.d.goc; if (daGiu.has(k)) return; daGiu.add(k); L.push("| " + esc(x.d.tu) + " | " + esc(x.d.en) + " | " + GOC[x.d.goc].vi + " | " + esc(x.d.nghi.loai) + " | " + esc(x.lyDo) + " |"); });
+  L.push("");
+  fs.writeFileSync(path.join(CONG, "docs/tu-dien-can-soat.md"), L.join("\n"));
 }
 
 if (require.main === module) {
   const o = thamSo(process.argv.slice(2));
   const kq = gop(o);
-  const mau = chonMau(kq.tu, o.mau);
-  const tk = ghiDuLieu(kq, mau, o);
-  ghiBang(kq, mau, tk);
-  console.log("Đã ghi chung/tu-dien.js (" + mau.length + " từ) và docs/tu-dien-bang-tu-mau.md. Có thể gom: " + kq.tu.length +
-    " từ (" + kq.tho.length + " cặp trước khi gộp). Bỏ qua (không có IPA): " + kq.boQua.khongIpa.length + "." +
-    (kq.thieu.length ? " Thiếu kho: " + kq.thieu.join(", ") : ""));
+  const tk = ghiDuLieu(kq);
+  ghiBang(kq, tk);
+  ghiCanSoat(kq);
+  const kb = fs.statSync(path.join(CONG, "chung/tu-dien.js")).size;
+  console.log("Đã ghi chung/tu-dien.js (" + kq.tu.length + " từ, " + Math.round(kb / 1024) + " KB), docs/tu-dien-bang-tu-mau.md, docs/tu-dien-can-soat.md. " +
+    kq.tho.length + " cặp trước khi gộp. Bỏ: " + kq.soat.bo.length + " nghi ghép sai, " + kq.boQua.khongPhaiTu.length + " không phải từ, " +
+    kq.boQua.khongIpa.length + " không có IPA." + (kq.thieu.length ? " Thiếu kho: " + kq.thieu.join(", ") : ""));
 }
 
-module.exports = { gop, gomTho, thamSo, chonMau, dauMoi, boDau, khoa, idCua, CHU_DE, GOC };
+module.exports = { gop, gomTho, thamSo, soatNghiNgo, lyDoKhongPhaiTu, tachNhom, laGiaiThich, SOAT_NGHIA, dauMoi, boDau, khoa, idCua, CHU_DE, GOC };

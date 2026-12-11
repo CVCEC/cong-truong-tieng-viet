@@ -1,4 +1,4 @@
-// Kiểm thử Từ điển Việt – Anh (bản thử, CVCEC 10-12-2026): chung/tu-dien.js (sinh bằng node tools/tao-tu-dien.js) và tu-dien/tim.js.
+// Kiểm thử Từ điển Việt – Anh (bản đầy đủ, CVCEC duyệt 11-12-2026): chung/tu-dien.js (sinh bằng node tools/tao-tu-dien.js) và tu-dien/tim.js.
 // Chạy: node --test tests/*.test.js
 "use strict";
 const test = require("node:test");
@@ -7,21 +7,22 @@ const fs = require("node:fs"), path = require("node:path"), vm = require("node:v
 
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../chung/tu-dien.js"), "utf8"), ctx);
-const TD = ctx.window.CONG_TU_DIEN;
 const TIM = require("../tu-dien/tim.js");
+const GON = ctx.window.CONG_TU_DIEN;
+const TD = TIM.moRong(GON);
+const moi = m => TIM.moiNghia(m);
 const nfc = s => s === s.normalize("NFC");
 
-test("dữ liệu có đủ trường, là bản thử", () => {
+test("dữ liệu đầy đủ (không còn bản thử), có đủ trường", () => {
   assert.ok(TD && Array.isArray(TD.tu));
-  assert.equal(TD.banThu, true);
+  assert.equal(GON.banThu, undefined, "không còn cờ bản thử");
   assert.equal(TD.soTu, TD.tu.length);
-  assert.ok(TD.tu.length >= 80 && TD.tu.length <= 120, "bản thử khoảng 100 từ");
-  assert.ok(TD.tongCoThe >= TD.tu.length);
+  assert.ok(TD.tu.length >= 1300, "đủ mọi từ gom được (khoảng 1400), không dừng ở 100: " + TD.tu.length);
   const cd = new Set(TD.chuDe.map(c => c.id));
   for (const m of TD.tu) {
     assert.match(m.id, /^[a-z0-9-]{1,60}$/, m.id);
-    assert.ok(m.tu && m.en.length > 0, m.id + " thiếu từ hoặc nghĩa");
-    assert.ok(m.en.every(e => typeof e === "string" && e.trim()), m.id + " nghĩa rỗng");
+    assert.ok(m.tu && moi(m).length > 0, m.id + " thiếu từ hoặc nghĩa");
+    assert.ok(moi(m).every(e => typeof e === "string" && e.trim()), m.id + " nghĩa rỗng");
     assert.ok(cd.has(m.chuDe), m.id + " chủ đề lạ " + m.chuDe);
     assert.match(m.ipa, /^\/.+\/$/, m.id + " IPA");
     assert.ok(m.nguon.length > 0, m.id + " thiếu nguồn");
@@ -34,11 +35,11 @@ test("dữ liệu có đủ trường, là bản thử", () => {
 test("mọi chữ là NFC, dấu kiểu mới ở từ (trừ văn bản trích)", () => {
   for (const m of TD.tu) {
     assert.ok(nfc(m.tu), m.id);
-    m.en.forEach(e => assert.ok(nfc(e), m.id));
+    moi(m).forEach(e => assert.ok(nfc(e), m.id));
     if (m.vd) assert.ok(nfc(m.vd.vi), m.id + " ví dụ");
     assert.ok(nfc(m.ipa), m.id + " IPA");
     if (!m.nguon.every(n => n.goc === "khobau" || n.goc === "hatca" || n.goc === "cuocsong"))
-      assert.doesNotMatch(m.tu, /(^|[^q])u[ỳýỷỹỵ]|[òóỏõọ]a\b|[òóỏõọ]e\b/i, m.id + " dấu kiểu cũ");
+      assert.doesNotMatch(m.tu, /(^|[^q])[ùúủũụ]y(?![\p{L}])|[òóỏõọ]a(?![\p{L}])|[òóỏõọ]e(?![\p{L}])/iu, m.id + " dấu kiểu cũ");
   }
 });
 
@@ -65,12 +66,14 @@ test("link nguồn và nghĩa có thật trong dữ liệu góc học (cần cá
   if (!goc) return t.skip("không có các kho góc học bên cạnh");
   let tho;
   try { tho = tao.gomTho({ goc: goc, ref: "origin/main" }); } catch (e) { tho = tao.gomTho({ goc: goc, ref: null }); }
-  const co = new Set(tho.ds.map(d => d.url + "|" + d.en));
-  const url = new Set(tho.ds.map(d => d.url));
+  const ds = [];
+  tho.ds.forEach(d => ds.push(...(tao.tachNhom(d) || [d]))); // nhóm "bố · mẹ" = "father · mother" được tách từng cặp
+  const co = new Set(ds.map(d => d.url + "|" + d.en));
+  const url = new Set(ds.map(d => d.url));
   for (const m of TD.tu) for (const n of m.nguon) {
     assert.ok(url.has(n.url), m.tu + ": url không có trong góc " + n.url);
     assert.ok(co.has(n.url + "|" + n.en), m.tu + ": nghĩa \"" + n.en + "\" không có ở " + n.url);
-    assert.ok(m.en.includes(n.en), m.tu + ": nghĩa nguồn không nằm trong en");
+    assert.ok(moi(m).includes(n.en), m.tu + ": nghĩa nguồn không nằm trong các nghĩa của từ");
   }
 });
 
@@ -104,4 +107,87 @@ test("dấu kiểu cũ và mới coi như nhau", () => {
   assert.equal(TIM.chuan("hòa"), TIM.chuan("hoà"));
   assert.equal(TIM.chuan("thủy"), TIM.chuan("thuỷ"));
   assert.equal(TIM.boDau("Đường"), "duong");
+});
+
+test("tệp dữ liệu nhỏ (dưới 600 KB, mỗi tệp dưới 25 MB)", () => {
+  const kb = fs.statSync(path.join(__dirname, "../chung/tu-dien.js")).size / 1024;
+  assert.ok(kb < 600, "chung/tu-dien.js " + Math.round(kb) + " KB");
+});
+
+// Cặp ghép sai đã biết (soát 11-12-2026, xem docs/tu-dien-can-soat.md): không được còn trong từ điển.
+const CAP_SAI = [
+  ["nước", "coat"],          // nghĩa của cụm "nước sơn" (Kho báu tg11), không phải "nước"
+  ["chuồn", "dragon-"], ["chuồn", "-fly"], // mảnh từ của "chuồn chuồn"
+  ["cân", "North"], ["ký", "South"],       // bản thử đọc nhầm nhãn miền (nhan.en) của Vui học cv-b2-02
+  ["bố", "North"], ["ba", "South"], ["mẹ", "North"], ["má", "South"],
+  ["ma", "level tone: the voice stays flat"], ["má", "sắc: the voice rises"], ["mà", "huyền: the voice falls low"],
+  ["này", "near"], ["kia", "far"]
+];
+test("không còn cặp ghép sai đã biết (nước/coat, cân/North, má/sắc…)", () => {
+  for (const [tu, en] of CAP_SAI) {
+    const m = TD.tu.find(x => TIM.chuan(x.tu) === TIM.chuan(tu));
+    if (!m) continue;
+    assert.ok(!moi(m).some(e => e.toLowerCase() === en.toLowerCase()), tu + " còn nghĩa \"" + en + "\"");
+    assert.ok(!m.nguon.some(n => n.en.toLowerCase() === en.toLowerCase()), tu + " còn nguồn nghĩa \"" + en + "\"");
+  }
+  // không còn nghĩa là nhãn miền hay mảnh từ, không còn mục là dòng bảng chính tả, nhóm nhiều từ
+  for (const m of TD.tu) {
+    assert.ok(!moi(m).some(e => /^(North|South)$/.test(e) || /^-|-$/.test(e.trim())), m.tu + ": " + moi(m).join("; "));
+    assert.doesNotMatch(m.tu.replace(/\([^)]*\)/g, ""), /[,;·=]|…/, m.tu + ": không phải một mục từ");
+  }
+  const nuoc = TD.tu.find(x => x.tu === "nước");
+  assert.ok(nuoc && nuoc.en[0] === "water", "nước = water");
+  const can = TD.tu.find(x => x.tu === "cân");
+  assert.ok(can && moi(can).includes("1 kilo"), "cân = 1 kilo (đọc đúng trường en của Vui học)");
+});
+
+test("nghĩa trong câu ca dao: ghi rõ, đứng sau nghĩa thông thường", () => {
+  let coCau = 0;
+  for (const m of TD.tu) {
+    for (const n of m.nguon) {
+      if (n.loai === 2) { coCau++; assert.equal(n.goc, "khobau", m.tu); assert.ok(m.cau.includes(n.en), m.tu); }
+      if (n.goc === "khobau" && !m.en.includes(n.en) && !m.giai.includes(n.en)) assert.equal(n.loai, 2, m.tu + " " + n.en);
+    }
+  }
+  assert.ok(coCau > 50, "có nghĩa trong câu ca dao");
+  // chào: nghĩa thông thường "hello" (Vui học) đứng trước "greeting" (Kho báu)
+  const chao = TD.tu.find(x => x.tu === "chào");
+  assert.equal(moi(chao)[0], "hello");
+  assert.ok(chao.cau.includes("greeting"));
+  // ếch: chỉ có nghĩa trong câu ca dao
+  const ech = TD.tu.find(x => x.tu === "ếch");
+  assert.ok(ech && ech.en.length === 0 && ech.cau.includes("frog"));
+});
+
+test("nghĩa dài dạng câu giải thích nằm ở phần mở rộng, thẻ hiện nghĩa ngắn nếu nguồn có", () => {
+  const anh = TD.tu.find(x => x.tu === "anh");
+  assert.ok(anh.en.length >= 1 && anh.en.every(e => e.length <= 40), "anh: có nghĩa ngắn " + anh.en.join("; "));
+  assert.ok(anh.giai.includes("a man a little older than you"));
+  const a = TD.tu.find(x => x.tu === "ạ");
+  assert.equal(a.en.length, 0, "ạ: nguồn chỉ có câu giải thích");
+  assert.ok(a.giai.length >= 1);
+  for (const m of TD.tu) m.en.forEach(e => assert.ok(e.length <= 40 && !/:/.test(e), m.tu + " nghĩa ngắn quá dài: " + e));
+});
+
+test("từ nhiều nghĩa giữ mọi nghĩa, mỗi nghĩa có bài nguồn", () => {
+  const khong = TD.tu.find(x => x.tu === "không");
+  ["zero", "not", "without"].forEach(e => assert.ok(moi(khong).includes(e), "không: " + e));
+  for (const m of TD.tu) for (const e of moi(m)) assert.ok(m.nguon.some(n => n.en === e), m.tu + ": nghĩa \"" + e + "\" thiếu bài nguồn");
+});
+
+test("tìm \"nuoc\" ra nước đầu tiên", () => {
+  assert.equal(TIM.tim(TD.tu, "nuoc")[0].tu, "nước");
+});
+
+test("chân trang và Sổ tay có link cùng tab tới /tu-dien/, menu trên không có", () => {
+  const cong = fs.readFileSync(path.join(__dirname, "../chung/cong.js"), "utf8");
+  const chan = cong.slice(cong.indexOf("var TRANG_CHAN"), cong.indexOf("var THANH_DUOI"));
+  assert.match(chan, /href: "\/tu-dien\/"/);
+  const tren = cong.slice(cong.indexOf("var TRANG = ["), cong.indexOf("var TRANG_CHAN"));
+  assert.doesNotMatch(tren, /tu-dien/);
+  const st = fs.readFileSync(path.join(__dirname, "../guide-book/index.html"), "utf8");
+  assert.match(st, /<a href="\/tu-dien\/"[^>]*>/);
+  assert.doesNotMatch(st.match(/<a href="\/tu-dien\/"[^>]*>/)[0], /target=/);
+  const trang = fs.readFileSync(path.join(__dirname, "../tu-dien/index.html"), "utf8");
+  assert.doesNotMatch(trang, /Bản thử|noindex/);
 });

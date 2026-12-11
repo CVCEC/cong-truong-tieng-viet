@@ -1,8 +1,11 @@
 /*!
- * tu-dien.js – Trang Từ điển Việt – Anh của cổng (vietclass.cvcec.org/tu-dien/), BẢN THỬ (CVCEC 10-12-2026).
+ * tu-dien.js – Trang Từ điển Việt – Anh của cổng (vietclass.cvcec.org/tu-dien/). Bản đầy đủ, CVCEC duyệt 11-12-2026.
  * Tự viết cho Trường Tiếng Việt Của Em (CVCEC).
  *
- * - Dữ liệu: /chung/tu-dien.js (window.CONG_TU_DIEN), sinh bằng node tools/tao-tu-dien.js từ bài của các góc.
+ * - Dữ liệu: /chung/tu-dien.js (window.CONG_TU_DIEN, dạng gọn), sinh bằng node tools/tao-tu-dien.js từ bài của các góc;
+ *   TuDienTim.moRong đổi về dạng đầy đủ. Vẽ dần: 50 thẻ đầu, nút "Xem thêm" vẽ thêm 50.
+ * - Nghĩa: thẻ hiện nghĩa ngắn; câu giải thích dài và nghĩa trong câu ca dao (Kho báu) nằm trong phần mở rộng của thẻ
+ *   (từ chỉ có nghĩa trong câu ca dao thì thẻ hiện nghĩa đó kèm nhãn "nghĩa trong câu ca dao").
  * - Tìm: /tu-dien/tim.js (window.TuDienTim), chạy hoàn toàn trên máy; không lưu, không gửi chữ người học gõ.
  * - Không thêm khoá localStorage. Chỉ nhớ chủ đề đang lọc trong sessionStorage (khoá MỚI "tu-dien-chu-de"), hết phiên là mất.
  * - Âm thanh: TTV.phat({ tep, chu }) của bộ mẫu (có tệp giọng của trường thì phát tệp, chưa có thì giọng máy đọc chữ).
@@ -12,15 +15,16 @@
 (function () {
   "use strict";
 
-  var DL = window.CONG_TU_DIEN || { tu: [], chuDe: [], goc: {} };
   var TIM = window.TuDienTim;
+  if (!TIM) return;
+  var DL = TIM.moRong(window.CONG_TU_DIEN) || { tu: [], chuDe: [], goc: {} };
   var KHOA_CHU_DE = "tu-dien-chu-de";
-  var MOI_LAN = 60;
+  var MOI_LAN = 50;
 
   var o = document.getElementById("td-o"), nutXoa = document.getElementById("td-xoa");
   var hopChuDe = document.getElementById("td-chu-de"), luoi = document.getElementById("td-luoi");
   var dem = document.getElementById("td-dem"), khong = document.getElementById("td-khong"), nutThem = document.getElementById("td-them");
-  if (!o || !luoi || !TIM) return;
+  if (!o || !luoi) return;
 
   var chuDe = "", soHien = MOI_LAN, dangMo = {};
   try { var cd = window.sessionStorage.getItem(KHOA_CHU_DE); if (cd && DL.chuDe.some(function (c) { return c.id === cd; })) chuDe = cd; } catch (e) {}
@@ -68,8 +72,20 @@
     a.href = n.url; // *.cvcec.org: mở cùng tab
     return a;
   }
+  function nhomNghia(hop, nhan, ds, lop) {
+    if (!ds.length) return;
+    var p = tao("div", "td-nhom-nghia " + (lop || ""));
+    p.appendChild(tao("span", "td-nhan", nhan));
+    var ul = tao("ul", "td-ds-nghia");
+    ds.forEach(function (x) { var li = tao("li", null, x); li.lang = "en"; ul.appendChild(li); });
+    p.appendChild(ul);
+    hop.appendChild(p);
+  }
   function veChiTiet(m, hop) {
     hop.textContent = "";
+    // Câu giải thích dài (giữ nguyên chữ của bài) và nghĩa trong câu ca dao
+    if (m.giai.length) nhomNghia(hop, T("tdGiaiThich"), m.giai, "td-giai");
+    if (m.cau.length && m.en.length + m.giai.length) nhomNghia(hop, T("tdNghiaCauNhan"), m.cau, "td-cau");
     var p1 = tao("p", "td-ipa");
     p1.appendChild(tao("span", "td-nhan", T("tdIpa")));
     var ipa = tao("span", "td-ipa-chu", m.ipa); ipa.lang = "vi-fonipa"; p1.appendChild(ipa);
@@ -92,8 +108,8 @@
     m.nguon.forEach(function (n) {
       var li = tao("li");
       li.appendChild(linkBai(n));
-      if (m.en.length > 1 || n.nghiaTheoCau) {
-        var nghia = tao("span", "td-nguon-nghia", " – " + n.en + (n.nghiaTheoCau ? " (" + T("tdNghiaCau") + ")" : ""));
+      if (TIM.moiNghia(m).length > 1 || n.loai === 2) {
+        var nghia = tao("span", "td-nguon-nghia", " – " + n.en + (n.loai === 2 ? " (" + T("tdNghiaCau") + ")" : ""));
         nghia.lang = "en";
         li.appendChild(nghia);
       }
@@ -109,7 +125,15 @@
     mo.setAttribute("aria-expanded", dangMo[m.id] ? "true" : "false");
     mo.setAttribute("aria-controls", "ct-" + m.id);
     var tu = tao("span", "td-tu", m.tu); tu.lang = "vi"; mo.appendChild(tu);
-    var nghia = tao("span", "td-nghia", m.en.join("; ")); nghia.lang = "en"; mo.appendChild(nghia);
+    // Mặt thẻ: nghĩa ngắn; không có thì nghĩa trong câu ca dao (kèm nhãn); chỉ có câu giải thích thì mời mở thẻ.
+    var nghia;
+    if (m.en.length) { nghia = tao("span", "td-nghia", m.en.join("; ")); nghia.lang = "en"; }
+    else if (m.cau.length) {
+      nghia = tao("span", "td-nghia");
+      var nc = tao("span", null, m.cau.join("; ")); nc.lang = "en"; nghia.appendChild(nc);
+      nghia.appendChild(tao("span", "td-nghia-nhan", " (" + T("tdNghiaCau") + ")"));
+    } else nghia = tao("span", "td-nghia td-nghia-mo", T("tdXemGiaiThich"));
+    mo.appendChild(nghia);
     var cd = TEN_CD[m.chuDe];
     if (cd) mo.appendChild(tao("span", "td-nhan-cd", chuNN(cd)));
     var mui = tao("span", "td-mui"); mui.setAttribute("aria-hidden", "true"); mui.innerHTML = bt("tiep"); mo.appendChild(mui);

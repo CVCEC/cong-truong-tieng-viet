@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Từ điển Việt – Anh · Trường Tiếng Việt Của Em</title>
-<meta name="description" content="Từ điển Việt – Anh (bản thử): từ trong các bài của Trường Tiếng Việt Của Em, kèm nghĩa tiếng Anh, câu ví dụ và giọng đọc.">
-<!-- Bản thử (CVCEC 10-12-2026): chưa gắn link ở menu, chân trang, Sổ tay; không cho máy tìm kiếm ghi nhận. -->
-<meta name="robots" content="noindex">
+<meta name="description" content="Từ điển Việt – Anh: từ trong các bài của Trường Tiếng Việt Của Em, kèm nghĩa tiếng Anh, câu ví dụ và giọng đọc.">
+<!-- Bản đầy đủ (CVCEC duyệt 11-12-2026): link ở chân trang cổng (cong.js, TRANG_CHAN) và chương "Bắt đầu" của Sổ tay; không có ở menu trên. -->
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/trang-tri/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
 <link rel="stylesheet" href="/chung/cong.css?v=24">
-<link rel="stylesheet" href="/tu-dien/tu-dien.css?v=1">
+<link rel="stylesheet" href="/tu-dien/tu-dien.css?v=2">
 <script>window.CONG_CHU = {
   "vi": {
     "tdTieuDe": "Từ điển Việt – Anh",
-    "tdBanThu": "Bản thử",
     "tdPhuDe": "Từ trong các bài của trường, kèm nghĩa tiếng Anh, câu ví dụ và giọng đọc.",
     "tdONhan": "Tìm từ",
     "tdOGoiY": "Gõ từ tiếng Việt hoặc tiếng Anh",
@@ -25,8 +23,8 @@
     "tdTatCa": "Tất cả",
     "tdXoa": "Xoá chữ đã gõ",
     "tdCo": "Có {n} từ",
-    "tdCoTrong": "Có {n} từ trong {t} từ của bản thử",
-    "tdKhongCo": "Chưa có từ này trong bản thử. Các bạn thử gõ từ khác nhé.",
+    "tdCoTrong": "Có {n} từ trong {t} từ",
+    "tdKhongCo": "Chưa có từ này trong từ điển. Các bạn thử gõ từ khác nhé.",
     "tdXemThem": "Xem thêm từ",
     "tdNghe": "Nghe",
     "tdMo": "Mở giải thích",
@@ -34,12 +32,14 @@
     "tdViDu": "Ví dụ",
     "tdCauO": "Câu ở bài",
     "tdHocO": "Học từ này ở bài",
-    "tdNghiaCau": "nghĩa trong câu",
+    "tdNghiaCau": "nghĩa trong câu ca dao",
+    "tdNghiaCauNhan": "Nghĩa trong câu ca dao",
+    "tdGiaiThich": "Giải thích",
+    "tdXemGiaiThich": "Bấm để xem giải thích",
     "tdRiengTu": "Việc tìm chạy ngay trên máy của các bạn: chữ các bạn gõ không được lưu, không gửi đi đâu."
   },
   "en": {
     "tdTieuDe": "Vietnamese – English Dictionary",
-    "tdBanThu": "Preview",
     "tdPhuDe": "Words from our lessons, with English meanings, example sentences and audio.",
     "tdONhan": "Find a word",
     "tdOGoiY": "Type a Vietnamese or English word",
@@ -48,8 +48,8 @@
     "tdTatCa": "All",
     "tdXoa": "Clear the search",
     "tdCo": "{n} words",
-    "tdCoTrong": "{n} of {t} words in this preview",
-    "tdKhongCo": "This word isn’t in the preview yet. Try another word.",
+    "tdCoTrong": "{n} of {t} words",
+    "tdKhongCo": "This word isn’t in the dictionary yet. Try another word.",
     "tdXemThem": "Show more words",
     "tdNghe": "Listen",
     "tdMo": "Show details",
@@ -57,15 +57,18 @@
     "tdViDu": "Example",
     "tdCauO": "Sentence from",
     "tdHocO": "Learn this word in",
-    "tdNghiaCau": "meaning in this saying",
+    "tdNghiaCau": "as used in this folk verse",
+    "tdNghiaCauNhan": "As used in this folk verse",
+    "tdGiaiThich": "Explanation",
+    "tdXemGiaiThich": "Tap to see the explanation",
     "tdRiengTu": "Search runs on your own device: what you type is not saved or sent anywhere."
   }
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="/chung/cong.js?v=19" defer></script>
-<script src="/chung/tu-dien.js?v=1" defer></script>
-<script src="/tu-dien/tim.js?v=1" defer></script>
-<script src="/tu-dien/tu-dien.js?v=1" defer></script>
+<script src="/chung/cong.js?v=20" defer></script>
+<script src="/chung/tu-dien.js?v=2" defer></script>
+<script src="/tu-dien/tim.js?v=2" defer></script>
+<script src="/tu-dien/tu-dien.js?v=2" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=16"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="tu-dien" data-tieu-de="tdTieuDe">
@@ -76,7 +79,6 @@
         <div class="td-dau-trang">
           <img class="td-trau" src="/assets/trau/reading.png" width="283" height="334" alt="">
           <div>
-            <p class="td-ban-thu" data-chu="tdBanThu">Bản thử</p>
             <h1 id="tieu-de-trang" data-chu="tdTieuDe">Từ điển Việt – Anh</h1>
             <p class="td-phu-de" data-chu="tdPhuDe">Từ trong các bài của trường, kèm nghĩa tiếng Anh, câu ví dụ và giọng đọc.</p>
           </div>
@@ -97,7 +99,7 @@
 
         <p class="td-dem" id="td-dem" aria-live="polite"></p>
         <ul class="td-luoi" id="td-luoi"></ul>
-        <p class="td-khong" id="td-khong" hidden data-chu="tdKhongCo">Chưa có từ này trong bản thử. Các bạn thử gõ từ khác nhé.</p>
+        <p class="td-khong" id="td-khong" hidden data-chu="tdKhongCo">Chưa có từ này trong từ điển. Các bạn thử gõ từ khác nhé.</p>
         <p class="td-them-hang"><button type="button" class="ttv-nut-phu td-them" id="td-them" hidden data-chu="tdXemThem">Xem thêm từ</button></p>
         <p class="td-rieng-tu" data-chu="tdRiengTu">Việc tìm chạy ngay trên máy của các bạn: chữ các bạn gõ không được lưu, không gửi đi đâu.</p>
         <noscript><p>Trang Từ điển cần bật JavaScript.</p></noscript>
