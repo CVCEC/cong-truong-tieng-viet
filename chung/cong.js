@@ -17,6 +17,7 @@
 
   // Các trang của cổng (thanh trên). Không phải góc học, không thuộc TTV_DANH_SACH.
   // Đợt 1 (29-11-2026, CVCEC duyệt): menu trên gọn lại quanh 3 cửa học, Hoạt động, Triển lãm và Sổ tay (Guide book).
+  // 12-12-2026 (CVCEC): thêm "Từ điển" vào menu trên, trước Guide book.
   // Giới thiệu và Tin tức có phần tóm tắt trên trang chủ; trang riêng vẫn giữ, link ở chân trang.
   var TRANG = [
     { id: "trang-chu", href: "/", chu: "navTrangChu" },
@@ -25,6 +26,7 @@
     { id: "van-hoa", href: "/van-hoa/", chu: "navVanHoa" },
     { id: "hoat-dong", href: "/hoat-dong/", chu: "navHoatDong" },
     { id: "trien-lam", href: "/trien-lam/", chu: "navTrienLam" },
+    { id: "tu-dien", href: "/tu-dien/", chu: "navTuDienNgan" },
     { id: "guide-book", href: "/guide-book/", chu: "navGuide" }
   ];
   // Các trang chỉ còn ở cột "Trang" của chân trang (vẫn đủ, không mất trang nào)
@@ -61,7 +63,7 @@
   var CHU = {
     vi: {
       menuMucLuc: "Mục lục",
-      navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên", navTuDien: "Từ điển Việt – Anh",
+      navTrangChu: "Trang chủ", navHocTap: "Học tập", navLoTrinh: "Lộ trình", navHoatDong: "Hoạt động", navTinTuc: "Tin tức", navGioiThieu: "Giới thiệu", navTrienLam: "Triển lãm", navChungTay: "Chung tay", navGiaoVien: "Giáo viên", navTuDien: "Từ điển Việt – Anh", navTuDienNgan: "Từ điển",
       navChoiHoc: "Chơi và học", navHocBac: "Học theo bậc", navVanHoa: "Văn hoá Việt", navGuide: "Sổ tay học tập",
       duoiChoiHoc: "Chơi học", duoiHocBac: "Theo bậc", duoiVanHoa: "Văn hoá", duoiGuide: "Sổ tay", duoiNhan: "Lối vào nhanh",
       navChao: "Điều hướng chính", ngonNgu: "Ngôn ngữ", veCong: "Về trang chủ Trường Tiếng Việt Của Em",
@@ -78,7 +80,7 @@
     },
     en: {
       menuMucLuc: "Menu",
-      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers", navTuDien: "Vietnamese – English dictionary",
+      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers", navTuDien: "Vietnamese – English dictionary", navTuDienNgan: "Dictionary",
       navChoiHoc: "Play & learn", navHocBac: "Learn by level", navVanHoa: "Vietnamese culture", navGuide: "Guide book",
       duoiChoiHoc: "Play", duoiHocBac: "Levels", duoiVanHoa: "Culture", duoiGuide: "Guide", duoiNhan: "Quick links",
       navChao: "Main navigation", ngonNgu: "Language", veCong: "Back to the Trường Tiếng Việt Của Em home page",
