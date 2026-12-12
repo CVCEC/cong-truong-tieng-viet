@@ -12,7 +12,7 @@ Ghi chép này cho biết từng phần của trang `luyen-noi/` lấy từ đâ
 
 | Phần | Nguồn |
 |---|---|
-| Số Chao giọng Hà Nội (ngang 33, huyền 32, ngã 3ˀ5, hỏi 312, sắc 24, nặng 21ˀ; tiếng tắc sắc 45, nặng 21) | Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association*, 41(3), 381–392. |
+| Số Chao giọng Hà Nội để vẽ và chấm đường mẫu (ngang 33, huyền 32, ngã 3ˀ5, hỏi 312, sắc 24, nặng 21ˀ; tiếng tắc sắc 45, nặng 21) | Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association*, 41(3), 381–392. |
 | Số Chao giọng Sài Gòn (ngang 33, huyền 21, hỏi = ngã 214, sắc 45, nặng 212; tiếng tắc sắc 45, nặng 21) | Vũ Thanh Phương (1982). Phonetic properties of Vietnamese tones across dialects. *Papers in South-East Asian Linguistics No. 8: Tonation*, Pacific Linguistics A-62. Brunelle, M. (2009). Northern and Southern Vietnamese tone coarticulation: A comparative case study. *Journal of Southeast Asian Linguistics*, 1. |
 | Thang 5 bậc, ký hiệu thanh điệu (˥ ˦ ˧ ˨ ˩) | Chao, Y. R. (1930). A system of tone letters. *Le Maître Phonétique*, 30, 24–27. International Phonetic Association (1999). *Handbook of the IPA*. |
 | Thuật toán dò cao độ | de Cheveigné, A. & Kawahara, H. (2002). YIN, a fundamental frequency estimator for speech and music. *JASA*, 111(4), 1917–1930. Viết lại từ mô tả trong bài báo. |
@@ -27,6 +27,7 @@ Ghi chép này cho biết từng phần của trang `luyen-noi/` lấy từ đâ
 | Thư viện của `studio.html` (đã ngừng dùng) | JSZip 3.10.1 (MIT), lamejs 1.2.1 (LGPL-3.0) – xem `vendor/THIRD-PARTY.txt`. |
 | Bảng âm (IPA): âm đầu, nguyên âm, nguyên âm đôi, âm đệm, âm cuối, khác biệt giọng Hà Nội – Sài Gòn (`bang-am.js`) | Kirby (2011); Thompson, L. C. (1965). *A Vietnamese Grammar*. University of Washington Press; Đoàn Thiện Thuật (1977). *Ngữ âm tiếng Việt*. NXB Đại học và Trung học chuyên nghiệp. Ghi theo âm vị, giọng Hà Nội làm chuẩn. |
 | Rà soát ký hiệu IPA (12-12-2026, chị Trang yêu cầu) | International Phonetic Association, *The International Phonetic Alphabet* (bảng IPA bản 2015/2005, nhãn tiếng Việt 2020, tệp `IPA_Kiel_vie.pdf`) cho ký tự và dấu phụ; Wikipedia "Help:IPA/Vietnamese" và "Vietnamese phonology" (dẫn Kirby 2011) cho âm vị giọng Hà Nội. Quy ước chung ghi ở README của cổng, mục "Quy ước IPA". |
+| Cách ghi IPA theo Wiktionary / Wikipedia (12-12-2026, chị Trang duyệt "cách 2"): thanh ˧˧ ˨˩ ˧˦ ˧˩ ˦ˀ˥ ˧˨ʔ, ʔ đầu tiếng, ʔɓ ʔɗ, t͡ɕ, k̟̚ ŋ̟, k͡p̚ ŋ͡m (bảng `THANH_IPA` và hàm `ipaTieng` trong `bang-am.js`) | Wiktionary, mô-đun `Module:vi-pron` (giọng Hà Nội); Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology", bài "Nguyen" (đọc 12-12-2026). Chỉ đổi chữ IPA hiển thị; đường cao độ mẫu vẫn theo Kirby (2011). Bảng cũ → mới ở README của cổng, mục "Quy ước IPA". |
 | Cách đọc âm (bờ, cờ, dờ…) và các bước đánh vần (bờ – a – ba – huyền – bà) | Cách dạy của lớp tiếng Việt (sách Tiếng Việt lớp 1). |
 | Giọng đọc mẫu của Bảng âm | Giọng Trâu Con (giọng AI Kore) do robot giọng đọc AI của trường tạo; không dùng giọng máy của thiết bị. |
 | "Đường đi học của Trâu Con" (con đường, nhân vật dấu thanh, dấu chân, sao) – `con-duong.js` | CVCEC tự nghĩ và tự vẽ (SVG). Con đường vẽ theo đường cao độ mẫu giọng phổ thông Hà Nội (Kirby 2011). Trâu Con dùng ảnh chính thức của trường, chỉ di chuyển, không vẽ lại. |

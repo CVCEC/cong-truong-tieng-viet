@@ -43,18 +43,19 @@ test("mọi chữ là NFC, dấu kiểu mới ở từ (trừ văn bản trích)
   }
 });
 
-// Rà soát IPA 12-12-2026 (chị Trang): IPA của Từ điển sinh bằng tools/ipa.js của venhaem; phải dùng đúng ký tự của bảng IPA
-// chính thức và giống Bảng âm (luyen-noi/bang-am.js) ở mọi tiếng Bảng âm ghép được (bỏ ʔ đầu). Quy ước: README, "Quy ước IPA".
+// IPA theo Wiktionary / Wikipedia (CVCEC 12-12-2026, chị Trang duyệt "cách 2"): IPA của Từ điển sinh bằng tools/ipa.js của venhaem;
+// phải dùng đúng ký tự IPA và giống Bảng âm (luyen-noi/bang-am.js) ở mọi tiếng Bảng âm ghép được, kể cả ʔ đầu tiếng.
+// Quy ước: README, "Quy ước IPA".
 test("IPA: đúng ký tự IPA, mỗi âm tiết có đúng một chuỗi chữ chỉ thanh", () => {
-  const thanh = ["˧ˀ˥", "˨˩ˀ", "˧˩˨", "˧˧", "˧˨", "˨˦", "˦˥", "˨˩"];
-  const am = new RegExp("^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲʰː\u031A]+(" + thanh.join("|") + ")$", "u");
+  const thanh = ["˦ˀ˥", "˧˨ʔ", "˧˧", "˨˩", "˧˦", "˧˩"];
+  const am = new RegExp("^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲɕʰːʔ\u031A\u031F\u0361]+?(" + thanh.join("|") + ")$", "u");
   for (const m of TD.tu) {
-    assert.doesNotMatch(m.ipa, /[g:'0-9ε\u0261ʔ]/u, m.id + " " + m.ipa);
+    assert.doesNotMatch(m.ipa, /[g:'0-9ε\u0261]/u, m.id + " " + m.ipa);
     m.ipa.slice(1, -1).split(" ").forEach(a => assert.match(a, am, m.id + " " + m.ipa));
   }
 });
 
-test("IPA của Từ điển giống Bảng âm (bỏ ʔ) ở mọi tiếng Bảng âm ghép được", () => {
+test("IPA của Từ điển giống Bảng âm (cả ʔ) ở mọi tiếng Bảng âm ghép được", () => {
   const B = require("../luyen-noi/bang-am.js");
   const khac = [];
   let so = 0;
@@ -65,7 +66,7 @@ test("IPA của Từ điển giống Bảng âm (bỏ ʔ) ở mọi tiếng Bả
     chu.forEach((w, i) => {
       const t = B.tachTieng(w); if (!t) return;
       so++;
-      const ref = B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi").replace(/^\/ʔ?|\/$/g, "");
+      const ref = B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi").replace(/^\/|\/$/g, "");
       if (ipa[i] !== ref) khac.push(w + " " + ipa[i] + " ≠ " + ref);
     });
   }
@@ -73,9 +74,11 @@ test("IPA của Từ điển giống Bảng âm (bỏ ʔ) ở mọi tiếng Bả
   assert.ok(so > 1500, "chỉ đối chiếu " + so);
 });
 
-test("IPA bộ mẫu rà soát 12-12-2026 (từ có trong Từ điển)", () => {
-  const MAU = { "phở": "/fəː˧˩˨/", "nước": "/nɨək̚˦˥/", "gà": "/ɣaː˧˨/", "trường": "/cɨəŋ˧˨/", "nhà": "/ɲaː˧˨/",
-    "quả": "/kwaː˧˩˨/", "bánh mì": "/ɓaːɲ˨˦ mi˧˨/", "ông": "/oŋ˧˧/", "việt nam": "/viət̚˨˩ naːm˧˧/", "khoẻ": "/xwɛ˧˩˨/" };
+test("IPA bộ mẫu Wiktionary 12-12-2026 (từ có trong Từ điển)", () => {
+  const MAU = { "ma": "/maː˧˧/", "má": "/maː˧˦/", "mà": "/maː˨˩/", "mả": "/maː˧˩/", "mã": "/maː˦ˀ˥/", "mạ": "/maː˧˨ʔ/",
+    "phở": "/fəː˧˩/", "nước": "/nɨək̚˧˦/", "gà": "/ɣaː˨˩/", "trường": "/t͡ɕɨəŋ˨˩/", "việt": "/viət̚˧˨ʔ/", "khoẻ": "/xwɛ˧˩/",
+    "nhà": "/ɲaː˨˩/", "quả": "/kwaː˧˩/", "gì": "/zi˨˩/", "cách": "/kajk̟̚˧˦/", "bánh": "/ʔɓajŋ̟˧˦/", "ông": "/ʔəwŋ͡m˧˧/",
+    "ăn": "/ʔan˧˧/", "bánh mì": "/ʔɓajŋ̟˧˦ mi˨˩/", "việt nam": "/viət̚˧˨ʔ naːm˧˧/" };
   let co = 0;
   for (const w in MAU) {
     const m = TD.tu.find(x => TIM.chuan(x.tu) === TIM.chuan(w));
@@ -83,7 +86,7 @@ test("IPA bộ mẫu rà soát 12-12-2026 (từ có trong Từ điển)", () => 
     co++;
     assert.equal(m.ipa, MAU[w], w);
   }
-  assert.ok(co >= 5, "chỉ thấy " + co + " từ mẫu trong Từ điển");
+  assert.ok(co >= 6, "chỉ thấy " + co + " từ mẫu trong Từ điển");
 });
 
 test("không trùng id, không trùng từ", () => {

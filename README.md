@@ -23,19 +23,27 @@ Cổng chính https://vietclass.cvcec.org (GitHub Pages). Nội quy chung: xem `
 - Bộ mẫu chung nạp từ `https://mau.cvcec.org/v1/` (màu, phông, logo, ảnh Trâu Con của các góc học, danh sách `TTV_DANH_SACH`).
 - `assets/`: ảnh chuyển từ trang cũ `truongtiengvietcuaem.cvcec.org` (tên miền sắp ngừng dùng), tải ngày 15-11-2026.
 
-## Quy ước IPA (rà soát 12-12-2026)
+## Quy ước IPA (theo Wiktionary / Wikipedia, CVCEC 12-12-2026)
 
-Một quy ước chung cho Bảng âm (`luyen-noi/bang-am.js`, thanh từ `luyen-noi/cao-do.js`), Ẩm thực Việt (`tools/ipa.js` của kho venhaem) và Từ điển (`chung/tu-dien.js`, sinh bằng chính `tools/ipa.js` của venhaem). Ghi theo âm vị, giọng Hà Nội, trong `/…/`, các âm tiết cách nhau bằng dấu cách, chữ chỉ thanh đặt sau âm tiết.
+Chị Trang (CVCEC) duyệt "cách 2" ngày 12-12-2026: ghi IPA **giống Wiktionary / Wikipedia** (giọng Hà Nội) để người học tra Wiktionary, Wikipedia đối chiếu được. Một quy ước chung cho Bảng âm (`luyen-noi/bang-am.js`, bảng `THANH_IPA`), Ẩm thực Việt (`tools/ipa.js` của kho venhaem) và Từ điển (`chung/tu-dien.js`, sinh bằng chính `tools/ipa.js` của venhaem). Ghi trong `/…/`, các âm tiết cách nhau bằng dấu cách, chữ chỉ thanh đặt sau âm tiết.
 
-- Nguồn ký hiệu: bảng IPA chính thức của Hiệp hội Ngữ âm Quốc tế, bản có nhãn tiếng Việt (IPA Chart 2015/2005, Vietnamese version 2020, tệp `IPA_Kiel_vie.pdf` trên internationalphoneticassociation.org). Chỉ dùng đúng ký tự Unicode: ɓ ɗ ɣ ŋ ɲ ɛ ɔ ə ɨ ʰ ː ̚ ˀ và chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (U+02E5–U+02E9). Không dùng chữ g, ε (Hy Lạp), dấu ":" hay chữ số thay cho các ký tự này.
-- Nguồn âm vị: Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International Phonetic Association* 41(3), 381–392 (trích theo Wikipedia "Vietnamese phonology" và "Help:IPA/Vietnamese", đọc ngày 12-12-2026); Thompson (1965) cho ch, nh cuối.
-- Âm đầu: b ɓ · c/k/q k · ch c · d z · đ ɗ · g/gh ɣ · gi z · h h · kh x · l l · m m · n n · ng/ngh ŋ · nh ɲ · p p · ph f · qu kw · r z · s s · t t · th tʰ · tr c · v v · x s. Tiếng không có phụ âm đầu: Bảng âm ghi ʔ; Ẩm thực Việt và Từ điển không ghi (CVCEC 04-12-2026).
-- Âm đệm o/u: w (hoa /hwaː˧˧/, quả /kwaː˧˩˨/).
-- Âm chính: a aː · ă a · â ə · ơ əː · e ɛ · ê e · i/y i · o ɔ · ô o · u u · ư ɨ · iê/ia iə · uô/ua uə · ươ/ưa ɨə. a trước -u, -y đọc ngắn (au /aw/, ay /aj/); oo ɔː (xoong).
-- Âm cuối: p p̚ · t t̚ · c k̚ · ch c̚ · m m · n n · ng ŋ · nh ɲ · -i/-y j · -o/-u w (̚ = không bật hơi).
-- Thanh (Kirby 2011, thang 5 bậc của Chao): ngang ˧˧ (33) · huyền ˧˨ (32) · sắc ˨˦ (24) · hỏi ˧˩˨ (312) · ngã ˧ˀ˥ (3ˀ5) · nặng ˨˩ˀ (21ˀ); ˀ = giọng bị "gãy" (thanh hầu hoá), chỉ ở ngã và nặng. Tiếng tắc (-p, -t, -c, -ch): sắc ˦˥ (45), nặng ˨˩ (21).
-- Ví dụ: ma /maː˧˧/, má /maː˨˦/, mà /maː˧˨/, mả /maː˧˩˨/, mã /maː˧ˀ˥/, mạ /maː˨˩ˀ/; phở /fəː˧˩˨/, nước /nɨək̚˦˥/, trường /cɨəŋ˧˨/, việt /viət̚˨˩/, khoẻ /xwɛ˧˩˨/, cách /kaːc̚˦˥/, bánh /ɓaːɲ˨˦/.
-- Kiểm thử: `tests/luyen-noi-bang-am.test.js`, `tests/tu-dien.test.js` (đúng ký tự, Từ điển giống Bảng âm) và `node tests/ipa.test.js` của venhaem (thanh giống `cao-do.js`). Đổi quy ước thì sửa cả ba nơi và chạy lại `node tools/tao-tu-dien.js --goc /home/user --ref origin/main`.
+- Nguồn: Wiktionary, mô-đun phát âm tiếng Việt `Module:vi-pron` (bản Hà Nội, dùng ở mọi mục từ tiếng Việt như phở, nước, gà, trường, việt, bánh, cách, ông, ăn, quả, khoẻ, ma/má/mà/mả/mã/mạ); Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology" (bảng thanh Hà Nội: má ˧˦, mã ˦ˀ˥; chẻ [t͡ɕɛ˧˩]; ʔ trước tiếng mở đầu bằng nguyên âm; ʔɓ, ʔɗ) và bài "Nguyen" (Hà Nội [ŋwiən˦ˀ˥]); đọc ngày 12-12-2026. Ghi chú: hôm đó máy làm việc không mở được en.wiktionary.org, nên phần Wiktionary đối chiếu theo cách ghi của mô-đun vi-pron mà người làm đã biết, và các ví dụ Wiktionary được Wikipedia trích lại; nên mở lại vài mục Wiktionary để soát khi có mạng.
+- Ký tự: đúng Unicode của bảng IPA (Hiệp hội Ngữ âm Quốc tế, IPA Chart 2015, `IPA_Kiel_vie.pdf`): ɓ ɗ ɣ ŋ ɲ ɛ ɔ ə ɨ ɕ ʔ ʰ ː, dấu phụ ̚ (không bật hơi), ̟ (lệch trước), ͡ (nối hai ký tự), ˀ và chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (U+02E5–U+02E9). Không dùng chữ g, ε (Hy Lạp), dấu ":" hay chữ số thay cho các ký tự này.
+
+| Phần | Cũ (Kirby 2011, đến 12-12-2026) | Mới (Wiktionary, từ 12-12-2026) |
+|---|---|---|
+| Thanh ngang · huyền · sắc · hỏi · ngã · nặng | ˧˧ · ˧˨ · ˨˦ · ˧˩˨ · ˧ˀ˥ · ˨˩ˀ | ˧˧ · ˨˩ · ˧˦ · ˧˩ · ˦ˀ˥ · ˧˨ʔ |
+| Thanh ở tiếng tắc (-p, -t, -c, -ch) | sắc ˦˥ · nặng ˨˩ | như tiếng thường: sắc ˧˦ · nặng ˧˨ʔ |
+| Tiếng không có phụ âm đầu | Bảng âm ghi ʔ; Ẩm thực, Từ điển không ghi (CVCEC 04-12-2026) | ghi ʔ ở cả ba nơi (ăn /ʔan˧˧/) |
+| b · đ | ɓ · ɗ | ʔɓ · ʔɗ |
+| ch · tr | c · c | t͡ɕ · t͡ɕ |
+| ch · nh cuối | c̚ · ɲ (cách /kaːc̚/, bánh /ɓaːɲ/) | k̟̚ · ŋ̟; a → aj, ê → əj (cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, bệnh /ʔɓəjŋ̟˧˨ʔ/, thích /tʰik̟̚˧˦/) |
+| c · ng cuối sau u, ô, o | k̚ · ŋ | k͡p̚ · ŋ͡m; ô → əw, o → aw (ông /ʔəwŋ͡m˧˧/, học /hawk͡p̚˧˨ʔ/, múc /muk͡p̚˧˦/) |
+| Không đổi | | âm đầu c/k/q k · d, gi, r z · g/gh ɣ · h h · kh x · l m n · ng/ngh ŋ · nh ɲ · p p · ph f · qu kw · s, x s · t t · th tʰ · v v; âm đệm o/u w; âm chính a aː · ă a · â ə · ơ əː · e ɛ · ê e · i/y i · o ɔ · ô o · u u · ư ɨ · iê/ia iə · uô/ua uə · ươ/ưa ɨə; a trước -u, -y ngắn (au /aw/, ay /aj/); oo ɔː; âm cuối p̚ t̚ k̚ m n ŋ j w |
+
+- Ví dụ: ma /maː˧˧/, má /maː˧˦/, mà /maː˨˩/, mả /maː˧˩/, mã /maː˦ˀ˥/, mạ /maː˧˨ʔ/; phở /fəː˧˩/, nước /nɨək̚˧˦/, gà /ɣaː˨˩/, trường /t͡ɕɨəŋ˨˩/, việt /viət̚˧˨ʔ/, khoẻ /xwɛ˧˩/, nhà /ɲaː˨˩/, quả /kwaː˧˩/, gì /zi˨˩/, cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, ông /ʔəwŋ͡m˧˧/, ăn /ʔan˧˧/.
+- Đường cao độ mẫu của Luyện thanh (`luyen-noi/cao-do.js`, `MAU`) vẫn vẽ và chấm theo số Kirby (2011), không đổi. Chữ IPA thanh điệu của Bảng âm lấy từ bảng `THANH_IPA` riêng trong `bang-am.js` (không còn sinh từ số Chao của đường mẫu).
+- Kiểm thử: `tests/luyen-noi-bang-am.test.js`, `tests/tu-dien.test.js` (đúng ký tự, bộ mẫu Wiktionary, Từ điển giống Bảng âm) và `node tests/ipa.test.js` của venhaem (thanh giống `THANH_IPA` của Bảng âm). Đổi quy ước thì sửa cả `bang-am.js` và `tools/ipa.js` của venhaem rồi chạy lại `node tools/tao-tu-dien.js --goc /home/user --ref origin/main`.
 - Phông: dòng IPA dùng dãy phông hệ thống có đủ ký tự IPA (Charis SIL, Doulos SIL, Gentium Plus, Noto Sans, DejaVu Sans, Segoe UI, Lucida Grande…), vì phông bộ mẫu chỉ có dải Latin/Việt; không gọi Google Fonts.
 
 ## Ảnh trong assets/

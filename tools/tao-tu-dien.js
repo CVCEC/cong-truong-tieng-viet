@@ -22,7 +22,7 @@
    --ref: đọc kho góc bằng "git show <ref>:<tệp>" (không cần checkout). Mặc định đọc tệp trên đĩa, thư mục ../<kho>.
    Ghi mọi từ gom được (bản thử 10-12-2026 chỉ ghi 100 từ).
    Soát ghép sai: xem soatNghiNgo() và bảng SOAT; mục nghi ngờ chưa có quyết định thì BỎ (thà thiếu còn hơn sai).
-   IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, cùng quy ước Bảng âm luyen-noi/bang-am.js, không ghi ʔ).
+   IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, quy ước Wiktionary từ 12-12-2026, cùng Bảng âm luyen-noi/bang-am.js, có ghi ʔ).
    Hình minh hoạ (đợt 1, CVCEC 12-12-2026): đọc bảng khớp tools/tu-dien-hinh.tsv (tu, tep, nguon – sinh bằng
    node tools/tao-tu-dien-hinh.js), gắn trường hinh (tệp trong tu-dien/hinh/) cho từ có tệp thật. */
 "use strict";
