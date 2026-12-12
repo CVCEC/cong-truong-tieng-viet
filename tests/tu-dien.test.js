@@ -179,12 +179,12 @@ test("tìm \"nuoc\" ra nước đầu tiên", () => {
   assert.equal(TIM.tim(TD.tu, "nuoc")[0].tu, "nước");
 });
 
-test("chân trang và Sổ tay có link cùng tab tới /tu-dien/, menu trên không có", () => {
+test("menu trên, chân trang và Sổ tay có link cùng tab tới /tu-dien/ (menu trên từ 12-12-2026)", () => {
   const cong = fs.readFileSync(path.join(__dirname, "../chung/cong.js"), "utf8");
   const chan = cong.slice(cong.indexOf("var TRANG_CHAN"), cong.indexOf("var THANH_DUOI"));
   assert.match(chan, /href: "\/tu-dien\/"/);
   const tren = cong.slice(cong.indexOf("var TRANG = ["), cong.indexOf("var TRANG_CHAN"));
-  assert.doesNotMatch(tren, /tu-dien/);
+  assert.match(tren, /href: "\/tu-dien\/"/);
   const st = fs.readFileSync(path.join(__dirname, "../guide-book/index.html"), "utf8");
   assert.match(st, /<a href="\/tu-dien\/"[^>]*>/);
   assert.doesNotMatch(st.match(/<a href="\/tu-dien\/"[^>]*>/)[0], /target=/);
