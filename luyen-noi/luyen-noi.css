@@ -257,7 +257,7 @@ button:disabled.ttv-nut, button:disabled.ttv-nut-phu, label.ln-nut-file:has(inpu
 .ba-o { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 2px solid var(--ttv-vien); border-radius: 18px; background: var(--ttv-the); }
 .ba-o-dau { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .ba-chu { font-family: var(--ttv-phong-tap-doc); font-weight: 700; font-size: 1.9rem; line-height: 1.1; color: var(--ttv-chu); }
-.ba-ipa { font-family: "Doulos SIL", "Charis SIL", "Gentium Plus", "Noto Sans", var(--ttv-phong), sans-serif; font-weight: 700; color: var(--ttv-chu-phu); font-size: 1.1rem; }
+.ba-ipa { font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Noto Sans", "DejaVu Sans", "Segoe UI", "Lucida Grande", "Arial Unicode MS", system-ui, sans-serif; font-weight: 700; color: var(--ttv-chu-phu); font-size: 1.1rem; }
 .ba-ipa-to { font-size: 1.5rem; color: var(--ttv-chu); }
 .ba-sg { margin: 0; font-size: .88rem; color: var(--ttv-chu-phu); font-weight: 700; }
 .ba-ghi-chu { margin: 0; font-size: .88rem; color: var(--ttv-chu-phu); }
