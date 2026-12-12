@@ -20,7 +20,9 @@
    Cách chạy (từ thư mục kho cổng; cần Playwright + Chromium để vẽ SVG và nén webp):
      node tools/tao-tu-dien-hinh.js --goc /home/user --ref origin/main
      rồi node tools/tao-tu-dien.js --goc /home/user --ref origin/main   (gắn trường hinh vào chung/tu-dien.js)
-   --chi-bang: chỉ ghi bảng TSV và docs (không vẽ lại hình). */
+   --chi-bang: chỉ ghi bảng TSV và docs (không vẽ lại hình).
+   Đợt 2 (ảnh AI Canva, tools/tu-dien-hinh-ai.tsv): gắn bằng node tools/gan-tu-dien-hinh-ai.js --thu <thư mục ảnh tải về>;
+   chạy lại tệp này vẫn giữ các dòng và tệp ảnh AI đó (hình có sẵn của trường được ưu tiên nếu trùng từ). */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
 const TD = require("./tao-tu-dien.js");
@@ -198,15 +200,25 @@ async function veHinh(g) {
     daGhi.add(x.file);
   }
   await b.close();
-  // Xoá hình cũ không còn trong bảng
+  // Xoá hình cũ không còn trong bảng (giữ ảnh AI đợt 2 do tools/gan-tu-dien-hinh-ai.js ghi)
+  dongAi().forEach(d => daGhi.add(d.split("\t")[1]));
   fs.readdirSync(THU_HINH).filter(f => /\.(webp|jpg)$/.test(f) && !daGhi.has(f)).forEach(f => fs.unlinkSync(path.join(THU_HINH, f)));
 }
 
+// Dòng ảnh AI đợt 2 (tools/gan-tu-dien-hinh-ai.js) trong bảng hiện có: giữ lại khi ghi lại bảng.
+function dongAi() {
+  if (!fs.existsSync(TSV)) return [];
+  const { NGUON_AI } = require("./gan-tu-dien-hinh-ai.js");
+  return fs.readFileSync(TSV, "utf8").split(/\r?\n/).filter(d => (d.split("\t")[2] || "").indexOf(NGUON_AI) === 0);
+}
 function ghiTsv(g) {
+  const ai = dongAi();
   const L = ["# Bảng khớp hình minh hoạ cho Từ điển Việt – Anh. Sinh bằng node tools/tao-tu-dien-hinh.js – không sửa tay.",
     "# Cột: tu (từ trong Từ điển) · tep (tu-dien/hinh/<tep>) · nguon (kho, tệp gốc, chỗ trong bài ghi từ đi với hình).",
     "tu\ttep\tnguon"];
   g.chon.forEach(x => L.push([x.tuDien, x.id + ".webp", x.nguon].join("\t")));
+  const coHinh = new Set(g.chon.map(x => x.tuDien));
+  ai.forEach(d => { if (!coHinh.has(d.split("\t")[0])) L.push(d); }); // hình có sẵn của trường được ưu tiên
   fs.writeFileSync(TSV, L.join("\n") + "\n");
 }
 
