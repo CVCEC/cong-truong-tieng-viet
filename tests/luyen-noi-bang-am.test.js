@@ -28,6 +28,29 @@ test("phiên âm IPA giọng Hà Nội và Sài Gòn", () => {
   assert.equal(B.ipaTieng("c", "oa", "", "huyen", "hanoi"), "/kwaː˧˨/");
 });
 
+// Rà soát 12-12-2026 (chị Trang): ký hiệu đối chiếu bảng IPA chính thức (IPA_Kiel_vie.pdf); âm vị giọng Hà Nội đối chiếu
+// Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology" (dẫn Kirby 2011). Quy ước: README, mục "Quy ước IPA".
+test("phiên âm IPA – bộ mẫu rà soát 12-12-2026 (Hà Nội)", () => {
+  const ipa = w => { const t = B.tachTieng(w); assert.ok(t, w); return B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi"); };
+  const MAU = {
+    ma: "/maː˧˧/", "má": "/maː˨˦/", "mà": "/maː˧˨/", "mả": "/maː˧˩˨/", "mã": "/maː˧ˀ˥/", "mạ": "/maː˨˩ˀ/",
+    "phở": "/fəː˧˩˨/", "nước": "/nɨək̚˦˥/", "gà": "/ɣaː˧˨/", "trường": "/cɨəŋ˧˨/", "việt": "/viət̚˨˩/",
+    "khoẻ": "/xwɛ˧˩˨/", "nhà": "/ɲaː˧˨/", "quả": "/kwaː˧˩˨/", "cách": "/kaːc̚˦˥/", "bánh": "/ɓaːɲ˨˦/",
+    "ông": "/ʔoŋ˧˧/" // Bảng âm ghi ʔ cho tiếng không có phụ âm đầu; venhaem và Từ điển không ghi (CVCEC 04-12-2026)
+  };
+  for (const w in MAU) assert.equal(ipa(w), MAU[w], w);
+});
+
+test("ký hiệu IPA của Bảng âm là đúng ký tự Unicode trong bảng IPA", () => {
+  const hop = /^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲʰːʔ\u031A]+$/u;
+  [B.AM_DAU, B.NGUYEN_AM, B.NGUYEN_AM_DOI, B.AM_DEM, B.AM_CUOI].forEach(ds => ds.forEach(a => assert.match(a.ipa, hop, a.ma + " " + a.ipa)));
+  for (const t of ["ngang", "huyen", "sac", "hoi", "nga", "nang"]) {
+    const p = B.ipaTieng("m", "a", "", t, "hanoi");
+    assert.match(p, /^\/maː[\u02E5-\u02E9\u02C0]+\/$/u, t + " " + p);
+    assert.equal(/\u02C0/.test(p), t === "nga" || t === "nang", t + ": ˀ chỉ ở ngã và nặng");
+  }
+});
+
 test("bảng vần có đủ ba nhóm, có cả vần tắc, không trùng", () => {
   const bv = B.bangVan();
   const tat = bv.mo.concat(bv.cuoi, bv.dem).map(x => x.chu);

@@ -43,6 +43,49 @@ test("mọi chữ là NFC, dấu kiểu mới ở từ (trừ văn bản trích)
   }
 });
 
+// Rà soát IPA 12-12-2026 (chị Trang): IPA của Từ điển sinh bằng tools/ipa.js của venhaem; phải dùng đúng ký tự của bảng IPA
+// chính thức và giống Bảng âm (luyen-noi/bang-am.js) ở mọi tiếng Bảng âm ghép được (bỏ ʔ đầu). Quy ước: README, "Quy ước IPA".
+test("IPA: đúng ký tự IPA, mỗi âm tiết có đúng một chuỗi chữ chỉ thanh", () => {
+  const thanh = ["˧ˀ˥", "˨˩ˀ", "˧˩˨", "˧˧", "˧˨", "˨˦", "˦˥", "˨˩"];
+  const am = new RegExp("^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲʰː\u031A]+(" + thanh.join("|") + ")$", "u");
+  for (const m of TD.tu) {
+    assert.doesNotMatch(m.ipa, /[g:'0-9ε\u0261ʔ]/u, m.id + " " + m.ipa);
+    m.ipa.slice(1, -1).split(" ").forEach(a => assert.match(a, am, m.id + " " + m.ipa));
+  }
+});
+
+test("IPA của Từ điển giống Bảng âm (bỏ ʔ) ở mọi tiếng Bảng âm ghép được", () => {
+  const B = require("../luyen-noi/bang-am.js");
+  const khac = [];
+  let so = 0;
+  for (const m of TD.tu) {
+    const chu = m.tu.normalize("NFC").toLowerCase().split(/[\s,.;:!?()“”"…\-]+/).filter(Boolean);
+    const ipa = m.ipa.slice(1, -1).split(" ");
+    if (chu.length !== ipa.length) continue;
+    chu.forEach((w, i) => {
+      const t = B.tachTieng(w); if (!t) return;
+      so++;
+      const ref = B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi").replace(/^\/ʔ?|\/$/g, "");
+      if (ipa[i] !== ref) khac.push(w + " " + ipa[i] + " ≠ " + ref);
+    });
+  }
+  assert.deepEqual(khac, []);
+  assert.ok(so > 1500, "chỉ đối chiếu " + so);
+});
+
+test("IPA bộ mẫu rà soát 12-12-2026 (từ có trong Từ điển)", () => {
+  const MAU = { "phở": "/fəː˧˩˨/", "nước": "/nɨək̚˦˥/", "gà": "/ɣaː˧˨/", "trường": "/cɨəŋ˧˨/", "nhà": "/ɲaː˧˨/",
+    "quả": "/kwaː˧˩˨/", "bánh mì": "/ɓaːɲ˨˦ mi˧˨/", "ông": "/oŋ˧˧/", "việt nam": "/viət̚˨˩ naːm˧˧/", "khoẻ": "/xwɛ˧˩˨/" };
+  let co = 0;
+  for (const w in MAU) {
+    const m = TD.tu.find(x => TIM.chuan(x.tu) === TIM.chuan(w));
+    if (!m) continue;
+    co++;
+    assert.equal(m.ipa, MAU[w], w);
+  }
+  assert.ok(co >= 5, "chỉ thấy " + co + " từ mẫu trong Từ điển");
+});
+
 test("không trùng id, không trùng từ", () => {
   const id = new Set(), tu = new Set();
   for (const m of TD.tu) {

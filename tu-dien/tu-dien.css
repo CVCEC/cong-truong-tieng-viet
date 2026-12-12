@@ -64,7 +64,8 @@
 .td-chi-tiet { padding: 2px 16px 14px; border-top: 2px dashed var(--ttv-vien); }
 .td-chi-tiet p { margin: 8px 0 0; }
 .td-nhan { display: block; font-size: .85rem; font-weight: 800; color: var(--ttv-chu-phu); }
-.td-ipa-chu { font-size: 1.1rem; overflow-wrap: anywhere; }
+/* Phông có đủ ký tự IPA (phông bộ mẫu chỉ có dải Latin/Việt); không gọi Google Fonts. Cùng dãy phông với .ba-ipa (Bảng âm) và .ipa (venhaem). */
+.td-ipa-chu { font-family: "Charis SIL", "Doulos SIL", "Gentium Plus", "Noto Sans", "DejaVu Sans", "Segoe UI", "Lucida Grande", "Arial Unicode MS", system-ui, sans-serif; font-size: 1.1rem; overflow-wrap: anywhere; }
 .td-vd-vi { font-family: var(--ttv-phong-tap-doc); font-size: 1.1rem; margin-top: 2px !important; }
 .td-vd-en { color: var(--ttv-chu-phu); margin-top: 2px !important; }
 .td-vd-nguon { font-size: .9rem; }
