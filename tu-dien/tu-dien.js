@@ -11,6 +11,9 @@
  * - Âm thanh: TTV.phat({ tep, chu }) của bộ mẫu (có tệp giọng của trường thì phát tệp, chưa có thì giọng máy đọc chữ).
  * - Song ngữ: chữ giao diện theo CONG (cong.js, sự kiện "ttv-ngon-ngu"); từ và câu ví dụ tiếng Việt giữ lang="vi".
  * - Link sang bài ở *.cvcec.org mở cùng tab. Không dùng window.top (chạy được trong khung).
+ * - Hình minh hoạ (đợt 1, CVCEC 12-12-2026): hình ĐÃ CÓ của trường (tu-dien/hinh/, bảng khớp tools/tu-dien-hinh.tsv).
+ *   Thẻ có hình nhỏ bên trái, mở thẻ thì hình to hơn; loading="lazy"; alt là chính từ đó (lang="vi").
+ *   Ảnh chỉ để xem (như venhaem): draggable="false", chặn menu chuột phải và kéo thả trên hình. Bộ lọc "Có hình" chỉ nhớ trong trang.
  */
 (function () {
   "use strict";
@@ -24,9 +27,10 @@
   var o = document.getElementById("td-o"), nutXoa = document.getElementById("td-xoa");
   var hopChuDe = document.getElementById("td-chu-de"), luoi = document.getElementById("td-luoi");
   var dem = document.getElementById("td-dem"), khong = document.getElementById("td-khong"), nutThem = document.getElementById("td-them");
+  var nutCoHinh = document.getElementById("td-co-hinh");
   if (!o || !luoi) return;
 
-  var chuDe = "", soHien = MOI_LAN, dangMo = {};
+  var chuDe = "", coHinh = false, soHien = MOI_LAN, dangMo = {};
   try { var cd = window.sessionStorage.getItem(KHOA_CHU_DE); if (cd && DL.chuDe.some(function (c) { return c.id === cd; })) chuDe = cd; } catch (e) {}
 
   function nn() { return (window.CONG && window.CONG.ngonNgu && window.CONG.ngonNgu() === "en") ? "en" : "vi"; }
@@ -59,6 +63,19 @@
     });
   }
 
+  /* ---------- Hình minh hoạ (chỉ để xem) ---------- */
+  function taoHinh(m, lop, co) {
+    var img = tao("img", "td-hinh " + lop);
+    img.src = m.hinh; img.alt = m.tu; img.lang = "vi";
+    img.loading = "lazy"; img.decoding = "async"; img.draggable = false;
+    img.setAttribute("draggable", "false");
+    if (co) { img.width = co; img.height = co; }
+    return img;
+  }
+  ["contextmenu", "dragstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target && e.target.closest && e.target.closest(".td-hinh")) e.preventDefault(); });
+  });
+
   /* ---------- Thẻ từ ---------- */
   function phat(m) {
     try { if (window.TTV && window.TTV.phat) window.TTV.phat(m.tep ? { tep: m.tep, chu: m.tu } : { chu: m.tu }); } catch (e) {}
@@ -83,6 +100,7 @@
   }
   function veChiTiet(m, hop) {
     hop.textContent = "";
+    if (m.hinh) { var hinh = tao("div", "td-hinh-khung"); hinh.appendChild(taoHinh(m, "td-hinh-to", 320)); hop.appendChild(hinh); }
     // Câu giải thích dài (giữ nguyên chữ của bài) và nghĩa trong câu ca dao
     if (m.giai.length) nhomNghia(hop, T("tdGiaiThich"), m.giai, "td-giai");
     if (m.cau.length && m.en.length + m.giai.length) nhomNghia(hop, T("tdNghiaCauNhan"), m.cau, "td-cau");
@@ -119,8 +137,10 @@
   }
   function veThe(m) {
     var li = tao("li", "td-muc");
-    var the = tao("article", "td-the"); the.id = "tu-" + m.id;
+    var the = tao("article", "td-the" + (m.hinh ? " td-the-co-hinh" : "")); the.id = "tu-" + m.id;
     var dau = tao("div", "td-the-dau");
+    var nho = m.hinh ? taoHinh(m, "td-hinh-nho", 88) : null;
+    if (nho) dau.appendChild(nho);
     var mo = tao("button", "td-mo"); mo.type = "button";
     mo.setAttribute("aria-expanded", dangMo[m.id] ? "true" : "false");
     mo.setAttribute("aria-controls", "ct-" + m.id);
@@ -146,12 +166,14 @@
     the.appendChild(dau);
     var ct = tao("div", "td-chi-tiet"); ct.id = "ct-" + m.id; ct.hidden = !dangMo[m.id];
     if (dangMo[m.id]) veChiTiet(m, ct);
-    mo.addEventListener("click", function () {
+    function lat() {
       var moRa = mo.getAttribute("aria-expanded") !== "true";
       mo.setAttribute("aria-expanded", moRa ? "true" : "false");
       if (moRa) { dangMo[m.id] = 1; veChiTiet(m, ct); } else delete dangMo[m.id];
       ct.hidden = !moRa;
-    });
+    }
+    mo.addEventListener("click", lat);
+    if (nho) nho.addEventListener("click", lat); // bấm hình nhỏ cũng mở thẻ (nút mở vẫn là chỗ chạm chính cho bàn phím, trình đọc màn hình)
     the.appendChild(ct);
     li.appendChild(the);
     return li;
@@ -161,10 +183,10 @@
   function veDanhSach() {
     var q = o.value;
     nutXoa.hidden = !q;
-    var ds = TIM.tim(DL.tu, q, { chuDe: chuDe });
+    var ds = TIM.tim(DL.tu, q, { chuDe: chuDe, coHinh: coHinh });
     luoi.textContent = "";
     ds.slice(0, soHien).forEach(function (m) { luoi.appendChild(veThe(m)); });
-    var loc = q.trim() || chuDe;
+    var loc = q.trim() || chuDe || coHinh;
     dem.textContent = (loc ? T("tdCoTrong") : T("tdCo")).replace("{n}", ds.length).replace("{t}", DL.tu.length);
     khong.hidden = ds.length > 0;
     nutThem.hidden = ds.length <= soHien;
@@ -172,7 +194,16 @@
 
   function veLai() {
     o.placeholder = T("tdOGoiY");
+    if (nutCoHinh) nutCoHinh.setAttribute("aria-pressed", coHinh ? "true" : "false");
     veChuDe(); veDanhSach();
+  }
+  if (nutCoHinh) {
+    if (!DL.tu.some(function (m) { return m.hinh; })) nutCoHinh.hidden = true;
+    nutCoHinh.addEventListener("click", function () {
+      coHinh = !coHinh; soHien = MOI_LAN;
+      nutCoHinh.setAttribute("aria-pressed", coHinh ? "true" : "false");
+      veDanhSach();
+    });
   }
 
   o.addEventListener("input", function () { soHien = MOI_LAN; veDanhSach(); });
@@ -187,7 +218,7 @@
     if (!h) return;
     var m = DL.tu.filter(function (x) { return x.id === h[1]; })[0];
     if (!m) return;
-    chuDe = ""; o.value = ""; dangMo[m.id] = 1;
+    chuDe = ""; coHinh = false; o.value = ""; dangMo[m.id] = 1;
     var vt = TIM.tim(DL.tu, "", {}).indexOf(m);
     if (vt >= soHien) soHien = vt + 1;
     veLai();

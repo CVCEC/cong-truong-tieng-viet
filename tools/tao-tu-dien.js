@@ -22,7 +22,9 @@
    --ref: đọc kho góc bằng "git show <ref>:<tệp>" (không cần checkout). Mặc định đọc tệp trên đĩa, thư mục ../<kho>.
    Ghi mọi từ gom được (bản thử 10-12-2026 chỉ ghi 100 từ).
    Soát ghép sai: xem soatNghiNgo() và bảng SOAT; mục nghi ngờ chưa có quyết định thì BỎ (thà thiếu còn hơn sai).
-   IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, cùng quy ước Bảng âm luyen-noi/bang-am.js, không ghi ʔ). */
+   IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, cùng quy ước Bảng âm luyen-noi/bang-am.js, không ghi ʔ).
+   Hình minh hoạ (đợt 1, CVCEC 12-12-2026): đọc bảng khớp tools/tu-dien-hinh.tsv (tu, tep, nguon – sinh bằng
+   node tools/tao-tu-dien-hinh.js), gắn trường hinh (tệp trong tu-dien/hinh/) cho từ có tệp thật. */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), cp = require("child_process");
 
@@ -500,6 +502,21 @@ function laGiaiThich(en) {
 }
 function loaiNghia(n) { return n.nghiaTheoCau ? 2 : laGiaiThich(n.en) ? 1 : 0; }
 
+/* ================= Hình minh hoạ ================= */
+// tools/tu-dien-hinh.tsv: dòng "tu<TAB>tep<TAB>nguon" (bỏ dòng # và dòng tiêu đề). Chỉ gắn khi tệp có thật trong tu-dien/hinh/.
+function docHinh() {
+  const tep = path.join(CONG, "tools/tu-dien-hinh.tsv"), ra = new Map(), thieu = [];
+  if (!fs.existsSync(tep)) return { ra: ra, thieu: thieu };
+  fs.readFileSync(tep, "utf8").split(/\r?\n/).forEach(dong => {
+    if (!dong.trim() || /^#/.test(dong) || /^tu\t/.test(dong)) return;
+    const [tu, ten] = dong.split("\t");
+    if (!tu || !ten || !/^[a-z0-9-]+\.(webp|jpg)$/.test(ten)) return;
+    if (!fs.existsSync(path.join(CONG, "tu-dien/hinh", ten))) { thieu.push(ten); return; }
+    ra.set(khoa(tu), ten);
+  });
+  return { ra: ra, thieu: thieu };
+}
+
 /* ================= Gộp ================= */
 function napIpa(o) {
   const kho = taoKho(path.join(o.goc, "venhaem"), o.ref);
@@ -538,6 +555,7 @@ function chonViDu(tu, nguon, kho) {
 
 function gop(o) {
   const IPA = napIpa(o);
+  const HINH = docHinh();
   const tho = gomTho(o), thieu = tho.thieu;
   const boQua = { khongIpa: [], khongPhaiTu: [] };
   // 1. mục không phải từ (nhóm tách được thì tách; "Không." → "không")
@@ -604,20 +622,21 @@ function gop(o) {
     const m = { id: idCua(hien), tu: hien, nghia: nghia, chuDe: chuDe, ipa: IPA.ipa(hien), nguon: nn };
     if (vd) m.vd = { vi: vd.vi, en: vd.en || "", goc: vd.goc, bai: vd.bai, url: vd.url };
     if (tep) m.tep = tep;
+    if (HINH.ra.has(k)) m.hinh = HINH.ra.get(k);
     tu.push(m);
   }
   // id không trùng
   const daId = new Map();
   tu.forEach(m => { const n = daId.get(m.id) || 0; daId.set(m.id, n + 1); if (n) m.id += "-" + (n + 1); });
   tu.sort((a, b) => boDau(a.tu).localeCompare(boDau(b.tu)) || a.tu.localeCompare(b.tu));
-  return { tu: tu, tho: tho.ds, thieu: thieu, boQua: boQua, soat: soat };
+  return { tu: tu, tho: tho.ds, thieu: thieu, boQua: boQua, soat: soat, hinhThieu: HINH.thieu };
 }
 
 /* ---------- Ghi tệp ----------
    Dạng gọn (giữ chung/tu-dien.js nhỏ): bảng bài dùng chung, mỗi từ trỏ tới bài bằng số thứ tự.
    window.CONG_TU_DIEN = { soTu, chuDe:[{id,vi,en}], goc:{id:{vi,en}}, bai:[[goc, vi, en, url]],
      tu:[{ i: id, t: từ, n: [nghĩa], l?: "loại từng nghĩa" (0/1/2, bỏ khi toàn 0), c: chủ đề, p: IPA,
-           s: [[số bài, số nghĩa]] (nguồn), v?: [câu Việt, câu Anh, số bài] (ví dụ), a?: tệp giọng }] }
+           s: [[số bài, số nghĩa]] (nguồn), v?: [câu Việt, câu Anh, số bài] (ví dụ), a?: tệp giọng, h?: tệp hình trong tu-dien/hinh/ }] }
    tu-dien/tim.js (TuDienTim.moRong) đổi về dạng đầy đủ khi trang mở. */
 function ghiDuLieu(kq) {
   const bai = [], soBai = new Map();
@@ -637,6 +656,7 @@ function ghiDuLieu(kq) {
     o.s = m.nguon.map(n => [layBai(n.goc, n.bai, n.url), n.n]);
     if (m.vd) o.v = [m.vd.vi, m.vd.en, layBai(m.vd.goc, m.vd.bai, m.vd.url)];
     if (m.tep) o.a = m.tep;
+    if (m.hinh) o.h = m.hinh;
     return o;
   });
   const DL = {
@@ -679,7 +699,8 @@ function ghiBang(kq, tk) {
   L.push("| Bỏ: không chuyển được IPA (tên riêng, chữ cái lẻ…) | " + kq.boQua.khongIpa.length + " |");
   L.push("| Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | " + kq.tu.filter(m => !m.nghia.some(x => x.l === 0) && m.nghia.some(x => x.l === 1)).length + " |");
   L.push("| Từ chỉ có nghĩa trong câu ca dao | " + kq.tu.filter(m => m.nghia.every(x => x.l === 2)).length + " |");
-  L.push("| Từ có tệp giọng của trường | " + kq.tu.filter(m => m.tep).length + " |", "");
+  L.push("| Từ có tệp giọng của trường | " + kq.tu.filter(m => m.tep).length + " |");
+  L.push("| Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | " + kq.tu.filter(m => m.hinh).length + " |", "");
   L.push("Theo nguồn (một từ có thể có nhiều nguồn):", "", "| Góc | Kho, tệp | Số từ |", "|---|---|---|");
   Object.keys(GOC).forEach(g => L.push("| " + GOC[g].vi + " | " + TEP_NGUON[g] + " | " + (tk.theoGoc[g] || 0) + " |"));
   L.push("", "Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Vui học Quyển 1–2 (chỉ dịch lời hướng dẫn), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).");
@@ -733,7 +754,8 @@ if (require.main === module) {
   const kb = fs.statSync(path.join(CONG, "chung/tu-dien.js")).size;
   console.log("Đã ghi chung/tu-dien.js (" + kq.tu.length + " từ, " + Math.round(kb / 1024) + " KB), docs/tu-dien-bang-tu-mau.md, docs/tu-dien-can-soat.md. " +
     kq.tho.length + " cặp trước khi gộp. Bỏ: " + kq.soat.bo.length + " nghi ghép sai, " + kq.boQua.khongPhaiTu.length + " không phải từ, " +
-    kq.boQua.khongIpa.length + " không có IPA." + (kq.thieu.length ? " Thiếu kho: " + kq.thieu.join(", ") : ""));
+    kq.boQua.khongIpa.length + " không có IPA. Có hình: " + kq.tu.filter(m => m.hinh).length + " từ." +
+    (kq.hinhThieu.length ? " Bảng hình trỏ tới tệp chưa có (bỏ qua): " + kq.hinhThieu.join(", ") + "." : "") + (kq.thieu.length ? " Thiếu kho: " + kq.thieu.join(", ") : ""));
 }
 
 module.exports = { gop, gomTho, thamSo, soatNghiNgo, lyDoKhongPhaiTu, tachNhom, laGiaiThich, SOAT_NGHIA, dauMoi, boDau, khoa, idCua, CHU_DE, GOC };

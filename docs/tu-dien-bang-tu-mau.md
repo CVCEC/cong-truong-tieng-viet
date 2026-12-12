@@ -19,7 +19,8 @@ Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang
 | Bỏ: không chuyển được IPA (tên riêng, chữ cái lẻ…) | 0 |
 | Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | 192 |
 | Từ chỉ có nghĩa trong câu ca dao | 120 |
-| Từ có tệp giọng của trường | 403 |
+| Từ có tệp giọng của trường | 407 |
+| Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | 163 |
 
 Theo nguồn (một từ có thể có nhiều nguồn):
 
@@ -431,7 +432,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | buổi tối 🔊 | evening | Luyện nói – Luyện thanh |
 | búp bê 🔊 | doll | Luyện nói – Luyện thanh |
 | bút màu 🔊 | crayons | Luyện nói – Luyện thanh |
-| cái kéo | scissors | Vui học tiếng Việt |
+| cái kéo 🔊 | scissors | Vui học tiếng Việt |
 | cắm trại 🔊 | camping | Luyện nói – Luyện thanh |
 | căn | for houses, flats, rooms | Vui học tiếng Việt |
 | cánh diều 🔊 | kite | Luyện nói – Luyện thanh |
@@ -1112,7 +1113,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | mèo | cat (ca dao) | Kho báu ca dao, tục ngữ |
 | Miên | an old name for Cambodia | Bài học cuộc sống |
 | miền | a region (North, Centre, South) | Bài học cuộc sống |
-| miếng đầu tiên | the first piece | Vui học tiếng Việt |
+| miếng đầu tiên 🔊 | the first piece | Vui học tiếng Việt |
 | mở | open (ca dao) | Kho báu ca dao, tục ngữ |
 | mồ côi | orphaned | Vui học tiếng Việt, Truyện cổ tích |
 | mò cua bắt ốc | *to catch crabs and snails in the water* | Truyện cổ tích |
@@ -1449,7 +1450,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | cho biết | said, reported | Vui học tiếng Việt |
 | công nghệ 🔊 | technology | Luyện nói – Luyện thanh |
 | đa văn hoá | multicultural | Vui học tiếng Việt |
-| dẫn chứng | evidence | Vui học tiếng Việt |
+| dẫn chứng 🔊 | evidence | Vui học tiếng Việt |
 | dân tộc | ethnic group | Vui học tiếng Việt |
 | dàn ý | outline | Vui học tiếng Việt |
 | đánh vần | to spell | Vui học tiếng Việt |
@@ -1460,7 +1461,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | gần | near | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
 | gửi thư 🔊 | to send a letter | Vui học tiếng Việt |
 | hiện vật | exhibit | Vui học tiếng Việt |
-| họ và tên | full name (family name first) | Vui học tiếng Việt |
+| họ và tên 🔊 | full name (family name first) | Vui học tiếng Việt |
 | hội nhập | fit in, integrate | Vui học tiếng Việt |
 | kỳ nghỉ | holiday, vacation | Vui học tiếng Việt |
 | ký tên | to sign | Vui học tiếng Việt |

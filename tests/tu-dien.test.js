@@ -234,3 +234,44 @@ test("menu trên, chân trang và Sổ tay có link cùng tab tới /tu-dien/ (m
   const trang = fs.readFileSync(path.join(__dirname, "../tu-dien/index.html"), "utf8");
   assert.doesNotMatch(trang, /Bản thử|noindex/);
 });
+
+// Hình minh hoạ (đợt 1, CVCEC 12-12-2026): hình có sẵn của trường, bảng tools/tu-dien-hinh.tsv.
+test("hình minh hoạ: mọi hinh trỏ tới tệp có thật, nhỏ, không trùng, khớp bảng", () => {
+  const thuMuc = path.join(__dirname, "../tu-dien/hinh");
+  const coHinh = TD.tu.filter(m => m.hinh);
+  assert.ok(coHinh.length >= 100, "có hình: " + coHinh.length);
+  const daDung = new Map();
+  let tong = 0;
+  for (const m of coHinh) {
+    assert.match(m.hinh, /^\/tu-dien\/hinh\/[a-z0-9-]+\.(webp|jpg)$/, m.id + " " + m.hinh);
+    const ten = m.hinh.split("/").pop();
+    const p = path.join(thuMuc, ten);
+    assert.ok(fs.existsSync(p), m.id + " thiếu tệp " + ten);
+    const kt = fs.statSync(p).size;
+    assert.ok(kt < 25 * 1024 * 1024, ten + " phải dưới 25 MB");
+    assert.ok(kt <= 40 * 1024, ten + " nên nhỏ (≤ 40 KB): " + Math.round(kt / 1024) + " KB");
+    tong += kt;
+    assert.ok(!daDung.has(ten), ten + " dùng cho cả " + daDung.get(ten) + " và " + m.tu);
+    daDung.set(ten, m.tu);
+  }
+  assert.ok(tong < 30 * 1024 * 1024, "tổng hình dưới 30 MB");
+  // Bảng TSV: mỗi dòng có đủ nguồn; từ trong bảng đều đã có hình trong dữ liệu.
+  const dong = fs.readFileSync(path.join(__dirname, "../tools/tu-dien-hinh.tsv"), "utf8").split("\n")
+    .filter(d => d.trim() && !d.startsWith("#") && !d.startsWith("tu\t"));
+  assert.equal(dong.length, coHinh.length, "số dòng bảng khớp số từ có hình");
+  for (const d of dong) {
+    const [tu, tep, nguon] = d.split("\t");
+    assert.ok(tu && tep && nguon && nguon.trim(), "dòng thiếu cột: " + d);
+    assert.ok(nfc(tu), tu + " chưa NFC");
+    assert.ok(daDung.has(tep), tep + " trong bảng nhưng không gắn vào từ nào");
+  }
+  // Không có tệp thừa trong tu-dien/hinh.
+  for (const f of fs.readdirSync(thuMuc)) assert.ok(daDung.has(f), "tệp thừa " + f);
+});
+
+test("lọc \"Có hình\" chỉ trả từ có hình", () => {
+  const ds = TIM.tim(TD.tu, "", { coHinh: true });
+  assert.equal(ds.length, TD.tu.filter(m => m.hinh).length);
+  assert.ok(ds.every(m => m.hinh));
+  assert.ok(TIM.tim(TD.tu, "", { coHinh: true, chuDe: "mon-an" }).every(m => m.hinh && m.chuDe === "mon-an"));
+});
