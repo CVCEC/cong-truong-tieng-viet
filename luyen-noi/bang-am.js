@@ -9,7 +9,11 @@
  * KHÔNG dùng giọng máy của thiết bị. Câu nào chưa có tệp giọng thì nút loa mờ đi.
  * Danh sách mọi câu cần giọng: BangAm.tatCaAm() (studio.html đọc danh sách này).
  *
- * Ký hiệu IPA ghi theo âm vị, giọng Hà Nội làm chuẩn; chỗ giọng Sài Gòn khác ghi ở "sg".
+ * Ký hiệu IPA giọng Hà Nội làm chuẩn, ghi GIỐNG Wiktionary / Wikipedia (CVCEC 12-12-2026, chị Trang duyệt "cách 2"):
+ * ʔ đầu tiếng, ʔɓ ʔɗ, t͡ɕ, thanh ˧˧ ˨˩ ˧˦ ˧˩ ˦ˀ˥ ˧˨ʔ, âm cuối k̟̚ ŋ̟ (sau a, ê, i), k͡p̚ ŋ͡m (sau u, ô, o). Bảng quy ước:
+ * README của cổng, mục "Quy ước IPA". Chỗ giọng Sài Gòn khác ghi ở "sg".
+ * Chữ thanh điệu IPA lấy từ bảng THANH_IPA dưới đây, KHÔNG lấy từ đường mẫu của cao-do.js nữa: đường cao độ mẫu trong
+ * Luyện thanh vẫn vẽ theo số Kirby (2011), chỉ chữ IPA hiển thị theo Wiktionary.
  * Nguồn: Kirby (2011) JIPA 41(3); Thompson (1965) A Vietnamese Grammar; Đoàn Thiện Thuật (1977) Ngữ âm tiếng Việt;
  * Vũ Thanh Phương (1982) cho thanh điệu giọng Nam.
  */
@@ -27,11 +31,11 @@
      doc: chữ Trâu Con đọc khi bấm loa (đọc theo âm: bờ, cờ, dờ…); vd: tiếng ví dụ.
      ===================================================================== */
   var AM_DAU = [
-    { ma: "b", chu: "b", ipa: "ɓ", doc: "bờ", vd: ["bà"] },
+    { ma: "b", chu: "b", ipa: "ʔɓ", doc: "bờ", vd: ["bà"] },
     { ma: "c", chu: "c · k · q", ipa: "k", doc: "cờ", vd: ["cá", "kẹo"], ghiChu: { vi: "k trước e, ê, i; q luôn đi với u (qu)", en: "k before e, ê, i; q always comes with u (qu)" } },
-    { ma: "ch", chu: "ch", ipa: "c", doc: "chờ", vd: ["chó"] },
+    { ma: "ch", chu: "ch", ipa: "t͡ɕ", doc: "chờ", vd: ["chó"] },
     { ma: "d", chu: "d", ipa: "z", sg: "j", doc: "dờ", vd: ["dê"] },
-    { ma: "đ", chu: "đ", ipa: "ɗ", doc: "đờ", vd: ["đỏ"] },
+    { ma: "đ", chu: "đ", ipa: "ʔɗ", doc: "đờ", vd: ["đỏ"] },
     { ma: "g", chu: "g · gh", ipa: "ɣ", doc: "gờ", vd: ["gà", "ghế"], ghiChu: { vi: "gh trước e, ê, i", en: "gh before e, ê, i" } },
     { ma: "gi", chu: "gi", ipa: "z", sg: "j", doc: "di", vd: ["giỏ"] },
     { ma: "h", chu: "h", ipa: "h", doc: "hờ", vd: ["hoa"] },
@@ -47,7 +51,7 @@
     { ma: "s", chu: "s", ipa: "s", sg: "ʂ", doc: "sờ", vd: ["sẻ"] },
     { ma: "t", chu: "t", ipa: "t", doc: "tờ", vd: ["tô"] },
     { ma: "th", chu: "th", ipa: "tʰ", doc: "thờ", vd: ["thỏ"] },
-    { ma: "tr", chu: "tr", ipa: "c", sg: "ʈ", doc: "trờ", vd: ["tre"], ghiChu: { vi: "giọng Hà Nội đọc giống ch", en: "sounds like ch in the Hà Nội accent" } },
+    { ma: "tr", chu: "tr", ipa: "t͡ɕ", sg: "ʈ", doc: "trờ", vd: ["tre"], ghiChu: { vi: "giọng Hà Nội đọc giống ch", en: "sounds like ch in the Hà Nội accent" } },
     { ma: "v", chu: "v", ipa: "v", sg: "j ~ v", doc: "vờ", vd: ["voi"] },
     { ma: "x", chu: "x", ipa: "s", doc: "xờ", vd: ["xe"] }
   ];
@@ -80,15 +84,15 @@
     { ma: "p", mau: "ap", chu: "p", ipa: "p̚", vd: ["đẹp"] },
     { ma: "t", mau: "at", chu: "t", ipa: "t̚", vd: ["mặt"] },
     { ma: "c", mau: "ac", chu: "c", ipa: "k̚", vd: ["học"] },
-    { ma: "ch", mau: "ach", chu: "ch", ipa: "c̚", vd: ["sách"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
+    { ma: "ch", mau: "ach", chu: "ch", ipa: "k̟̚", vd: ["sách"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
     { ma: "m", mau: "am", chu: "m", ipa: "m", vd: ["cơm"] },
     { ma: "n", mau: "an", chu: "n", ipa: "n", sg: "ŋ (sau một số vần)", vd: ["bàn"] },
     { ma: "ng", mau: "ang", chu: "ng", ipa: "ŋ", vd: ["vàng"] },
-    { ma: "nh", mau: "anh", chu: "nh", ipa: "ɲ", sg: "n", vd: ["xanh"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
+    { ma: "nh", mau: "anh", chu: "nh", ipa: "ŋ̟", sg: "n", vd: ["xanh"], ghiChu: { vi: "sau a, ê, i", en: "after a, ê, i" } },
     { ma: "i", mau: "ai", chu: "i · y", ipa: "j", vd: ["tai", "tay"] },
     { ma: "u", mau: "ao", chu: "o · u", ipa: "w", vd: ["cao", "rau"] }
   ];
-  var CUOI_IPA = { "": "", p: "p̚", t: "t̚", c: "k̚", ch: "c̚", m: "m", n: "n", ng: "ŋ", nh: "ɲ", i: "j", y: "j", o: "w", u: "w" };
+  var CUOI_IPA = { "": "", p: "p̚", t: "t̚", c: "k̚", ch: "k̟̚", m: "m", n: "n", ng: "ŋ", nh: "ŋ̟", i: "j", y: "j", o: "w", u: "w" };
 
   // Thứ tự quen thuộc ở lớp tiếng Việt: ngang – huyền – sắc – hỏi – ngã – nặng (bình duyệt 01-12-2026).
   // Cột "Dấu" ghi dấu đặt trên chữ mẫu a (không dùng ký hiệu IPA ˀ hay dấu chấm rời).
@@ -101,11 +105,16 @@
     { ma: "nang", ten: "nặng", dau: "ạ", doc: "thanh nặng", tenDau: "nặng", vd: "mạ" }
   ];
 
-  var IPA_DAU = { "": "ʔ", b: "ɓ", c: "k", ch: "c", d: "z", "đ": "ɗ", g: "ɣ", gi: "z", h: "h", kh: "x", l: "l", m: "m",
-    n: "n", ng: "ŋ", nh: "ɲ", ph: "f", r: "z", s: "s", t: "t", th: "tʰ", tr: "c", v: "v", x: "s" };
+  var IPA_DAU = { "": "ʔ", b: "ʔɓ", c: "k", ch: "t͡ɕ", d: "z", "đ": "ʔɗ", g: "ɣ", gi: "z", h: "h", kh: "x", l: "l", m: "m",
+    n: "n", ng: "ŋ", nh: "ɲ", ph: "f", r: "z", s: "s", t: "t", th: "tʰ", tr: "t͡ɕ", v: "v", x: "s" };
   var IPA_DAU_SG = { d: "j", gi: "j", r: "ɹ", s: "ʂ", tr: "ʈ", v: "j" };
   var IPA_CHINH = { a: "aː", "ă": "a", "â": "ə", e: "ɛ", "ê": "e", i: "i", o: "ɔ", "ô": "o", "ơ": "əː", u: "u", "ư": "ɨ",
     "iê": "iə", "uô": "uə", "ươ": "ɨə" };
+  // Chữ thanh điệu IPA như Wiktionary (CVCEC 12-12-2026); tiếng tắc ghi như tiếng thường. Đường mẫu để vẽ và chấm vẫn ở cao-do.js.
+  var THANH_IPA = {
+    hanoi:  { ngang: "˧˧", huyen: "˨˩", sac: "˧˦", hoi: "˧˩", nga: "˦ˀ˥", nang: "˧˨ʔ" },
+    saigon: { ngang: "˧˧", huyen: "˨˩", sac: "˦˥", hoi: "˨˩˦", nga: "˨˩˦", nang: "˨˩˨" }
+  };
 
   /* =====================================================================
      GHÉP, PHIÊN ÂM, ĐÁNH VẦN
@@ -134,9 +143,18 @@
     // a + y, a + u là a ngắn (ay, au); â + y, â + u giữ ə
     if (v.chinh === "a" && (cuoi === "y" || cuoi === "u")) chinh = "a";
     var cuoiIpa = CUOI_IPA[cuoi] || "";
-    var tac = GhepTieng.laTac(cuoi);
-    var m = CaoDo.layMau(sg ? "saigon" : "hanoi", thanh || "ngang", tac);
-    var thanhIpa = m ? CaoDo.chuIPA(m.chao) : "";
+    if (!sg) {
+      // Như Wiktionary (Module:vi-pron, Hà Nội; đối chiếu 12-12-2026): ch, nh sau a → aj, ê → əj, i → ï (inh không âm đệm: ïŋ);
+      // c, ng sau u, ô, o tròn môi k͡p̚ ŋ͡m, u → ʊw, ô → əw, o → aw; ưu iw, ươu iəw.
+      if (cuoi === "ch" || cuoi === "nh") {
+        if (chinh === "i" && cuoi === "nh" && !dem) cuoiIpa = "ŋ";
+        chinh = { "aː": "aj", e: "əj", i: "ï" }[chinh] || chinh;
+      } else if ((cuoi === "c" || cuoi === "ng") && { u: 1, o: 1, "ɔ": 1 }[chinh]) {
+        chinh = { u: "ʊw", o: "əw", "ɔ": "aw" }[chinh];
+        cuoiIpa = cuoi === "c" ? "k͡p̚" : "ŋ͡m";
+      } else if (cuoi === "u" && (v.chinh === "ư" || v.chinh === "ươ")) chinh = v.chinh === "ư" ? "i" : "iə";
+    } else if (cuoi === "ch" || cuoi === "nh") cuoiIpa = cuoi === "ch" ? "t̚" : "n"; // Sài Gòn: cách kat̚, anh an
+    var thanhIpa = THANH_IPA[sg ? "saigon" : "hanoi"][thanh || "ngang"] || "";
     return "/" + dauIpa + dem + chinh + cuoiIpa + thanhIpa + "/";
   }
 
@@ -505,7 +523,7 @@
       var l2 = tao("div", "ba-luoi"); NGUYEN_AM_DOI.forEach(function (a) { l2.appendChild(oAm(a, true)); }); na.appendChild(l2);
       hop.appendChild(na);
       var ac = phanLuoi(T("amCuoi"), AM_CUOI, false, "ba-cuoi");
-      // p, t, c, ch cuối tiếng: không bật hơi (p̚ t̚ k̚ c̚) – Kirby (2011)
+      // p, t, c, ch cuối tiếng: không bật hơi (p̚ t̚ k̚ k̟̚) – Kirby (2011); ghi như Wiktionary từ 12-12-2026
       ac.insertBefore(tao("p", "ba-ghi-chu ba-ghi-chu-cuoi", T("khongBat")), ac.querySelector(".ba-luoi"));
       ac.appendChild(tao("h3", "ln-nho", T("amDem")));
       var l3 = tao("div", "ba-luoi"); AM_DEM.forEach(function (a) { l3.appendChild(oAm(a, false)); }); ac.appendChild(l3);
@@ -527,6 +545,6 @@
 
   return {
     AM_DAU: AM_DAU, NGUYEN_AM: NGUYEN_AM, NGUYEN_AM_DOI: NGUYEN_AM_DOI, AM_DEM: AM_DEM, AM_CUOI: AM_CUOI, THANH: THANH,
-    chuVan: chuVan, ipaTieng: ipaTieng, danhVan: danhVan, tachTieng: tachTieng, bangVan: bangVan, tatCaAm: tatCaAm
+    chuVan: chuVan, ipaTieng: ipaTieng, THANH_IPA: THANH_IPA, danhVan: danhVan, tachTieng: tachTieng, bangVan: bangVan, tatCaAm: tatCaAm
   };
 });
