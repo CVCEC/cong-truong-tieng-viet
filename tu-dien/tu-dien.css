@@ -37,6 +37,8 @@
 .td-chip[aria-pressed="true"] { background: var(--ttv-chu); border-color: var(--ttv-chu); color: var(--ttv-the); }
 .td-chip:focus-visible, .td-mo:focus-visible, .td-link:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
 
+.td-dem-hang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.td-dem-hang .td-dem { margin: 0; }
 .td-dem { margin: 0 0 10px; font-weight: 700; color: var(--ttv-chu-phu); }
 
 /* Lưới thẻ từ */
@@ -60,6 +62,18 @@
 .td-mui { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: inline-flex; color: var(--ttv-chu-phu); transition: transform var(--ttv-chuyen); }
 .td-mo[aria-expanded="true"] .td-mui { transform: rotate(90deg); }
 .td-loa { flex: none; color: var(--ttv-chu); }
+
+/* Hình minh hoạ (hình có sẵn của trường; chỉ để xem: không kéo, không menu tải về) */
+.td-hinh {
+  display: block; box-sizing: border-box; object-fit: contain; background: var(--ttv-the);
+  border: 2px solid var(--ttv-vien); border-radius: var(--ttv-bo-o-chon, 16px);
+  -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.td-hinh-nho { flex: none; width: 88px; height: 88px; margin: 0 0 0 10px; cursor: pointer; }
+.td-hinh-khung { margin: 12px 0 0; }
+.td-hinh-to { width: 100%; max-width: 260px; height: auto; aspect-ratio: auto; margin: 0 auto; border-radius: var(--ttv-bo-goc); }
+.td-the-co-hinh .td-mo { padding-left: 10px; }
+@media (max-width: 480px) { .td-hinh-nho { width: 72px; height: 72px; } }
 
 .td-chi-tiet { padding: 2px 16px 14px; border-top: 2px dashed var(--ttv-vien); }
 .td-chi-tiet p { margin: 8px 0 0; }

@@ -36,7 +36,7 @@
 
   /**
    * Dạng gọn → dạng đầy đủ. Mỗi từ: { id, tu, en: [nghĩa ngắn], giai: [câu giải thích], cau: [nghĩa trong câu ca dao],
-   *   chuDe, ipa, tep?, vd?: {vi, en, goc, bai:{vi,en}, url}, nguon: [{goc, bai:{vi,en}, url, en, loai}] }.
+   *   chuDe, ipa, tep?, hinh?: "/tu-dien/hinh/<tệp>", vd?: {vi, en, goc, bai:{vi,en}, url}, nguon: [{goc, bai:{vi,en}, url, en, loai}] }.
    * loai: 0 nghĩa ngắn, 1 câu giải thích, 2 nghĩa trong câu ca dao. Dữ liệu đã ở dạng đầy đủ thì giữ nguyên.
    */
   function moRong(DL) {
@@ -49,6 +49,7 @@
         nguon: o.s.map(function (s) { var b = bai[s[0]]; return { goc: b.goc, bai: b.bai, url: b.url, en: o.n[s[1]], loai: +(l.charAt(s[1]) || 0) }; }) };
       if (o.v) { var bv = bai[o.v[2]]; m.vd = { vi: o.v[0], en: o.v[1] || "", goc: bv.goc, bai: bv.bai, url: bv.url }; }
       if (o.a) m.tep = o.a;
+      if (o.h) m.hinh = "/tu-dien/hinh/" + o.h;
       return m;
     });
     return { soTu: DL.soTu, chuDe: DL.chuDe, goc: DL.goc, tu: tu };
@@ -94,15 +95,16 @@
   }
 
   /**
-   * Tìm trong danh sách từ. tuyChon: { chuDe: "mon-an" | "" }.
+   * Tìm trong danh sách từ. tuyChon: { chuDe: "mon-an" | "", coHinh: true (chỉ từ có hình minh hoạ) }.
    * Trả về các mục khớp, khớp tốt trước; cùng mức thì giữ thứ tự ABC của dữ liệu.
    */
   function tim(ds, q, tuyChon) {
-    var cd = (tuyChon && tuyChon.chuDe) || "";
+    var cd = (tuyChon && tuyChon.chuDe) || "", coHinh = !!(tuyChon && tuyChon.coHinh);
     var ra = [], Q = chuanBiQ(q || "");
     for (var i = 0; i < ds.length; i++) {
       var m = ds[i];
       if (cd && m.chuDe !== cd) continue;
+      if (coHinh && !m.hinh) continue;
       var d = diem(m, Q);
       if (d >= 0) ra.push({ m: m, d: d, i: i });
     }
