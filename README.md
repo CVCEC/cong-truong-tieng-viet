@@ -27,8 +27,8 @@ Cổng chính https://vietclass.cvcec.org (GitHub Pages). Nội quy chung: xem `
 
 Chị Trang (CVCEC) duyệt "cách 2" ngày 12-12-2026: ghi IPA **giống Wiktionary / Wikipedia** (giọng Hà Nội) để người học tra Wiktionary, Wikipedia đối chiếu được. Một quy ước chung cho Bảng âm (`luyen-noi/bang-am.js`, bảng `THANH_IPA`), Ẩm thực Việt (`tools/ipa.js` của kho venhaem) và Từ điển (`chung/tu-dien.js`, sinh bằng chính `tools/ipa.js` của venhaem). Ghi trong `/…/`, các âm tiết cách nhau bằng dấu cách, chữ chỉ thanh đặt sau âm tiết.
 
-- Nguồn: Wiktionary, mô-đun phát âm tiếng Việt `Module:vi-pron` (bản Hà Nội, dùng ở mọi mục từ tiếng Việt như phở, nước, gà, trường, việt, bánh, cách, ông, ăn, quả, khoẻ, ma/má/mà/mả/mã/mạ); Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology" (bảng thanh Hà Nội: má ˧˦, mã ˦ˀ˥; chẻ [t͡ɕɛ˧˩]; ʔ trước tiếng mở đầu bằng nguyên âm; ʔɓ, ʔɗ) và bài "Nguyen" (Hà Nội [ŋwiən˦ˀ˥]); đọc ngày 12-12-2026. Ghi chú: hôm đó máy làm việc không mở được en.wiktionary.org, nên phần Wiktionary đối chiếu theo cách ghi của mô-đun vi-pron mà người làm đã biết, và các ví dụ Wiktionary được Wikipedia trích lại; nên mở lại vài mục Wiktionary để soát khi có mạng.
-- Ký tự: đúng Unicode của bảng IPA (Hiệp hội Ngữ âm Quốc tế, IPA Chart 2015, `IPA_Kiel_vie.pdf`): ɓ ɗ ɣ ŋ ɲ ɛ ɔ ə ɨ ɕ ʔ ʰ ː, dấu phụ ̚ (không bật hơi), ̟ (lệch trước), ͡ (nối hai ký tự), ˀ và chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (U+02E5–U+02E9). Không dùng chữ g, ε (Hy Lạp), dấu ":" hay chữ số thay cho các ký tự này.
+- Nguồn: Wiktionary (en.wiktionary.org), mô-đun phát âm tiếng Việt `Module:vi-pron` (bảng `tone_contour`, `initial_ipa`, `final_ipa`, cột Hà Nội) và dòng "Hà Nội" của các mục từ: bánh, ông, việt, mạ, học, cách, trường, nước, phở, ăn, gà, khoẻ, quả, nhà, ma, má, mà, mả, mã, gi, gì, Nguyễn, tiếng, chị, đẹp, xanh, uống, thích, xinh, huỳnh, khuếch, nhúng, múc, xoong, rượu, cứu, quốc. **Đã đối chiếu ngày 12-12-2026**: mọi từ mẫu trong test giống hệt Wiktionary (Wiktionary ghi trong [ ], ở đây trong / /). Thêm: Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology".
+- Ký tự: đúng Unicode của bảng IPA (Hiệp hội Ngữ âm Quốc tế, IPA Chart 2015, `IPA_Kiel_vie.pdf`): ɓ ɗ ɣ ŋ ɲ ɛ ɔ ə ɨ ʊ ï ɕ ʔ ʰ ː, dấu phụ ̚ (không bật hơi), ̟ (lệch trước), ͡ (nối hai ký tự), ˀ và chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (U+02E5–U+02E9). Không dùng chữ g, ε (Hy Lạp), dấu ":" hay chữ số thay cho các ký tự này.
 
 | Phần | Cũ (Kirby 2011, đến 12-12-2026) | Mới (Wiktionary, từ 12-12-2026) |
 |---|---|---|
@@ -37,9 +37,11 @@ Chị Trang (CVCEC) duyệt "cách 2" ngày 12-12-2026: ghi IPA **giống Wiktio
 | Tiếng không có phụ âm đầu | Bảng âm ghi ʔ; Ẩm thực, Từ điển không ghi (CVCEC 04-12-2026) | ghi ʔ ở cả ba nơi (ăn /ʔan˧˧/) |
 | b · đ | ɓ · ɗ | ʔɓ · ʔɗ |
 | ch · tr | c · c | t͡ɕ · t͡ɕ |
-| ch · nh cuối | c̚ · ɲ (cách /kaːc̚/, bánh /ɓaːɲ/) | k̟̚ · ŋ̟; a → aj, ê → əj (cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, bệnh /ʔɓəjŋ̟˧˨ʔ/, thích /tʰik̟̚˧˦/) |
-| c · ng cuối sau u, ô, o | k̚ · ŋ | k͡p̚ · ŋ͡m; ô → əw, o → aw (ông /ʔəwŋ͡m˧˧/, học /hawk͡p̚˧˨ʔ/, múc /muk͡p̚˧˦/) |
-| Không đổi | | âm đầu c/k/q k · d, gi, r z · g/gh ɣ · h h · kh x · l m n · ng/ngh ŋ · nh ɲ · p p · ph f · qu kw · s, x s · t t · th tʰ · v v; âm đệm o/u w; âm chính a aː · ă a · â ə · ơ əː · e ɛ · ê e · i/y i · o ɔ · ô o · u u · ư ɨ · iê/ia iə · uô/ua uə · ươ/ưa ɨə; a trước -u, -y ngắn (au /aw/, ay /aj/); oo ɔː; âm cuối p̚ t̚ k̚ m n ŋ j w |
+| ch · nh cuối | c̚ · ɲ (cách /kaːc̚/, bánh /ɓaːɲ/) | k̟̚ · ŋ̟; a → aj, ê → əj, i → ï (cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, bệnh /ʔɓəjŋ̟˧˨ʔ/, thích /tʰïk̟̚˧˦/); riêng inh không có âm đệm ghi ïŋ (xinh /sïŋ˧˧/), uynh ghi wïŋ̟ (huỳnh /hwïŋ̟˨˩/) – đúng như Wiktionary |
+| c · ng cuối sau u, ô, o | k̚ · ŋ | k͡p̚ · ŋ͡m; u → ʊw, ô → əw, o → aw (múc /mʊwk͡p̚˧˦/, ông /ʔəwŋ͡m˧˧/, học /hawk͡p̚˧˨ʔ/) |
+| oo (xoong) | ɔː | ɔ (xoong /sɔŋ˧˧/) |
+| ưu · ươu | ɨw · ɨəw | iw · iəw (cứu /kiw˧˦/, rượu /ziəw˧˨ʔ/) |
+| Không đổi | | âm đầu c/k/q k · d, gi, r z · g/gh ɣ · h h · kh x · l m n · ng/ngh ŋ · nh ɲ · p p · ph f · qu kw · s, x s · t t · th tʰ · v v; âm đệm o/u w; âm chính a aː · ă a · â ə · ơ əː · e ɛ · ê e · i/y i · o ɔ · ô o · u u · ư ɨ · iê/ia iə · uô/ua uə · ươ/ưa ɨə (Wiktionary dùng ɨ, ə, əː, a cho ư, â, ơ, ă – không dùng ɯ, ɤ, ă); a trước -u, -y ngắn (au /aw/, ay /aj/); âm cuối p̚ t̚ k̚ m n ŋ j w |
 
 - Ví dụ: ma /maː˧˧/, má /maː˧˦/, mà /maː˨˩/, mả /maː˧˩/, mã /maː˦ˀ˥/, mạ /maː˧˨ʔ/; phở /fəː˧˩/, nước /nɨək̚˧˦/, gà /ɣaː˨˩/, trường /t͡ɕɨəŋ˨˩/, việt /viət̚˧˨ʔ/, khoẻ /xwɛ˧˩/, nhà /ɲaː˨˩/, quả /kwaː˧˩/, gì /zi˨˩/, cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, ông /ʔəwŋ͡m˧˧/, ăn /ʔan˧˧/.
 - Đường cao độ mẫu của Luyện thanh (`luyen-noi/cao-do.js`, `MAU`) vẫn vẽ và chấm theo số Kirby (2011), không đổi. Chữ IPA thanh điệu của Bảng âm lấy từ bảng `THANH_IPA` riêng trong `bang-am.js` (không còn sinh từ số Chao của đường mẫu).

@@ -144,12 +144,15 @@
     if (v.chinh === "a" && (cuoi === "y" || cuoi === "u")) chinh = "a";
     var cuoiIpa = CUOI_IPA[cuoi] || "";
     if (!sg) {
-      // Như Wiktionary (Hà Nội): ch, nh sau a → ajk̟̚ ajŋ̟, sau ê → əj; c, ng sau u, ô, o tròn môi k͡p̚ ŋ͡m, ô → əw, o → aw.
-      if (cuoi === "ch" || cuoi === "nh") chinh = { "aː": "aj", e: "əj" }[chinh] || chinh;
-      else if ((cuoi === "c" || cuoi === "ng") && { u: 1, o: 1, "ɔ": 1 }[chinh]) {
-        chinh = { o: "əw", "ɔ": "aw" }[chinh] || chinh;
+      // Như Wiktionary (Module:vi-pron, Hà Nội; đối chiếu 12-12-2026): ch, nh sau a → aj, ê → əj, i → ï (inh không âm đệm: ïŋ);
+      // c, ng sau u, ô, o tròn môi k͡p̚ ŋ͡m, u → ʊw, ô → əw, o → aw; ưu iw, ươu iəw.
+      if (cuoi === "ch" || cuoi === "nh") {
+        if (chinh === "i" && cuoi === "nh" && !dem) cuoiIpa = "ŋ";
+        chinh = { "aː": "aj", e: "əj", i: "ï" }[chinh] || chinh;
+      } else if ((cuoi === "c" || cuoi === "ng") && { u: 1, o: 1, "ɔ": 1 }[chinh]) {
+        chinh = { u: "ʊw", o: "əw", "ɔ": "aw" }[chinh];
         cuoiIpa = cuoi === "c" ? "k͡p̚" : "ŋ͡m";
-      }
+      } else if (cuoi === "u" && (v.chinh === "ư" || v.chinh === "ươ")) chinh = v.chinh === "ư" ? "i" : "iə";
     } else if (cuoi === "ch" || cuoi === "nh") cuoiIpa = cuoi === "ch" ? "t̚" : "n"; // Sài Gòn: cách kat̚, anh an
     var thanhIpa = THANH_IPA[sg ? "saigon" : "hanoi"][thanh || "ngang"] || "";
     return "/" + dauIpa + dem + chinh + cuoiIpa + thanhIpa + "/";

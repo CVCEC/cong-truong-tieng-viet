@@ -29,13 +29,16 @@ test("phiên âm IPA giọng Hà Nội và Sài Gòn", () => {
   assert.equal(B.ipaTieng("m", "a", "", "nga", "saigon"), "/maː˨˩˦/");
 });
 
-// Quy ước Wiktionary / Wikipedia (CVCEC 12-12-2026, chị Trang duyệt "cách 2"): bộ mẫu đối chiếu cách ghi giọng Hà Nội của
-// Wiktionary (mô-đun vi-pron) và Wikipedia ("Help:IPA/Vietnamese", "Vietnamese phonology", bài "Nguyen"). Quy ước: README, "Quy ước IPA".
+// Quy ước Wiktionary (CVCEC 12-12-2026, chị Trang duyệt "cách 2"): IPA giọng Hà Nội chép từ các mục từ Wiktionary
+// (dòng "Hà Nội", Module:vi-pron), đối chiếu ngày 12-12-2026. Quy ước: README, "Quy ước IPA".
 const MAU_WIKT = {
   ma: "/maː˧˧/", "má": "/maː˧˦/", "mà": "/maː˨˩/", "mả": "/maː˧˩/", "mã": "/maː˦ˀ˥/", "mạ": "/maː˧˨ʔ/",
   "phở": "/fəː˧˩/", "nước": "/nɨək̚˧˦/", "gà": "/ɣaː˨˩/", "trường": "/t͡ɕɨəŋ˨˩/", "việt": "/viət̚˧˨ʔ/",
   "khoẻ": "/xwɛ˧˩/", "nhà": "/ɲaː˨˩/", "quả": "/kwaː˧˩/", "gì": "/zi˨˩/", "cách": "/kajk̟̚˧˦/", "bánh": "/ʔɓajŋ̟˧˦/",
-  "ông": "/ʔəwŋ͡m˧˧/", "ăn": "/ʔan˧˧/" // ghi ʔ cho tiếng không có phụ âm đầu ở mọi nơi (từ 12-12-2026)
+  "ông": "/ʔəwŋ͡m˧˧/", "ăn": "/ʔan˧˧/", // ghi ʔ cho tiếng không có phụ âm đầu ở mọi nơi (từ 12-12-2026)
+  "gi": "/zi˧˧/", "tiếng": "/tiəŋ˧˦/", "chị": "/t͡ɕi˧˨ʔ/", "đẹp": "/ʔɗɛp̚˧˨ʔ/", "xanh": "/sajŋ̟˧˧/", "uống": "/ʔuəŋ˧˦/",
+  "thích": "/tʰïk̟̚˧˦/", "xinh": "/sïŋ˧˧/", "huỳnh": "/hwïŋ̟˨˩/", "khuếch": "/xwəjk̟̚˧˦/", "nhúng": "/ɲʊwŋ͡m˧˦/",
+  "múc": "/mʊwk͡p̚˧˦/", "rượu": "/ziəw˧˨ʔ/", "cứu": "/kiw˧˦/", "học": "/hawk͡p̚˧˨ʔ/"
 };
 test("phiên âm IPA – bộ mẫu Wiktionary 12-12-2026 (Hà Nội)", () => {
   const ipa = w => { const t = B.tachTieng(w); assert.ok(t, w); return B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi"); };
@@ -43,7 +46,7 @@ test("phiên âm IPA – bộ mẫu Wiktionary 12-12-2026 (Hà Nội)", () => {
 });
 
 test("ký hiệu IPA của Bảng âm là đúng ký tự Unicode trong bảng IPA", () => {
-  const hop = /^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲɕʰːʔ\u031A\u031F\u0361]+$/u;
+  const hop = /^[acefhijklmnopstuvwxzïɓɗɛɔəɨʊɣŋɲɕʰːʔ\u031A\u031F\u0361]+$/u;
   [B.AM_DAU, B.NGUYEN_AM, B.NGUYEN_AM_DOI, B.AM_DEM, B.AM_CUOI].forEach(ds => ds.forEach(a => assert.match(a.ipa, hop, a.ma + " " + a.ipa)));
   for (const t of ["ngang", "huyen", "sac", "hoi", "nga", "nang"]) {
     const p = B.ipaTieng("m", "a", "", t, "hanoi");

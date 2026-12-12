@@ -43,12 +43,12 @@ test("mọi chữ là NFC, dấu kiểu mới ở từ (trừ văn bản trích)
   }
 });
 
-// IPA theo Wiktionary / Wikipedia (CVCEC 12-12-2026, chị Trang duyệt "cách 2"): IPA của Từ điển sinh bằng tools/ipa.js của venhaem;
+// IPA theo Wiktionary (đối chiếu các mục từ Wiktionary ngày 12-12-2026; CVCEC 12-12-2026, chị Trang duyệt "cách 2"): IPA của Từ điển sinh bằng tools/ipa.js của venhaem;
 // phải dùng đúng ký tự IPA và giống Bảng âm (luyen-noi/bang-am.js) ở mọi tiếng Bảng âm ghép được, kể cả ʔ đầu tiếng.
 // Quy ước: README, "Quy ước IPA".
 test("IPA: đúng ký tự IPA, mỗi âm tiết có đúng một chuỗi chữ chỉ thanh", () => {
   const thanh = ["˦ˀ˥", "˧˨ʔ", "˧˧", "˨˩", "˧˦", "˧˩"];
-  const am = new RegExp("^[acefhijklmnopstuvwxzɓɗɛɔəɨɣŋɲɕʰːʔ\u031A\u031F\u0361]+?(" + thanh.join("|") + ")$", "u");
+  const am = new RegExp("^[acefhijklmnopstuvwxzïɓɗɛɔəɨʊɣŋɲɕʰːʔ\u031A\u031F\u0361]+?(" + thanh.join("|") + ")$", "u");
   for (const m of TD.tu) {
     assert.doesNotMatch(m.ipa, /[g:'0-9ε\u0261]/u, m.id + " " + m.ipa);
     m.ipa.slice(1, -1).split(" ").forEach(a => assert.match(a, am, m.id + " " + m.ipa));
