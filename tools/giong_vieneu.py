@@ -13,6 +13,7 @@ CVCEC duyệt 13-12-2026: thay hết giọng AI cũ (Gemini/Google AI Studio: Ko
   giong-ai/giong.tsv     (tuỳ chọn) tep → giong (hai-dang | ngoc-huyen) và lý do; do tools/phan_giong.* của kho ghi.
                          Câu không có trong bảng: Ngọc Huyền.
   giong-ai/bo.txt        tệp không tạo, không ghi đè (bản thu người thật…), mỗi dòng một đường dẫn.
+  GIU=a.tsv,b.tsv        (biến môi trường) thêm danh sách giữ, lấy cột đầu mỗi dòng.
 Ghi ra:
   tệp mp3 đúng đường dẫn (mono, 24 kHz, 64 kb/s, chuẩn hoá độ to)
   giong-ai/vieneu.tsv         sổ tệp đã tạo: tep, giong, mã chữ (sha1 chữ đã chuẩn bị), giây, dB trung bình, số tiếng
@@ -47,7 +48,7 @@ VIENEU_PHIEN_BAN = '3.8.7'
 GHIM_MO_HINH = {
     'pnnbao-ump/VieNeu-TTS-v3-Turbo': 'b5daee790bf7f94da74232259b4d8388dd2b80a7',
     'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano': '6aa02b01e445cc585582cf0ba480bc3ea6c8dd68',
-    'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX': os.environ.get('GHIM_CODEC_ONNX', ''),
+    'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX': os.environ.get('GHIM_CODEC_ONNX') or 'ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae',
 }
 GIONG = {'hai-dang': 'Hải Đăng', 'ngoc-huyen': 'Ngọc Huyền'}
 
@@ -104,6 +105,7 @@ def chu_cho_may(chu, cach=''):
     t = re.sub(r'[*_#`|<>\[\]{}]', ' ', t)                 # dấu định dạng; [..] là thẻ cảm xúc của VieNeu: bỏ
     t = re.sub(r'([^.,!?;:…\s])[ \t]*\n', r'\1, ', t)       # xuống dòng → dấu phẩy
     t = re.sub(r'\s*\n\s*', ' ', t)
+    t = re.sub(r'(?<=[^\d\s])\s*/\s*(?=[^\d\s])', ', ', t)  # "một bạn / các bạn": máy đọc "/" là "trên" → ngắt hơi
     if cach == 'van':
         # đánh vần: "bờ – a – ba" → "bờ, a, ba"; chữ cái đứng riêng đọc theo âm; vần tắc thêm thanh sắc
         phan = [p.strip() for p in re.split(r'\s*[–—-]\s*|\s*,\s*|\s+/\s+', t) if p.strip()]
@@ -287,6 +289,14 @@ def main():
     rows = doc_ds()
     gt = doc_bang(GIONG_TSV, 2)
     bo = set((OUT / 'bo.txt').read_text(encoding='utf-8').split()) if (OUT / 'bo.txt').exists() else set()
+    # GIU: thêm danh sách tệp phải giữ (bản thu người thật…), cột đầu mỗi dòng, cách nhau bằng dấu phẩy
+    for ten in (x.strip() for x in (os.environ.get('GIU') or '').split(',') if x.strip()):
+        pg = ROOT / ten
+        if pg.exists():
+            for dong in pg.read_text(encoding='utf-8').splitlines():
+                c = dong.split('\t')[0].strip()
+                if c and not c.startswith('#') and c != 'tep':
+                    bo.add(c if '/' in c or not THU_MUC else f'{THU_MUC}/{c}')
     so = doc_bang(SO, 5)
     kt = doc_bang(KT, 4)
 
