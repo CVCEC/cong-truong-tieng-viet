@@ -23,29 +23,31 @@ Cổng chính https://vietclass.cvcec.org (GitHub Pages). Nội quy chung: xem `
 - Bộ mẫu chung nạp từ `https://mau.cvcec.org/v1/` (màu, phông, logo, ảnh Trâu Con của các góc học, danh sách `TTV_DANH_SACH`).
 - `assets/`: ảnh chuyển từ trang cũ `truongtiengvietcuaem.cvcec.org` (tên miền sắp ngừng dùng), tải ngày 15-11-2026.
 
-## Quy ước IPA (theo Wiktionary / Wikipedia, CVCEC 12-12-2026)
+## Quy ước IPA (IPA rút gọn, CVCEC 13-12-2026)
 
-Chị Trang (CVCEC) duyệt "cách 2" ngày 12-12-2026: ghi IPA **giống Wiktionary / Wikipedia** (giọng Hà Nội) để người học tra Wiktionary, Wikipedia đối chiếu được. Một quy ước chung cho Bảng âm (`luyen-noi/bang-am.js`, bảng `THANH_IPA`), Ẩm thực Việt (`tools/ipa.js` của kho venhaem) và Từ điển (`chung/tu-dien.js`, sinh bằng chính `tools/ipa.js` của venhaem). Ghi trong `/…/`, các âm tiết cách nhau bằng dấu cách, chữ chỉ thanh đặt sau âm tiết.
+CVCEC quyết định ngày 13-12-2026: đổi TOÀN BỘ phiên âm IPA trên các trang trường sang **IPA rút gọn**, dễ đọc cho người học, giống phiên âm trong từ điển Anh (/hænd/), thay kiểu Wiktionary (12-12-2026). Một quy ước chung cho Bảng âm (`luyen-noi/bang-am.js`, hàm `ipaTieng`), Ẩm thực Việt (`tools/ipa.js` của kho venhaem) và Từ điển (`chung/tu-dien.js`, sinh bằng chính `tools/ipa.js` của venhaem).
 
-- Nguồn: Wiktionary (en.wiktionary.org), mô-đun phát âm tiếng Việt `Module:vi-pron` (bảng `tone_contour`, `initial_ipa`, `final_ipa`, cột Hà Nội) và dòng "Hà Nội" của các mục từ: bánh, ông, việt, mạ, học, cách, trường, nước, phở, ăn, gà, khoẻ, quả, nhà, ma, má, mà, mả, mã, gi, gì, Nguyễn, tiếng, chị, đẹp, xanh, uống, thích, xinh, huỳnh, khuếch, nhúng, múc, xoong, rượu, cứu, quốc. **Đã đối chiếu ngày 12-12-2026**: mọi từ mẫu trong test giống hệt Wiktionary (Wiktionary ghi trong [ ], ở đây trong / /). Thêm: Wikipedia "Help:IPA/Vietnamese", "Vietnamese phonology".
-- Ký tự: đúng Unicode của bảng IPA (Hiệp hội Ngữ âm Quốc tế, IPA Chart 2015, `IPA_Kiel_vie.pdf`): ɓ ɗ ɣ ŋ ɲ ɛ ɔ ə ɨ ʊ ï ɕ ʔ ʰ ː, dấu phụ ̚ (không bật hơi), ̟ (lệch trước), ͡ (nối hai ký tự), ˀ và chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (U+02E5–U+02E9). Không dùng chữ g, ε (Hy Lạp), dấu ":" hay chữ số thay cho các ký tự này.
+- Ghi trong `/…/`, các tiếng cách nhau bằng dấu cách. Bám chính tả, tham chiếu bảng âm vị ở Wikipedia "Vietnamese phonology" (bảng phụ âm đầu theo chữ viết: ch c, tr ʈ, s ʂ, x s…; nguyên âm ghi ɨ ə əː thay cho ɯ ɤ của trang đó để dễ đọc, theo quyết định của CVCEC).
+- Chỉ dùng ký tự IPA cơ bản hiển thị tốt trên mọi máy: ɓ ɗ ɣ ɲ ŋ ʈ ʂ ɨ ə ɛ ɔ ː tʰ cùng chữ Latin. **Bỏ hẳn**: ʔ đầu tiếng, dấu phụ ̚ ̟ ͡ ˀ, chữ chỉ thanh ˥ ˦ ˧ ˨ ˩ (˧˧ ˨˩ ˧˦ ˧˩ ˦ˀ˥ ˧˨ʔ) và ʔ cuối thanh nặng. Test kiểm tra không còn các ký tự này trong dữ liệu IPA.
+- **Thanh điệu không ghi trong IPA.** Hiện tên thanh cạnh phiên âm (chữ nhỏ, màu phụ), song ngữ: ngang/level · huyền/falling · sắc/rising · hỏi/dipping · ngã/broken rising · nặng/heavy (low, cut off). Từ nhiều tiếng: liệt kê theo thứ tự, ví dụ "huyền · ngang" / "falling · level" (khi liệt kê, nặng ghi gọn "heavy"). Nguồn tên: `THANH` (ten, tenEn, moTa) trong `bang-am.js`, `TEN_THANH` trong `tools/ipa.js` của venhaem và `tu-dien/tim.js` (test kiểm tra ba bảng giống nhau). Từ điển lưu mã thanh từng tiếng ở trường `q` (0 ngang, 1 huyền, 2 sắc, 3 hỏi, 4 ngã, 5 nặng).
 
-| Phần | Cũ (Kirby 2011, đến 12-12-2026) | Mới (Wiktionary, từ 12-12-2026) |
+| Phần | Kiểu Wiktionary (12-12-2026) | IPA rút gọn (từ 13-12-2026) |
 |---|---|---|
-| Thanh ngang · huyền · sắc · hỏi · ngã · nặng | ˧˧ · ˧˨ · ˨˦ · ˧˩˨ · ˧ˀ˥ · ˨˩ˀ | ˧˧ · ˨˩ · ˧˦ · ˧˩ · ˦ˀ˥ · ˧˨ʔ |
-| Thanh ở tiếng tắc (-p, -t, -c, -ch) | sắc ˦˥ · nặng ˨˩ | như tiếng thường: sắc ˧˦ · nặng ˧˨ʔ |
-| Tiếng không có phụ âm đầu | Bảng âm ghi ʔ; Ẩm thực, Từ điển không ghi (CVCEC 04-12-2026) | ghi ʔ ở cả ba nơi (ăn /ʔan˧˧/) |
-| b · đ | ɓ · ɗ | ʔɓ · ʔɗ |
-| ch · tr | c · c | t͡ɕ · t͡ɕ |
-| ch · nh cuối | c̚ · ɲ (cách /kaːc̚/, bánh /ɓaːɲ/) | k̟̚ · ŋ̟; a → aj, ê → əj, i → ï (cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, bệnh /ʔɓəjŋ̟˧˨ʔ/, thích /tʰïk̟̚˧˦/); riêng inh không có âm đệm ghi ïŋ (xinh /sïŋ˧˧/), uynh ghi wïŋ̟ (huỳnh /hwïŋ̟˨˩/) – đúng như Wiktionary |
-| c · ng cuối sau u, ô, o | k̚ · ŋ | k͡p̚ · ŋ͡m; u → ʊw, ô → əw, o → aw (múc /mʊwk͡p̚˧˦/, ông /ʔəwŋ͡m˧˧/, học /hawk͡p̚˧˨ʔ/) |
-| oo (xoong) | ɔː | ɔ (xoong /sɔŋ˧˧/) |
-| ưu · ươu | ɨw · ɨəw | iw · iəw (cứu /kiw˧˦/, rượu /ziəw˧˨ʔ/) |
-| Không đổi | | âm đầu c/k/q k · d, gi, r z · g/gh ɣ · h h · kh x · l m n · ng/ngh ŋ · nh ɲ · p p · ph f · qu kw · s, x s · t t · th tʰ · v v; âm đệm o/u w; âm chính a aː · ă a · â ə · ơ əː · e ɛ · ê e · i/y i · o ɔ · ô o · u u · ư ɨ · iê/ia iə · uô/ua uə · ươ/ưa ɨə (Wiktionary dùng ɨ, ə, əː, a cho ư, â, ơ, ă – không dùng ɯ, ɤ, ă); a trước -u, -y ngắn (au /aw/, ay /aj/); âm cuối p̚ t̚ k̚ m n ŋ j w |
+| Thanh | ˧˧ · ˨˩ · ˧˦ · ˧˩ · ˦ˀ˥ · ˧˨ʔ sau mỗi tiếng | không ghi; tên thanh cạnh phiên âm |
+| Tiếng không có phụ âm đầu | ʔ (ăn /ʔan˧˧/) | không ghi (ăn /an/) |
+| b · đ | ʔɓ · ʔɗ | ɓ · ɗ |
+| ch · tr | t͡ɕ · t͡ɕ | c · ʈ |
+| r · s · x | z · s · s | r · ʂ · s |
+| ch · nh cuối | k̟̚ · ŋ̟, a → aj, ê → əj, i → ï | c · ɲ, a ngắn (anh /aɲ/, ach /ac/), ênh /eɲ/, inh /iɲ/ |
+| c · ng cuối sau u, ô, o | k͡p̚ · ŋ͡m, u → ʊw, ô → əw, o → aw | k · ŋ (ung /uŋ/, ông /oŋ/, ong /ɔŋ/) |
+| p · t · c cuối | p̚ · t̚ · k̚ | p · t · k |
+| ưu · ươu | iw · iəw | ɨw · ɨəw |
+| Không đổi | | c/k/q k · d, gi z · g/gh ɣ · h · kh x · l m n · ng/ngh ŋ · nh ɲ · p · ph f · t · th tʰ · v; âm đệm o/u w (qu kw); a aː · ă a · â ə · e ɛ · ê e · i/y i · o ɔ · ô o · ơ əː · u u · ư ɨ · iê/ia/yê/ya iə · uô/ua uə · ươ/ưa ɨə; bán âm cuối i/y j, o/u w (ai aːj, ay aj, ây əj, ao aːw, au aw, âu əw, oi ɔj, ôi oj, ơi əːj, ui uj, ưi ɨj, iu iw, eo ɛw, êu ew, iêu iəw, uôi uəj, ươi ɨəj, oai waːj) |
 
-- Ví dụ: ma /maː˧˧/, má /maː˧˦/, mà /maː˨˩/, mả /maː˧˩/, mã /maː˦ˀ˥/, mạ /maː˧˨ʔ/; phở /fəː˧˩/, nước /nɨək̚˧˦/, gà /ɣaː˨˩/, trường /t͡ɕɨəŋ˨˩/, việt /viət̚˧˨ʔ/, khoẻ /xwɛ˧˩/, nhà /ɲaː˨˩/, quả /kwaː˧˩/, gì /zi˨˩/, cách /kajk̟̚˧˦/, bánh /ʔɓajŋ̟˧˦/, ông /ʔəwŋ͡m˧˧/, ăn /ʔan˧˧/.
-- Đường cao độ mẫu của Luyện thanh (`luyen-noi/cao-do.js`, `MAU`) vẫn vẽ và chấm theo số Kirby (2011), không đổi. Chữ IPA thanh điệu của Bảng âm lấy từ bảng `THANH_IPA` riêng trong `bang-am.js` (không còn sinh từ số Chao của đường mẫu).
-- Kiểm thử: `tests/luyen-noi-bang-am.test.js`, `tests/tu-dien.test.js` (đúng ký tự, bộ mẫu Wiktionary, Từ điển giống Bảng âm) và `node tests/ipa.test.js` của venhaem (thanh giống `THANH_IPA` của Bảng âm). Đổi quy ước thì sửa cả `bang-am.js` và `tools/ipa.js` của venhaem rồi chạy lại `node tools/tao-tu-dien.js --goc /home/user --ref origin/main`.
+- Mẫu bắt buộc (test): bàn tay /ɓaːn taj/ · học /hɔk/ · trường /ʈɨəŋ/ · nước /nɨək/ · phở /fəː/ · khoẻ /xwɛ/ · nhà /ɲaː/ · xanh /saɲ/ · cách /kac/ · ông /oŋ/ · việt /viət/ · Nguyễn /ŋwiən/ · rượu /rɨəw/ · gì /zi/ · quả /kwaː/ · thích /tʰic/ · ăn /an/ · đẹp /ɗɛp/ · chị /ci/ · uống /uəŋ/.
+- Ngoại lệ: quốc /kuək/ (uô là nguyên âm đôi, không phải qu + ô) – bảng `NGOAI_LE` của `tools/ipa.js`; Bảng âm không ghép tiếng này.
+- Đường cao độ mẫu của Luyện thanh (`luyen-noi/cao-do.js`, `MAU`) vẫn vẽ và chấm theo số Kirby (2011), không đổi. Bảng 6 thanh ở Bước 3 Luyện thanh ghi tên thanh và mô tả ngắn VI/EN (`THANH.moTa`); phần Ghép âm vần của Bảng âm hiện tên thanh cạnh phiên âm.
+- Kiểm thử: `tests/luyen-noi-bang-am.test.js`, `tests/tu-dien.test.js` (ký tự cơ bản, bộ mẫu CVCEC, tên thanh, Từ điển giống Bảng âm) và `node tests/ipa.test.js` của venhaem (giống Bảng âm, tên thanh giống `THANH` của Bảng âm). Đổi quy ước thì sửa cả `bang-am.js` và `tools/ipa.js` của venhaem rồi chạy lại `node tools/tao-tu-dien.js --goc /home/user --ref origin/main` (thêm `--ipa <đường dẫn tools/ipa.js>` khi bản ipa.js mới chưa gộp vào main của venhaem).
 - Phông: dòng IPA dùng dãy phông hệ thống có đủ ký tự IPA (Charis SIL, Doulos SIL, Gentium Plus, Noto Sans, DejaVu Sans, Segoe UI, Lucida Grande…), vì phông bộ mẫu chỉ có dải Latin/Việt; không gọi Google Fonts.
 
 ## Ảnh trong assets/

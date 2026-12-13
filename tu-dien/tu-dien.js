@@ -107,6 +107,9 @@
     var p1 = tao("p", "td-ipa");
     p1.appendChild(tao("span", "td-nhan", T("tdIpa")));
     var ipa = tao("span", "td-ipa-chu", m.ipa); ipa.lang = "vi-fonipa"; p1.appendChild(ipa);
+    // IPA rút gọn không ghi thanh (CVCEC 13-12-2026): tên thanh VI/EN cạnh phiên âm, chữ nhỏ màu phụ
+    var tenThanh = TIM.tenThanh ? TIM.tenThanh(m.thanh, nn()) : "";
+    if (tenThanh) p1.appendChild(tao("span", "td-thanh", tenThanh));
     hop.appendChild(p1);
     if (m.vd) {
       var p2 = tao("div", "td-vd");

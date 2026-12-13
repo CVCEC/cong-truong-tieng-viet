@@ -467,7 +467,8 @@
     return khoi;
   }
 
-  /** Sáu thanh (chuyển từ thẻ Bảng âm sang Bước 3, 04-12-2026): loa đọc tên thanh và mẫu chữ theo dấu; không còn nút "Luyện thanh". */
+  /** Sáu thanh (chuyển từ thẻ Bảng âm sang Bước 3, 04-12-2026): loa đọc tên thanh và mẫu chữ theo dấu; không còn nút "Luyện thanh".
+   *  Dưới tên thanh: mô tả ngắn VI/EN (ở EN kèm tên tiếng Anh: level, falling…) – CVCEC 13-12-2026. */
   function veBangThanh() {
     var BA = window.BangAm;
     if (!BA || !BA.THANH) return null;
@@ -482,7 +483,13 @@
     var tb = tao("tbody");
     BA.THANH.forEach(function (t) {
       var r = tao("tr");
-      var c1 = tao("td"); c1.appendChild(nutLoa(t.doc, t.ten)); r.appendChild(c1);
+      var c1 = tao("td"); c1.appendChild(nutLoa(t.doc, t.ten));
+      // Tên thanh + mô tả ngắn VI/EN (IPA rút gọn 13-12-2026 không ghi ký hiệu thanh ˧˧ ˨˩…)
+      if (t.moTa) {
+        var en = ngonNgu() === "en";
+        c1.appendChild(tao("span", "ln-thanh-mo-ta", (en ? t.tenEn + ": " : "") + (en ? t.moTa.en : t.moTa.vi)));
+      }
+      r.appendChild(c1);
       var oDau = tao("td", "ba-dau", t.dau || T("khongDau"));
       if (t.dau) oDau.lang = "vi";
       r.appendChild(oDau);

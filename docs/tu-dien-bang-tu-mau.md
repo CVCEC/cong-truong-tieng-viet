@@ -6,7 +6,7 @@ Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang
 - Chỉ gom từ **đã có trong bài** của trường, kèm nghĩa tiếng Anh **đã có trong bài**. Không chép từ điển ngoài, không tự dịch, không viết lại nghĩa.
 - Từ có nhiều nghĩa: giữ mọi nghĩa, mỗi nghĩa ghi bài nguồn. Thứ tự: nghĩa ngắn → câu giải thích (để trong phần mở rộng của thẻ) → nghĩa trong câu ca dao (Kho báu, ghi rõ “nghĩa trong câu ca dao” / “as used in this folk verse”).
 - Mục nghi ghép sai đã bỏ ra: docs/tu-dien-can-soat.md.
-- Chủ đề do máy gán theo nguồn; IPA giọng Hà Nội sinh bằng tools/ipa.js của venhaem; chữ NFC, dấu kiểu mới (văn bản trích giữ nguyên chữ).
+- Chủ đề do máy gán theo nguồn; IPA rút gọn (không ghi thanh; tên thanh hiện cạnh) sinh bằng tools/ipa.js của venhaem; chữ NFC, dấu kiểu mới (văn bản trích giữ nguyên chữ).
 
 ## Số liệu
 
