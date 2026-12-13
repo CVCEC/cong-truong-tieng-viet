@@ -1,72 +1,555 @@
-Lô 5 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 5 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 3 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 2 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 1 câu – Gemini không trả tiếng: 402: {
-  "error": {
-    "code": 402,
-    "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
+Luyện nói: 943 câu · cần tạo 943 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 12.7 giây; backend=onnx
+  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim (chưa ghim)
+1/943 Ngọc Huyền 0.58s -19dB | cái đầu
+2/943 Ngọc Huyền 0.52s -19dB | đôi mắt
+3/943 Ngọc Huyền 0.57s -19dB | cái mũi
+4/943 Ngọc Huyền 0.56s -19dB | cái miệng
+5/943 Ngọc Huyền 0.61s -19dB | đôi tai
+6/943 Ngọc Huyền 0.63s -19dB | bàn tay
+7/943 Ngọc Huyền 0.65s -19dB | bàn chân
+8/943 Ngọc Huyền 0.55s -19dB | cái bụng
+9/943 Ngọc Huyền 0.76s -19dB | Đây là mắt.
+10/943 Ngọc Huyền 0.89s -18dB | Em có hai tay.
+11/943 Ngọc Huyền 0.85s -18dB | Em vỗ tay.
+12/943 Ngọc Huyền 0.98s -18dB | Mũi em nhỏ xinh.
+13/943 Ngọc Huyền 0.95s -18dB | Em rửa tay sạch.
+14/943 Hải Đăng 1.22s -18dB | Các bạn chỉ vào mũi nào!
+15/943 Ngọc Huyền 0.80s -19dB | Đây là mũi.
+16/943 Hải Đăng 1.59s -19dB | Giỏi quá! Còn tai ở đâu?
+17/943 Ngọc Huyền 0.72s -18dB | Đây là tai.
+18/943 Ngọc Huyền 0.54s -19dB | màu đỏ
+19/943 Ngọc Huyền 0.68s -19dB | màu xanh
+20/943 Ngọc Huyền 1.31s -18dB | màu vàng
+21/943 Ngọc Huyền 0.64s -19dB | màu trắng
+22/943 Ngọc Huyền 0.61s -18dB | màu đen
+23/943 Ngọc Huyền 1.37s -18dB | màu hồng
+24/943 Ngọc Huyền 1.44s -18dB | màu tím
+25/943 Ngọc Huyền 1.22s -18dB | cầu vồng
+26/943 Ngọc Huyền 0.89s -19dB | Quả táo màu đỏ.
+27/943 Ngọc Huyền 1.06s -19dB | Bầu trời màu xanh.
+28/943 Ngọc Huyền 0.92s -18dB | Em thích màu hồng.
+29/943 Ngọc Huyền 0.97s -18dB | Con mèo màu đen.
+30/943 Ngọc Huyền 1.05s -18dB | Cầu vồng đẹp quá!
+31/943 Hải Đăng 1.42s -20dB | Lá cây màu gì hả các bạn?
+32/943 Ngọc Huyền 1.03s -18dB | Lá cây màu xanh.
+33/943 Hải Đăng 1.97s -18dB | Đúng rồi! Các bạn thích màu gì?
+34/943 Ngọc Huyền 1.01s -18dB | Mình thích màu vàng.
+35/943 Ngọc Huyền 0.56s -19dB | số một
+36/943 Ngọc Huyền 0.73s -19dB | số hai
+37/943 Ngọc Huyền 0.59s -20dB | số ba
+38/943 Ngọc Huyền 0.68s -19dB | số bốn
+39/943 Ngọc Huyền 0.62s -19dB | số năm
+40/943 Ngọc Huyền 0.70s -19dB | số sáu
+41/943 Ngọc Huyền 0.61s -19dB | số bảy
+42/943 Ngọc Huyền 0.70s -19dB | số mười
+43/943 Ngọc Huyền 1.46s -18dB | Một, hai, ba, bốn.
+44/943 Ngọc Huyền 1.11s -18dB | Em có một quả bóng.
+45/943 Ngọc Huyền 1.14s -19dB | Em có ba con gà.
+46/943 Ngọc Huyền 1.03s -18dB | Em có bốn cái bút.
+47/943 Ngọc Huyền 1.15s -18dB | Em có mười ngón tay.
+48/943 Hải Đăng 1.31s -20dB | Các bạn đếm cùng mình nhé!
+49/943 Ngọc Huyền 1.71s -18dB | Một, hai, ba, bốn, năm.
+50/943 Hải Đăng 2.21s -21dB | Giỏi quá! Các bạn có mấy ngón tay?
+51/943 Ngọc Huyền 1.12s -18dB | Mình có mười ngón tay.
+52/943 Ngọc Huyền 0.56s -19dB | quả bóng
+53/943 Ngọc Huyền 0.59s -19dB | búp bê
+54/943 Ngọc Huyền 0.62s -19dB | ô tô
+55/943 Ngọc Huyền 0.61s -19dB | gấu bông
+56/943 Ngọc Huyền 0.61s -19dB | xếp hình
+57/943 Ngọc Huyền 0.61s -19dB | cánh diều
+58/943 Ngọc Huyền 0.65s -19dB | bút màu
+59/943 Ngọc Huyền 0.63s -19dB | đồ chơi
+60/943 Ngọc Huyền 0.83s -19dB | Em chơi bóng.
+61/943 Ngọc Huyền 0.94s -18dB | Đây là búp bê.
+62/943 Ngọc Huyền 0.80s -18dB | Em thả diều.
+63/943 Ngọc Huyền 0.96s -18dB | Ô tô chạy nhanh.
+64/943 Ngọc Huyền 0.93s -18dB | Em cất đồ chơi.
+65/943 Hải Đăng 1.09s -19dB | Các bạn thích chơi gì?
+66/943 Ngọc Huyền 1.05s -18dB | Mình thích chơi bóng.
+67/943 Hải Đăng 0.96s -21dB | Mình cùng chơi nhé!
+68/943 Ngọc Huyền 1.31s -18dB | Vâng, mình chơi nào!
+69/943 Ngọc Huyền 0.67s -20dB | quả táo
+70/943 Ngọc Huyền 0.63s -20dB | quả cam
+71/943 Ngọc Huyền 0.61s -19dB | quả nho
+72/943 Ngọc Huyền 0.60s -19dB | dưa hấu
+73/943 Ngọc Huyền 0.69s -19dB | quả xoài
+74/943 Ngọc Huyền 0.64s -19dB | quả dâu
+75/943 Ngọc Huyền 0.61s -19dB | quả lê
+76/943 Ngọc Huyền 0.61s -19dB | quả dừa
+77/943 Ngọc Huyền 0.97s -18dB | Em ăn quả táo.
+78/943 Ngọc Huyền 1.07s -19dB | Quả cam tròn tròn.
+79/943 Ngọc Huyền 1.00s -18dB | Dưa hấu ngọt quá!
+80/943 Ngọc Huyền 1.02s -18dB | Em thích quả xoài.
+81/943 Ngọc Huyền 0.98s -18dB | Em rửa quả nho.
+82/943 Hải Đăng 1.28s -19dB | Các bạn muốn ăn quả gì?
+83/943 Ngọc Huyền 1.18s -18dB | Mình muốn ăn quả cam.
+84/943 Hải Đăng 1.20s -19dB | Quả cam có ngon không?
+85/943 Ngọc Huyền 0.98s -19dB | Quả cam ngon lắm!
+86/943 Ngọc Huyền 0.57s -19dB | vui vẻ
+87/943 Ngọc Huyền 0.62s -18dB | buồn bã
+88/943 Ngọc Huyền 0.68s -20dB | sợ hãi
+89/943 Ngọc Huyền 0.54s -19dB | tức giận
+90/943 Ngọc Huyền 0.65s -19dB | mệt mỏi
+91/943 Ngọc Huyền 0.57s -19dB | buồn ngủ
+92/943 Ngọc Huyền 0.58s -20dB | khóc nhè
+93/943 Ngọc Huyền 0.65s -19dB | cười tươi
+94/943 Ngọc Huyền 0.82s -19dB | Em vui quá!
+95/943 Ngọc Huyền 0.94s -18dB | Em buồn ngủ rồi.
+96/943 Ngọc Huyền 0.96s -18dB | Em cười thật tươi.
+97/943 Ngọc Huyền 0.99s -19dB | Bạn đừng khóc nhé.
+98/943 Ngọc Huyền 1.13s -18dB | Em ôm mẹ thật chặt.
+99/943 Hải Đăng 1.44s -20dB | Hôm nay các bạn vui hay buồn?
+100/943 Ngọc Huyền 0.79s -19dB | Mình vui lắm!
+101/943 Hải Đăng 1.84s -19dB | Mình cũng vui! Mình cười nào!
+102/943 Ngọc Huyền 1.02s -18dB | Mình cười thật tươi!
+103/943 Ngọc Huyền 0.69s -20dB | xin chào
+104/943 Ngọc Huyền 0.53s -19dB | tạm biệt
+105/943 Ngọc Huyền 0.57s -19dB | cảm ơn
+106/943 Ngọc Huyền 0.60s -19dB | xin lỗi
+107/943 Ngọc Huyền 0.65s -19dB | không sao
+108/943 Ngọc Huyền 0.68s -19dB | bạn bè
+109/943 Ngọc Huyền 0.60s -20dB | cô giáo
+110/943 Ngọc Huyền 0.61s -19dB | thầy giáo
+111/943 Ngọc Huyền 0.94s -19dB | Em chào cô ạ.
+112/943 Ngọc Huyền 1.02s -19dB | Em cảm ơn cô ạ.
+113/943 Ngọc Huyền 1.09s -19dB | Hẹn gặp lại các bạn.
+114/943 Ngọc Huyền 1.06s -18dB | Bạn có khỏe không?
+115/943 Ngọc Huyền 1.49s -18dB | Mình khỏe, cảm ơn bạn.
+116/943 Hải Đăng 1.72s -19dB | Chào các bạn! Mình là Trâu Con.
+117/943 Ngọc Huyền 0.84s -19dB | Chào Trâu Con!
+118/943 Hải Đăng 1.41s -18dB | Hôm nay các bạn có khỏe không?
+119/943 Hải Đăng 1.34s -19dB | Mình rất vui được gặp các bạn.
+120/943 Ngọc Huyền 1.01s -18dB | Mình cũng rất vui.
+121/943 Hải Đăng 1.09s -19dB | Tạm biệt các bạn nhé!
+122/943 Ngọc Huyền 0.98s -18dB | Tạm biệt Trâu Con!
+123/943 Ngọc Huyền 0.64s -20dB | gia đình
+124/943 Ngọc Huyền 0.58s -19dB | bố mẹ
+125/943 Ngọc Huyền 0.57s -19dB | ông bà
+126/943 Ngọc Huyền 0.66s -19dB | anh trai
+127/943 Ngọc Huyền 0.63s -20dB | chị gái
+128/943 Ngọc Huyền 0.60s -19dB | em bé
+129/943 Ngọc Huyền 0.61s -18dB | ngôi nhà
+130/943 Ngọc Huyền 0.62s -19dB | yêu thương
+131/943 Ngọc Huyền 1.24s -18dB | Đây là gia đình của em.
+132/943 Ngọc Huyền 1.08s -18dB | Nhà em có bốn người.
+133/943 Ngọc Huyền 0.87s -19dB | Em yêu bố mẹ.
+134/943 Ngọc Huyền 1.29s -18dB | Ông bà sống gần nhà em.
+135/943 Ngọc Huyền 1.18s -18dB | Em giúp mẹ nấu cơm.
+136/943 Hải Đăng 1.26s -19dB | Nhà các bạn có mấy người?
+137/943 Ngọc Huyền 1.15s -18dB | Nhà mình có bốn người.
+138/943 Hải Đăng 2.24s -19dB | Ồ, vui quá! Các bạn có anh chị em không?
+139/943 Ngọc Huyền 1.12s -18dB | Mình có một em bé.
+140/943 Hải Đăng 1.68s -20dB | Các bạn thường làm gì cùng gia đình?
+141/943 Ngọc Huyền 1.36s -18dB | Mình ăn cơm cùng gia đình.
+142/943 Ngọc Huyền 0.53s -19dB | trường học
+143/943 Ngọc Huyền 0.58s -19dB | lớp học
+144/943 Ngọc Huyền 0.56s -19dB | quyển sách
+145/943 Ngọc Huyền 0.51s -19dB | cái bút
+146/943 Ngọc Huyền 0.55s -19dB | bài học
+147/943 Ngọc Huyền 1.42s -18dB | học sinh
+148/943 Ngọc Huyền 0.86s -18dB | giờ ra chơi
+149/943 Ngọc Huyền 0.55s -19dB | tiếng Việt
+150/943 Ngọc Huyền 1.10s -18dB | Em đi học tiếng Việt.
+151/943 Ngọc Huyền 1.31s -18dB | Đây là quyển sách của em.
+152/943 Ngọc Huyền 1.18s -18dB | Em thích giờ ra chơi.
+153/943 Ngọc Huyền 1.00s -18dB | Cô giáo dạy em đọc.
+154/943 Ngọc Huyền 1.08s -19dB | Lớp em có nhiều bạn.
+155/943 Hải Đăng 1.34s -19dB | Các bạn học tiếng Việt ở đâu?
+156/943 Ngọc Huyền 1.72s -18dB | Mình học ở Trường Tiếng Việt Của Em.
+157/943 Hải Đăng 1.48s -20dB | Các bạn thích học môn gì nhất?
+158/943 Ngọc Huyền 1.19s -18dB | Mình thích học tiếng Việt.
+159/943 Hải Đăng 2.09s -20dB | Giỏi quá! Các bạn đọc cho mình nghe nhé.
+160/943 Ngọc Huyền 0.99s -18dB | Mình đọc được rồi.
+161/943 Ngọc Huyền 0.56s -19dB | phở bò
+162/943 Ngọc Huyền 1.68s -19dB | bánh mì
+163/943 Ngọc Huyền 1.04s -17dB | cơm
+164/943 Ngọc Huyền 0.35s -14dB | nước
+165/943 Ngọc Huyền 0.60s -19dB | hoa quả
+166/943 Ngọc Huyền 0.76s -19dB | quả chuối
+167/943 Ngọc Huyền 0.70s -19dB | bữa sáng
+168/943 Ngọc Huyền 0.67s -19dB | ngon quá
+169/943 Ngọc Huyền 0.97s -18dB | Em thích ăn phở.
+170/943 Ngọc Huyền 1.24s -18dB | Mẹ nấu cơm rất ngon.
+171/943 Ngọc Huyền 1.08s -18dB | Em uống một cốc nước.
+172/943 Ngọc Huyền 1.35s -18dB | Bữa sáng em ăn bánh mì.
+173/943 Ngọc Huyền 1.30s -18dB | Em mời cả nhà ăn cơm.
+174/943 Hải Đăng 1.59s -19dB | Các bạn ơi, các bạn đói chưa?
+175/943 Ngọc Huyền 0.79s -19dB | Mình đói rồi.
+176/943 Hải Đăng 1.09s -19dB | Các bạn muốn ăn gì?
+177/943 Ngọc Huyền 0.98s -18dB | Mình muốn ăn phở.
+178/943 Hải Đăng 2.38s -19dB | Mình cũng thích phở lắm! Phở có ngon không?
+179/943 Ngọc Huyền 0.87s -19dB | Phở ngon quá!
+180/943 Ngọc Huyền 0.62s -19dB | con trâu
+181/943 Ngọc Huyền 0.59s -19dB | con mèo
+182/943 Ngọc Huyền 0.63s -19dB | con chó
+183/943 Ngọc Huyền 0.59s -19dB | con gà
+184/943 Ngọc Huyền 0.60s -20dB | con cá
+185/943 Ngọc Huyền 0.70s -18dB | con chim
+186/943 Ngọc Huyền 0.62s -19dB | con voi
+187/943 Ngọc Huyền 0.57s -19dB | con thỏ
+188/943 Ngọc Huyền 0.93s -18dB | Con mèo đang ngủ.
+189/943 Ngọc Huyền 1.24s -18dB | Con chó chạy rất nhanh.
+190/943 Ngọc Huyền 1.23s -18dB | Con chim hót trên cây.
+191/943 Ngọc Huyền 1.38s -18dB | Con trâu ăn cỏ ngoài đồng.
+192/943 Ngọc Huyền 1.21s -18dB | Em thích con thỏ trắng.
+193/943 Hải Đăng 2.48s -19dB | Mình là con trâu. Các bạn thích con vật nào?
+194/943 Ngọc Huyền 1.02s -18dB | Mình thích con mèo.
+195/943 Hải Đăng 1.36s -19dB | Con mèo kêu thế nào nhỉ?
+196/943 Ngọc Huyền 1.14s -18dB | Con mèo kêu meo meo.
+197/943 Hải Đăng 2.39s -19dB | Đúng rồi! Nhà các bạn có nuôi con gì không?
+198/943 Ngọc Huyền 1.33s -18dB | Nhà mình có một con chó.
+199/943 Ngọc Huyền 0.63s -19dB | trời nắng
+200/943 Ngọc Huyền 0.62s -19dB | trời mưa
+201/943 Ngọc Huyền 0.60s -19dB | tuyết rơi
+202/943 Ngọc Huyền 0.67s -19dB | gió thổi
+203/943 Ngọc Huyền 0.56s -19dB | trời lạnh
+204/943 Ngọc Huyền 0.63s -19dB | trời nóng
+205/943 Ngọc Huyền 0.55s -19dB | cái ô
+206/943 Ngọc Huyền 0.57s -19dB | mùa đông
+207/943 Ngọc Huyền 1.09s -18dB | Hôm nay trời nắng đẹp.
+208/943 Ngọc Huyền 1.31s -18dB | Trời mưa, em mang ô.
+209/943 Ngọc Huyền 1.65s -18dB | Mùa đông ở Canada có tuyết.
+210/943 Ngọc Huyền 1.18s -18dB | Em mặc áo ấm đi học.
+211/943 Ngọc Huyền 1.10s -19dB | Gió thổi mát quá.
+212/943 Hải Đăng 1.67s -18dB | Hôm nay trời thế nào hả các bạn?
+213/943 Ngọc Huyền 1.15s -18dB | Hôm nay trời lạnh lắm.
+214/943 Hải Đăng 1.50s -19dB | Ở Canada có tuyết không?
+215/943 Ngọc Huyền 1.57s -18dB | Có, mùa đông có nhiều tuyết.
+216/943 Hải Đăng 1.80s -19dB | Các bạn thích làm gì khi có tuyết?
+217/943 Ngọc Huyền 1.12s -18dB | Mình thích nặn người tuyết.
+218/943 Ngọc Huyền 0.58s -19dB | sở thích
+219/943 Ngọc Huyền 0.61s -19dB | đá bóng
+220/943 Ngọc Huyền 0.69s -19dB | vẽ tranh
+221/943 Ngọc Huyền 1.30s -19dB | đọc sách
+222/943 Ngọc Huyền 0.59s -19dB | bơi lội
+223/943 Ngọc Huyền 0.59s -20dB | chơi đàn
+224/943 Ngọc Huyền 0.60s -18dB | nấu ăn
+225/943 Ngọc Huyền 0.78s -19dB | thời gian rảnh
+226/943 Ngọc Huyền 1.97s -18dB | Sở thích của em là vẽ tranh phong cảnh.
+227/943 Ngọc Huyền 1.94s -18dB | Cuối tuần, em thường đi bơi với bố.
+228/943 Ngọc Huyền 2.70s -18dB | Em thích đọc sách vì sách giúp em hiểu biết hơn.
+229/943 Ngọc Huyền 2.09s -18dB | Khi rảnh, em hay chơi đàn piano.
+230/943 Ngọc Huyền 1.64s -18dB | Em muốn học nấu ăn cùng bà ngoại.
+231/943 Hải Đăng 2.13s -20dB | Các bạn ơi, khi rảnh các bạn thích làm gì?
+232/943 Ngọc Huyền 2.15s -18dB | Khi rảnh, mình thích đá bóng với các bạn.
+233/943 Hải Đăng 1.81s -19dB | Hay quá! Các bạn đá bóng ở đâu?
+234/943 Ngọc Huyền 1.99s -18dB | Mình đá bóng ở sân trường vào cuối tuần.
+235/943 Hải Đăng 1.83s -18dB | Ngoài đá bóng, các bạn còn thích gì nữa?
+236/943 Ngọc Huyền 1.80s -18dB | Mình còn thích vẽ tranh và đọc truyện.
+237/943 Hải Đăng 1.87s -20dB | Mình cũng thích đọc truyện cổ tích lắm!
+238/943 Ngọc Huyền 1.56s -18dB | Lần sau mình cùng đọc truyện nhé.
+239/943 Ngọc Huyền 0.55s -19dB | thức dậy
+240/943 Ngọc Huyền 0.61s -19dB | đánh răng
+241/943 Ngọc Huyền 0.68s -19dB | ăn sáng
+242/943 Ngọc Huyền 0.54s -19dB | đi học
+243/943 Ngọc Huyền 0.71s -19dB | làm bài tập
+244/943 Ngọc Huyền 0.62s -19dB | tắm rửa
+245/943 Ngọc Huyền 0.59s -19dB | đi ngủ
+246/943 Ngọc Huyền 1.44s -18dB | buổi tối
+247/943 Ngọc Huyền 2.16s -18dB | Mỗi sáng, em thức dậy lúc bảy giờ.
+248/943 Ngọc Huyền 2.40s -18dB | Sau khi đánh răng, em ăn sáng cùng gia đình.
+249/943 Ngọc Huyền 2.31s -18dB | Buổi chiều, em làm bài tập rồi mới đi chơi.
+250/943 Ngọc Huyền 2.29s -18dB | Trước khi đi ngủ, em đọc sách mười lăm phút.
+251/943 Ngọc Huyền 1.94s -18dB | Em đi ngủ sớm để sáng mai không bị mệt.
+252/943 Hải Đăng 1.78s -20dB | Các bạn thường thức dậy lúc mấy giờ?
+253/943 Ngọc Huyền 1.78s -18dB | Mình thường thức dậy lúc bảy giờ sáng.
+254/943 Hải Đăng 1.34s -19dB | Sau đó các bạn làm gì?
+255/943 Ngọc Huyền 2.11s -18dB | Mình đánh răng, rửa mặt rồi ăn sáng.
+256/943 Hải Đăng 1.54s -18dB | Bữa sáng hôm nay các bạn ăn gì?
+257/943 Ngọc Huyền 1.85s -18dB | Hôm nay mình ăn bánh mì và uống sữa.
+258/943 Hải Đăng 1.84s -20dB | Ngon quá! Các bạn đi học bằng gì?
+259/943 Ngọc Huyền 1.68s -18dB | Mình đi học bằng xe buýt của trường.
+260/943 Ngọc Huyền 0.55s -19dB | đi chợ
+261/943 Ngọc Huyền 0.84s -18dB | bao nhiêu tiền
+262/943 Ngọc Huyền 0.68s -19dB | đắt quá
+263/943 Ngọc Huyền 0.68s -20dB | giá rẻ
+264/943 Ngọc Huyền 0.57s -19dB | mua bán
+265/943 Ngọc Huyền 0.68s -19dB | rau xanh
+266/943 Ngọc Huyền 0.63s -19dB | trả tiền
+267/943 Ngọc Huyền 0.80s -19dB | người bán hàng
+268/943 Ngọc Huyền 2.19s -18dB | Cuối tuần, em cùng mẹ đi chợ mua rau.
+269/943 Ngọc Huyền 2.11s -18dB | Cô ơi, quả xoài này bao nhiêu tiền ạ?
+270/943 Ngọc Huyền 1.91s -18dB | Vì rau rất tươi nên mẹ mua hai bó.
+271/943 Ngọc Huyền 1.80s -18dB | Em giúp mẹ xách túi đồ về nhà.
+272/943 Ngọc Huyền 2.23s -18dB | Chợ Việt ở Toronto lúc nào cũng đông vui.
+273/943 Hải Đăng 2.14s -19dB | Các bạn ơi, hôm nay mình cùng đi chợ nhé!
+274/943 Ngọc Huyền 1.86s -18dB | Hay quá! Mình muốn mua hoa quả.
+275/943 Hải Đăng 1.25s -18dB | Các bạn muốn mua quả gì?
+276/943 Ngọc Huyền 1.44s -18dB | Mình muốn mua ba quả xoài.
+277/943 Hải Đăng 2.15s -20dB | Các bạn hỏi cô bán hàng giá bao nhiêu nhé.
+278/943 Ngọc Huyền 1.98s -18dB | Cô ơi, ba quả xoài bao nhiêu tiền ạ?
+279/943 Hải Đăng 2.15s -20dB | Cô nói năm đô. Các bạn trả tiền nào!
+280/943 Ngọc Huyền 2.24s -18dB | Cháu gửi cô tiền ạ. Cháu cảm ơn cô!
+281/943 Ngọc Huyền 0.86s -18dB | Tết Nguyên Đán
+282/943 Ngọc Huyền 0.67s -19dB | lì xì
+283/943 Ngọc Huyền 1.81s -18dB | bánh chưng
+284/943 Ngọc Huyền 0.60s -19dB | hoa đào
+285/943 Ngọc Huyền 0.57s -19dB | chúc Tết
+286/943 Ngọc Huyền 0.60s -20dB | pháo hoa
+287/943 Ngọc Huyền 0.61s -19dB | áo dài
+288/943 Ngọc Huyền 0.66s -19dB | năm mới
+289/943 Ngọc Huyền 1.67s -18dB | Tết là dịp cả gia đình sum họp.
+290/943 Ngọc Huyền 1.89s -18dB | Em mặc áo dài đi chúc Tết thầy cô.
+291/943 Ngọc Huyền 1.82s -18dB | Người Việt gói bánh chưng bằng lá dong.
+292/943 Ngọc Huyền 2.13s -18dB | Em chúc ông bà mạnh khỏe, sống lâu.
+293/943 Ngọc Huyền 2.05s -18dB | Đêm giao thừa, em được xem pháo hoa.
+294/943 Hải Đăng 2.40s -20dB | Sắp đến Tết rồi! Các bạn có vui không?
+295/943 Ngọc Huyền 2.29s -18dB | Mình vui lắm, vì Tết có nhiều trò vui.
+296/943 Hải Đăng 1.56s -19dB | Tết này các bạn đi chúc Tết ai?
+297/943 Ngọc Huyền 1.90s -18dB | Mình đi chúc Tết thầy cô và bạn bè.
+298/943 Hải Đăng 1.44s -19dB | Các bạn chúc thầy cô thế nào?
+299/943 Ngọc Huyền 2.45s -18dB | Em chúc thầy cô năm mới mạnh khỏe, vui vẻ ạ.
+300/943 Hải Đăng 2.52s -19dB | Hay quá! Năm nay các bạn có điều ước gì không?
+301/943 Ngọc Huyền 1.60s -18dB | Mình ước học giỏi tiếng Việt hơn.
+302/943 Ngọc Huyền 0.61s -18dB | môi trường
+303/943 Ngọc Huyền 0.67s -19dB | rác thải
+304/943 Ngọc Huyền 0.65s -19dB | tái chế
+305/943 Ngọc Huyền 1.44s -18dB | trồng cây
+306/943 Ngọc Huyền 0.73s -18dB | tiết kiệm nước
+307/943 Ngọc Huyền 0.59s -19dB | ô nhiễm
+308/943 Ngọc Huyền 0.71s -19dB | túi ni lông
+309/943 Ngọc Huyền 0.56s -20dB | thùng rác
+310/943 Ngọc Huyền 1.53s -18dB | Em bỏ rác vào đúng thùng rác.
+311/943 Ngọc Huyền 2.00s -18dB | Chúng ta nên tắt đèn khi ra khỏi phòng.
+312/943 Ngọc Huyền 1.93s -18dB | Lớp em trồng cây xanh ở sân trường.
+313/943 Ngọc Huyền 2.32s -18dB | Em mang túi vải đi chợ thay cho túi ni lông.
+314/943 Ngọc Huyền 2.81s -18dB | Nếu mọi người cùng tiết kiệm nước, Trái Đất sẽ xanh hơn.
+315/943 Hải Đăng 2.62s -21dB | Các bạn ơi, làm sao để giữ cho Trái Đất xanh?
+316/943 Ngọc Huyền 1.97s -18dB | Mình nghĩ chúng ta nên trồng thêm nhiều cây.
+317/943 Hải Đăng 2.90s -18dB | Đúng rồi! Ở nhà các bạn làm gì để bảo vệ môi trường?
+318/943 Ngọc Huyền 2.30s -18dB | Ở nhà, mình phân loại rác để tái chế.
+319/943 Hải Đăng 2.07s -20dB | Giỏi quá! Còn khi đánh răng thì sao?
+320/943 Ngọc Huyền 1.78s -18dB | Mình khóa vòi nước để tiết kiệm nước.
+321/943 Hải Đăng 1.67s -20dB | Các bạn đúng là bạn của thiên nhiên!
+322/943 Ngọc Huyền 2.37s -18dB | Cảm ơn Trâu Con, mình sẽ cố gắng hơn nữa.
+323/943 Ngọc Huyền 0.71s -18dB | kỳ nghỉ hè
+324/943 Ngọc Huyền 0.61s -19dB | bãi biển
+325/943 Ngọc Huyền 0.62s -19dB | cắm trại
+326/943 Ngọc Huyền 0.52s -19dB | du lịch
+327/943 Ngọc Huyền 0.60s -19dB | máy bay
+328/943 Ngọc Huyền 0.62s -19dB | về quê
+329/943 Ngọc Huyền 0.61s -19dB | chụp ảnh
+330/943 Ngọc Huyền 0.54s -19dB | kỷ niệm
+331/943 Ngọc Huyền 2.42s -18dB | Kỳ nghỉ hè này, em được về quê thăm ông bà.
+332/943 Ngọc Huyền 1.78s -18dB | Gia đình em đi cắm trại bên hồ.
+333/943 Ngọc Huyền 1.83s -18dB | Em đi máy bay lần đầu nên hơi sợ.
+334/943 Ngọc Huyền 1.92s -18dB | Ở bãi biển, em xây lâu đài cát.
+335/943 Ngọc Huyền 1.88s -18dB | Em chụp nhiều ảnh để làm kỷ niệm.
+336/943 Hải Đăng 1.65s -18dB | Kỳ nghỉ hè vừa rồi các bạn đi đâu?
+337/943 Ngọc Huyền 1.94s -18dB | Mình đi Việt Nam du lịch cùng gia đình.
+338/943 Hải Đăng 2.08s -19dB | Ôi, thích quá! Các bạn đi bằng gì?
+339/943 Ngọc Huyền 1.63s -18dB | Mình đi máy bay hơn hai mươi tiếng.
+340/943 Hải Đăng 1.73s -18dB | Ở Việt Nam các bạn thích nhất điều gì?
+341/943 Ngọc Huyền 2.40s -18dB | Mình thích nhất là được ăn món ăn đường phố.
+342/943 Hải Đăng 1.49s -18dB | Hè sau các bạn muốn đi đâu?
+343/943 Ngọc Huyền 1.89s -18dB | Hè sau mình muốn đi cắm trại trên núi.
+344/943 Ngọc Huyền 0.64s -19dB | giới thiệu
+345/943 Ngọc Huyền 0.66s -19dB | bản thân
+346/943 Ngọc Huyền 0.50s -18dB | tính cách
+347/943 Ngọc Huyền 0.55s -19dB | điểm mạnh
+348/943 Ngọc Huyền 0.69s -20dB | song ngữ
+349/943 Ngọc Huyền 0.54s -19dB | trung học
+350/943 Ngọc Huyền 0.57s -19dB | tình nguyện
+351/943 Ngọc Huyền 0.60s -19dB | tự tin
+352/943 Ngọc Huyền 2.29s -18dB | Xin phép cho em giới thiệu đôi nét về bản thân.
+353/943 Ngọc Huyền 2.85s -18dB | Em đang học lớp chín tại một trường trung học ở Toronto.
+354/943 Ngọc Huyền 1.94s -18dB | Em nói được cả tiếng Anh lẫn tiếng Việt.
+355/943 Ngọc Huyền 2.85s -18dB | Ước mơ của em là trở thành bác sĩ để giúp đỡ mọi người.
+356/943 Ngọc Huyền 3.01s -18dB | Ngoài giờ học, em tham gia hoạt động tình nguyện ở thư viện.
+357/943 Hải Đăng 3.09s -18dB | Chào các bạn! Các bạn giới thiệu một chút về mình nhé?
+358/943 Ngọc Huyền 3.22s -18dB | Chào Trâu Con! Mình là học sinh trung học và đang học tiếng Việt.
+359/943 Hải Đăng 1.75s -19dB | Vì sao các bạn muốn học tiếng Việt?
+360/943 Ngọc Huyền 3.36s -18dB | Mình muốn nói chuyện được với bạn bè người Việt và hiểu thêm về văn hóa.
+361/943 Hải Đăng 2.77s -20dB | Thật ý nghĩa! Các bạn có ước mơ gì cho tương lai?
+362/943 Ngọc Huyền 2.49s -18dB | Mình mơ ước trở thành kỹ sư để xây những cây cầu.
+363/943 Hải Đăng 2.06s -20dB | Các bạn thấy học hai ngôn ngữ có khó không?
+364/943 Ngọc Huyền 2.96s -18dB | Có lúc khó, nhưng biết hai ngôn ngữ giúp mình tự tin hơn.
+365/943 Ngọc Huyền 0.60s -19dB | quê hương
+366/943 Ngọc Huyền 0.53s -19dB | đất nước
+367/943 Ngọc Huyền 0.55s -19dB | thủ đô
+368/943 Ngọc Huyền 0.86s -18dB | ruộng bậc thang
+369/943 Ngọc Huyền 0.77s -18dB | vịnh Hạ Long
+370/943 Ngọc Huyền 0.55s -19dB | miền Bắc
+371/943 Ngọc Huyền 0.61s -18dB | miền Trung
+372/943 Ngọc Huyền 0.58s -20dB | miền Nam
+373/943 Ngọc Huyền 2.75s -18dB | Việt Nam có hình chữ S, trải dài từ Bắc vào Nam.
+374/943 Ngọc Huyền 1.59s -18dB | Hà Nội là thủ đô của Việt Nam.
+375/943 Ngọc Huyền 2.54s -18dB | Vịnh Hạ Long nổi tiếng với hàng nghìn hòn đảo đá vôi.
+376/943 Ngọc Huyền 2.56s -18dB | Mỗi miền có giọng nói và món ăn riêng rất thú vị.
+377/943 Ngọc Huyền 2.93s -18dB | Dù sống ở xa, em vẫn luôn muốn tìm hiểu về Việt Nam.
+378/943 Hải Đăng 1.97s -18dB | Các bạn đã bao giờ đến Việt Nam chưa?
+379/943 Ngọc Huyền 2.15s -18dB | Mình đến rồi, mình đã đi thăm miền Trung.
+380/943 Hải Đăng 1.57s -18dB | Miền Trung có những nơi nào đẹp?
+381/943 Ngọc Huyền 2.25s -18dB | Mình rất thích phố cổ Hội An và biển Đà Nẵng.
+382/943 Hải Đăng 2.81s -19dB | Nếu giới thiệu Việt Nam cho bạn bè, các bạn sẽ nói gì?
+383/943 Ngọc Huyền 3.04s -18dB | Mình sẽ nói Việt Nam có thiên nhiên đẹp và con người thân thiện.
+384/943 Hải Đăng 2.20s -20dB | Các bạn có muốn mời bạn bè cùng về thăm không?
+385/943 Ngọc Huyền 2.65s -18dB | Có chứ, mình muốn đưa các bạn đi ăn phở ở Hà Nội.
+386/943 Ngọc Huyền 1.26s -18dB | ẩm thực
+387/943 Ngọc Huyền 0.61s -18dB | nước mắm
+388/943 Ngọc Huyền 0.96s -19dB | gỏi cuốn
+389/943 Ngọc Huyền 0.64s -19dB | bún chả
+390/943 Ngọc Huyền 0.67s -20dB | đặc sản
+391/943 Ngọc Huyền 0.56s -19dB | hương vị
+392/943 Ngọc Huyền 0.52s -19dB | công thức
+393/943 Ngọc Huyền 0.62s -18dB | nguyên liệu
+394/943 Ngọc Huyền 2.56s -18dB | Ẩm thực Việt Nam nổi tiếng vì tươi ngon và cân bằng.
+395/943 Ngọc Huyền 2.74s -18dB | Gỏi cuốn gồm bánh tráng, bún, rau sống và tôm.
+396/943 Ngọc Huyền 2.49s -18dB | Theo em, nước mắm là linh hồn của món ăn Việt.
+397/943 Ngọc Huyền 1.86s -18dB | Mỗi vùng miền đều có đặc sản riêng.
+398/943 Ngọc Huyền 3.14s -18dB | Cuối tuần này, em sẽ thử nấu bún chả theo công thức của cô giáo.
+399/943 Hải Đăng 2.13s -20dB | Theo các bạn, món ăn Việt nào ngon nhất?
+400/943 Ngọc Huyền 2.47s -18dB | Theo mình, phở ngon nhất vì nước dùng rất thơm.
+401/943 Hải Đăng 1.89s -20dB | Các bạn đã bao giờ tự nấu món Việt chưa?
+402/943 Ngọc Huyền 2.19s -18dB | Mình đã cùng các bạn làm gỏi cuốn ở lớp học.
+403/943 Hải Đăng 2.04s -20dB | Bạn bè của các bạn có thích món Việt không?
+404/943 Ngọc Huyền 2.42s -18dB | Họ rất thích, nhất là bánh mì và gỏi cuốn.
+405/943 Hải Đăng 2.54s -18dB | Nếu mở một quán ăn, các bạn sẽ bán món gì?
+406/943 Ngọc Huyền 2.92s -18dB | Mình sẽ bán bún chả, vì ở đây ít người biết món này.
+407/943 Ngọc Huyền 0.69s -19dB | văn hóa
+408/943 Ngọc Huyền 0.59s -19dB | truyền thống
+409/943 Ngọc Huyền 0.59s -20dB | bản sắc
+410/943 Ngọc Huyền 0.56s -19dB | phong tục
+411/943 Ngọc Huyền 1.42s -18dB | cộng đồng
+412/943 Ngọc Huyền 0.54s -18dB | tôn trọng
+413/943 Ngọc Huyền 0.59s -19dB | học hỏi
+414/943 Ngọc Huyền 0.65s -19dB | giữ gìn
+415/943 Ngọc Huyền 2.72s -18dB | Em sống ở Canada và đang học thêm tiếng Việt.
+416/943 Ngọc Huyền 3.11s -18dB | Ở lớp tiếng Việt, em nói tiếng Việt với thầy cô và các bạn.
+417/943 Ngọc Huyền 3.00s -18dB | Lớp em vừa học về Tết Nguyên Đán, vừa học về lễ Tạ ơn.
+418/943 Ngọc Huyền 3.22s -18dB | Biết hai nền văn hóa giúp em hiểu và tôn trọng người khác hơn.
+419/943 Ngọc Huyền 2.68s -18dB | Cộng đồng người Việt ở Toronto thường tổ chức hội chợ Tết.
+420/943 Hải Đăng 2.36s -21dB | Các bạn thấy học về một nền văn hóa mới thế nào?
+421/943 Ngọc Huyền 2.69s -18dB | Mình thấy thú vị, vì mình được học hỏi nhiều điều mới.
+422/943 Hải Đăng 1.99s -18dB | Có lúc nào các bạn thấy khó khăn không?
+423/943 Ngọc Huyền 2.98s -18dB | Đôi khi mình quên từ tiếng Việt khi nói chuyện với bạn bè.
+424/943 Hải Đăng 1.52s -18dB | Lúc đó các bạn làm thế nào?
+425/943 Ngọc Huyền 2.31s -18dB | Mình hỏi lại bạn và ghi từ mới vào sổ tay.
+426/943 Hải Đăng 1.80s -21dB | Các bạn thích phong tục nào của người Việt?
+427/943 Ngọc Huyền 2.58s -18dB | Mình thích phong tục chúc Tết và lì xì cho các em nhỏ.
+428/943 Ngọc Huyền 0.53s -18dB | công nghệ
+429/943 Ngọc Huyền 0.58s -19dB | điện thoại
+430/943 Ngọc Huyền 0.77s -19dB | mạng xã hội
+431/943 Ngọc Huyền 0.94s -19dB | trí tuệ nhân tạo
+432/943 Ngọc Huyền 0.59s -19dB | thông tin
+433/943 Ngọc Huyền 0.59s -19dB | an toàn
+434/943 Ngọc Huyền 1.41s -18dB | mật khẩu
+435/943 Ngọc Huyền 0.54s -19dB | người lạ
+436/943 Ngọc Huyền 2.09s -18dB | Công nghệ giúp em học tiếng Việt dễ dàng hơn.
+437/943 Ngọc Huyền 2.06s -18dB | Em không chia sẻ mật khẩu với bất kỳ ai.
+438/943 Ngọc Huyền 2.53s -18dB | Trước khi tin một thông tin, em kiểm tra lại nguồn.
+439/943 Ngọc Huyền 2.60s -18dB | Theo em, dùng điện thoại quá nhiều không tốt cho mắt.
+440/943 Ngọc Huyền 2.60s -18dB | Mỗi tối, em giới hạn thời gian dùng mạng xã hội.
+441/943 Hải Đăng 1.87s -21dB | Các bạn thường dùng điện thoại để làm gì?
+442/943 Ngọc Huyền 2.65s -18dB | Mình dùng điện thoại để học bài và nhắn tin cho bạn bè.
+443/943 Hải Đăng 2.46s -20dB | Theo các bạn, mạng xã hội có lợi hay có hại?
+444/943 Ngọc Huyền 2.80s -18dB | Mình nghĩ có cả lợi lẫn hại, tùy cách mình sử dụng.
+445/943 Hải Đăng 2.36s -19dB | Nếu một người lạ trên mạng hỏi địa chỉ nhà thì sao?
+446/943 Ngọc Huyền 2.16s -18dB | Mình sẽ không trả lời và báo ngay cho bố mẹ.
+447/943 Hải Đăng 3.00s -19dB | Giỏi lắm! Các bạn có lời khuyên nào cho các em nhỏ không?
+448/943 Ngọc Huyền 2.73s -18dB | Các em nên dùng mạng vừa phải và luôn hỏi ý kiến người lớn.
+449/943 Ngọc Huyền 0.55s -19dB | nghề nghiệp
+450/943 Ngọc Huyền 0.59s -19dB | ước mơ
+451/943 Ngọc Huyền 0.63s -19dB | kỹ sư
+452/943 Ngọc Huyền 0.67s -19dB | giáo viên
+453/943 Ngọc Huyền 0.58s -19dB | y tá
+454/943 Ngọc Huyền 0.86s -18dB | lập trình viên
+455/943 Ngọc Huyền 0.61s -19dB | doanh nhân
+456/943 Ngọc Huyền 0.51s -18dB | kinh nghiệm
+457/943 Ngọc Huyền 2.44s -18dB | Nghề nào cũng đáng quý nếu mình làm bằng cả trái tim.
+458/943 Ngọc Huyền 2.71s -18dB | Em muốn trở thành giáo viên dạy tiếng Việt cho trẻ em.
+459/943 Ngọc Huyền 2.72s -18dB | Để làm lập trình viên, em cần học giỏi môn toán.
+460/943 Ngọc Huyền 2.44s -18dB | Mùa hè này, em đi làm thêm để có kinh nghiệm.
+461/943 Ngọc Huyền 2.35s -18dB | Bố mẹ luôn ủng hộ em theo đuổi ước mơ của mình.
+462/943 Hải Đăng 1.52s -18dB | Lớn lên các bạn muốn làm nghề gì?
+463/943 Ngọc Huyền 2.26s -18dB | Mình muốn trở thành y tá để chăm sóc người bệnh.
+464/943 Hải Đăng 1.54s -19dB | Vì sao các bạn chọn nghề đó?
+465/943 Ngọc Huyền 3.00s -18dB | Vì mình thích giúp đỡ người khác và tìm hiểu về cơ thể con người.
+466/943 Hải Đăng 1.91s -21dB | Các bạn cần chuẩn bị những gì cho nghề này?
+467/943 Ngọc Huyền 3.00s -18dB | Mình cần học tốt môn sinh học và rèn luyện tính kiên nhẫn.
+468/943 Hải Đăng 1.96s -19dB | Biết tiếng Việt thì nghề này có lợi gì?
+469/943 Ngọc Huyền 2.69s -18dB | Mình có thể giúp các cụ người Việt chưa nói được tiếng Anh.
+470/943 Ngọc Huyền 0.63s -19dB | rất vui
+471/943 Ngọc Huyền 0.52s -19dB | vâng ạ
+472/943 Ngọc Huyền 0.78s -20dB | hẹn gặp lại
+473/943 Ngọc Huyền 0.71s -19dB | Xin chào.
+474/943 Ngọc Huyền 1.34s -18dB | Chào anh, chào chị.
+475/943 Ngọc Huyền 0.88s -19dB | Tôi tên là An.
+476/943 Ngọc Huyền 0.95s -18dB | Cảm ơn anh nhiều.
+477/943 Ngọc Huyền 1.44s -18dB | Xin lỗi, tôi không hiểu.
+478/943 Ngọc Huyền 1.26s -19dB | Xin chị nói chậm lại.
+479/943 Ngọc Huyền 1.44s -18dB | Tạm biệt, hẹn gặp lại.
+480/943 Hải Đăng 1.66s -19dB | Xin chào! Mình là Trâu Con.
+481/943 Ngọc Huyền 1.89s -18dB | Chào Trâu Con. Tôi tên là An.
+482/943 Hải Đăng 1.22s -20dB | Rất vui được gặp các bạn.
+483/943 Ngọc Huyền 0.94s -18dB | Tôi cũng rất vui.
+484/943 Hải Đăng 1.18s -19dB | Hẹn gặp lại các bạn nhé!
+485/943 Ngọc Huyền 1.00s -18dB | Vâng, tạm biệt.
+486/943 Ngọc Huyền 1.39s -18dB | học viên
+487/943 Ngọc Huyền 0.55s -19dB | câu hỏi
+488/943 Ngọc Huyền 0.56s -20dB | bài tập
+489/943 Ngọc Huyền 0.57s -20dB | nhắc lại
+490/943 Ngọc Huyền 0.97s -18dB | Tôi học tiếng Việt.
+491/943 Ngọc Huyền 1.12s -18dB | Tôi là học viên mới.
+492/943 Ngọc Huyền 1.07s -18dB | Tôi có một câu hỏi.
+493/943 Ngọc Huyền 1.10s -18dB | Từ này nghĩa là gì?
+494/943 Ngọc Huyền 1.38s -18dB | Cái này tiếng Việt là gì?
+495/943 Ngọc Huyền 1.38s -18dB | Xin nhắc lại một lần nữa.
+496/943 Ngọc Huyền 1.26s -18dB | Vâng, tôi hiểu rồi.
+497/943 Hải Đăng 2.24s -21dB | Chào các bạn! Hôm nay chúng ta học từ mới.
+498/943 Ngọc Huyền 1.77s -18dB | Xin lỗi, tôi có một câu hỏi.
+499/943 Hải Đăng 1.34s -19dB | Vâng, các bạn hỏi đi.
+500/943 Ngọc Huyền 1.34s -18dB | Từ "quyển sách" nghĩa là gì?
+501/943 Hải Đăng 1.04s -19dB | "Quyển sách" nghĩa là "book".
+502/943 Ngọc Huyền 1.89s -18dB | Vâng, tôi hiểu rồi. Cảm ơn.
+503/943 Ngọc Huyền 0.65s -19dB | sinh viên
+504/943 Ngọc Huyền 0.66s -19dB | nhân viên
+505/943 Ngọc Huyền 1.42s -18dB | công ty
+506/943 Ngọc Huyền 0.64s -19dB | thành phố
+507/943 Ngọc Huyền 0.52s -19dB | quốc tịch
+508/943 Ngọc Huyền 0.73s -19dB | làm quen
+509/943 Ngọc Huyền 1.44s -18dB | Tôi là sinh viên năm thứ hai.
+510/943 Ngọc Huyền 1.66s -18dB | Tôi làm việc ở một công ty du lịch.
+511/943 Ngọc Huyền 1.93s -18dB | Tôi đang sống ở thành phố Toronto.
+512/943 Ngọc Huyền 1.52s -18dB | Tôi học tiếng Việt được ba tháng.
+513/943 Ngọc Huyền 1.57s -18dB | Rất vui được làm quen với anh.
+514/943 Ngọc Huyền 1.28s -18dB | Anh có nói tiếng Anh không?
+515/943 Ngọc Huyền 1.58s -19dB | Sở thích của tôi là chụp ảnh.
+516/943 Hải Đăng 1.90s -20dB | Chào các bạn! Các bạn tên là gì?
+517/943 Ngọc Huyền 1.98s -18dB | Chào Trâu Con. Tôi tên là Lan.
+518/943 Hải Đăng 1.36s -18dB | Các bạn đang sống ở đâu?
+519/943 Ngọc Huyền 1.80s -18dB | Tôi đang sống ở thành phố Montréal.
+520/943 Hải Đăng 1.12s -19dB | Các bạn làm nghề gì?
+521/943 Ngọc Huyền 1.25s -18dB | Tôi là nhân viên ngân hàng.
+522/943 Hải Đăng 1.80s -20dB | Các bạn có thích học tiếng Việt không?
+523/943 Ngọc Huyền 1.76s -18dB | Có, tôi rất thích học tiếng Việt.
+524/943 Ngọc Huyền 0.78s -19dB | anh chị em
+525/943 Ngọc Huyền 0.58s -19dB | đồng nghiệp
+526/943 Ngọc Huyền 0.69s -19dB | hàng xóm
+527/943 Ngọc Huyền 1.43s -19dB | bạn thân
+528/943 Ngọc Huyền 0.66s -19dB | vui tính
+529/943 Ngọc Huyền 0.61s -18dB | chăm chỉ
+530/943 Ngọc Huyền 1.39s -18dB | Gia đình tôi có năm người.
+531/943 Ngọc Huyền 1.84s -18dB | Tôi có một chị gái và một em trai.
+532/943 Ngọc Huyền 1.65s -18dB | Bố mẹ tôi sống ở Vancouver.
+533/943 Ngọc Huyền 1.30s -18dB | Đây là đồng nghiệp của tôi.
+534/943 Ngọc Huyền 1.23s -19dB | Chị có anh chị em không?
+535/943 Ngọc Huyền 1.62s -18dB | Bạn thân của tôi rất vui tính.
+536/943 Ngọc Huyền 1.54s -18dB | Hàng xóm của tôi rất tốt bụng.
+537/943 Hải Đăng 1.47s -18dB | Gia đình các bạn có mấy người?
+538/943 Ngọc Huyền 1.38s -18dB | Gia đình tôi có bốn người.
+539/943 Hải Đăng 1.55s -19dB | Các bạn có anh chị em không?
+540/943 Ngọc Huyền 1.55s -18dB | Có, tôi có một anh trai.
+541/943 Hải Đăng 1.43s -19dB | Anh trai các bạn làm nghề gì?
+542/943 Ngọc Huyền 1.51s -18dB | Anh ấy là kỹ sư phần mềm.
+543/943 Hải Đăng 1.78s -18dB | Cuối tuần gia đình các bạn thường làm gì?
+544/943 Ngọc Huyền 1.51s -18dB | Chúng tôi thường ăn tối cùng nhau.
+545/943 Ngọc Huyền 0.61s -19dB | thực đơn
+546/943 Ngọc Huyền 0.70s -19dB | gọi món
+547/943 Ngọc Huyền 0.63s -19dB | tính tiền
+548/943 Ngọc Huyền 0.36s -18dB | đắt
+549/943 Ngọc Huyền 0.47s -18dB | rẻ
+550/943 Ngọc Huyền 0.70s -19dB | giảm giá
