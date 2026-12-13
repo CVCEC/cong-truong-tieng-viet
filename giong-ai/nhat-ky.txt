@@ -1,152 +1,3 @@
-Luyện nói: 943 câu · cần tạo 943 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Nạp VieNeu 3.8.7: 12.7 giây; backend=onnx
-  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
-  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim (chưa ghim)
-1/943 Ngọc Huyền 0.58s -19dB | cái đầu
-2/943 Ngọc Huyền 0.52s -19dB | đôi mắt
-3/943 Ngọc Huyền 0.57s -19dB | cái mũi
-4/943 Ngọc Huyền 0.56s -19dB | cái miệng
-5/943 Ngọc Huyền 0.61s -19dB | đôi tai
-6/943 Ngọc Huyền 0.63s -19dB | bàn tay
-7/943 Ngọc Huyền 0.65s -19dB | bàn chân
-8/943 Ngọc Huyền 0.55s -19dB | cái bụng
-9/943 Ngọc Huyền 0.76s -19dB | Đây là mắt.
-10/943 Ngọc Huyền 0.89s -18dB | Em có hai tay.
-11/943 Ngọc Huyền 0.85s -18dB | Em vỗ tay.
-12/943 Ngọc Huyền 0.98s -18dB | Mũi em nhỏ xinh.
-13/943 Ngọc Huyền 0.95s -18dB | Em rửa tay sạch.
-14/943 Hải Đăng 1.22s -18dB | Các bạn chỉ vào mũi nào!
-15/943 Ngọc Huyền 0.80s -19dB | Đây là mũi.
-16/943 Hải Đăng 1.59s -19dB | Giỏi quá! Còn tai ở đâu?
-17/943 Ngọc Huyền 0.72s -18dB | Đây là tai.
-18/943 Ngọc Huyền 0.54s -19dB | màu đỏ
-19/943 Ngọc Huyền 0.68s -19dB | màu xanh
-20/943 Ngọc Huyền 1.31s -18dB | màu vàng
-21/943 Ngọc Huyền 0.64s -19dB | màu trắng
-22/943 Ngọc Huyền 0.61s -18dB | màu đen
-23/943 Ngọc Huyền 1.37s -18dB | màu hồng
-24/943 Ngọc Huyền 1.44s -18dB | màu tím
-25/943 Ngọc Huyền 1.22s -18dB | cầu vồng
-26/943 Ngọc Huyền 0.89s -19dB | Quả táo màu đỏ.
-27/943 Ngọc Huyền 1.06s -19dB | Bầu trời màu xanh.
-28/943 Ngọc Huyền 0.92s -18dB | Em thích màu hồng.
-29/943 Ngọc Huyền 0.97s -18dB | Con mèo màu đen.
-30/943 Ngọc Huyền 1.05s -18dB | Cầu vồng đẹp quá!
-31/943 Hải Đăng 1.42s -20dB | Lá cây màu gì hả các bạn?
-32/943 Ngọc Huyền 1.03s -18dB | Lá cây màu xanh.
-33/943 Hải Đăng 1.97s -18dB | Đúng rồi! Các bạn thích màu gì?
-34/943 Ngọc Huyền 1.01s -18dB | Mình thích màu vàng.
-35/943 Ngọc Huyền 0.56s -19dB | số một
-36/943 Ngọc Huyền 0.73s -19dB | số hai
-37/943 Ngọc Huyền 0.59s -20dB | số ba
-38/943 Ngọc Huyền 0.68s -19dB | số bốn
-39/943 Ngọc Huyền 0.62s -19dB | số năm
-40/943 Ngọc Huyền 0.70s -19dB | số sáu
-41/943 Ngọc Huyền 0.61s -19dB | số bảy
-42/943 Ngọc Huyền 0.70s -19dB | số mười
-43/943 Ngọc Huyền 1.46s -18dB | Một, hai, ba, bốn.
-44/943 Ngọc Huyền 1.11s -18dB | Em có một quả bóng.
-45/943 Ngọc Huyền 1.14s -19dB | Em có ba con gà.
-46/943 Ngọc Huyền 1.03s -18dB | Em có bốn cái bút.
-47/943 Ngọc Huyền 1.15s -18dB | Em có mười ngón tay.
-48/943 Hải Đăng 1.31s -20dB | Các bạn đếm cùng mình nhé!
-49/943 Ngọc Huyền 1.71s -18dB | Một, hai, ba, bốn, năm.
-50/943 Hải Đăng 2.21s -21dB | Giỏi quá! Các bạn có mấy ngón tay?
-51/943 Ngọc Huyền 1.12s -18dB | Mình có mười ngón tay.
-52/943 Ngọc Huyền 0.56s -19dB | quả bóng
-53/943 Ngọc Huyền 0.59s -19dB | búp bê
-54/943 Ngọc Huyền 0.62s -19dB | ô tô
-55/943 Ngọc Huyền 0.61s -19dB | gấu bông
-56/943 Ngọc Huyền 0.61s -19dB | xếp hình
-57/943 Ngọc Huyền 0.61s -19dB | cánh diều
-58/943 Ngọc Huyền 0.65s -19dB | bút màu
-59/943 Ngọc Huyền 0.63s -19dB | đồ chơi
-60/943 Ngọc Huyền 0.83s -19dB | Em chơi bóng.
-61/943 Ngọc Huyền 0.94s -18dB | Đây là búp bê.
-62/943 Ngọc Huyền 0.80s -18dB | Em thả diều.
-63/943 Ngọc Huyền 0.96s -18dB | Ô tô chạy nhanh.
-64/943 Ngọc Huyền 0.93s -18dB | Em cất đồ chơi.
-65/943 Hải Đăng 1.09s -19dB | Các bạn thích chơi gì?
-66/943 Ngọc Huyền 1.05s -18dB | Mình thích chơi bóng.
-67/943 Hải Đăng 0.96s -21dB | Mình cùng chơi nhé!
-68/943 Ngọc Huyền 1.31s -18dB | Vâng, mình chơi nào!
-69/943 Ngọc Huyền 0.67s -20dB | quả táo
-70/943 Ngọc Huyền 0.63s -20dB | quả cam
-71/943 Ngọc Huyền 0.61s -19dB | quả nho
-72/943 Ngọc Huyền 0.60s -19dB | dưa hấu
-73/943 Ngọc Huyền 0.69s -19dB | quả xoài
-74/943 Ngọc Huyền 0.64s -19dB | quả dâu
-75/943 Ngọc Huyền 0.61s -19dB | quả lê
-76/943 Ngọc Huyền 0.61s -19dB | quả dừa
-77/943 Ngọc Huyền 0.97s -18dB | Em ăn quả táo.
-78/943 Ngọc Huyền 1.07s -19dB | Quả cam tròn tròn.
-79/943 Ngọc Huyền 1.00s -18dB | Dưa hấu ngọt quá!
-80/943 Ngọc Huyền 1.02s -18dB | Em thích quả xoài.
-81/943 Ngọc Huyền 0.98s -18dB | Em rửa quả nho.
-82/943 Hải Đăng 1.28s -19dB | Các bạn muốn ăn quả gì?
-83/943 Ngọc Huyền 1.18s -18dB | Mình muốn ăn quả cam.
-84/943 Hải Đăng 1.20s -19dB | Quả cam có ngon không?
-85/943 Ngọc Huyền 0.98s -19dB | Quả cam ngon lắm!
-86/943 Ngọc Huyền 0.57s -19dB | vui vẻ
-87/943 Ngọc Huyền 0.62s -18dB | buồn bã
-88/943 Ngọc Huyền 0.68s -20dB | sợ hãi
-89/943 Ngọc Huyền 0.54s -19dB | tức giận
-90/943 Ngọc Huyền 0.65s -19dB | mệt mỏi
-91/943 Ngọc Huyền 0.57s -19dB | buồn ngủ
-92/943 Ngọc Huyền 0.58s -20dB | khóc nhè
-93/943 Ngọc Huyền 0.65s -19dB | cười tươi
-94/943 Ngọc Huyền 0.82s -19dB | Em vui quá!
-95/943 Ngọc Huyền 0.94s -18dB | Em buồn ngủ rồi.
-96/943 Ngọc Huyền 0.96s -18dB | Em cười thật tươi.
-97/943 Ngọc Huyền 0.99s -19dB | Bạn đừng khóc nhé.
-98/943 Ngọc Huyền 1.13s -18dB | Em ôm mẹ thật chặt.
-99/943 Hải Đăng 1.44s -20dB | Hôm nay các bạn vui hay buồn?
-100/943 Ngọc Huyền 0.79s -19dB | Mình vui lắm!
-101/943 Hải Đăng 1.84s -19dB | Mình cũng vui! Mình cười nào!
-102/943 Ngọc Huyền 1.02s -18dB | Mình cười thật tươi!
-103/943 Ngọc Huyền 0.69s -20dB | xin chào
-104/943 Ngọc Huyền 0.53s -19dB | tạm biệt
-105/943 Ngọc Huyền 0.57s -19dB | cảm ơn
-106/943 Ngọc Huyền 0.60s -19dB | xin lỗi
-107/943 Ngọc Huyền 0.65s -19dB | không sao
-108/943 Ngọc Huyền 0.68s -19dB | bạn bè
-109/943 Ngọc Huyền 0.60s -20dB | cô giáo
-110/943 Ngọc Huyền 0.61s -19dB | thầy giáo
-111/943 Ngọc Huyền 0.94s -19dB | Em chào cô ạ.
-112/943 Ngọc Huyền 1.02s -19dB | Em cảm ơn cô ạ.
-113/943 Ngọc Huyền 1.09s -19dB | Hẹn gặp lại các bạn.
-114/943 Ngọc Huyền 1.06s -18dB | Bạn có khỏe không?
-115/943 Ngọc Huyền 1.49s -18dB | Mình khỏe, cảm ơn bạn.
-116/943 Hải Đăng 1.72s -19dB | Chào các bạn! Mình là Trâu Con.
-117/943 Ngọc Huyền 0.84s -19dB | Chào Trâu Con!
-118/943 Hải Đăng 1.41s -18dB | Hôm nay các bạn có khỏe không?
-119/943 Hải Đăng 1.34s -19dB | Mình rất vui được gặp các bạn.
-120/943 Ngọc Huyền 1.01s -18dB | Mình cũng rất vui.
-121/943 Hải Đăng 1.09s -19dB | Tạm biệt các bạn nhé!
-122/943 Ngọc Huyền 0.98s -18dB | Tạm biệt Trâu Con!
-123/943 Ngọc Huyền 0.64s -20dB | gia đình
-124/943 Ngọc Huyền 0.58s -19dB | bố mẹ
-125/943 Ngọc Huyền 0.57s -19dB | ông bà
-126/943 Ngọc Huyền 0.66s -19dB | anh trai
-127/943 Ngọc Huyền 0.63s -20dB | chị gái
-128/943 Ngọc Huyền 0.60s -19dB | em bé
-129/943 Ngọc Huyền 0.61s -18dB | ngôi nhà
-130/943 Ngọc Huyền 0.62s -19dB | yêu thương
-131/943 Ngọc Huyền 1.24s -18dB | Đây là gia đình của em.
-132/943 Ngọc Huyền 1.08s -18dB | Nhà em có bốn người.
-133/943 Ngọc Huyền 0.87s -19dB | Em yêu bố mẹ.
-134/943 Ngọc Huyền 1.29s -18dB | Ông bà sống gần nhà em.
-135/943 Ngọc Huyền 1.18s -18dB | Em giúp mẹ nấu cơm.
-136/943 Hải Đăng 1.26s -19dB | Nhà các bạn có mấy người?
-137/943 Ngọc Huyền 1.15s -18dB | Nhà mình có bốn người.
-138/943 Hải Đăng 2.24s -19dB | Ồ, vui quá! Các bạn có anh chị em không?
-139/943 Ngọc Huyền 1.12s -18dB | Mình có một em bé.
-140/943 Hải Đăng 1.68s -20dB | Các bạn thường làm gì cùng gia đình?
-141/943 Ngọc Huyền 1.36s -18dB | Mình ăn cơm cùng gia đình.
-142/943 Ngọc Huyền 0.53s -19dB | trường học
-143/943 Ngọc Huyền 0.58s -19dB | lớp học
-144/943 Ngọc Huyền 0.56s -19dB | quyển sách
 145/943 Ngọc Huyền 0.51s -19dB | cái bút
 146/943 Ngọc Huyền 0.55s -19dB | bài học
 147/943 Ngọc Huyền 1.42s -18dB | học sinh
@@ -553,3 +404,397 @@ Nạp VieNeu 3.8.7: 12.7 giây; backend=onnx
 548/943 Ngọc Huyền 0.36s -18dB | đắt
 549/943 Ngọc Huyền 0.47s -18dB | rẻ
 550/943 Ngọc Huyền 0.70s -19dB | giảm giá
+551/943 Ngọc Huyền 0.50s -18dB | tiền mặt
+552/943 Ngọc Huyền 0.72s -19dB | thẻ ngân hàng
+553/943 Ngọc Huyền 1.23s -18dB | Cho tôi xem thực đơn.
+554/943 Ngọc Huyền 1.53s -18dB | Tôi muốn gọi một bát phở bò.
+555/943 Ngọc Huyền 1.15s -18dB | Món này có cay không?
+556/943 Ngọc Huyền 1.21s -18dB | Cái áo này bao nhiêu tiền?
+557/943 Ngọc Huyền 2.21s -18dB | Đắt quá, chị bớt cho tôi một chút nhé.
+558/943 Ngọc Huyền 1.30s -18dB | Tôi trả bằng thẻ được không?
+559/943 Ngọc Huyền 1.65s -18dB | Em ơi, tính tiền cho tôi.
+560/943 Hải Đăng 1.58s -20dB | Chào các bạn! Các bạn muốn ăn gì ạ?
+561/943 Ngọc Huyền 1.31s -18dB | Cho tôi một bát phở bò.
+562/943 Hải Đăng 1.66s -19dB | Các bạn có muốn uống gì không?
+563/943 Ngọc Huyền 1.31s -18dB | Cho tôi một cốc trà đá.
+564/943 Hải Đăng 1.80s -18dB | Đây là phở bò và trà đá của các bạn.
+565/943 Ngọc Huyền 2.03s -18dB | Cảm ơn. Tôi trả bằng thẻ được không?
+566/943 Hải Đăng 1.99s -18dB | Được ạ. Tất cả là tám mươi nghìn đồng.
+567/943 Ngọc Huyền 1.84s -18dB | Vâng, gửi em. Phở rất ngon.
+568/943 Ngọc Huyền 0.64s -19dB | ngã tư
+569/943 Ngọc Huyền 0.76s -19dB | rẽ trái
+570/943 Ngọc Huyền 0.68s -20dB | rẽ phải
+571/943 Ngọc Huyền 0.58s -19dB | đi thẳng
+572/943 Ngọc Huyền 0.59s -19dB | xe buýt
+573/943 Ngọc Huyền 0.60s -20dB | ga tàu
+574/943 Ngọc Huyền 0.53s -19dB | cuộc họp
+575/943 Ngọc Huyền 0.53s -19dB | tan làm
+576/943 Ngọc Huyền 1.64s -18dB | Xin lỗi, ga tàu ở đâu ạ?
+577/943 Ngọc Huyền 1.89s -18dB | Anh đi thẳng rồi rẽ trái ở ngã tư.
+578/943 Ngọc Huyền 1.46s -18dB | Từ đây đến đó mất bao lâu?
+579/943 Ngọc Huyền 1.46s -18dB | Tôi thường đi làm bằng xe buýt.
+580/943 Ngọc Huyền 2.25s -18dB | Sáng nay tôi có một cuộc họp lúc chín giờ.
+581/943 Ngọc Huyền 1.85s -18dB | Hôm qua tôi tan làm muộn vì nhiều việc.
+582/943 Ngọc Huyền 1.92s -18dB | Cuối tuần tôi thích đi bộ trong công viên.
+583/943 Hải Đăng 2.39s -19dB | Chào các bạn! Các bạn cần giúp gì không?
+584/943 Ngọc Huyền 1.65s -18dB | Xin lỗi, bưu điện ở đâu ạ?
+585/943 Hải Đăng 2.08s -19dB | Các bạn đi thẳng, đến ngã tư thì rẽ phải.
+586/943 Ngọc Huyền 1.50s -18dB | Từ đây đến đó có xa không?
+587/943 Hải Đăng 2.24s -18dB | Không xa lắm, đi bộ mất khoảng mười phút.
+588/943 Ngọc Huyền 1.50s -18dB | Tôi có thể đi xe buýt không?
+589/943 Hải Đăng 1.84s -18dB | Được, các bạn đi xe buýt số năm.
+590/943 Ngọc Huyền 1.91s -18dB | Cảm ơn nhiều. Chúc một ngày vui vẻ!
+591/943 Ngọc Huyền 0.46s -18dB | bờ
+592/943 Ngọc Huyền 0.44s -18dB | cờ
+593/943 Ngọc Huyền 0.45s -18dB | chờ
+594/943 Ngọc Huyền 0.45s -18dB | dờ
+595/943 Ngọc Huyền 0.41s -18dB | đờ
+596/943 Ngọc Huyền 0.43s -18dB | gờ
+597/943 Ngọc Huyền 0.47s -18dB | di
+598/943 Ngọc Huyền 0.45s -18dB | hờ
+599/943 Ngọc Huyền 0.45s -18dB | khờ
+600/943 Ngọc Huyền 0.44s -18dB | lờ
+601/943 Ngọc Huyền 0.41s -18dB | mờ
+602/943 Ngọc Huyền 0.72s -19dB | nờ
+603/943 Ngọc Huyền 0.47s -18dB | ngờ
+604/943 Ngọc Huyền 0.47s -18dB | nhờ
+605/943 Ngọc Huyền 0.44s -18dB | phờ
+606/943 Ngọc Huyền 0.44s -18dB | quờ
+607/943 Ngọc Huyền 0.46s -18dB | rờ
+608/943 Ngọc Huyền 0.44s -18dB | sờ
+609/943 Ngọc Huyền 0.40s -14dB | tờ
+610/943 Ngọc Huyền 0.43s -18dB | thờ
+611/943 Ngọc Huyền 0.44s -18dB | trờ
+612/943 Ngọc Huyền 0.46s -18dB | vờ
+613/943 Ngọc Huyền 0.51s -19dB | xờ
+614/943 Ngọc Huyền 0.42s -19dB | a
+615/943 Ngọc Huyền 0.44s -19dB | á
+616/943 Ngọc Huyền 0.43s -18dB | ớ
+617/943 Ngọc Huyền 0.42s -18dB | e
+618/943 Ngọc Huyền 0.42s -18dB | ê
+619/943 Ngọc Huyền 0.40s -18dB | i
+620/943 Ngọc Huyền 0.38s -14dB | o
+621/943 Ngọc Huyền 0.42s -18dB | ô
+622/943 Ngọc Huyền 0.42s -18dB | ơ
+623/943 Ngọc Huyền 0.41s -18dB | u
+624/943 Ngọc Huyền 0.38s -15dB | ư
+625/943 Ngọc Huyền 0.44s -18dB | ia
+626/943 Ngọc Huyền 0.42s -18dB | ua
+627/943 Ngọc Huyền 0.41s -18dB | ưa
+628/943 Ngọc Huyền 0.33s -19dB | áp
+629/943 Ngọc Huyền 0.34s -19dB | át
+630/943 Ngọc Huyền 0.38s -20dB | ác
+631/943 Ngọc Huyền 0.90s -25dB | ách
+632/943 Ngọc Huyền 0.44s -19dB | am
+633/943 Ngọc Huyền 0.45s -19dB | an
+634/943 Ngọc Huyền 0.41s -18dB | ang
+635/943 Ngọc Huyền 0.42s -18dB | anh
+636/943 Ngọc Huyền 0.40s -18dB | ai
+637/943 Ngọc Huyền 0.44s -19dB | ao
+638/943 Ngọc Huyền 0.40s -18dB | oa
+639/943 Ngọc Huyền 0.42s -18dB | bà
+640/943 Ngọc Huyền 0.45s -19dB | cá
+641/943 Ngọc Huyền 0.38s -16dB | kẹo
+642/943 Ngọc Huyền 0.44s -18dB | chó
+643/943 Ngọc Huyền 0.48s -19dB | dê
+644/943 Ngọc Huyền 0.49s -19dB | đỏ
+645/943 Ngọc Huyền 0.45s -19dB | gà
+646/943 Ngọc Huyền 0.44s -18dB | ghế
+647/943 Ngọc Huyền 0.44s -19dB | giỏ
+648/943 Ngọc Huyền 0.41s -18dB | hoa
+649/943 Ngọc Huyền 0.47s -18dB | khế
+650/943 Ngọc Huyền 0.45s -19dB | lá
+651/943 Ngọc Huyền 0.41s -18dB | mẹ
+652/943 Ngọc Huyền 0.44s -18dB | nơ
+653/943 Ngọc Huyền 0.41s -18dB | ngựa
+654/943 Ngọc Huyền 0.50s -19dB | nghé
+655/943 Ngọc Huyền 0.47s -18dB | nhà
+656/943 Ngọc Huyền 0.41s -18dB | phở
+657/943 Ngọc Huyền 0.41s -18dB | quà
+658/943 Ngọc Huyền 0.44s -18dB | rổ
+659/943 Ngọc Huyền 0.43s -18dB | sẻ
+660/943 Ngọc Huyền 0.38s -14dB | tô
+661/943 Ngọc Huyền 0.40s -18dB | thỏ
+662/943 Ngọc Huyền 0.46s -18dB | tre
+663/943 Ngọc Huyền 0.47s -19dB | voi
+664/943 Ngọc Huyền 0.46s -19dB | xe
+665/943 Ngọc Huyền 0.45s -19dB | ba
+666/943 Ngọc Huyền 0.40s -20dB | ăn
+667/943 Ngọc Huyền 1.04s -17dB | cân
+668/943 Ngọc Huyền 0.42s -18dB | bi
+669/943 Ngọc Huyền 0.43s -18dB | ý
+670/943 Ngọc Huyền 0.48s -19dB | bò
+671/943 Ngọc Huyền 0.39s -15dB | cô
+672/943 Ngọc Huyền 0.93s -18dB | thu
+673/943 Ngọc Huyền 0.44s -18dB | thư
+674/943 Ngọc Huyền 0.47s -18dB | mía
+675/943 Ngọc Huyền 0.41s -18dB | tiên
+676/943 Ngọc Huyền 0.39s -16dB | cua
+677/943 Ngọc Huyền 0.45s -18dB | chuông
+678/943 Ngọc Huyền 0.48s -18dB | mưa
+679/943 Ngọc Huyền 0.45s -18dB | vườn
+680/943 Ngọc Huyền 0.40s -15dB | thuỷ
+681/943 Ngọc Huyền 0.39s -15dB | đẹp
+682/943 Ngọc Huyền 0.38s -20dB | mặt
+683/943 Ngọc Huyền 0.36s -18dB | học
+684/943 Ngọc Huyền 0.39s -17dB | sách
+685/943 Ngọc Huyền 0.50s -19dB | bàn
+686/943 Ngọc Huyền 0.46s -19dB | vàng
+687/943 Ngọc Huyền 0.52s -19dB | xanh
+688/943 Ngọc Huyền 0.42s -19dB | tai
+689/943 Ngọc Huyền 0.44s -19dB | tay
+690/943 Ngọc Huyền 0.37s -16dB | cao
+691/943 Ngọc Huyền 0.46s -19dB | rau
+692/943 Ngọc Huyền 0.59s -19dB | thanh ngang
+693/943 Ngọc Huyền 0.49s -19dB | ma
+694/943 Ngọc Huyền 0.61s -19dB | thanh huyền
+695/943 Ngọc Huyền 0.44s -18dB | huyền
+696/943 Ngọc Huyền 0.40s -18dB | mà
+697/943 Ngọc Huyền 0.57s -19dB | thanh sắc
+698/943 Ngọc Huyền 0.40s -20dB | sắc
+699/943 Ngọc Huyền 0.44s -19dB | má
+700/943 Ngọc Huyền 0.59s -19dB | thanh hỏi
+701/943 Ngọc Huyền 0.40s -18dB | hỏi
+702/943 Ngọc Huyền 0.42s -19dB | mả
+703/943 Ngọc Huyền 0.59s -19dB | thanh ngã
+704/943 Ngọc Huyền 0.43s -19dB | ngã
+705/943 Ngọc Huyền 0.46s -19dB | mã
+706/943 Ngọc Huyền 0.56s -19dB | thanh nặng
+707/943 Ngọc Huyền 0.40s -18dB | nặng
+708/943 Ngọc Huyền 0.40s -15dB | mạ
+709/943 Ngọc Huyền 0.43s -18dB | ay
+710/943 Ngọc Huyền 0.40s -18dB | au
+711/943 Ngọc Huyền 0.34s -21dB | ắc
+712/943 Ngọc Huyền 0.42s -18dB | ăm
+713/943 Ngọc Huyền 0.40s -18dB | ăng
+714/943 Ngọc Huyền 0.30s -18dB | ắp
+715/943 Ngọc Huyền 0.33s -19dB | ắt
+716/943 Ngọc Huyền 0.37s -15dB | ây
+717/943 Ngọc Huyền 0.42s -18dB | âu
+718/943 Ngọc Huyền 0.76s -24dB | ấc
+719/943 Ngọc Huyền 0.97s -18dB | âm
+720/943 Ngọc Huyền 0.34s -17dB | ân
+721/943 Ngọc Huyền 0.41s -18dB | âng
+722/943 Ngọc Huyền 0.31s -20dB | ấp
+723/943 Ngọc Huyền 0.74s -19dB | ất
+724/943 Ngọc Huyền 0.39s -17dB | eo
+725/943 Ngọc Huyền 0.33s -18dB | éc
+726/943 Ngọc Huyền 0.38s -17dB | em
+727/943 Ngọc Huyền 0.39s -16dB | en
+728/943 Ngọc Huyền 0.39s -18dB | eng
+729/943 Ngọc Huyền 0.36s -19dB | ép
+730/943 Ngọc Huyền 0.45s -22dB | ét
+731/943 Ngọc Huyền 0.43s -18dB | êu
+732/943 Ngọc Huyền 0.32s -16dB | ếch
+733/943 Ngọc Huyền 0.44s -18dB | êm
+734/943 Ngọc Huyền 0.42s -18dB | ên
+735/943 Ngọc Huyền 0.40s -13dB | ênh
+736/943 Ngọc Huyền 0.99s -18dB | ếp
+737/943 Ngọc Huyền 0.33s -15dB | ết
+738/943 Ngọc Huyền 0.41s -18dB | iu
+739/943 Ngọc Huyền 0.33s -18dB | ích
+740/943 Ngọc Huyền 0.52s -19dB | im
+741/943 Ngọc Huyền 0.41s -18dB | in
+742/943 Ngọc Huyền 0.42s -18dB | inh
+743/943 Ngọc Huyền 0.31s -15dB | íp
+744/943 Ngọc Huyền 0.32s -16dB | ít
+745/943 Ngọc Huyền 0.44s -19dB | oi
+746/943 Ngọc Huyền 0.33s -19dB | óc
+747/943 Ngọc Huyền 0.41s -18dB | om
+748/943 Ngọc Huyền 0.64s -21dB | on
+749/943 Ngọc Huyền 0.40s -18dB | ong
+750/943 Ngọc Huyền 0.35s -20dB | óp
+751/943 Ngọc Huyền 0.37s -17dB | ót
+752/943 Ngọc Huyền 0.38s -14dB | ôi
+753/943 Ngọc Huyền 0.94s -21dB | ốc
+754/943 Ngọc Huyền 0.40s -16dB | ôm
+755/943 Ngọc Huyền 0.41s -18dB | ôn
+756/943 Ngọc Huyền 1.04s -19dB | ông
+757/943 Ngọc Huyền 0.94s -18dB | ốp
+758/943 Ngọc Huyền 0.33s -15dB | ốt
+759/943 Ngọc Huyền 0.39s -15dB | ơi
+760/943 Ngọc Huyền 0.45s -18dB | ơm
+761/943 Ngọc Huyền 0.39s -14dB | ơn
+762/943 Ngọc Huyền 0.88s -18dB | ớp
+763/943 Ngọc Huyền 0.40s -18dB | ớt
+764/943 Ngọc Huyền 0.44s -18dB | ui
+765/943 Ngọc Huyền 0.35s -17dB | úc
+766/943 Ngọc Huyền 0.43s -18dB | um
+767/943 Ngọc Huyền 0.91s -21dB | un
+768/943 Ngọc Huyền 0.37s -17dB | ung
+769/943 Ngọc Huyền 0.33s -14dB | úp
+770/943 Ngọc Huyền 0.35s -14dB | út
+771/943 Ngọc Huyền 0.40s -14dB | ưi
+772/943 Ngọc Huyền 0.39s -15dB | ưu
+773/943 Ngọc Huyền 0.33s -16dB | ức
+774/943 Ngọc Huyền 0.38s -15dB | ưng
+775/943 Ngọc Huyền 0.31s -18dB | ứt
+776/943 Ngọc Huyền 0.41s -18dB | iêu
+777/943 Ngọc Huyền 0.37s -15dB | iếc
+778/943 Ngọc Huyền 0.40s -15dB | iêm
+779/943 Ngọc Huyền 0.42s -18dB | iên
+780/943 Ngọc Huyền 0.44s -18dB | iêng
+781/943 Ngọc Huyền 0.34s -16dB | iếp
+782/943 Ngọc Huyền 0.39s -16dB | iết
+783/943 Ngọc Huyền 0.43s -18dB | uôi
+784/943 Ngọc Huyền 0.34s -15dB | uốc
+785/943 Ngọc Huyền 0.42s -18dB | uôm
+786/943 Ngọc Huyền 0.38s -16dB | uôn
+787/943 Ngọc Huyền 0.41s -18dB | uông
+788/943 Ngọc Huyền 0.34s -14dB | uốt
+789/943 Ngọc Huyền 0.40s -18dB | ươi
+790/943 Ngọc Huyền 0.40s -18dB | ươu
+791/943 Ngọc Huyền 0.36s -15dB | ước
+792/943 Ngọc Huyền 0.44s -18dB | ươm
+793/943 Ngọc Huyền 0.43s -18dB | ươn
+794/943 Ngọc Huyền 0.45s -18dB | ương
+795/943 Ngọc Huyền 0.34s -16dB | ướp
+796/943 Ngọc Huyền 0.35s -15dB | ướt
+797/943 Ngọc Huyền 0.45s -19dB | oai
+798/943 Ngọc Huyền 0.47s -19dB | oay
+799/943 Ngọc Huyền 0.39s -16dB | oác
+800/943 Ngọc Huyền 0.40s -18dB | oách
+801/943 Ngọc Huyền 0.43s -18dB | oam
+802/943 Ngọc Huyền 0.43s -18dB | oan
+803/943 Ngọc Huyền 0.43s -19dB | oang
+804/943 Ngọc Huyền 0.41s -18dB | oanh
+805/943 Ngọc Huyền 0.36s -18dB | oát
+806/943 Ngọc Huyền 0.32s -17dB | oắc
+807/943 Ngọc Huyền 0.45s -18dB | oăm
+808/943 Ngọc Huyền 0.44s -18dB | oăn
+809/943 Ngọc Huyền 0.42s -18dB | oăng
+810/943 Ngọc Huyền 0.35s -19dB | oắt
+811/943 Ngọc Huyền 0.46s -18dB | oe
+812/943 Ngọc Huyền 0.43s -18dB | oeo
+813/943 Ngọc Huyền 0.45s -18dB | oen
+814/943 Ngọc Huyền 0.36s -15dB | oét
+815/943 Ngọc Huyền 0.42s -18dB | uây
+816/943 Ngọc Huyền 0.42s -18dB | uân
+817/943 Ngọc Huyền 0.43s -18dB | uâng
+818/943 Ngọc Huyền 0.34s -16dB | uất
+819/943 Ngọc Huyền 0.43s -18dB | uê
+820/943 Ngọc Huyền 1.02s -18dB | uếch
+821/943 Ngọc Huyền 0.45s -18dB | uênh
+822/943 Ngọc Huyền 0.40s -12dB | uy
+823/943 Ngọc Huyền 0.41s -18dB | uyu
+824/943 Ngọc Huyền 0.37s -17dB | uých
+825/943 Ngọc Huyền 0.42s -18dB | uyn
+826/943 Ngọc Huyền 1.04s -18dB | uynh
+827/943 Ngọc Huyền 0.94s -18dB | uýp
+828/943 Ngọc Huyền 0.38s -14dB | uýt
+829/943 Ngọc Huyền 0.43s -18dB | uya
+830/943 Ngọc Huyền 0.41s -18dB | uyên
+831/943 Ngọc Huyền 0.37s -14dB | uyết
+832/943 Ngọc Huyền 0.42s -18dB | ta
+833/943 Ngọc Huyền 0.38s -19dB | tà
+834/943 Ngọc Huyền 0.39s -17dB | tã
+835/943 Ngọc Huyền 0.39s -21dB | tả
+836/943 Ngọc Huyền 0.42s -19dB | tá
+837/943 Ngọc Huyền 0.36s -21dB | tạ
+838/943 Ngọc Huyền 0.46s -19dB | bã
+839/943 Ngọc Huyền 0.41s -18dB | bả
+840/943 Ngọc Huyền 0.47s -19dB | bá
+841/943 Ngọc Huyền 0.40s -19dB | bạ
+842/943 Ngọc Huyền 0.42s -18dB | me
+843/943 Ngọc Huyền 0.46s -18dB | mè
+844/943 Ngọc Huyền 0.46s -18dB | mẽ
+845/943 Ngọc Huyền 0.43s -18dB | mẻ
+846/943 Ngọc Huyền 0.51s -19dB | mé
+847/943 Ngọc Huyền 0.41s -18dB | cồ
+848/943 Ngọc Huyền 0.38s -14dB | cỗ
+849/943 Ngọc Huyền 0.36s -15dB | cổ
+850/943 Ngọc Huyền 0.43s -18dB | cố
+851/943 Ngọc Huyền 0.38s -15dB | cộ
+852/943 Ngọc Huyền 0.33s -18dB | hóc
+853/943 Ngọc Huyền 0.43s -18dB | bô
+854/943 Ngọc Huyền 0.43s -18dB | bồ
+855/943 Ngọc Huyền 0.41s -18dB | bỗ
+856/943 Ngọc Huyền 0.41s -18dB | bổ
+857/943 Ngọc Huyền 0.45s -18dB | bố
+858/943 Ngọc Huyền 0.40s -13dB | bộ
+859/943 Ngọc Huyền 0.43s -18dB | be
+860/943 Ngọc Huyền 0.43s -18dB | bè
+861/943 Ngọc Huyền 0.46s -18dB | bẽ
+862/943 Ngọc Huyền 0.43s -18dB | bẻ
+863/943 Ngọc Huyền 0.47s -19dB | bé
+864/943 Ngọc Huyền 0.45s -19dB | bẹ
+865/943 Ngọc Huyền 0.43s -18dB | ga
+866/943 Ngọc Huyền 0.45s -19dB | gã
+867/943 Ngọc Huyền 0.40s -19dB | gả
+868/943 Ngọc Huyền 0.44s -19dB | gá
+869/943 Ngọc Huyền 0.40s -18dB | gạ
+870/943 Ngọc Huyền 0.45s -19dB | nha
+871/943 Ngọc Huyền 0.46s -19dB | nhã
+872/943 Ngọc Huyền 0.41s -18dB | nhả
+873/943 Ngọc Huyền 0.42s -19dB | nhá
+874/943 Ngọc Huyền 0.41s -18dB | nhạ
+875/943 Ngọc Huyền 0.45s -19dB | la
+876/943 Ngọc Huyền 0.41s -19dB | là
+877/943 Ngọc Huyền 0.45s -19dB | lã
+878/943 Ngọc Huyền 0.42s -19dB | lả
+879/943 Ngọc Huyền 0.42s -19dB | lạ
+880/943 Ngọc Huyền 0.39s -18dB | sạch
+881/943 Ngọc Huyền 0.39s -17dB | ca
+882/943 Ngọc Huyền 0.40s -15dB | keo
+883/943 Ngọc Huyền 0.64s -20dB | cho
+884/943 Ngọc Huyền 0.45s -19dB | đo
+885/943 Ngọc Huyền 0.48s -18dB | ghê
+886/943 Ngọc Huyền 0.47s -19dB | gio
+887/943 Ngọc Huyền 0.48s -19dB | khê
+888/943 Ngọc Huyền 0.42s -18dB | ngưa
+889/943 Ngọc Huyền 0.48s -19dB | nghe
+890/943 Ngọc Huyền 0.45s -18dB | phơ
+891/943 Ngọc Huyền 0.40s -17dB | qua
+892/943 Ngọc Huyền 0.48s -19dB | rô
+893/943 Ngọc Huyền 0.48s -19dB | se
+894/943 Ngọc Huyền 0.44s -19dB | tho
+895/943 Ngọc Huyền 0.62s -19dB | i dài
+896/943 Ngọc Huyền 0.47s -19dB | bo
+897/943 Ngọc Huyền 0.43s -18dB | mia
+898/943 Ngọc Huyền 0.45s -18dB | vươn
+899/943 Ngọc Huyền 0.40s -14dB | thuy
+900/943 Ngọc Huyền 0.43s -18dB | đép
+901/943 Ngọc Huyền 0.37s -19dB | mắt
+902/943 Ngọc Huyền 0.34s -18dB | hóc
+903/943 Ngọc Huyền 0.47s -19dB | sách
+904/943 Ngọc Huyền 0.48s -19dB | ban
+905/943 Ngọc Huyền 0.48s -19dB | vang
+906/943 Ngọc Huyền 0.41s -19dB | ngà
+907/943 Ngọc Huyền 0.38s -15dB | đô
+908/943 Ngọc Huyền 0.39s -18dB | tỏ
+909/943 Ngọc Huyền 0.47s -18dB | kế
+910/943 Ngọc Huyền 0.38s -15dB | no
+911/943 Ngọc Huyền 0.43s -18dB | lo
+912/943 Ngọc Huyền 0.47s -19dB | năm
+913/943 Ngọc Huyền 0.48s -19dB | lăm
+914/943 Ngọc Huyền 0.43s -18dB | bở
+915/943 Ngọc Huyền 0.41s -18dB | cau
+916/943 Ngọc Huyền 0.48s -19dB | rao
+917/943 Ngọc Huyền 0.42s -18dB | bàng
+918/943 Ngọc Huyền 0.88s -18dB | căn
+919/943 Ngọc Huyền 0.40s -16dB | co
+920/943 Ngọc Huyền 0.45s -18dB | cơ
+921/943 Ngọc Huyền 0.62s -19dB | mê
+922/943 Ngọc Huyền 0.43s -18dB | tin
+923/943 Ngọc Huyền 0.40s -18dB | tinh
+924/943 Ngọc Huyền 0.36s -20dB | hạt
+925/943 Ngọc Huyền 0.34s -17dB | hạc
+926/943 Ngọc Huyền 0.58s -19dB | Tìm người…
+927/943 Ngọc Huyền 6.29s -18dB | Chuẩn bị bảng. Phát cho mỗi học viên một bảng ba nhân ba. Mỗi ô là một gợi ý có tranh, ví 
+928/943 Ngọc Huyền 7.87s -18dB | Làm mẫu câu hỏi. Giáo viên cùng cả lớp biến gợi ý thành câu hỏi theo khung có … không: "Bạ
+929/943 Ngọc Huyền 6.91s -18dB | Đi lại và hỏi. Học viên đi quanh lớp, mỗi bạn chỉ hỏi một câu. Bạn trả lời "Có, mình có em
+930/943 Ngọc Huyền 5.82s -18dB | Hỏi thêm một câu. Với mỗi câu trả lời "Có", hỏi thêm một câu như "Em trai bạn mấy tuổi?" v
+931/943 Ngọc Huyền 6.25s -18dB | Báo cáo. Học viên về chỗ và chia sẻ: "Bạn ấy có em trai. Em trai bạn ấy năm tuổi." Cả lớp 
+932/943 Ngọc Huyền 1.00s -18dB | Chính tả tiếp sức
+933/943 Ngọc Huyền 6.50s -18dB | Dán đoạn văn. Dán mỗi nhóm một bản đoạn văn trên tường, xa bàn học. Nhóm 3–4 bạn ngồi cùng
+934/943 Ngọc Huyền 7.25s -18dB | Phân vai. Một bạn là Người chạy, một bạn là Người viết. Luật: Người chạy không được viết, 
+935/943 Ngọc Huyền 6.41s -18dB | Chạy, đọc, nhớ. Người chạy đến tường, đọc và nhớ một cụm, rồi về đọc lại cho Người viết. Đ
+936/943 Ngọc Huyền 6.57s -18dB | Hỏi và kiểm tra dấu. Người viết hỏi lại: "Chữ chợ có dấu gì?", "Viết tr hay ch?" Cả nhóm c
+937/943 Ngọc Huyền 6.31s -18dB | So sánh và kể lại. Các nhóm so bài với bản gốc, đếm lỗi theo số câu, rồi nói ý chính của đ
+938/943 Ngọc Huyền 0.77s -19dB | Bowling vần
+939/943 Ngọc Huyền 5.81s -18dB | Dựng đường lăn. Dựng các ki thành hình tam giác cuối một khoảng trống. Kẻ bảng nhóm vần lê
+940/943 Ngọc Huyền 4.06s -18dB | Làm mẫu một lượt. Giáo viên lăn bóng, nhặt một ki đổ và đọc: "Bàn – vần an!"
+941/943 Ngọc Huyền 5.23s -18dB | Lăn và đọc. Các đội lần lượt chơi. Người lăn đọc mọi ki mình làm đổ; cả đội giúp khi cần.
+942/943 Ngọc Huyền 3.22s -18dB | Xếp vào nhóm vần. Đội dán mỗi tiếng dưới đúng nhóm vần trên bảng.
+943/943 Ngọc Huyền 6.67s -19dB | Đọc bảng. Cả lớp đọc to từng nhóm vần và thêm một tiếng mới cho mỗi nhóm, có thể đổi thanh
+Lần này: Hải Đăng 101, Ngọc Huyền 842.
