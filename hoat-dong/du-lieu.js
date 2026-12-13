@@ -259,8 +259,7 @@ var HOAT_DONG = [
       { kn: "Nói (độc thoại)", bac: "Bậc 1", mo_ta: "Đọc to âm và nói một từ quen thuộc bắt đầu bằng âm đó." }
     ],
     dung_kem: [
-      { goc: "baihoc", ghi: "Dùng ngay sau Bài 1 (bảng chữ cái, nguyên âm, phụ âm)." },
-      { goc: "vuihoc", ghi: "Lấy từ minh hoạ cho mỗi chữ từ sách Vui học tiếng Việt." }
+      { goc: "baihoc", ghi: "Dùng ngay sau Bài 1 (bảng chữ cái, nguyên âm, phụ âm)." }
     ],
     gia_tri: "Cuộc săn cho trẻ lý do để nhìn thật kỹ hình dạng chữ, nhất là những chữ chỉ khác nhau một cái mũ, một cái râu: a – ă – â, o – ô – ơ, u – ư, d – đ. Đọc âm và nói một từ cho mỗi chữ tìm được giúp nối hình chữ, âm và nghĩa. Làm theo đội giúp trẻ nhút nhát tham gia an toàn.",
     cac_buoc: [
@@ -1265,7 +1264,7 @@ var HOAT_DONG = [
     ],
     dung_kem: [
       { goc: "nguphap", ghi: "Ôn câu hỏi với từ để hỏi." },
-      { goc: "vuihoc", ghi: "Lấy chủ đề của bài Vui học tiếng Việt đang học làm thẻ chủ đề." }
+      { goc: "vuihoc", ghi: "Lấy chủ đề của bài Chương trình CVCEC đang học làm thẻ chủ đề." }
     ],
     gia_tri: "Khối lập phương quyết định từ để hỏi, nên học viên phải đặt câu hỏi khác nhau mỗi lượt. Trong tiếng Việt, từ để hỏi thường đứng ở chỗ của câu trả lời (\"Bạn sống ở đâu?\" – \"Mình sống ở Toronto.\"), và \"khi nào\" đổi nghĩa theo vị trí: \"Khi nào bạn về?\" hỏi việc sắp tới, \"Bạn về khi nào?\" hỏi việc đã xảy ra. Lăn khối nhiều lần giúp những quy tắc này thành phản xạ.",
     cac_buoc: [

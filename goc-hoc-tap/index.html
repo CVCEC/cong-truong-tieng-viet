@@ -111,7 +111,7 @@
   "gio": "{g} giờ {p} phút",
   "phut": "{p} phút",
   "duongLang": "Lộ trình theo khung năng lực",
-  "duongLangMoTa": "Bài của Vui học tiếng Việt và Ngữ pháp tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
+  "duongLangMoTa": "Bài của Chương trình CVCEC (Tiếng Việt theo bậc) và Ngữ pháp tiếng Việt theo bậc của Khung năng lực tiếng Việt dùng cho người nước ngoài. Đây là lộ trình học, không phải chứng chỉ.",
   "huongLang": "Làng học tập Trâu Con",
   "huongLoTrinh": "Lộ trình 15+",
   "huongChon": "Bạn đang học theo hướng nào?",
@@ -178,7 +178,7 @@
   "gio": "{g} h {p} min",
   "phut": "{p} min",
   "duongLang": "Proficiency-based learning path",
-  "duongLangMoTa": "Lessons of Vui học tiếng Việt and Vietnamese Grammar by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
+  "duongLangMoTa": "Lessons of the CVCEC programme (Vietnamese by level) and Vietnamese Grammar by the levels of the Vietnamese Language Proficiency Framework for foreigners. It is a learning path, not a certificate.",
   "huongLang": "Trâu Con's Learning Village",
   "huongLoTrinh": "Learning path 15+",
   "huongChon": "Which way are you learning?",
@@ -296,6 +296,9 @@ function ngayHocTuanNay(thang) {
   return so;
 }
 let duLieu = null;      // { hoSo, tongHop, bai: [], thang: [] }
+// 13-12-2026 (CVCEC): hai sách Vui học tiếng Việt đã gỡ. Bài cũ của sách (mã bắt đầu bằng q1, q2) của góc vuihoc vẫn còn trong tài khoản
+// (không xoá, không sửa) nhưng không hiện ở "Gần đây", "Nên ôn hôm nay"; tổng sao, tổng bài giữ nguyên như máy chủ ghi.
+const baiSachCu = (x) => !!x && x.chuongTrinh === "vuihoc" && /^q[12]-/.test(String(x.bai || ""));
 
 async function taiDuLieu(uid) {
   const goc = `users/${uid}/hoSo/chinh`;
@@ -311,9 +314,9 @@ async function taiDuLieu(uid) {
   return {
     hoSo,
     tongHop: tongHop ? tongHop.data() : { soBaiXong: 0, tongSao: 0, tongGiay: 0, soHoatDong: 0, chuoiNgay: 0, theoChuongTrinh: {} },
-    bai: bai.docs.map((d) => d.data()),
+    bai: bai.docs.map((d) => d.data()).filter((x) => !baiSachCu(x)),
     thang: thang.docs.map((d) => ({ id: d.id, ...d.data() })),
-    lichSu: ls.docs.map((d) => d.data()),
+    lichSu: ls.docs.map((d) => d.data()).filter((x) => !baiSachCu(x)),
     uid
   };
 }
@@ -337,7 +340,7 @@ function veThongBao(chu, nut, href) {
 // nhóm 13–17 tự chọn (lưu trên máy, khoá riêng mới "cvcec-goc-hoc-tap-huong").
 const KHOA_HUONG = "cvcec-goc-hoc-tap-huong";
 // Ba con đường (30-11-2026): nhom của góc trong TTV_DANH_SACH – "chung" (Luyện nói), "lang", "lo-trinh", "van-hoa".
-// la15: góc của Lộ trình (Vui học, Ngữ pháp – tham khảo Bậc 2–4), tính vào bậc và 4 kỹ năng (CVCEC quyết 30-11-2026).
+// la15: góc của Lộ trình (Tiếng Việt theo bậc, Ngữ pháp – tham khảo Bậc 2–4), tính vào bậc và 4 kỹ năng (CVCEC quyết 30-11-2026).
 const nhomGoc = (ma) => { const g = window.TTV && window.TTV.goc(ma); return g ? (g.nhom || "") : ""; };
 const la15 = (ma) => nhomGoc(ma) === "lo-trinh";
 const laVanHoa = (ma) => nhomGoc(ma) === "van-hoa";

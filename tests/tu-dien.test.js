@@ -164,7 +164,7 @@ test("tệp dữ liệu nhỏ (dưới 600 KB, mỗi tệp dưới 25 MB)", () =
 const CAP_SAI = [
   ["nước", "coat"],          // nghĩa của cụm "nước sơn" (Kho báu tg11), không phải "nước"
   ["chuồn", "dragon-"], ["chuồn", "-fly"], // mảnh từ của "chuồn chuồn"
-  ["cân", "North"], ["ký", "South"],       // bản thử đọc nhầm nhãn miền (nhan.en) của Vui học cv-b2-02
+  ["cân", "North"], ["ký", "South"],       // bản thử đọc nhầm nhãn miền (nhan.en) của Chương trình CVCEC cv-b2-02
   ["bố", "North"], ["ba", "South"], ["mẹ", "North"], ["má", "South"],
   ["ma", "level tone: the voice stays flat"], ["má", "sắc: the voice rises"], ["mà", "huyền: the voice falls low"],
   ["này", "near"], ["kia", "far"]
@@ -184,7 +184,7 @@ test("không còn cặp ghép sai đã biết (nước/coat, cân/North, má/s�
   const nuoc = TD.tu.find(x => x.tu === "nước");
   assert.ok(nuoc && nuoc.en[0] === "water", "nước = water");
   const can = TD.tu.find(x => x.tu === "cân");
-  assert.ok(can && moi(can).includes("1 kilo"), "cân = 1 kilo (đọc đúng trường en của Vui học)");
+  assert.ok(can && moi(can).includes("1 kilo"), "cân = 1 kilo (đọc đúng trường en của Chương trình CVCEC)");
 });
 
 test("nghĩa trong câu ca dao: ghi rõ, đứng sau nghĩa thông thường", () => {
@@ -196,7 +196,7 @@ test("nghĩa trong câu ca dao: ghi rõ, đứng sau nghĩa thông thường", (
     }
   }
   assert.ok(coCau > 50, "có nghĩa trong câu ca dao");
-  // chào: nghĩa thông thường "hello" (Vui học) đứng trước "greeting" (Kho báu)
+  // chào: nghĩa thông thường "hello" (Chương trình CVCEC) đứng trước "greeting" (Kho báu)
   const chao = TD.tu.find(x => x.tu === "chào");
   assert.equal(moi(chao)[0], "hello");
   assert.ok(chao.cau.includes("greeting"));

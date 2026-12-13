@@ -14,7 +14,7 @@
      4. truong-tieng-viet  bai-01/bai.js, bai-02/bai.js: WORD_PIC (từ → tranh trong ICONS của bài)
    Không có tệp hình gắn với từ (12-2026): vuihoctiengviet chuong-trinh/ (chỉ biểu tượng emoji), khampha-vietnam (thẻ từ là emoji;
    ảnh bìa video có Trâu Con và chữ), cổng luyen-noi, truyencotich, hatca, baihoccuocsong, khobautiengviet.
-   KHÔNG dùng: trang sách quét Vui học Quyển 1–2; ảnh có người thật; tranh có người, trẻ em là hình chính; lá cờ; chữ, logo nơi khác;
+   KHÔNG dùng: trang sách quét (sách Vui học Quyển 1–2 đã gỡ 13-12-2026); ảnh có người thật; tranh có người, trẻ em là hình chính; lá cờ; chữ, logo nơi khác;
    ảnh Trâu Con. Hình bỏ ra ghi lý do ở BO_HINH.
 
    Cách chạy (từ thư mục kho cổng; cần Playwright + Chromium để vẽ SVG và nén webp):

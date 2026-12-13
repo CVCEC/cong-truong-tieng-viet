@@ -27,7 +27,7 @@ Theo nguồn (một từ có thể có nhiều nguồn):
 | Góc | Kho, tệp | Số từ |
 |---|---|---|
 | Luyện nói – Luyện thanh | cong-truong-tieng-viet · luyen-noi/noi-dung.txt (TỪ:) | 230 |
-| Vui học tiếng Việt | vuihoctiengviet · chuong-trinh/*/data.js (tuMoi, lượt chơi "từ = nghĩa") | 301 |
+| Tiếng Việt theo bậc | vuihoctiengviet · chuong-trinh/*/data.js (tuMoi, lượt chơi "từ = nghĩa") | 301 |
 | Ẩm thực Việt | venhaem · vao-bep/index.html (MON_AN.words) | 144 |
 | Khám phá Việt Nam | khampha-vietnam · js/stops.js (words) | 124 |
 | Hát cùng Trâu Con | hatca · data/bai-hat.js (tuKho, bài đã mở) | 172 |
@@ -35,7 +35,7 @@ Theo nguồn (một từ có thể có nhiều nguồn):
 | Bài học cuộc sống | baihoccuocsong · data/lensau, data/lentam (tuKho) | 265 |
 | Kho báu ca dao, tục ngữ | khobautiengviet · data.js (words: nghĩa từng tiếng) | 186 |
 
-Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Vui học Quyển 1–2 (chỉ dịch lời hướng dẫn), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).
+Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).
 
 ## Bảng từ (1384 từ)
 
@@ -45,43 +45,43 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| à | *at the end: checks what you think is true* | Vui học tiếng Việt |
-| ạ | *a polite word at the end of a sentence*; *at the end of a sentence, when talking to older people* | Vui học tiếng Việt |
-| ai | who | Vui học tiếng Việt |
-| bạn | friend; you (to someone your age) | Vui học tiếng Việt |
+| à | *at the end: checks what you think is true* | Tiếng Việt theo bậc |
+| ạ | *a polite word at the end of a sentence*; *at the end of a sentence, when talking to older people* | Tiếng Việt theo bậc |
+| ai | who | Tiếng Việt theo bậc |
+| bạn | friend; you (to someone your age) | Tiếng Việt theo bậc |
 | bạn bè 🔊 | friends | Luyện nói – Luyện thanh |
 | bản thân 🔊 | oneself | Luyện nói – Luyện thanh |
 | cảm ơn 🔊 | thank you | Luyện nói – Luyện thanh |
-| chào | hello; greeting (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| chào | hello; greeting (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | cô giáo 🔊 | teacher (female) | Luyện nói – Luyện thanh |
-| công ty 🔊 | company | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| dạ | *yes – polite reply to someone older* | Vui học tiếng Việt |
-| đâu | where | Vui học tiếng Việt |
+| công ty 🔊 | company | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| dạ | *yes – polite reply to someone older* | Tiếng Việt theo bậc |
+| đâu | where | Tiếng Việt theo bậc |
 | điểm mạnh 🔊 | strength | Luyện nói – Luyện thanh |
-| gì | what | Vui học tiếng Việt |
+| gì | what | Tiếng Việt theo bậc |
 | giới thiệu 🔊 | introduce | Luyện nói – Luyện thanh |
 | hẹn gặp lại 🔊 | see you again | Luyện nói – Luyện thanh |
-| khoẻ 🔊 | well, healthy; strong | Vui học tiếng Việt, Hát cùng Trâu Con, Kho báu ca dao, tục ngữ |
-| không có gì | you’re welcome (reply to thanks) | Vui học tiếng Việt |
-| không sao 🔊 | it's okay; no problem (reply to sorry) | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| là | to be (Tôi là… = I am…) | Vui học tiếng Việt |
+| khoẻ 🔊 | well, healthy; strong | Tiếng Việt theo bậc, Hát cùng Trâu Con, Kho báu ca dao, tục ngữ |
+| không có gì | you’re welcome (reply to thanks) | Tiếng Việt theo bậc |
+| không sao 🔊 | it's okay; no problem (reply to sorry) | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| là | to be (Tôi là… = I am…) | Tiếng Việt theo bậc |
 | làm quen 🔊 | to get to know | Luyện nói – Luyện thanh |
-| nào | which | Vui học tiếng Việt |
-| nhân viên 🔊 | employee; employee, office worker | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| quốc tịch 🔊 | nationality | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| nào | which | Tiếng Việt theo bậc |
+| nhân viên 🔊 | employee; employee, office worker | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| quốc tịch 🔊 | nationality | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | rất vui 🔊 | very glad | Luyện nói – Luyện thanh |
 | sinh viên 🔊 | university student | Luyện nói – Luyện thanh |
 | song ngữ 🔊 | bilingual | Luyện nói – Luyện thanh |
 | tạm biệt 🔊 | goodbye | Luyện nói – Luyện thanh |
 | thành phố 🔊 | city | Luyện nói – Luyện thanh |
 | thầy giáo 🔊 | teacher (male); teacher | Luyện nói – Luyện thanh, Khám phá Việt Nam |
-| thế à | *really? (South: vậy hả?)* | Vui học tiếng Việt |
+| thế à | *really? (South: vậy hả?)* | Tiếng Việt theo bậc |
 | tính cách 🔊 | personality | Luyện nói – Luyện thanh |
 | tình nguyện 🔊 | volunteer | Luyện nói – Luyện thanh |
 | trung học 🔊 | high school | Luyện nói – Luyện thanh |
 | tự tin 🔊 | confident | Luyện nói – Luyện thanh |
-| vâng | yes, OK – polite | Vui học tiếng Việt |
-| vâng / dạ | yes, that’s right | Vui học tiếng Việt |
+| vâng | yes, OK – polite | Tiếng Việt theo bậc |
+| vâng / dạ | yes, that’s right | Tiếng Việt theo bậc |
 | vâng ạ 🔊 | yes (polite) | Luyện nói – Luyện thanh |
 | xin chào 🔊 | hello | Luyện nói – Luyện thanh |
 | xin lỗi 🔊 | sorry; sorry, excuse me | Luyện nói – Luyện thanh |
@@ -90,39 +90,39 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| anh 🔊 | you (to a man a little older); *a man a little older than you* | Vui học tiếng Việt |
+| anh 🔊 | you (to a man a little older); *a man a little older than you* | Tiếng Việt theo bậc |
 | anh chị em | siblings | Luyện nói – Luyện thanh |
-| anh trai 🔊 | older brother | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| bà 🔊 | grandmother | Vui học tiếng Việt |
-| bác | *someone older than your parents* | Vui học tiếng Việt |
+| anh trai 🔊 | older brother | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| bà 🔊 | grandmother | Tiếng Việt theo bậc |
+| bác | *someone older than your parents* | Tiếng Việt theo bậc |
 | bạn thân | close friend | Luyện nói – Luyện thanh |
-| bố | father; Dad | Vui học tiếng Việt |
+| bố | father; Dad | Tiếng Việt theo bậc |
 | bố mẹ 🔊 | parents | Luyện nói – Luyện thanh |
 | cậu | your mother's brother (uncle) | Hát cùng Trâu Con |
 | chăm chỉ | hard-working | Luyện nói – Luyện thanh, Truyện cổ tích |
-| chị 🔊 | you (to a woman a little older); *a woman a little older than you* | Vui học tiếng Việt |
-| chị gái 🔊 | older sister | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| chồng | husband | Vui học tiếng Việt |
-| cô | aunt; (female) teacher; *a young woman, here seventeen years old* | Vui học tiếng Việt, Hát cùng Trâu Con |
-| con | child; *animals: con mèo, con cá*; (animal) (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| đồng nghiệp | colleague | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| em | someone younger | Vui học tiếng Việt |
+| chị 🔊 | you (to a woman a little older); *a woman a little older than you* | Tiếng Việt theo bậc |
+| chị gái 🔊 | older sister | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| chồng | husband | Tiếng Việt theo bậc |
+| cô | aunt; (female) teacher; *a young woman, here seventeen years old* | Tiếng Việt theo bậc, Hát cùng Trâu Con |
+| con | child; *animals: con mèo, con cá*; (animal) (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| đồng nghiệp | colleague | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| em | someone younger | Tiếng Việt theo bậc |
 | em bé 🔊 | baby | Luyện nói – Luyện thanh |
-| em gái | younger sister | Vui học tiếng Việt |
-| em trai | younger brother | Vui học tiếng Việt |
-| ghế 🔊 | chair | Vui học tiếng Việt |
-| gia đình 🔊 | family | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| gọi điện | to make a phone call | Vui học tiếng Việt |
+| em gái | younger sister | Tiếng Việt theo bậc |
+| em trai | younger brother | Tiếng Việt theo bậc |
+| ghế 🔊 | chair | Tiếng Việt theo bậc |
+| gia đình 🔊 | family | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| gọi điện | to make a phone call | Tiếng Việt theo bậc |
 | hàng xóm | neighbour | Luyện nói – Luyện thanh |
-| má | Mum | Vui học tiếng Việt |
-| mẹ 🔊 | mother; Mum | Vui học tiếng Việt |
+| má | Mum | Tiếng Việt theo bậc |
+| mẹ 🔊 | mother; Mum | Tiếng Việt theo bậc |
 | mợ | *the wife of your mother's brother (aunt)* | Hát cùng Trâu Con |
-| nghe | to listen, to hear | Vui học tiếng Việt |
+| nghe | to listen, to hear | Tiếng Việt theo bậc |
 | ngôi nhà 🔊 | house | Luyện nói – Luyện thanh |
-| ngủ ngon | sleep well, good night | Vui học tiếng Việt |
+| ngủ ngon | sleep well, good night | Tiếng Việt theo bậc |
 | ông bà 🔊 | grandparents | Luyện nói – Luyện thanh |
-| ông ngoại 🔊 | grandfather (Mum’s father) | Vui học tiếng Việt |
-| vợ | wife | Vui học tiếng Việt |
+| ông ngoại 🔊 | grandfather (Mum’s father) | Tiếng Việt theo bậc |
+| vợ | wife | Tiếng Việt theo bậc |
 | vui tính | cheerful | Luyện nói – Luyện thanh |
 | yêu thương 🔊 | to love; to love, cherish | Luyện nói – Luyện thanh, Truyện cổ tích |
 
@@ -130,19 +130,19 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| ba | Dad; three (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| ba | Dad; three (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | bốn | four (ca dao) | Kho báu ca dao, tục ngữ |
 | chín | nine (ca dao) | Kho báu ca dao, tục ngữ |
 | hai | two (ca dao) | Kho báu ca dao, tục ngữ |
-| không | zero; no, that’s not right; *answer “no”; không + verb = not*; not (ca dao); without (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| lăm | *5 after “mười / mươi”: 15, 25…* | Vui học tiếng Việt |
-| mốt | *1 after “mươi”: 21, 31…* | Vui học tiếng Việt |
+| không | zero; no, that’s not right; *answer “no”; không + verb = not*; not (ca dao); without (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| lăm | *5 after “mười / mươi”: 15, 25…* | Tiếng Việt theo bậc |
+| mốt | *1 after “mươi”: 21, 31…* | Tiếng Việt theo bậc |
 | một | one (ca dao) | Kho báu ca dao, tục ngữ |
-| một trăm 🔊 | one hundred | Vui học tiếng Việt |
+| một trăm 🔊 | one hundred | Tiếng Việt theo bậc |
 | mười | ten (ca dao) | Kho báu ca dao, tục ngữ |
-| mười / mươi | *10 / tens: hai mươi = 20* | Vui học tiếng Việt |
-| năm | year | Vui học tiếng Việt |
-| nghìn | *thousand (South: ngàn)* | Vui học tiếng Việt |
+| mười / mươi | *10 / tens: hai mươi = 20* | Tiếng Việt theo bậc |
+| năm | year | Tiếng Việt theo bậc |
+| nghìn | *thousand (South: ngàn)* | Tiếng Việt theo bậc |
 | số ba 🔊 | three | Luyện nói – Luyện thanh |
 | số bảy 🔊 | seven | Luyện nói – Luyện thanh |
 | số bốn 🔊 | four | Luyện nói – Luyện thanh |
@@ -184,28 +184,28 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | bún 🔊 | rice vermicelli | Ẩm thực Việt |
 | bún chả 🔊 | grilled pork with noodles | Luyện nói – Luyện thanh |
 | cà chua 🔊 | tomato | Ẩm thực Việt |
-| cà phê sữa đá | iced milk coffee | Vui học tiếng Việt |
+| cà phê sữa đá | iced milk coffee | Tiếng Việt theo bậc |
 | cà rốt 🔊 | carrot | Ẩm thực Việt |
-| cân | 1 kilo | Vui học tiếng Việt |
+| cân | 1 kilo | Tiếng Việt theo bậc |
 | chả lụa 🔊 | Vietnamese pork roll | Ẩm thực Việt |
 | chanh 🔊 | lime | Ẩm thực Việt |
 | chảo 🔊 | frying pan | Ẩm thực Việt |
 | chõ 🔊 | steamer | Ẩm thực Việt |
-| chuối 🔊 | banana | Vui học tiếng Việt |
+| chuối 🔊 | banana | Tiếng Việt theo bậc |
 | cơm 🔊 | rice | Luyện nói – Luyện thanh |
 | công thức 🔊 | recipe | Luyện nói – Luyện thanh |
 | cuốn 🔊 | to roll | Ẩm thực Việt |
 | đặc sản 🔊 | local specialty | Luyện nói – Luyện thanh |
 | đậu bắp 🔊 | okra | Ẩm thực Việt |
 | đậu phụ 🔊 | tofu | Ẩm thực Việt |
-| đĩa | *plate (South: dĩa)* | Vui học tiếng Việt |
+| đĩa | *plate (South: dĩa)* | Tiếng Việt theo bậc |
 | đổ 🔊 | to pour; pour (ca dao) | Ẩm thực Việt, Kho báu ca dao, tục ngữ |
 | đồ chua 🔊 | pickled carrot and daikon; pickles | Ẩm thực Việt |
 | đồ xôi 🔊 | to steam sticky rice | Ẩm thực Việt |
 | đu đủ xanh 🔊 | green papaya | Ẩm thực Việt |
 | dứa 🔊 | pineapple (thơm or khóm in the South) | Ẩm thực Việt |
 | dưa chuột 🔊 | cucumber (dưa leo in the South); cucumber | Ẩm thực Việt, Hát cùng Trâu Con |
-| dưa hấu 🔊 | watermelon | Luyện nói – Luyện thanh, Vui học tiếng Việt, Hát cùng Trâu Con |
+| dưa hấu 🔊 | watermelon | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Hát cùng Trâu Con |
 | dừa nạo 🔊 | grated coconut | Ẩm thực Việt |
 | đường 🔊 | sugar | Ẩm thực Việt |
 | gà luộc 🔊 | poached chicken | Ẩm thực Việt |
@@ -226,13 +226,13 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | hoa quả 🔊 | fruit | Luyện nói – Luyện thanh |
 | hương vị 🔊 | flavour | Luyện nói – Luyện thanh |
 | khuấy 🔊 | to stir | Ẩm thực Việt |
-| ký | 1 kilo | Vui học tiếng Việt |
+| ký | 1 kilo | Tiếng Việt theo bậc |
 | lá chanh 🔊 | lime leaf | Ẩm thực Việt |
 | lá dứa 🔊 | pandan leaf | Ẩm thực Việt |
 | lá lốt 🔊 | wild betel leaf | Ẩm thực Việt |
 | lạc rang 🔊 | roasted peanuts; roasted peanuts (đậu phộng in the South) | Ẩm thực Việt |
 | mắm ruốc 🔊 | fermented shrimp paste | Ẩm thực Việt |
-| mang về | takeaway | Vui học tiếng Việt |
+| mang về | takeaway | Tiếng Việt theo bậc |
 | me 🔊 | tamarind | Ẩm thực Việt |
 | mì 🔊 | noodles | Ẩm thực Việt |
 | miến 🔊 | glass noodles | Ẩm thực Việt |
@@ -247,7 +247,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | ngon quá 🔊 | so delicious | Luyện nói – Luyện thanh |
 | nguyên liệu 🔊 | ingredients | Luyện nói – Luyện thanh |
 | nồi 🔊 | pot | Ẩm thực Việt |
-| nước 🔊 | water | Luyện nói – Luyện thanh, Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| nước 🔊 | water | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | nước chấm 🔊 | dipping sauce | Ẩm thực Việt |
 | nước mắm 🔊 | fish sauce | Luyện nói – Luyện thanh, Ẩm thực Việt |
 | nướng 🔊 | to grill | Ẩm thực Việt |
@@ -271,11 +271,11 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | rau răm 🔊 | Vietnamese coriander | Ẩm thực Việt |
 | rau sống 🔊 | fresh herbs and lettuce | Ẩm thực Việt |
 | rau thơm 🔊 | fragrant herbs | Ẩm thực Việt |
-| rau xào | stir-fried vegetables | Vui học tiếng Việt |
+| rau xào | stir-fried vegetables | Tiếng Việt theo bậc |
 | sả 🔊 | lemongrass | Ẩm thực Việt |
 | sa tế 🔊 | chili oil | Ẩm thực Việt |
-| sinh tố | smoothie | Vui học tiếng Việt |
-| sườn | (pork) ribs | Vui học tiếng Việt |
+| sinh tố | smoothie | Tiếng Việt theo bậc |
+| sườn | (pork) ribs | Tiếng Việt theo bậc |
 | sườn nướng 🔊 | grilled pork chop | Ẩm thực Việt |
 | than hoa 🔊 | charcoal | Ẩm thực Việt |
 | thịt ba chỉ 🔊 | pork belly | Ẩm thực Việt |
@@ -286,14 +286,14 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | tỏi 🔊 | garlic | Ẩm thực Việt |
 | tỏi phi 🔊 | fried garlic | Ẩm thực Việt |
 | tôm 🔊 | shrimp | Ẩm thực Việt |
-| trà 🔊 | tea | Vui học tiếng Việt |
-| trứng 🔊 | egg | Vui học tiếng Việt, Ẩm thực Việt |
+| trà 🔊 | tea | Tiếng Việt theo bậc |
+| trứng 🔊 | egg | Tiếng Việt theo bậc, Ẩm thực Việt |
 | trứng cút 🔊 | quail egg | Ẩm thực Việt |
 | trứng ốp la 🔊 | fried egg | Ẩm thực Việt |
 | tương đen 🔊 | hoisin sauce | Ẩm thực Việt |
 | xà lách 🔊 | lettuce | Ẩm thực Việt |
 | xì dầu 🔊 | soy sauce | Ẩm thực Việt |
-| xôi | sticky rice | Vui học tiếng Việt |
+| xôi | sticky rice | Tiếng Việt theo bậc |
 | xương bò 🔊 | beef bones | Ẩm thực Việt |
 | xương lợn 🔊 | pork bones | Ẩm thực Việt |
 
@@ -301,25 +301,25 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| âm lịch | lunar calendar | Vui học tiếng Việt |
-| an khang | peace and good health | Vui học tiếng Việt |
+| âm lịch | lunar calendar | Tiếng Việt theo bậc |
+| an khang | peace and good health | Tiếng Việt theo bậc |
 | áo dài 🔊 | áo dài | Luyện nói – Luyện thanh |
-| bánh chưng 🔊 | square sticky rice cake; *square sticky rice cake wrapped in leaves, eaten at Tết* | Luyện nói – Luyện thanh, Vui học tiếng Việt, Khám phá Việt Nam, Hát cùng Trâu Con |
+| bánh chưng 🔊 | square sticky rice cake; *square sticky rice cake wrapped in leaves, eaten at Tết* | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Khám phá Việt Nam, Hát cùng Trâu Con |
 | chúc Tết 🔊 | New Year wishes | Luyện nói – Luyện thanh |
 | hoa đào 🔊 | peach blossoms | Luyện nói – Luyện thanh |
-| học hành tấn tới | *make good progress in your studies* | Vui học tiếng Việt |
-| lì xì 🔊 | lucky money; lucky money (in a red envelope) | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| mâm cỗ | festive tray of food | Vui học tiếng Việt |
-| mạnh khoẻ | strong and healthy | Vui học tiếng Việt |
+| học hành tấn tới | *make good progress in your studies* | Tiếng Việt theo bậc |
+| lì xì 🔊 | lucky money; lucky money (in a red envelope) | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| mâm cỗ | festive tray of food | Tiếng Việt theo bậc |
+| mạnh khoẻ | strong and healthy | Tiếng Việt theo bậc |
 | năm mới 🔊 | new year | Luyện nói – Luyện thanh |
 | pháo hoa 🔊 | fireworks | Luyện nói – Luyện thanh |
-| rằm | *the 15th of the lunar month, full moon* | Vui học tiếng Việt |
-| rước đèn | lantern procession; to parade with lanterns | Vui học tiếng Việt, Truyện cổ tích |
-| sống lâu trăm tuổi 🔊 | live to a hundred | Vui học tiếng Việt |
+| rằm | *the 15th of the lunar month, full moon* | Tiếng Việt theo bậc |
+| rước đèn | lantern procession; to parade with lanterns | Tiếng Việt theo bậc, Truyện cổ tích |
+| sống lâu trăm tuổi 🔊 | live to a hundred | Tiếng Việt theo bậc |
 | Tết Nguyên Đán 🔊 | Lunar New Year | Luyện nói – Luyện thanh |
-| thịnh vượng | prosperity | Vui học tiếng Việt |
-| tự hào | proud | Vui học tiếng Việt, Truyện cổ tích |
-| vạn sự như ý | *may everything go as you wish* | Vui học tiếng Việt |
+| thịnh vượng | prosperity | Tiếng Việt theo bậc |
+| tự hào | proud | Tiếng Việt theo bậc, Truyện cổ tích |
+| vạn sự như ý | *may everything go as you wish* | Tiếng Việt theo bậc |
 
 ### Trường học (33)
 
@@ -327,37 +327,37 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 |---|---|---|
 | bài học 🔊 | lesson | Luyện nói – Luyện thanh |
 | bài tập 🔊 | exercise | Luyện nói – Luyện thanh |
-| bớt | *to lower the price a little* | Vui học tiếng Việt |
-| cá 🔊 | fish | Vui học tiếng Việt, Ẩm thực Việt, Kho báu ca dao, tục ngữ |
-| cà | aubergine (as in cà phê = coffee) | Vui học tiếng Việt |
+| bớt | *to lower the price a little* | Tiếng Việt theo bậc |
+| cá 🔊 | fish | Tiếng Việt theo bậc, Ẩm thực Việt, Kho báu ca dao, tục ngữ |
+| cà | aubergine (as in cà phê = coffee) | Tiếng Việt theo bậc |
 | cái bút 🔊 | pen | Luyện nói – Luyện thanh |
-| cân / ký | *one kilogram (South: ký)* | Vui học tiếng Việt |
+| cân / ký | *one kilogram (South: ký)* | Tiếng Việt theo bậc |
 | câu hỏi 🔊 | question | Luyện nói – Luyện thanh |
-| chợ | market | Vui học tiếng Việt, Hát cùng Trâu Con |
+| chợ | market | Tiếng Việt theo bậc, Hát cùng Trâu Con |
 | giờ ra chơi 🔊 | recess | Luyện nói – Luyện thanh |
-| hiểu | to understand | Vui học tiếng Việt |
+| hiểu | to understand | Tiếng Việt theo bậc |
 | học sinh 🔊 | student | Luyện nói – Luyện thanh |
 | học viên 🔊 | student | Luyện nói – Luyện thanh |
-| kể chuyện | to tell a story | Vui học tiếng Việt |
-| kem 🔊 | ice cream | Vui học tiếng Việt |
-| kẹo | sweets, candy | Vui học tiếng Việt |
+| kể chuyện | to tell a story | Tiếng Việt theo bậc |
+| kem 🔊 | ice cream | Tiếng Việt theo bậc |
+| kẹo | sweets, candy | Tiếng Việt theo bậc |
 | lớp học 🔊 | classroom; class | Luyện nói – Luyện thanh |
-| nghĩ 🔊 | to think | Vui học tiếng Việt |
-| nghĩa là gì | what does it mean | Vui học tiếng Việt |
-| người | person, people | Vui học tiếng Việt |
-| nhắc lại 🔊 | to repeat; repeat, say it again | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| nói chậm lại 🔊 | speak more slowly | Vui học tiếng Việt |
-| phở 🔊 | phở, rice noodle soup | Vui học tiếng Việt |
-| quà | gift | Vui học tiếng Việt |
-| quả / trái | *classifier for fruit (South: trái)* | Vui học tiếng Việt |
-| quê | home town, countryside; *hometown, the place your family comes from* | Vui học tiếng Việt, Hát cùng Trâu Con |
+| nghĩ 🔊 | to think | Tiếng Việt theo bậc |
+| nghĩa là gì | what does it mean | Tiếng Việt theo bậc |
+| người | person, people | Tiếng Việt theo bậc |
+| nhắc lại 🔊 | to repeat; repeat, say it again | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| nói chậm lại 🔊 | speak more slowly | Tiếng Việt theo bậc |
+| phở 🔊 | phở, rice noodle soup | Tiếng Việt theo bậc |
+| quà | gift | Tiếng Việt theo bậc |
+| quả / trái | *classifier for fruit (South: trái)* | Tiếng Việt theo bậc |
+| quê | home town, countryside; *hometown, the place your family comes from* | Tiếng Việt theo bậc, Hát cùng Trâu Con |
 | quyển sách 🔊 | book | Luyện nói – Luyện thanh |
-| sữa 🔊 | milk | Vui học tiếng Việt, Khám phá Việt Nam |
-| thư | letter (mail) | Vui học tiếng Việt |
-| thuỷ cung | aquarium | Vui học tiếng Việt |
+| sữa 🔊 | milk | Tiếng Việt theo bậc, Khám phá Việt Nam |
+| thư | letter (mail) | Tiếng Việt theo bậc |
+| thuỷ cung | aquarium | Tiếng Việt theo bậc |
 | tiếng Việt 🔊 | Vietnamese language; Vietnamese | Luyện nói – Luyện thanh |
-| trường học 🔊 | school | Luyện nói – Luyện thanh, Vui học tiếng Việt, Khám phá Việt Nam |
-| tươi | fresh | Vui học tiếng Việt |
+| trường học 🔊 | school | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Khám phá Việt Nam |
+| tươi | fresh | Tiếng Việt theo bậc |
 
 ### Thiên nhiên, thời tiết (16)
 
@@ -367,13 +367,13 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | gió thổi 🔊 | the wind blows | Luyện nói – Luyện thanh |
 | môi trường 🔊 | environment | Luyện nói – Luyện thanh |
 | mùa đông 🔊 | winter | Luyện nói – Luyện thanh |
-| ô nhiễm 🔊 | pollution; polluted | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| ô nhiễm 🔊 | pollution; polluted | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | rác thải 🔊 | waste | Luyện nói – Luyện thanh |
-| tái chế 🔊 | recycle | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| tái chế 🔊 | recycle | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | thùng rác 🔊 | trash bin | Luyện nói – Luyện thanh |
 | tiết kiệm nước 🔊 | save water | Luyện nói – Luyện thanh |
 | trời lạnh 🔊 | cold | Luyện nói – Luyện thanh |
-| trời mưa 🔊 | rainy; it’s raining | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| trời mưa 🔊 | rainy; it’s raining | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | trời nắng 🔊 | sunny | Luyện nói – Luyện thanh |
 | trời nóng 🔊 | hot | Luyện nói – Luyện thanh |
 | trồng cây 🔊 | plant trees | Luyện nói – Luyện thanh |
@@ -425,95 +425,95 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 |---|---|---|
 | ăn sáng 🔊 | eat breakfast | Luyện nói – Luyện thanh |
 | bãi biển 🔊 | beach | Luyện nói – Luyện thanh, Khám phá Việt Nam |
-| bao nhiêu | *asks about prices, big numbers* | Vui học tiếng Việt |
-| bếp | kitchen | Vui học tiếng Việt |
+| bao nhiêu | *asks about prices, big numbers* | Tiếng Việt theo bậc |
+| bếp | kitchen | Tiếng Việt theo bậc |
 | bơi lội 🔊 | swimming | Luyện nói – Luyện thanh |
-| bức | for pictures, photos | Vui học tiếng Việt |
+| bức | for pictures, photos | Tiếng Việt theo bậc |
 | buổi tối 🔊 | evening | Luyện nói – Luyện thanh |
 | búp bê 🔊 | doll | Luyện nói – Luyện thanh |
 | bút màu 🔊 | crayons | Luyện nói – Luyện thanh |
-| cái kéo 🔊 | scissors | Vui học tiếng Việt |
+| cái kéo 🔊 | scissors | Tiếng Việt theo bậc |
 | cắm trại 🔊 | camping | Luyện nói – Luyện thanh |
-| căn | for houses, flats, rooms | Vui học tiếng Việt |
+| căn | for houses, flats, rooms | Tiếng Việt theo bậc |
 | cánh diều 🔊 | kite | Luyện nói – Luyện thanh |
-| chỗ để xe | parking space | Vui học tiếng Việt |
+| chỗ để xe | parking space | Tiếng Việt theo bậc |
 | chơi đàn 🔊 | play an instrument | Luyện nói – Luyện thanh |
 | chụp ảnh 🔊 | take photos | Luyện nói – Luyện thanh |
-| có | answer “yes”; have (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| có | answer “yes”; have (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | cuộc họp | meeting | Luyện nói – Luyện thanh |
 | đá bóng 🔊 | play soccer | Luyện nói – Luyện thanh |
 | đánh răng 🔊 | brush teeth | Luyện nói – Luyện thanh |
-| dậy sớm | to get up early | Vui học tiếng Việt |
-| đi | *end of sentence: urging (with friends)*; go (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| đi dạo | to go for a stroll | Vui học tiếng Việt |
+| dậy sớm | to get up early | Tiếng Việt theo bậc |
+| đi | *end of sentence: urging (with friends)*; go (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| đi dạo | to go for a stroll | Tiếng Việt theo bậc |
 | đi học 🔊 | go to school | Luyện nói – Luyện thanh |
 | đi ngủ 🔊 | go to bed | Luyện nói – Luyện thanh |
-| đi thẳng 🔊 | go straight; go straight on | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| điều hoà | *air conditioner (South: máy lạnh)* | Vui học tiếng Việt |
+| đi thẳng 🔊 | go straight; go straight on | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| điều hoà | *air conditioner (South: máy lạnh)* | Tiếng Việt theo bậc |
 | đồ chơi 🔊 | toy | Luyện nói – Luyện thanh |
 | đọc sách 🔊 | read books | Luyện nói – Luyện thanh |
 | du lịch 🔊 | travel | Luyện nói – Luyện thanh |
-| đừng | *before a verb: don’t* | Vui học tiếng Việt |
+| đừng | *before a verb: don’t* | Tiếng Việt theo bậc |
 | ga tàu | train station | Luyện nói – Luyện thanh |
 | gấu bông 🔊 | teddy bear | Luyện nói – Luyện thanh |
-| ghi nhật ký | to keep a diary | Vui học tiếng Việt |
-| giặt đồ | to do the laundry | Vui học tiếng Việt |
-| giúp mẹ | to help Mum | Vui học tiếng Việt |
-| khoẻ mạnh | healthy, strong | Vui học tiếng Việt |
+| ghi nhật ký | to keep a diary | Tiếng Việt theo bậc |
+| giặt đồ | to do the laundry | Tiếng Việt theo bậc |
+| giúp mẹ | to help Mum | Tiếng Việt theo bậc |
+| khoẻ mạnh | healthy, strong | Tiếng Việt theo bậc |
 | kỳ nghỉ hè 🔊 | summer holidays | Luyện nói – Luyện thanh |
 | kỷ niệm 🔊 | memories | Luyện nói – Luyện thanh |
 | làm bài tập 🔊 | do homework | Luyện nói – Luyện thanh |
-| mấy | *asks about small numbers (under 10), time, weekdays* | Vui học tiếng Việt |
+| mấy | *asks about small numbers (under 10), time, weekdays* | Tiếng Việt theo bậc |
 | máy bay 🔊 | airplane | Luyện nói – Luyện thanh |
-| mời 🔊 | to invite, to offer; to invite, to offer first; to invite | Vui học tiếng Việt, Ẩm thực Việt |
+| mời 🔊 | to invite, to offer; to invite, to offer first; to invite | Tiếng Việt theo bậc, Ẩm thực Việt |
 | nấu ăn 🔊 | cooking | Luyện nói – Luyện thanh |
-| ngã tư | intersection; crossroads | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| nghỉ ngơi 🔊 | to rest | Vui học tiếng Việt |
-| nhật ký | diary, journal | Vui học tiếng Việt |
-| nhé | *end of sentence: soft suggestion or request (South: nha)* | Vui học tiếng Việt |
+| ngã tư | intersection; crossroads | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| nghỉ ngơi 🔊 | to rest | Tiếng Việt theo bậc |
+| nhật ký | diary, journal | Tiếng Việt theo bậc |
+| nhé | *end of sentence: soft suggestion or request (South: nha)* | Tiếng Việt theo bậc |
 | ô tô 🔊 | toy car | Luyện nói – Luyện thanh |
-| phòng khách | living room | Vui học tiếng Việt |
-| phòng ngủ | bedroom | Vui học tiếng Việt |
+| phòng khách | living room | Tiếng Việt theo bậc |
+| phòng ngủ | bedroom | Tiếng Việt theo bậc |
 | quả bóng 🔊 | ball | Luyện nói – Luyện thanh |
-| rạp chiếu phim | cinema | Vui học tiếng Việt |
-| rẽ phải | turn right | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| rẽ trái | turn left | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| rửa xe 🔊 | to wash the car | Vui học tiếng Việt |
-| rưỡi | *half: bảy giờ rưỡi = 7:30* | Vui học tiếng Việt |
+| rạp chiếu phim | cinema | Tiếng Việt theo bậc |
+| rẽ phải | turn right | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| rẽ trái | turn left | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| rửa xe 🔊 | to wash the car | Tiếng Việt theo bậc |
+| rưỡi | *half: bảy giờ rưỡi = 7:30* | Tiếng Việt theo bậc |
 | sở thích 🔊 | hobby | Luyện nói – Luyện thanh |
-| soát | to check, proofread | Vui học tiếng Việt |
+| soát | to check, proofread | Tiếng Việt theo bậc |
 | tắm rửa 🔊 | wash up | Luyện nói – Luyện thanh |
 | tan làm | to finish work | Luyện nói – Luyện thanh |
 | thời gian rảnh 🔊 | free time | Luyện nói – Luyện thanh |
-| thứ tự | order, sequence | Vui học tiếng Việt |
+| thứ tự | order, sequence | Tiếng Việt theo bậc |
 | thức dậy 🔊 | wake up | Luyện nói – Luyện thanh |
-| tủ lạnh | fridge | Vui học tiếng Việt |
-| vé | ticket | Vui học tiếng Việt |
+| tủ lạnh | fridge | Tiếng Việt theo bậc |
+| vé | ticket | Tiếng Việt theo bậc |
 | về quê 🔊 | visit the hometown | Luyện nói – Luyện thanh |
 | vẽ tranh 🔊 | draw, paint | Luyện nói – Luyện thanh |
 | xe buýt | bus | Luyện nói – Luyện thanh |
-| xem phim | to watch a film | Vui học tiếng Việt |
+| xem phim | to watch a film | Tiếng Việt theo bậc |
 | xếp hình 🔊 | building blocks | Luyện nói – Luyện thanh |
 
 ### Thời gian (7)
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| bận | busy | Vui học tiếng Việt |
-| Chủ nhật | Sunday | Vui học tiếng Việt |
-| đổi lịch | to reschedule | Vui học tiếng Việt |
-| lịch hẹn | appointment | Vui học tiếng Việt |
-| ngày | day | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| rảnh | free; free (not busy) | Vui học tiếng Việt |
-| tháng | month | Vui học tiếng Việt |
+| bận | busy | Tiếng Việt theo bậc |
+| Chủ nhật | Sunday | Tiếng Việt theo bậc |
+| đổi lịch | to reschedule | Tiếng Việt theo bậc |
+| lịch hẹn | appointment | Tiếng Việt theo bậc |
+| ngày | day | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| rảnh | free; free (not busy) | Tiếng Việt theo bậc |
+| tháng | month | Tiếng Việt theo bậc |
 
 ### Mua bán (20)
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
 | bao nhiêu tiền 🔊 | how much | Luyện nói – Luyện thanh |
-| cái | *things: cái ô, cái cốc*; *for most things: table, wardrobe, window* | Vui học tiếng Việt |
-| chiếc | *vehicles, clothes: chiếc xe*; *for single items: bed, chair* | Vui học tiếng Việt |
+| cái | *things: cái ô, cái cốc*; *for most things: table, wardrobe, window* | Tiếng Việt theo bậc |
+| chiếc | *vehicles, clothes: chiếc xe*; *for single items: bed, chair* | Tiếng Việt theo bậc |
 | đắt | expensive | Luyện nói – Luyện thanh |
 | đắt quá 🔊 | too expensive | Luyện nói – Luyện thanh |
 | đi chợ 🔊 | go to the market | Luyện nói – Luyện thanh |
@@ -522,8 +522,8 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | gọi món | to order food | Luyện nói – Luyện thanh |
 | mua bán 🔊 | buying and selling | Luyện nói – Luyện thanh |
 | người bán hàng 🔊 | seller | Luyện nói – Luyện thanh |
-| quả | *fruit, eggs: quả cam (South: trái)*; fruit (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| quyển | books, notebooks | Vui học tiếng Việt |
+| quả | *fruit, eggs: quả cam (South: trái)*; fruit (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| quyển | books, notebooks | Tiếng Việt theo bậc |
 | rau xanh 🔊 | green vegetables | Luyện nói – Luyện thanh |
 | rẻ | cheap | Luyện nói – Luyện thanh |
 | thẻ ngân hàng | bank card | Luyện nói – Luyện thanh |
@@ -536,19 +536,19 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| bác sĩ | doctor | Vui học tiếng Việt |
+| bác sĩ | doctor | Tiếng Việt theo bậc |
 | doanh nhân 🔊 | entrepreneur | Luyện nói – Luyện thanh |
-| giáo viên 🔊 | teacher | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| giáo viên 🔊 | teacher | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | kinh nghiệm 🔊 | experience | Luyện nói – Luyện thanh |
-| kỹ sư 🔊 | engineer | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| làm nghề gì | *what do you do (for a living)?* | Vui học tiếng Việt |
-| làm việc | to work | Vui học tiếng Việt |
+| kỹ sư 🔊 | engineer | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| làm nghề gì | *what do you do (for a living)?* | Tiếng Việt theo bậc |
+| làm việc | to work | Tiếng Việt theo bậc |
 | lập trình viên 🔊 | programmer | Luyện nói – Luyện thanh |
-| nghề nghiệp 🔊 | career; occupation | Luyện nói – Luyện thanh, Vui học tiếng Việt |
-| nghỉ 🔊 | *to have a day off, to rest*; *to rest, to take a break* | Vui học tiếng Việt |
-| nhân viên mới | new employee | Vui học tiếng Việt |
-| phòng | department; room | Vui học tiếng Việt |
-| trưởng phòng | head of department | Vui học tiếng Việt |
+| nghề nghiệp 🔊 | career; occupation | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
+| nghỉ 🔊 | *to have a day off, to rest*; *to rest, to take a break* | Tiếng Việt theo bậc |
+| nhân viên mới | new employee | Tiếng Việt theo bậc |
+| phòng | department; room | Tiếng Việt theo bậc |
+| trưởng phòng | head of department | Tiếng Việt theo bậc |
 | ước mơ 🔊 | dream | Luyện nói – Luyện thanh |
 | y tá 🔊 | nurse | Luyện nói – Luyện thanh |
 
@@ -562,7 +562,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | bia đá 🔊 | stone stele | Khám phá Việt Nam |
 | bình minh 🔊 | sunrise | Khám phá Việt Nam |
 | bông hoa 🔊 | flower | Khám phá Việt Nam |
-| bông súng / hoa súng | water lily (South / North) | Vui học tiếng Việt |
+| bông súng / hoa súng | water lily (South / North) | Tiếng Việt theo bậc |
 | bức tường 🔊 | wall | Khám phá Việt Nam |
 | cá biển 🔊 | sea fish | Khám phá Việt Nam |
 | cà phê 🔊 | coffee | Khám phá Việt Nam |
@@ -608,29 +608,29 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | đồi cát | sand dune | Khám phá Việt Nam |
 | đồi chè 🔊 | tea hill | Khám phá Việt Nam |
 | dòng sông 🔊 | river | Khám phá Việt Nam |
-| giường nằm | sleeper berth | Vui học tiếng Việt |
+| giường nằm | sleeper berth | Tiếng Việt theo bậc |
 | hang động 🔊 | cave | Khám phá Việt Nam |
-| hành lý | luggage | Vui học tiếng Việt |
+| hành lý | luggage | Tiếng Việt theo bậc |
 | hạt dẻ 🔊 | chestnut | Khám phá Việt Nam |
 | hồ nước 🔊 | lake | Khám phá Việt Nam |
 | hoa đăng 🔊 | floating lantern | Khám phá Việt Nam |
 | hoa mận 🔊 | plum blossom | Khám phá Việt Nam |
 | hoàng hôn 🔊 | sunset | Khám phá Việt Nam |
 | hòn đảo 🔊 | island | Khám phá Việt Nam, Truyện cổ tích |
-| kênh rạch | canals and creeks | Vui học tiếng Việt |
+| kênh rạch | canals and creeks | Tiếng Việt theo bậc |
 | kẹo dừa | coconut candy | Khám phá Việt Nam |
 | khăn quàng 🔊 | scarf | Khám phá Việt Nam |
-| khởi hành | to depart | Vui học tiếng Việt |
+| khởi hành | to depart | Tiếng Việt theo bậc |
 | lá dong 🔊 | dong leaves (for wrapping); *dong leaves used to wrap bánh chưng* | Khám phá Việt Nam, Truyện cổ tích |
 | lá thư 🔊 | letter | Khám phá Việt Nam |
-| lỡ (tàu, xe) | to miss (a train, bus) | Vui học tiếng Việt |
+| lỡ (tàu, xe) | to miss (a train, bus) | Tiếng Việt theo bậc |
 | mái ngói 🔊 | tiled roof | Khám phá Việt Nam |
 | mặt trời 🔊 | sun | Khám phá Việt Nam |
 | mặt trời lặn 🔊 | sunset | Khám phá Việt Nam |
 | miền Bắc 🔊 | the North | Luyện nói – Luyện thanh |
 | miền Nam 🔊 | the South | Luyện nói – Luyện thanh |
 | miền Trung 🔊 | Central Vietnam | Luyện nói – Luyện thanh |
-| ngạc nhiên | surprised | Vui học tiếng Việt |
+| ngạc nhiên | surprised | Tiếng Việt theo bậc |
 | ngọc trai | pearl | Khám phá Việt Nam |
 | ngôi tháp 🔊 | tower / temple | Khám phá Việt Nam |
 | ngọn lửa 🔊 | flame | Khám phá Việt Nam |
@@ -649,7 +649,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | quả trứng | egg | Khám phá Việt Nam |
 | quần đảo 🔊 | archipelago (group of islands) | Khám phá Việt Nam |
 | quê hương 🔊 | homeland, hometown | Luyện nói – Luyện thanh |
-| quê ngoại | mother’s home village | Vui học tiếng Việt |
+| quê ngoại | mother’s home village | Tiếng Việt theo bậc |
 | rùa biển | sea turtle | Khám phá Việt Nam |
 | rừng đước | mangrove forest | Khám phá Việt Nam |
 | ruộng bậc thang 🔊 | terraced rice fields | Luyện nói – Luyện thanh, Khám phá Việt Nam |
@@ -664,14 +664,14 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | thuyền thúng | round basket boat | Khám phá Việt Nam |
 | tiền | money | Khám phá Việt Nam |
 | tổ ong 🔊 | honeycomb | Khám phá Việt Nam |
-| toa | carriage | Vui học tiếng Việt |
+| toa | carriage | Tiếng Việt theo bậc |
 | toà nhà | building | Khám phá Việt Nam |
 | trái cây | fruit | Khám phá Việt Nam |
 | trái dừa | *coconut (in the South: "trái")* | Khám phá Việt Nam |
 | trượt cát | sand sliding | Khám phá Việt Nam |
 | viên gạch 🔊 | brick | Khám phá Việt Nam |
 | vịnh Hạ Long 🔊 | Hạ Long Bay | Luyện nói – Luyện thanh |
-| xuồng | small boat (South) | Vui học tiếng Việt |
+| xuồng | small boat (South) | Tiếng Việt theo bậc |
 
 ### Văn hoá dân gian (758)
 
@@ -716,7 +716,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | bề trên | *people older or senior to you* | Bài học cuộc sống |
 | bên ngoại | *your mother's side of the family* | Bài học cuộc sống |
 | bên nội | *your father's side of the family* | Bài học cuộc sống |
-| bếp than | charcoal stove | Vui học tiếng Việt |
+| bếp than | charcoal stove | Tiếng Việt theo bậc |
 | bí mật | secretly | Truyện cổ tích |
 | bí rợ | pumpkin (southern word) | Hát cùng Trâu Con |
 | bị thương | injured | Truyện cổ tích |
@@ -737,7 +737,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | bóng rợp | wide, cool shade | Bài học cuộc sống |
 | bú tí mẹ | *a baby drinking mother's milk – a playful tease* | Hát cùng Trâu Con |
 | buôn | *to trade, to buy and sell* | Hát cùng Trâu Con |
-| Bụt | *a kind fairy figure in folk tales* | Vui học tiếng Việt |
+| Bụt | *a kind fairy figure in folk tales* | Tiếng Việt theo bậc |
 | cả | whole (ca dao) | Kho báu ca dao, tục ngữ |
 | cá chép | *common carp; families release carp on Kitchen Gods' Day* | Hát cùng Trâu Con |
 | cá mè | *silver carp, a pond fish* | Hát cùng Trâu Con |
@@ -756,7 +756,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | cánh hoa | petal | Truyện cổ tích |
 | cành mềm | a thin, weak branch | Hát cùng Trâu Con |
 | cao | high (ca dao) | Kho báu ca dao, tục ngữ |
-| cắt lát mỏng | to cut into thin slices | Vui học tiếng Việt |
+| cắt lát mỏng | to cut into thin slices | Tiếng Việt theo bậc |
 | cau | areca nut | Hát cùng Trâu Con |
 | cầu hôn | to propose marriage | Truyện cổ tích |
 | cầu tre | a bamboo bridge | Hát cùng Trâu Con |
@@ -806,7 +806,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | cỗ | feast (ca dao) | Kho báu ca dao, tục ngữ |
 | cỏ | grass (ca dao) | Kho báu ca dao, tục ngữ |
 | cỏ gianh | *cogon grass, once used for roofs* | Bài học cuộc sống |
-| có lý | reasonable, a fair point | Vui học tiếng Việt |
+| có lý | reasonable, a fair point | Tiếng Việt theo bậc |
 | có nhà | to be at home | Hát cùng Trâu Con |
 | có tình có nghĩa | *loving and loyal, kind to others* | Hát cùng Trâu Con |
 | cỏ xuân | *spring grass – young children* | Bài học cuộc sống |
@@ -830,12 +830,12 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | con thơ | a young, innocent child | Bài học cuộc sống |
 | con tôm | shrimp | Hát cùng Trâu Con |
 | còng | bent over with age | Hát cùng Trâu Con |
-| công | *devotion, hard work of raising a child*; effort (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| công | *devotion, hard work of raising a child*; effort (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | cộng đồng 🔊 | community | Luyện nói – Luyện thanh |
 | công học | the effort of studying | Bài học cuộc sống |
 | công nuôi | *the effort of raising a child* | Bài học cuộc sống |
 | công phu | a lot of hard work; *great effort and hard work* | Bài học cuộc sống |
-| công tác | business trip | Vui học tiếng Việt |
+| công tác | business trip | Tiếng Việt theo bậc |
 | cột đình | *a big pillar of the village temple* | Truyện cổ tích |
 | củ khoai | sweet potato | Hát cùng Trâu Con |
 | cửa phủ | *the gate of an old district office* | Hát cùng Trâu Con |
@@ -890,7 +890,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | dềnh lên | (water) to rise up | Truyện cổ tích |
 | đẽo | to carve, whittle | Truyện cổ tích |
 | đi cấy | *to plant rice seedlings in a flooded field* | Hát cùng Trâu Con |
-| dì ghẻ | stepmother | Vui học tiếng Việt, Truyện cổ tích |
+| dì ghẻ | stepmother | Tiếng Việt theo bậc, Truyện cổ tích |
 | đi sau | to go behind | Hát cùng Trâu Con |
 | đi tìm | to go looking for | Hát cùng Trâu Con |
 | đi trước | to go first, in front | Hát cùng Trâu Con |
@@ -913,9 +913,9 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | đóng đinh | to nail together | Hát cùng Trâu Con |
 | đóng đô | to set up the capital | Truyện cổ tích |
 | Đông Dương | *Indochina – the old name for the region of Laos, Cambodia and Việt Nam* | Bài học cuộc sống |
-| đồng lòng | of one mind | Vui học tiếng Việt |
+| đồng lòng | of one mind | Tiếng Việt theo bậc |
 | đồng sâu | a far-off, deep-water field | Hát cùng Trâu Con |
-| đồng ý | to agree | Vui học tiếng Việt |
+| đồng ý | to agree | Tiếng Việt theo bậc |
 | đớp mồi | to snap up food | Hát cùng Trâu Con |
 | dốt | ignorant | Bài học cuộc sống |
 | đốt | *a joint or section of a stem* | Bài học cuộc sống |
@@ -936,7 +936,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | ếch | frog (ca dao) | Kho báu ca dao, tục ngữ |
 | gang thước | *a hand-span and a ruler – things to measure with* | Bài học cuộc sống |
 | ganh tị | to be jealous | Bài học cuộc sống |
-| gắp | *to pick up food with chopsticks* | Vui học tiếng Việt |
+| gắp | *to pick up food with chopsticks* | Tiếng Việt theo bậc |
 | gặp | meets (ca dao) | Kho báu ca dao, tục ngữ |
 | gập ghềnh | bumpy, uneven | Hát cùng Trâu Con |
 | gặt | to harvest (rice) | Truyện cổ tích |
@@ -946,7 +946,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | ghen tị | jealous | Truyện cổ tích |
 | già | old (ca dao) | Kho báu ca dao, tục ngữ |
 | giả nghĩa | to repay a kindness | Bài học cuộc sống |
-| gia tài | inheritance; all one's possessions | Vui học tiếng Việt, Truyện cổ tích |
+| gia tài | inheritance; all one's possessions | Tiếng Việt theo bậc, Truyện cổ tích |
 | gian xảo | cunning, deceitful | Truyện cổ tích |
 | giăng tơ | to spin a web | Hát cùng Trâu Con |
 | giếng | well (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1015,7 +1015,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | khá giả | well-off | Truyện cổ tích |
 | khác | another (ca dao) | Kho báu ca dao, tục ngữ |
 | khác loài | of different kinds | Bài học cuộc sống |
-| khách sáo | overly formal, shy | Vui học tiếng Việt |
+| khách sáo | overly formal, shy | Tiếng Việt theo bậc |
 | khản tiếng | hoarse from shouting | Truyện cổ tích |
 | khát nước | thirsty | Truyện cổ tích |
 | khéo | skilful | Hát cùng Trâu Con |
@@ -1048,7 +1048,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | làm thuê | *to work for someone for pay* | Truyện cổ tích |
 | lặn | to dive | Truyện cổ tích |
 | lân la | *to come closer little by little* | Hát cùng Trâu Con |
-| láng giềng | neighbour | Vui học tiếng Việt |
+| láng giềng | neighbour | Tiếng Việt theo bậc |
 | lành | whole (ca dao); good (ca dao) | Kho báu ca dao, tục ngữ |
 | lắt lẻo | high, thin and shaky | Hát cùng Trâu Con |
 | lật lọng | *to go back on one's word* | Truyện cổ tích |
@@ -1070,7 +1070,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | lo âu | (here) to be careful | Bài học cuộc sống |
 | lờ đờ | sluggish, drowsy | Truyện cổ tích |
 | lo mừng | *worried and happy at once* | Bài học cuộc sống |
-| lò nướng | oven | Vui học tiếng Việt |
+| lò nướng | oven | Tiếng Việt theo bậc |
 | lo sầu | worried and sad | Bài học cuộc sống |
 | lo thay | *how worrying – we should plan ahead* | Bài học cuộc sống |
 | loài kim | *(old term) the mineral world: earth, stones and metals*; *(old term) metals and minerals from the ground* | Bài học cuộc sống |
@@ -1087,13 +1087,13 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | lúa ngô | corn, maize | Hát cùng Trâu Con |
 | lừa xẻ | *to work the saw evenly to split the log into boards* | Hát cùng Trâu Con |
 | luân thường | the rules of good conduct; *the basic rules of how to treat people* | Bài học cuộc sống |
-| lục bát | six-eight verse form | Vui học tiếng Việt |
+| lục bát | six-eight verse form | Tiếng Việt theo bậc |
 | lúc lắc | swinging, swaying | Hát cùng Trâu Con |
 | lục lạc | *small bells on a horse's collar* | Hát cùng Trâu Con |
 | lười biếng | lazy | Truyện cổ tích |
 | lường đo | to measure fully | Bài học cuộc sống |
 | lụt | flood | Truyện cổ tích |
-| lý do | reason | Vui học tiếng Việt |
+| lý do | reason | Tiếng Việt theo bậc |
 | ma quỷ | demons, evil spirits | Truyện cổ tích |
 | mắc áo | to wear clothes | Bài học cuộc sống |
 | mách lẻo | to tell tales, to tattle | Hát cùng Trâu Con |
@@ -1113,9 +1113,9 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | mèo | cat (ca dao) | Kho báu ca dao, tục ngữ |
 | Miên | an old name for Cambodia | Bài học cuộc sống |
 | miền | a region (North, Centre, South) | Bài học cuộc sống |
-| miếng đầu tiên 🔊 | the first piece | Vui học tiếng Việt |
+| miếng đầu tiên 🔊 | the first piece | Tiếng Việt theo bậc |
 | mở | open (ca dao) | Kho báu ca dao, tục ngữ |
-| mồ côi | orphaned | Vui học tiếng Việt, Truyện cổ tích |
+| mồ côi | orphaned | Tiếng Việt theo bậc, Truyện cổ tích |
 | mò cua bắt ốc | *to catch crabs and snails in the water* | Truyện cổ tích |
 | mở mang | to grow, to broaden; *to open up, to broaden the mind* | Bài học cuộc sống |
 | mở rộng | to grow larger | Bài học cuộc sống |
@@ -1123,7 +1123,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | mới | only then (ca dao) | Kho báu ca dao, tục ngữ |
 | mòn | wears away (ca dao) | Kho báu ca dao, tục ngữ |
 | một mai | *one day in the future* | Bài học cuộc sống |
-| một tiếng sau 🔊 | an hour later | Vui học tiếng Việt |
+| một tiếng sau 🔊 | an hour later | Tiếng Việt theo bậc |
 | mù | blind (ca dao) | Kho báu ca dao, tục ngữ |
 | mụ | *an old village word for an older woman* | Hát cùng Trâu Con |
 | mưa | rain (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1134,7 +1134,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | muốn | want (ca dao) | Kho báu ca dao, tục ngữ |
 | muôn loài | all creatures | Truyện cổ tích |
 | muôn vật | all things | Bài học cuộc sống |
-| nải chuối | a hand (bunch) of bananas; a hand of bananas | Vui học tiếng Việt |
+| nải chuối | a hand (bunch) of bananas; a hand of bananas | Tiếng Việt theo bậc |
 | nản lòng | to lose heart | Truyện cổ tích |
 | nàng | a young lady (old, gentle word); *a young woman; here, the bride* | Hát cùng Trâu Con |
 | nắng | sunshine (ca dao); sunny (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1151,9 +1151,9 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | ngẫm | to think about something deeply | Bài học cuộc sống |
 | ngày càng hay | *better and better each day* | Bài học cuộc sống |
 | nghênh ngang | to swagger | Truyện cổ tích |
-| nghĩa | love and duty; the meaning or reason | Vui học tiếng Việt, Bài học cuộc sống |
-| nghĩa bóng | figurative meaning | Vui học tiếng Việt |
-| nghĩa đen | literal meaning | Vui học tiếng Việt |
+| nghĩa | love and duty; the meaning or reason | Tiếng Việt theo bậc, Bài học cuộc sống |
+| nghĩa bóng | figurative meaning | Tiếng Việt theo bậc |
+| nghĩa đen | literal meaning | Tiếng Việt theo bậc |
 | nghĩa lý | meaning and wisdom | Bài học cuộc sống |
 | nghĩa quân | rebel army | Truyện cổ tích |
 | nghiến răng | to grind one's teeth | Truyện cổ tích |
@@ -1168,7 +1168,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | ngựa | horse (ca dao) | Kho báu ca dao, tục ngữ |
 | ngựa ô | a black horse | Hát cùng Trâu Con |
 | người đi đường | strangers on the road | Bài học cuộc sống |
-| nguồn | *spring, source of a stream*; spring (ca dao) | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
+| nguồn | *spring, source of a stream*; spring (ca dao) | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
 | nguồn gốc | roots, origin | Bài học cuộc sống |
 | nhạc | a small bell | Truyện cổ tích |
 | nhắm | closed (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1199,7 +1199,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | nóng vội | impatient, hasty | Truyện cổ tích |
 | nước chảy | flowing water | Hát cùng Trâu Con |
 | nước chè | tea | Hát cùng Trâu Con |
-| nước cốt dừa 🔊 | coconut milk | Vui học tiếng Việt, Ẩm thực Việt |
+| nước cốt dừa 🔊 | coconut milk | Tiếng Việt theo bậc, Ẩm thực Việt |
 | nước đục | muddy water | Hát cùng Trâu Con |
 | nước lã | *untreated water. Tap water in many places, like Canada, is safe; water from lakes and rivers is not* | Bài học cuộc sống |
 | nước trong | clear water | Hát cùng Trâu Con |
@@ -1217,13 +1217,13 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | phần thưởng | reward | Truyện cổ tích |
 | phật | *a Buddha statue in a pagoda; here it is said just for the rhyme* | Hát cùng Trâu Con |
 | phi thường | extraordinary | Truyện cổ tích |
-| phong tục 🔊 | custom | Luyện nói – Luyện thanh, Vui học tiếng Việt |
+| phong tục 🔊 | custom | Luyện nói – Luyện thanh, Tiếng Việt theo bậc |
 | phú ông | *a rich man in old villages* | Truyện cổ tích |
 | quả xanh | unripe fruit | Bài học cuộc sống |
 | quãng đường | a stretch of road | Hát cùng Trâu Con |
 | quanh dưới chân | *always close to your parents* | Bài học cuộc sống |
 | quấy càn | to misbehave and make trouble | Bài học cuộc sống |
-| quê nhà | home town, homeland | Vui học tiếng Việt |
+| quê nhà | home town, homeland | Tiếng Việt theo bậc |
 | quét nhà | to sweep the house | Truyện cổ tích |
 | quốc ngữ | the Vietnamese writing system | Bài học cuộc sống |
 | quý sách | to treasure books | Bài học cuộc sống |
@@ -1266,7 +1266,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | sứ giả | royal messenger | Truyện cổ tích |
 | sự thường | everyday basics, common sense | Bài học cuộc sống |
 | sửa mình | to improve yourself | Bài học cuộc sống |
-| sum vầy | together as a family | Vui học tiếng Việt |
+| sum vầy | together as a family | Tiếng Việt theo bậc |
 | suối tiên | a magic fairy spring | Truyện cổ tích |
 | sương | dew (ca dao) | Kho báu ca dao, tục ngữ |
 | sướng | happy and well looked-after | Bài học cuộc sống |
@@ -1287,15 +1287,15 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | tếu | jokey, playful | Hát cùng Trâu Con |
 | tha | carries (ca dao) | Kho báu ca dao, tục ngữ |
 | thách cưới | *to demand a big bride price* | Truyện cổ tích |
-| tham lam | greedy | Vui học tiếng Việt, Truyện cổ tích |
+| tham lam | greedy | Tiếng Việt theo bậc, Truyện cổ tích |
 | thân con | the child's body and health | Bài học cuộc sống |
 | thân nhất | closest, dearest | Bài học cuộc sống |
 | thân thiết | close (friends) | Truyện cổ tích |
 | thân tình | close and affectionate | Bài học cuộc sống |
-| thân yêu | dear, beloved | Vui học tiếng Việt |
+| thân yêu | dear, beloved | Tiếng Việt theo bậc |
 | thanh danh | a good name, reputation | Bài học cuộc sống |
 | thanh minh | clear and bright | Bài học cuộc sống |
-| thành ngữ | idiom | Vui học tiếng Việt |
+| thành ngữ | idiom | Tiếng Việt theo bậc |
 | thấp | low (ca dao) | Kho báu ca dao, tục ngữ |
 | thật thà | honest | Truyện cổ tích |
 | thầy | teacher (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1309,7 +1309,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | thổi xôi | to steam sticky rice | Hát cùng Trâu Con |
 | thơm thảo | kind and generous | Bài học cuộc sống |
 | thua | to lose; lose (ca dao) | Hát cùng Trâu Con, Kho báu ca dao, tục ngữ |
-| thực tập sinh | intern | Vui học tiếng Việt |
+| thực tập sinh | intern | Tiếng Việt theo bậc |
 | thùng | barrel (ca dao) | Kho báu ca dao, tục ngữ |
 | thuốc thang | medicine | Bài học cuộc sống |
 | tỉ mỉ | meticulous | Truyện cổ tích |
@@ -1353,7 +1353,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | trỏ | to point, to show | Bài học cuộc sống |
 | trói | to tie up | Truyện cổ tích |
 | trời đất | the whole world around us | Bài học cuộc sống |
-| trộn bột | to mix the batter | Vui học tiếng Việt |
+| trộn bột | to mix the batter | Tiếng Việt theo bậc |
 | trọn hiếu | *to fulfil your filial duty completely* | Bài học cuộc sống |
 | trồng | plants (ca dao) | Kho báu ca dao, tục ngữ |
 | trống cơm | *a small two-headed drum; mashed rice on the heads tunes its sound* | Hát cùng Trâu Con |
@@ -1363,10 +1363,10 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | truyền ngôi | to pass the throne on | Truyện cổ tích |
 | truyền thống 🔊 | tradition | Luyện nói – Luyện thanh |
 | tư chất | natural ability | Bài học cuộc sống |
-| từ chối | to refuse, to say no | Vui học tiếng Việt |
+| từ chối | to refuse, to say no | Tiếng Việt theo bậc |
 | tự học | learning by yourself | Bài học cuộc sống |
 | tư ích | to be helpful, beneficial | Bài học cuộc sống |
-| tự nhiên | *at ease, “make yourself at home”* | Vui học tiếng Việt |
+| tự nhiên | *at ease, “make yourself at home”* | Tiếng Việt theo bậc |
 | tử tế | kind, decent | Truyện cổ tích |
 | túi ba gang | a bag three hand-spans wide | Truyện cổ tích |
 | tuổi còn xanh | young age | Bài học cuộc sống |
@@ -1379,7 +1379,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | uống nước nhớ nguồn | *remember the source when you drink – be grateful* | Bài học cuộc sống |
 | ván | *a wooden board; here, a big tray* | Hát cùng Trâu Con |
 | vằn | stripes | Truyện cổ tích |
-| vần | rhyme | Vui học tiếng Việt |
+| vần | rhyme | Tiếng Việt theo bậc |
 | vạn | *ten thousand – a very large amount* | Bài học cuộc sống |
 | văn chương | literature, good writing | Bài học cuộc sống |
 | văn hoá 🔊 | culture | Luyện nói – Luyện thanh |
@@ -1429,88 +1429,88 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | xem | look at (ca dao) | Kho báu ca dao, tục ngữ |
 | xì xà xì xụp | *fun sounds just for the rhythm, like “la la la”* | Hát cùng Trâu Con |
 | xỉa | to poke, to point quickly | Hát cùng Trâu Con |
-| xin phép | to ask permission | Vui học tiếng Việt |
+| xin phép | to ask permission | Tiếng Việt theo bậc |
 | xinh xắn | pretty, cute | Truyện cổ tích |
 | xua | to drive away | Truyện cổ tích |
 | xua đuổi | to chase away | Truyện cổ tích |
 | xương thịt | *flesh and bone – close family* | Bài học cuộc sống |
-| ý kiến | opinion | Vui học tiếng Việt |
+| ý kiến | opinion | Tiếng Việt theo bậc |
 
 ### Xã hội, công nghệ (74)
 
 | Từ | Nghĩa | Góc |
 |---|---|---|
-| a còng | the @ sign | Vui học tiếng Việt |
+| a còng | the @ sign | Tiếng Việt theo bậc |
 | an toàn 🔊 | safe | Luyện nói – Luyện thanh |
-| bản tin | news report | Vui học tiếng Việt |
-| bên cạnh | next to | Vui học tiếng Việt |
-| biên bản | minutes (of a meeting); minutes | Vui học tiếng Việt |
-| cân nhắc | weigh up | Vui học tiếng Việt |
-| chấm | dot (.) | Vui học tiếng Việt |
-| cho biết | said, reported | Vui học tiếng Việt |
+| bản tin | news report | Tiếng Việt theo bậc |
+| bên cạnh | next to | Tiếng Việt theo bậc |
+| biên bản | minutes (of a meeting); minutes | Tiếng Việt theo bậc |
+| cân nhắc | weigh up | Tiếng Việt theo bậc |
+| chấm | dot (.) | Tiếng Việt theo bậc |
+| cho biết | said, reported | Tiếng Việt theo bậc |
 | công nghệ 🔊 | technology | Luyện nói – Luyện thanh |
-| đa văn hoá | multicultural | Vui học tiếng Việt |
-| dẫn chứng 🔊 | evidence | Vui học tiếng Việt |
-| dân tộc | ethnic group | Vui học tiếng Việt |
-| dàn ý | outline | Vui học tiếng Việt |
-| đánh vần | to spell | Vui học tiếng Việt |
-| dạo này | lately, these days; lately | Vui học tiếng Việt |
+| đa văn hoá | multicultural | Tiếng Việt theo bậc |
+| dẫn chứng 🔊 | evidence | Tiếng Việt theo bậc |
+| dân tộc | ethnic group | Tiếng Việt theo bậc |
+| dàn ý | outline | Tiếng Việt theo bậc |
+| đánh vần | to spell | Tiếng Việt theo bậc |
+| dạo này | lately, these days; lately | Tiếng Việt theo bậc |
 | điện thoại 🔊 | phone | Luyện nói – Luyện thanh |
-| dự báo | forecast | Vui học tiếng Việt |
-| gạch dưới | underscore (_) | Vui học tiếng Việt |
-| gần | near | Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| gửi thư 🔊 | to send a letter | Vui học tiếng Việt |
-| hiện vật | exhibit | Vui học tiếng Việt |
-| họ và tên 🔊 | full name (family name first) | Vui học tiếng Việt |
-| hội nhập | fit in, integrate | Vui học tiếng Việt |
-| kỳ nghỉ | holiday, vacation | Vui học tiếng Việt |
-| ký tên | to sign | Vui học tiếng Việt |
-| lắng nghe | listen attentively | Vui học tiếng Việt |
-| lấp lánh | sparkling | Vui học tiếng Việt |
-| lợi ích | benefit | Vui học tiếng Việt |
-| luận điểm 🔊 | claim | Vui học tiếng Việt |
+| dự báo | forecast | Tiếng Việt theo bậc |
+| gạch dưới | underscore (_) | Tiếng Việt theo bậc |
+| gần | near | Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| gửi thư 🔊 | to send a letter | Tiếng Việt theo bậc |
+| hiện vật | exhibit | Tiếng Việt theo bậc |
+| họ và tên 🔊 | full name (family name first) | Tiếng Việt theo bậc |
+| hội nhập | fit in, integrate | Tiếng Việt theo bậc |
+| kỳ nghỉ | holiday, vacation | Tiếng Việt theo bậc |
+| ký tên | to sign | Tiếng Việt theo bậc |
+| lắng nghe | listen attentively | Tiếng Việt theo bậc |
+| lấp lánh | sparkling | Tiếng Việt theo bậc |
+| lợi ích | benefit | Tiếng Việt theo bậc |
+| luận điểm 🔊 | claim | Tiếng Việt theo bậc |
 | mạng xã hội 🔊 | social media | Luyện nói – Luyện thanh |
 | mật khẩu 🔊 | password | Luyện nói – Luyện thanh |
-| mong | *to hope for, look forward to* | Vui học tiếng Việt |
-| mong gặp lại 🔊 | *hope to see you again* | Vui học tiếng Việt |
-| nghiện | addicted | Vui học tiếng Việt |
+| mong | *to hope for, look forward to* | Tiếng Việt theo bậc |
+| mong gặp lại 🔊 | *hope to see you again* | Tiếng Việt theo bậc |
+| nghiện | addicted | Tiếng Việt theo bậc |
 | người lạ 🔊 | stranger | Luyện nói – Luyện thanh |
-| nguyên nhân – hệ quả | cause – effect | Vui học tiếng Việt |
-| nhược điểm | disadvantage | Vui học tiếng Việt |
-| phản bác 🔊 | rebut | Vui học tiếng Việt |
-| phản đối | object; object, disagree | Vui học tiếng Việt |
-| phân huỷ | decompose | Vui học tiếng Việt |
-| phát biểu | state, speak publicly | Vui học tiếng Việt |
-| phương án | option | Vui học tiếng Việt |
-| quan điểm | point of view | Vui học tiếng Việt |
-| rác thải nhựa | plastic waste | Vui học tiếng Việt |
-| râm ran | a chorus of buzzing; a buzzing chorus | Vui học tiếng Việt |
-| rì rào | rustling | Vui học tiếng Việt |
-| sinh nhật 🔊 | birthday | Vui học tiếng Việt |
-| số điện thoại | phone number (read digit by digit) | Vui học tiếng Việt |
-| sốc văn hoá | culture shock | Vui học tiếng Việt |
-| tác hại | harm | Vui học tiếng Việt |
-| tấp nập | bustling | Vui học tiếng Việt |
-| thái độ | attitude | Vui học tiếng Việt |
-| thân mến | dear (friendly letter opening); dear (in a letter) | Vui học tiếng Việt |
-| theo | according to | Vui học tiếng Việt |
-| thoả thuận | agreement | Vui học tiếng Việt |
-| thoang thoảng | faintly fragrant | Vui học tiếng Việt |
+| nguyên nhân – hệ quả | cause – effect | Tiếng Việt theo bậc |
+| nhược điểm | disadvantage | Tiếng Việt theo bậc |
+| phản bác 🔊 | rebut | Tiếng Việt theo bậc |
+| phản đối | object; object, disagree | Tiếng Việt theo bậc |
+| phân huỷ | decompose | Tiếng Việt theo bậc |
+| phát biểu | state, speak publicly | Tiếng Việt theo bậc |
+| phương án | option | Tiếng Việt theo bậc |
+| quan điểm | point of view | Tiếng Việt theo bậc |
+| rác thải nhựa | plastic waste | Tiếng Việt theo bậc |
+| râm ran | a chorus of buzzing; a buzzing chorus | Tiếng Việt theo bậc |
+| rì rào | rustling | Tiếng Việt theo bậc |
+| sinh nhật 🔊 | birthday | Tiếng Việt theo bậc |
+| số điện thoại | phone number (read digit by digit) | Tiếng Việt theo bậc |
+| sốc văn hoá | culture shock | Tiếng Việt theo bậc |
+| tác hại | harm | Tiếng Việt theo bậc |
+| tấp nập | bustling | Tiếng Việt theo bậc |
+| thái độ | attitude | Tiếng Việt theo bậc |
+| thân mến | dear (friendly letter opening); dear (in a letter) | Tiếng Việt theo bậc |
+| theo | according to | Tiếng Việt theo bậc |
+| thoả thuận | agreement | Tiếng Việt theo bậc |
+| thoang thoảng | faintly fragrant | Tiếng Việt theo bậc |
 | thông tin 🔊 | information | Luyện nói – Luyện thanh |
-| thông tin cá nhân | personal information | Vui học tiếng Việt |
-| thuần Việt | native Vietnamese | Vui học tiếng Việt |
-| thuyết phục | persuade | Vui học tiếng Việt |
-| thuyết trình | give a presentation | Vui học tiếng Việt |
-| tiền thuê | rent | Vui học tiếng Việt |
-| tin giả 🔊 | fake news | Vui học tiếng Việt |
-| tóm lại | in short | Vui học tiếng Việt |
-| tổng kết | sum up | Vui học tiếng Việt |
-| trang trọng | formal | Vui học tiếng Việt |
-| tranh luận | debate | Vui học tiếng Việt |
+| thông tin cá nhân | personal information | Tiếng Việt theo bậc |
+| thuần Việt | native Vietnamese | Tiếng Việt theo bậc |
+| thuyết phục | persuade | Tiếng Việt theo bậc |
+| thuyết trình | give a presentation | Tiếng Việt theo bậc |
+| tiền thuê | rent | Tiếng Việt theo bậc |
+| tin giả 🔊 | fake news | Tiếng Việt theo bậc |
+| tóm lại | in short | Tiếng Việt theo bậc |
+| tổng kết | sum up | Tiếng Việt theo bậc |
+| trang trọng | formal | Tiếng Việt theo bậc |
+| tranh luận | debate | Tiếng Việt theo bậc |
 | trí tuệ nhân tạo 🔊 | artificial intelligence | Luyện nói – Luyện thanh |
-| từ Hán-Việt | Sino-Vietnamese word | Vui học tiếng Việt |
-| từ láy | reduplicative word | Vui học tiếng Việt |
-| ưu điểm | advantage | Vui học tiếng Việt |
-| xa | far | Vui học tiếng Việt |
-| ý chính | main point | Vui học tiếng Việt |
-| yếu tố | element | Vui học tiếng Việt |
+| từ Hán-Việt | Sino-Vietnamese word | Tiếng Việt theo bậc |
+| từ láy | reduplicative word | Tiếng Việt theo bậc |
+| ưu điểm | advantage | Tiếng Việt theo bậc |
+| xa | far | Tiếng Việt theo bậc |
+| ý chính | main point | Tiếng Việt theo bậc |
+| yếu tố | element | Tiếng Việt theo bậc |
