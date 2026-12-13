@@ -151,7 +151,7 @@ const CHU_DE_TU = {};
 /* ---------- Các góc (id theo TTV_DANH_SACH của bộ mẫu) ---------- */
 const GOC = {
   luyennoi: { vi: "Luyện nói – Luyện thanh", en: "Speaking & Tones", uuTien: 1 },
-  vuihoc: { vi: "Vui học tiếng Việt", en: "Fun with Vietnamese", uuTien: 2 },
+  vuihoc: { vi: "Tiếng Việt theo bậc", en: "Vietnamese by level", uuTien: 2 },   // đổi tên 13-12-2026 (trước: Vui học tiếng Việt)
   venhaem: { vi: "Ẩm thực Việt", en: "Vietnamese Food", uuTien: 3 },
   vietnam: { vi: "Khám phá Việt Nam", en: "Explore Vietnam", uuTien: 4 },
   hatca: { vi: "Hát cùng Trâu Con", en: "Sing with Trâu Con", uuTien: 5 },
@@ -436,7 +436,7 @@ const SOAT_NGHIA = {
   "nước|coat": ["bo", "Kho báu, câu “Tốt gỗ hơn tốt nước sơn”: “coat” là nghĩa của cả cụm “nước sơn” (lớp sơn), không phải của “nước” đứng riêng (water). Nguồn ghi đúng thứ tự, không lệch cột; đứng riêng trong từ điển thì sai."],
   "chuồn|dragon-": ["bo", "Kho báu, câu “Chuồn chuồn bay thấp thì mưa…”: nghĩa ghi theo từng tiếng của “chuồn chuồn” (dragonfly), là mảnh từ, không phải nghĩa của “chuồn”."],
   "chuồn|-fly": ["bo", "Như trên: mảnh từ của “dragonfly”."],
-  "này|near": ["bo", "Vui học cv-b1-02, nhóm “này · kia · đó” = “near · far · the one just mentioned”: là nhãn gần/xa của từ chỉ định; tách riêng thì “này = near” dễ hiểu thành “gần”. Nghĩa “this” (Kho báu) vẫn giữ."],
+  "này|near": ["bo", "Chương trình CVCEC cv-b1-02, nhóm “này · kia · đó” = “near · far · the one just mentioned”: là nhãn gần/xa của từ chỉ định; tách riêng thì “này = near” dễ hiểu thành “gần”. Nghĩa “this” (Kho báu) vẫn giữ."],
   "kia|far": ["bo", "Như trên: “kia = far” dễ hiểu thành “xa”."],
   "đó|the one just mentioned": ["bo", "Như trên: nhãn của từ chỉ định trong nhóm, chưa phải nghĩa đứng riêng; cần CVCEC soạn nghĩa ngắn."]
 };
@@ -539,7 +539,7 @@ function gomTho(o) {
 }
 
 // Câu ví dụ: ưu tiên câu trong chính bài nguồn (có bản tiếng Anh, ngắn, nguồn ưu tiên cao);
-// không có thì lấy câu của bài khác (Luyện nói, Vui học, Ẩm thực Việt) – ví dụ ghi kèm bài của câu đó.
+// không có thì lấy câu của bài khác (Luyện nói, Tiếng Việt theo bậc, Ẩm thực Việt) – ví dụ ghi kèm bài của câu đó.
 const BO_CAU = /^(hôm nay (tôi|mình) học|mình làm được|đúng rồi|thử lại)/i;
 function diemCau(c, tu) {
   if (!c.vi || BO_CAU.test(c.vi) || khoa(c.vi) === khoa(tu) || !coTu(c.vi, tu)) return null;
@@ -703,7 +703,7 @@ function ghiBang(kq, tk) {
   L.push("| Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | " + kq.tu.filter(m => m.hinh).length + " |", "");
   L.push("Theo nguồn (một từ có thể có nhiều nguồn):", "", "| Góc | Kho, tệp | Số từ |", "|---|---|---|");
   Object.keys(GOC).forEach(g => L.push("| " + GOC[g].vi + " | " + TEP_NGUON[g] + " | " + (tk.theoGoc[g] || 0) + " |"));
-  L.push("", "Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Vui học Quyển 1–2 (chỉ dịch lời hướng dẫn), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).");
+  L.push("", "Không có cặp từ – nghĩa tiếng Anh: Tiếng Việt cơ bản (truong-tieng-viet), Ngữ pháp tiếng Việt (nguphap: chỉ có giải thích tiếng Anh cho thẻ Khám phá), Chương trình CVCEC Bậc 5 (tuMoi chỉ có tiếng Việt).");
   if (kq.thieu.length) L.push("", "Không đọc được kho: " + kq.thieu.join(", ") + ".");
   L.push("", "## Bảng từ (" + kq.tu.length + " từ)", "");
   L.push("Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. 🔊 = có tệp giọng của trường.", "");
@@ -728,7 +728,7 @@ function ghiCanSoat(kq) {
   L.push("Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Các mục dưới đây **không có** trên trang /tu-dien/ (thà thiếu còn hơn sai).");
   L.push("Muốn đưa lại một mục: sửa từ, nghĩa ở kho góc (nếu nguồn sai) hoặc ghi quyết định “giu” trong `SOAT_NGHIA` / `SOAT_TU` của tools/tao-tu-dien.js, rồi chạy lại script.", "");
   L.push("## Cách soát (11-12-2026)", "");
-  L.push("1. **Lỗi đọc nguồn đã sửa trong script** (không sửa tay dữ liệu): ở Vui học, thẻ từ mới của cv-b2-02 và cv-b2-07 có `nhan` là nhãn miền (“North”, “South”) và nghĩa nằm ở trường `en`. Bản thử đọc nhầm `nhan.en` nên ghép “cân = North”, “ký = South”, “bố, mẹ = North”, “ba, má = South”. Nay đọc đúng: cân, ký = “1 kilo”. Thẻ Bậc 4 có `en` là bảng từ “từ = nghĩa · …” của bài: nay gom thêm các cặp này.");
+  L.push("1. **Lỗi đọc nguồn đã sửa trong script** (không sửa tay dữ liệu): ở Tiếng Việt theo bậc (Chương trình CVCEC), thẻ từ mới của cv-b2-02 và cv-b2-07 có `nhan` là nhãn miền (“North”, “South”) và nghĩa nằm ở trường `en`. Bản thử đọc nhầm `nhan.en` nên ghép “cân = North”, “ký = South”, “bố, mẹ = North”, “ba, má = South”. Nay đọc đúng: cân, ký = “1 kilo”. Thẻ Bậc 4 có `en` là bảng từ “từ = nghĩa · …” của bài: nay gom thêm các cặp này.");
   L.push("2. **Kho báu**: đã so từng câu, thứ tự tiếng trong `words` khớp thứ tự chữ trong câu ở cả 40 câu (không lệch cột, lệch chỉ số). “nước = coat” là nghĩa của cụm “nước sơn” chứ không phải lỗi lệch.");
   L.push("3. **Máy tìm nghĩa nghi ngờ** rồi soát tay: nghĩa không có chữ nào chung với các nghĩa khác của cùng từ ở nguồn khác (“khác nguồn”), nghĩa trùng nghĩa của từ đứng cạnh trong cùng bài mà nơi khác từ đó có nghĩa khác (“lệch thứ tự”), nghĩa là mảnh từ. " +
     kq.soat.giu.length + " cặp đã soát và giữ (nghĩa gần nhau hoặc từ nhiều nghĩa, ghi lý do trong `SOAT_TU`), " + kq.soat.bo.length + " cặp bỏ (bảng 1).");

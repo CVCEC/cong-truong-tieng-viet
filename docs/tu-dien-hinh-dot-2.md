@@ -12,7 +12,7 @@ Tệp này phân loại 1221 từ **chưa có hình** để chuẩn bị đợt 
 | Màu, số, ký hiệu – không cần ảnh AI (ô màu, chấm đếm) | 24 |
 | Từ trừu tượng, hư từ, động từ, tính từ, lời chào, từ cổ trong thơ ca – không cần hình | 902 |
 
-Ưu tiên 1 (★) = từ của Bậc 0–1: Vui học, Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề Mức 1–2 (Làng) hoặc Bậc 0–1 (Lộ trình).
+Ưu tiên 1 (★) = từ của Bậc 0–1: Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề Mức 1–2 (Làng) hoặc Bậc 0–1 (Lộ trình).
 Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ em; không cờ, chữ, logo nơi khác; không dùng Trâu Con làm hình minh hoạ từ). Ảnh AI giống thật như thẻ từ Vào Bếp (600×600, dấu chìm CVCEC), rồi thêm dòng vào tools/tao-tu-dien-hinh.js.
 
 ## 1. Danh từ cụ thể cần ảnh AI (261)
@@ -69,15 +69,15 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 
 | | Từ | Nghĩa | Góc |
 |---|---|---|---|
-| ★ | cà | aubergine (as in cà phê = coffee) | Vui học tiếng Việt |
-| ★ | dưa hấu | watermelon | Luyện nói – Luyện thanh, Vui học tiếng Việt, Hát cùng Trâu Con |
+| ★ | cà | aubergine (as in cà phê = coffee) | Tiếng Việt theo bậc |
+| ★ | dưa hấu | watermelon | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Hát cùng Trâu Con |
 | ★ | hoa quả | fruit | Luyện nói – Luyện thanh |
 | ★ | quả dừa | coconut | Luyện nói – Luyện thanh |
 | ★ | quả nho | grapes | Luyện nói – Luyện thanh |
 | ★ | quả táo | apple | Luyện nói – Luyện thanh |
 |  | bí rợ | pumpkin (southern word) | Hát cùng Trâu Con |
 |  | bông hoa | flower | Khám phá Việt Nam |
-|  | bông súng / hoa súng | water lily (South / North) | Vui học tiếng Việt |
+|  | bông súng / hoa súng | water lily (South / North) | Tiếng Việt theo bậc |
 |  | cánh hoa | petal | Truyện cổ tích |
 |  | cành mềm | a thin, weak branch | Hát cùng Trâu Con |
 |  | cau | areca nut | Hát cùng Trâu Con |
@@ -90,7 +90,7 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | cây lúa | rice plant | Khám phá Việt Nam |
 |  | cây mít | jackfruit tree | Bài học cuộc sống |
 |  | cây ngô | corn plant | Khám phá Việt Nam |
-|  | chuối | banana | Vui học tiếng Việt |
+|  | chuối | banana | Tiếng Việt theo bậc |
 |  | cỏ | grass | Kho báu ca dao, tục ngữ |
 |  | cỏ gianh | cogon grass, once used for roofs | Bài học cuộc sống |
 |  | củ tỏi | garlic bulb | Khám phá Việt Nam |
@@ -105,7 +105,7 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | lúa con gái | young rice, green and growing | Bài học cuộc sống |
 |  | lúa ngô | corn, maize | Hát cùng Trâu Con |
 |  | măng | shoot | Kho báu ca dao, tục ngữ |
-|  | nải chuối | a hand (bunch) of bananas | Vui học tiếng Việt |
+|  | nải chuối | a hand (bunch) of bananas | Tiếng Việt theo bậc |
 |  | quả dâu tây | strawberry | Khám phá Việt Nam |
 |  | quả xanh | unripe fruit | Bài học cuộc sống |
 |  | rau ngổ | rice-paddy herb (ngò om in the South) | Ẩm thực Việt |
@@ -119,29 +119,29 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 
 | | Từ | Nghĩa | Góc |
 |---|---|---|---|
-| ★ | cà phê sữa đá | iced milk coffee | Vui học tiếng Việt |
+| ★ | cà phê sữa đá | iced milk coffee | Tiếng Việt theo bậc |
 | ★ | cơm | rice | Luyện nói – Luyện thanh |
-| ★ | nước | water | Luyện nói – Luyện thanh, Vui học tiếng Việt, Kho báu ca dao, tục ngữ |
-| ★ | sinh tố | smoothie | Vui học tiếng Việt |
-| ★ | sữa | milk | Vui học tiếng Việt, Khám phá Việt Nam |
+| ★ | nước | water | Luyện nói – Luyện thanh, Tiếng Việt theo bậc, Kho báu ca dao, tục ngữ |
+| ★ | sinh tố | smoothie | Tiếng Việt theo bậc |
+| ★ | sữa | milk | Tiếng Việt theo bậc, Khám phá Việt Nam |
 |  | bánh giầy | round sticky rice cake | Khám phá Việt Nam |
 |  | cỗ | feast | Kho báu ca dao, tục ngữ |
 |  | cơm xôi | sticky rice | Hát cùng Trâu Con |
 |  | gạo nếp | glutinous rice | Ẩm thực Việt, Khám phá Việt Nam, Truyện cổ tích |
 |  | gạo tấm | broken rice | Ẩm thực Việt |
-|  | kem | ice cream | Vui học tiếng Việt |
-|  | kẹo | sweets, candy | Vui học tiếng Việt |
+|  | kem | ice cream | Tiếng Việt theo bậc |
+|  | kẹo | sweets, candy | Tiếng Việt theo bậc |
 |  | kẹo dừa | coconut candy | Khám phá Việt Nam |
 |  | mắm | fermented fish or shrimp sauce, like fish sauce | Hát cùng Trâu Con |
-|  | mâm cỗ | festive tray of food | Vui học tiếng Việt |
+|  | mâm cỗ | festive tray of food | Tiếng Việt theo bậc |
 |  | mật | honey or thick sugar syrup | Hát cùng Trâu Con |
 |  | niêu cơm | a small clay rice pot | Truyện cổ tích |
 |  | nước chè | tea | Hát cùng Trâu Con |
 |  | quả trứng | egg | Khám phá Việt Nam |
-|  | rau xào | stir-fried vegetables | Vui học tiếng Việt |
-|  | sườn | (pork) ribs | Vui học tiếng Việt |
-|  | trà | tea | Vui học tiếng Việt |
-|  | xôi | sticky rice | Vui học tiếng Việt |
+|  | rau xào | stir-fried vegetables | Tiếng Việt theo bậc |
+|  | sườn | (pork) ribs | Tiếng Việt theo bậc |
+|  | trà | tea | Tiếng Việt theo bậc |
+|  | xôi | sticky rice | Tiếng Việt theo bậc |
 
 ### Đồ vật trong nhà, đồ dùng (36)
 
@@ -150,29 +150,29 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 | ★ | búp bê | doll | Luyện nói – Luyện thanh |
 | ★ | bút màu | crayons | Luyện nói – Luyện thanh |
 | ★ | cái ô | umbrella | Luyện nói – Luyện thanh |
-| ★ | điều hoà | air conditioner (South: máy lạnh) | Vui học tiếng Việt |
+| ★ | điều hoà | air conditioner (South: máy lạnh) | Tiếng Việt theo bậc |
 | ★ | gấu bông | teddy bear | Luyện nói – Luyện thanh |
 | ★ | quả bóng | ball | Luyện nói – Luyện thanh |
 | ★ | quyển sách | book | Luyện nói – Luyện thanh |
-| ★ | thư | letter (mail) | Vui học tiếng Việt |
-| ★ | tủ lạnh | fridge | Vui học tiếng Việt |
-| ★ | vé | ticket | Vui học tiếng Việt |
+| ★ | thư | letter (mail) | Tiếng Việt theo bậc |
+| ★ | tủ lạnh | fridge | Tiếng Việt theo bậc |
+| ★ | vé | ticket | Tiếng Việt theo bậc |
 | ★ | xếp hình | building blocks | Luyện nói – Luyện thanh |
 |  | áo chăn | clothes and blankets | Bài học cuộc sống |
 |  | áo dài | áo dài | Luyện nói – Luyện thanh |
-|  | bếp than | charcoal stove | Vui học tiếng Việt |
+|  | bếp than | charcoal stove | Tiếng Việt theo bậc |
 |  | bọc | a sack, a pouch | Truyện cổ tích |
 |  | cái đanh | a nail (old word) | Hát cùng Trâu Con |
 |  | cái đĩa | plate | Khám phá Việt Nam |
 |  | chum | a large earthenware jar | Truyện cổ tích |
 |  | đèn | lamp | Kho báu ca dao, tục ngữ |
-|  | hành lý | luggage | Vui học tiếng Việt |
+|  | hành lý | luggage | Tiếng Việt theo bậc |
 |  | khăn quàng | scarf | Khám phá Việt Nam |
 |  | kim | needle | Kho báu ca dao, tục ngữ |
-|  | lò nướng | oven | Vui học tiếng Việt |
+|  | lò nướng | oven | Tiếng Việt theo bậc |
 |  | mâm | tray | Kho báu ca dao, tục ngữ |
 |  | mực | ink | Kho báu ca dao, tục ngữ |
-|  | nhật ký | diary, journal | Vui học tiếng Việt |
+|  | nhật ký | diary, journal | Tiếng Việt theo bậc |
 |  | niêu | a small clay pot | Hát cùng Trâu Con |
 |  | sàng | sieve | Kho báu ca dao, tục ngữ |
 |  | thẻ ngân hàng | bank card | Luyện nói – Luyện thanh |
@@ -188,12 +188,12 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 
 | | Từ | Nghĩa | Góc |
 |---|---|---|---|
-| ★ | bếp | kitchen | Vui học tiếng Việt |
-| ★ | chỗ để xe | parking space | Vui học tiếng Việt |
-| ★ | chợ | market | Vui học tiếng Việt, Hát cùng Trâu Con |
+| ★ | bếp | kitchen | Tiếng Việt theo bậc |
+| ★ | chỗ để xe | parking space | Tiếng Việt theo bậc |
+| ★ | chợ | market | Tiếng Việt theo bậc, Hát cùng Trâu Con |
 | ★ | lớp học | classroom | Luyện nói – Luyện thanh |
-| ★ | phòng khách | living room | Vui học tiếng Việt |
-| ★ | phòng ngủ | bedroom | Vui học tiếng Việt |
+| ★ | phòng khách | living room | Tiếng Việt theo bậc |
+| ★ | phòng ngủ | bedroom | Tiếng Việt theo bậc |
 | ★ | thành phố | city | Luyện nói – Luyện thanh |
 |  | bức tường | wall | Khám phá Việt Nam |
 |  | cái chợ | market | Khám phá Việt Nam |
@@ -212,8 +212,8 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | ngọn tháp | tower | Khám phá Việt Nam |
 |  | ngôi tháp | tower / temple | Khám phá Việt Nam |
 |  | nhà dài | long house | Khám phá Việt Nam |
-|  | rạp chiếu phim | cinema | Vui học tiếng Việt |
-|  | thuỷ cung | aquarium | Vui học tiếng Việt |
+|  | rạp chiếu phim | cinema | Tiếng Việt theo bậc |
+|  | thuỷ cung | aquarium | Tiếng Việt theo bậc |
 
 ### Thiên nhiên (39)
 
@@ -238,7 +238,7 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | hoàng hôn | sunset | Khám phá Việt Nam |
 |  | hòn đảo | island | Khám phá Việt Nam, Truyện cổ tích |
 |  | hồ nước | lake | Khám phá Việt Nam |
-|  | kênh rạch | canals and creeks | Vui học tiếng Việt |
+|  | kênh rạch | canals and creeks | Tiếng Việt theo bậc |
 |  | lụt | flood | Truyện cổ tích |
 |  | mạch nước | an underground spring | Bài học cuộc sống |
 |  | mặt trời lặn | sunset | Khám phá Việt Nam |
@@ -269,14 +269,14 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | con đò | small ferry boat | Khám phá Việt Nam |
 |  | con thuyền | boat | Khám phá Việt Nam |
 |  | dây cương | reins | Hát cùng Trâu Con |
-|  | giường nằm | sleeper berth | Vui học tiếng Việt |
+|  | giường nằm | sleeper berth | Tiếng Việt theo bậc |
 |  | kiệu | a palanquin or carriage | Hát cùng Trâu Con |
 |  | tàu điện | metro train | Khám phá Việt Nam |
 |  | thuyền buồm | sailing boat | Khám phá Việt Nam |
 |  | thuyền độc mộc | dugout canoe | Khám phá Việt Nam |
 |  | thuyền thúng | round basket boat | Khám phá Việt Nam |
-|  | toa | carriage | Vui học tiếng Việt |
-|  | xuồng | small boat (South) | Vui học tiếng Việt |
+|  | toa | carriage | Tiếng Việt theo bậc |
+|  | xuồng | small boat (South) | Tiếng Việt theo bậc |
 
 ### Cơ thể (9)
 
@@ -318,7 +318,7 @@ Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ e
 |  | pháo hoa | fireworks | Luyện nói – Luyện thanh |
 |  | phật | a Buddha statue in a pagoda; here it is said just for the rhyme | Hát cùng Trâu Con |
 |  | rác thải | waste | Luyện nói – Luyện thanh |
-|  | rác thải nhựa | plastic waste | Vui học tiếng Việt |
+|  | rác thải nhựa | plastic waste | Tiếng Việt theo bậc |
 |  | thổ cẩm | hand-woven brocade | Khám phá Việt Nam |
 |  | trống cơm | a small two-headed drum; mashed rice on the heads tunes its sound | Hát cùng Trâu Con |
 |  | ván | a wooden board; here, a big tray | Hát cùng Trâu Con |

@@ -3,7 +3,7 @@
    - CO_NGUOI: danh từ chỉ người, nghề – hình phải có người: cần CVCEC quyết định cách vẽ (không dùng ảnh người thật, trẻ em).
    - VE_DON_GIAN: màu, số – không cần ảnh AI, vẽ ô màu, chấm đếm là đủ.
    - Còn lại: từ trừu tượng, hư từ, động từ, tính từ, lời chào, từ cổ trong thơ ca… – không cần hình.
-   Ưu tiên 1 = từ của Bậc 0–1: Vui học Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề MỨC 1–2 (Làng) hoặc BẬC 0–1 (Lộ trình).
+   Ưu tiên 1 = từ của Bậc 0–1: Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề MỨC 1–2 (Làng) hoặc BẬC 0–1 (Lộ trình).
    Từ trong danh sách mà nay đã có hình (hoặc không còn trong Từ điển) thì tự rơi khỏi bảng. */
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -72,7 +72,7 @@ function ghiDot2(kq, coHinh, boRa, tep) {
   L.push("| Danh từ chỉ người, nghề – hình phải có người, cần CVCEC quyết định | " + nguoi.length + " |");
   L.push("| Màu, số, ký hiệu – không cần ảnh AI (ô màu, chấm đếm) | " + donGian.length + " |");
   L.push("| Từ trừu tượng, hư từ, động từ, tính từ, lời chào, từ cổ trong thơ ca – không cần hình | " + khong.length + " |", "");
-  L.push("Ưu tiên 1 (★) = từ của Bậc 0–1: Vui học, Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề Mức 1–2 (Làng) hoặc Bậc 0–1 (Lộ trình).");
+  L.push("Ưu tiên 1 (★) = từ của Bậc 0–1: Chương trình CVCEC cv-b0-*, cv-b1-*; Luyện nói chủ đề Mức 1–2 (Làng) hoặc Bậc 0–1 (Lộ trình).");
   L.push("Khi tạo ảnh: theo quy tắc của trường (không người thật, trẻ em; không cờ, chữ, logo nơi khác; không dùng Trâu Con làm hình minh hoạ từ). Ảnh AI giống thật như thẻ từ Vào Bếp (600×600, dấu chìm CVCEC), rồi thêm dòng vào tools/tao-tu-dien-hinh.js.", "");
   L.push("## 1. Danh từ cụ thể cần ảnh AI (" + soCuThe + ")", "");
   nhom.forEach(n => {

@@ -57,25 +57,26 @@ window.CONG_GT = {
     thu: { url: "https://baihoc.cvcec.org/?phan=van-hoa", duong: ["/", "/bai-81/"], ten: { vi: "Bài 81: Ngày Nhà giáo Việt Nam – Tri ân cha mẹ", en: "Lesson 81: Vietnamese Teachers' Day – Thanking our parents" } }
   },
   vuihoc: {
-    gioiThieu: { vi: "Bản tương tác của bộ sách Vui học tiếng Việt (Quyển 1, 2). Cùng Nam, Mai và các bạn, bé nghe hiểu, nói được và nhận ra mặt chữ qua bốn chủ đề gần gũi: Gia đình, Thiên nhiên, Trường lớp, Cộng đồng.", en: "The interactive edition of the Vui học tiếng Việt books (Books 1 and 2). With Nam, Mai and friends, children learn to understand, speak and recognise letters through four familiar themes: Family, Nature, School and Community." },
+    // 13-12-2026 (CVCEC): đổi tên "Tiếng Việt theo bậc – Chương trình CVCEC"; sách Vui học tiếng Việt Quyển 1–2 đã gỡ.
+    gioiThieu: { vi: "Bài học Bậc 0–5 do Trường Tiếng Việt Của Em tự biên soạn cho người học từ 15 tuổi, tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài. Có thêm tuyến Đọc – viết cho người đã nói được và bài xếp bậc.", en: "Level 0–5 lessons written by Trường Tiếng Việt Của Em for learners aged 15 and over, with reference to the Vietnamese Language Proficiency Framework for foreigners. There is also a reading & writing track for people who already speak, and a placement check." },
     buoc: [
-      { e: "👀", vi: "Nhìn hình, nghe và nhắc lại", en: "Look at the picture, listen and repeat" },
-      { e: "🎭", vi: "Đóng vai, hỏi – đáp cùng Trâu Con", en: "Role-play questions and answers with Trâu Con" },
-      { e: "🎵", vi: "Học hát theo bài", en: "Learn the lesson's song" },
-      { e: "🖍️", vi: "Nghe tên chữ, tìm và tô màu chữ vừa học", en: "Hear the letter names, find and colour the new letters" },
-      { e: "🔓", vi: "Đủ sao bài trước thì mở bài tiếp theo", en: "Collect enough stars to unlock the next lesson" }
+      { e: "🎯", vi: "Nghe câu mục tiêu của bài", en: "Listen to the lesson goal" },
+      { e: "👀", vi: "Xem mẫu", en: "Watch the example" },
+      { e: "🎮", vi: "Chơi từng phần: chọn tranh, điền từ, xếp câu, đoạn nghe", en: "Play each part: pick the picture, fill the gap, order the sentence, listening" },
+      { e: "⭐", vi: "Nhận sao và bưu thiếp văn hoá", en: "Get stars and a culture postcard" },
+      { e: "➡️", vi: "Bài tiếp, hoặc ôn lại khi dưới 80%", en: "Next lesson, or review when under 80%" }
     ],
     tongQuan: [
-      { so: "2", vi: "quyển", en: "books" },
-      { so: "40", vi: "bài (20 bài mỗi quyển)", en: "lessons (20 per book)" },
-      { so: "4", vi: "chủ đề: Gia đình, Thiên nhiên, Trường lớp, Cộng đồng", en: "themes: Family, Nature, School, Community" }
+      { so: "6", vi: "bậc: Bậc 0 đến Bậc 5", en: "levels: Level 0 to Level 5" },
+      { so: "4", vi: "kỹ năng: Nghe, Nói, Đọc, Viết", en: "skills: Listening, Speaking, Reading, Writing" }
     ],
     phan: [
-      { vi: "Quyển 1: nghe – nói, làm quen mặt chữ", en: "Book 1: listening and speaking, first letters" },
-      { vi: "Quyển 2: luyện nói, bắt đầu đọc – viết", en: "Book 2: speaking practice, starting to read and write" }
+      { vi: "Bậc 0–1: làm quen và sơ cấp", en: "Levels 0–1: getting started and elementary" },
+      { vi: "Bậc 2–5: sơ cấp, trung cấp, cao cấp", en: "Levels 2–5: elementary, intermediate, advanced" },
+      { vi: "Đọc – viết cho người đã nói được; bài xếp bậc", en: "Reading & writing for people who already speak; placement check" }
     ],
-    vaoThang: true, // trang chủ Vui học đã có Tổng quan, Nhân vật, Hướng dẫn: mở thẳng, không qua màn giới thiệu
-    thu: { url: "https://vuihoctiengviet.cvcec.org/", duong: ["/", "/quyen-1/bai-01/"], ten: { vi: "Quyển 1 · Bài 1: Đây là ai?", en: "Book 1 · Lesson 1: Đây là ai? (Who is this?)" } }
+    vaoThang: true, // trang chủ góc là danh sách bài theo bậc: mở thẳng, không qua màn giới thiệu
+    thu: { url: "https://vuihoctiengviet.cvcec.org/", duong: ["/", "/chuong-trinh/cv-b0-01/"], ten: { vi: "Bậc 0 · Bài 1: Xin chào, tôi là…", en: "Level 0 · Lesson 1: Hello, I’m…" } }
   },
   vietnam: {
     gioiThieu: { vi: "Cùng Trâu Con đi dọc dải đất chữ S qua 31 trạm, từ Lũng Cú tới Đất Mũi Cà Mau, ghé cả quần đảo Hoàng Sa và Trường Sa.", en: "Travel the S-shaped land with Trâu Con through 31 stops, from Lũng Cú to Cà Mau Cape, including the Hoàng Sa and Trường Sa islands." },

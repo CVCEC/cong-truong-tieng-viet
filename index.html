@@ -36,7 +36,7 @@
   "u1Nhan": "Chuẩn đào tạo",
   "u1Tieu": "Học có lộ trình, tiến bộ có thước đo",
   "u1Phu": "Lộ trình cho người học từ 15 tuổi tham chiếu Khung năng lực tiếng Việt dùng cho người nước ngoài: 6 bậc, tương đương khung tham chiếu châu Âu CEFR từ A1 đến C2.",
-  "u1Nd": "Sách Vui học tiếng Việt Quyển 1–2 dành cho Bậc 0–1; từ Bậc 2 đến Bậc 5 là Chương trình CVCEC. Mỗi bậc ghi rõ học xong làm được gì ở bốn kỹ năng nghe – nói – đọc – viết. Hiện trường dạy Bậc 0 (làm quen) và Sơ cấp Bậc 1–2, đang mở rộng lên Trung cấp.",
+  "u1Nd": "Từ Bậc 0 đến Bậc 5 là Chương trình CVCEC do trường biên soạn (góc Tiếng Việt theo bậc). Mỗi bậc ghi rõ học xong làm được gì ở bốn kỹ năng nghe – nói – đọc – viết. Hiện trường dạy Bậc 0 (làm quen) và Sơ cấp Bậc 1–2, đang mở rộng lên Trung cấp.",
   "u1Co": "Đang có",
   "u1Mo": "Đang mở rộng",
   "u1LamQuen": "Làm quen",
@@ -129,7 +129,7 @@
   "u1Nhan": "Learning standards",
   "u1Tieu": "A clear path, measurable progress",
   "u1Phu": "The path for learners aged 15+ refers to the Vietnamese Language Proficiency Framework for foreigners: 6 levels, equivalent to the European CEFR from A1 to C2.",
-  "u1Nd": "The Vui học tiếng Việt books 1–2 cover Levels 0–1; Levels 2 to 5 follow the CVCEC programme. Each level shows what you can do in listening, speaking, reading and writing. We currently teach Level 0 (getting started) and Elementary Levels 1–2, and are expanding to Intermediate.",
+  "u1Nd": "Levels 0 to 5 follow the CVCEC programme written by the school (the Vietnamese by level corner). Each level shows what you can do in listening, speaking, reading and writing. We currently teach Level 0 (getting started) and Elementary Levels 1–2, and are expanding to Intermediate.",
   "u1Co": "Available",
   "u1Mo": "Coming",
   "u1LamQuen": "Getting started",
@@ -217,7 +217,7 @@
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/gioi-thieu-goc.js?v=33" defer></script>
+<script src="/chung/gioi-thieu-goc.js?v=34" defer></script>
 <script src="/chung/cong.js?v=21" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=16"></script>
 <script type="module" src="/js/ghi-ket-qua.js?v=4"></script>
@@ -798,13 +798,17 @@
     capNhatHocTiep();
   }
 
-  // Lối vào sâu (01-12-2026): "/#<góc>/<chỗ>" mở góc ở đúng chỗ, ví dụ thẻ Bậc ở /lo-trinh/ mở đúng quyển, đúng bậc.
+  // Lối vào sâu (01-12-2026): "/#<góc>/<chỗ>" mở góc ở đúng chỗ, ví dụ thẻ Bậc ở /lo-trinh/ mở đúng bậc.
   // Chỉ nhận các chỗ có trong bảng dưới đây (không ghép đường dẫn tuỳ ý vào khung).
   var CHO_SAU = {
     vuihoc: {
-      "quyen-1": "#quyen-1",                 // Bậc 0
-      "quyen-2": "#quyen-2",                 // Bậc 1
-      "cvcec": "#cvcec",                     // Chương trình CVCEC (Bậc 2–5)
+      // 13-12-2026: sách Quyển 1–2 đã gỡ; mọi bậc là Chương trình CVCEC (#bac-0 … #bac-5 trong trang chủ góc).
+      "bac-0": "#bac-0", "bac-1": "#bac-1", "bac-2": "#bac-2",
+      "bac-3": "#bac-3", "bac-4": "#bac-4", "bac-5": "#bac-5",
+      "doc-viet": "#doc-viet",               // Tuyến Đọc – viết (dv-01…10)
+      "quyen-1": "#bac-0",                   // lối cũ (đã lưu/chia sẻ) → Bậc 0
+      "quyen-2": "#bac-1",                   // lối cũ → Bậc 1
+      "cvcec": "#bac-2",                     // lối cũ "Chương trình CVCEC (Bậc 2–5)" → Bậc 2
       "tc-b01": "trung-cap/bai-01/",         // Bậc 3 · Bài 1 (bài mẫu)
       "xep-bac": "chuong-trinh/xep-bac/"    // Bài xếp bậc (03-12-2026), thẻ đầu trang /lo-trinh/
     }
@@ -948,7 +952,7 @@
     // Thay cả phần tử iframe (thay vì đặt lại src) để không tạo thêm mục lịch sử
     // trong khung: nút Quay lại của trình duyệt luôn về góc trước hoặc trang chủ.
     var moi = document.createElement("iframe");
-    // Micro chỉ trao cho các góc có ghi âm: Luyện nói (cùng nguồn với cổng), Vui học và Khám phá Việt Nam (nút Ghi âm),
+    // Micro chỉ trao cho các góc có ghi âm: Luyện nói (cùng nguồn với cổng), Tiếng Việt theo bậc (Chương trình CVCEC) và Khám phá Việt Nam (nút Ghi âm),
     // Tiếng Việt cơ bản và Bài học cuộc sống (đọc thơ, 07-12-2026). Góc vẫn chỉ mở micro khi cổng báo micro: true.
     // Danh sách nguồn trong thuộc tính allow: góc khác dù nằm trong khung cũng không dùng được micro.
     moi.setAttribute("allow", "autoplay; fullscreen; microphone 'self' " + NGUON_MICRO.join(" "));

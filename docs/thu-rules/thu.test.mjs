@@ -329,7 +329,7 @@ async function ghiBangCong(db, uid, tin, ky = { thang: '2026-11', tuan: '2026-W4
 test('cổng ghi kết quả từ TTV.ghiKetQua: xong bài, giữ sao cao nhất, tuần học, bảng xếp hạng', async () => {
   const a = nguoi('a', 'a@x.org');
   await taoTaiKhoanVaHoSo(a, 'a', {}, LON);
-  const tin = (o) => ({ loai: 'ttv-ket-qua', chuongTrinh: 'vuihoc', bai: 'q1-b01', hoatDong: 'tn1', soTroChoi: 2, diem: 8, diemToiDa: 10, sao: 2, thoiGianGiay: 90, ketQua: 'hoan-thanh', ...o });
+  const tin = (o) => ({ loai: 'ttv-ket-qua', chuongTrinh: 'vuihoc', bai: 'cv-b0-01', hoatDong: 'tn1', soTroChoi: 2, diem: 8, diemToiDa: 10, sao: 2, thoiGianGiay: 90, ketQua: 'hoan-thanh', ...o });
   await assertSucceeds(ghiBangCong(a, 'a', tin({}), undefined, '2026-11-16'));
   await assertSucceeds(ghiBangCong(a, 'a', tin({ hoatDong: 'tn2', sao: 3 }), undefined, '2026-11-17'));   // đủ 2 trò → xong; ngày thứ hai trong tuần → tuần học 2
   await assertSucceeds(ghiBangCong(a, 'a', tin({ sao: 1 }), undefined, '2026-11-17'));                    // chơi lại kém hơn: giữ 2 sao
