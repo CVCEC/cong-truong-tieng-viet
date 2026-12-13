@@ -11,7 +11,7 @@
  * không đặt thì tải thẳng từ mau.cvcec.org.
  *
  * Nội dung: tên và các bước lấy nguyên văn từ hoat-dong/du-lieu.js; phụ đề tiếng Anh từ hoat-dong/video/kich-ban.js.
- * Giọng: tệp hoat-dong/am-thanh/<slug>-<số>.mp3 do robot giọng AI (giong-ai/, giọng Kore) tạo theo giong-ai/can-doc.tsv
+ * Giọng: tệp hoat-dong/am-thanh/<slug>-<số>.mp3 do robot giọng đọc (giong-ai/, VieNeu-TTS Ngọc Huyền, từ 13-12-2026) tạo theo giong-ai/can-doc.tsv
  * (thêm câu bằng node tools/tao-can-doc.js). Câu nào đã có tệp thì video có giọng câu đó, cảnh kéo dài theo giọng;
  * chưa có thì dựng bản "chờ giọng" (nhạc + phụ đề). Khi robot đọc xong, chạy lại lệnh này để chèn giọng.
  * Nhạc: tools/video-hoat-dong/nhac.py (CVCEC tự soạn, tổng hợp bằng mã). Không dùng giọng máy của trình duyệt.

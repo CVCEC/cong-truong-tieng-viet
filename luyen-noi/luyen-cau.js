@@ -3,7 +3,7 @@
  * Tự viết cho Trường Tiếng Việt Của Em (CVCEC).
  *
  * - Nội dung lấy từ luyen-noi/noi-dung.txt (đọc bằng ChamCau.docNoiDung).
- * - Giọng mẫu: ưu tiên tệp giọng Trâu Con (giọng AI Kore do robot giong-ai tạo, window.LUYEN_NOI_GIONG); câu chưa có tệp
+ * - Giọng mẫu: ưu tiên tệp giọng Trâu Con (giọng VieNeu do robot giong-ai tạo, từ 13-12-2026, window.LUYEN_NOI_GIONG); câu chưa có tệp
  *   thì tạm đọc bằng giọng máy qua bộ mẫu TTV.phat({ chu }) (04-12-2026, quy tắc 7).
  * - Luyện nói từng mục (04-12-2026): nghe mẫu → bấm 🎤 nói theo → nhận 1–3 sao (ChamCau.saoCau: 3 = khớp hẳn,
  *   2 = gần đúng, 1 = có cố gắng). Nhận dạng giọng nói của trình duyệt (Web Speech API, vi-VN): trình duyệt gửi giọng
@@ -268,7 +268,7 @@
   }
 
   /* =====================================================================
-     GIỌNG MẪU (tệp giọng Kore, không dùng giọng máy)
+     GIỌNG MẪU (tệp giọng mẫu, không dùng giọng máy)
      ===================================================================== */
   var dangPhat = null;
   function coGiong(ma) {
@@ -282,7 +282,7 @@
   function phatGiong(ma, toc, chu) {
     dungPhat();
     if (!coGiong(ma)) {
-      // 04-12-2026: câu chưa có tệp giọng Kore thì tạm đọc bằng giọng máy qua bộ mẫu (quy tắc 7), không gọi speechSynthesis trực tiếp
+      // 04-12-2026: câu chưa có tệp giọng mẫu thì tạm đọc bằng giọng máy qua bộ mẫu (quy tắc 7), không gọi speechSynthesis trực tiếp
       if (chu && window.TTV && typeof window.TTV.phat === "function") {
         try { return Promise.resolve(window.TTV.phat({ chu: chu }, toc && toc < 1 ? { toc: 0.6 } : undefined)).then(function () {}, function () {}); } catch (e) {}
       }

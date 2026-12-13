@@ -81,7 +81,7 @@ test("phụ đề: chữ tiếng Việt đúng nguyên văn các bước (NFC), 
   });
 });
 
-test("câu đọc của video có trong giong-ai/can-doc.tsv (robot giọng Kore)", () => {
+test("câu đọc của video có trong giong-ai/can-doc.tsv (robot giọng VieNeu)", () => {
   const tsv = fs.readFileSync(path.join(GOC, "giong-ai/can-doc.tsv"), "utf8").split("\n");
   const co = new Map(tsv.map(d => d.split("\t")).map(c => [c[0], c]));
   KB.hoatDongCoVideo().forEach(({ hd }) => {

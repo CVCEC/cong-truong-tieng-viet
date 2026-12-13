@@ -343,7 +343,7 @@
 
   /* =====================================================================
      LOA ĐỌC MẪU (04-12-2026)
-     Ưu tiên tệp giọng Trâu Con (giọng AI Kore, window.LUYEN_NOI_GIONG). Câu chưa có tệp thì tạm đọc bằng giọng máy
+     Ưu tiên tệp giọng Trâu Con (giọng VieNeu, window.LUYEN_NOI_GIONG). Câu chưa có tệp thì tạm đọc bằng giọng máy
      qua bộ mẫu TTV.phat({ chu }) (quy tắc 7; không gọi speechSynthesis trực tiếp). Câu mới đã có trong danh sách
      robot giọng đọc (BangAm.tatCaAm: tiếng gợi ý, đủ thanh, các bước đánh vần).
      ===================================================================== */
@@ -585,7 +585,7 @@
 
   /* =====================================================================
      BƯỚC 3 – ĐƯỜNG ĐI HỌC CỦA TRÂU CON (6 thanh = 6 nhân vật, con-duong.js)
-     Giọng mẫu: chỉ dùng tệp giọng Trâu Con – giọng AI Kore (window.LUYEN_NOI_GIONG); không dùng giọng máy.
+     Giọng mẫu: chỉ dùng tệp giọng Trâu Con – giọng VieNeu (window.LUYEN_NOI_GIONG); không dùng giọng máy.
      Không hiện điểm số: bé thu 1–3 sao cho mỗi tiếng, lưu trên máy (khoá "luyen-noi-sao").
      ===================================================================== */
   var KHOA_SAO = "luyen-noi-sao";
@@ -711,7 +711,7 @@
 
     // Nút: Nghe mẫu / Xem Trâu Con đi, Em nói
     var nut = tao("div", "cd-nut");
-    // Loa đọc mẫu từng thanh (ta, tà, tả, tã, tá, tạ): tệp giọng Kore, chưa có thì giọng máy qua TTV.phat
+    // Loa đọc mẫu từng thanh (ta, tà, tả, tã, tá, tạ): tệp giọng mẫu, chưa có thì giọng máy qua TTV.phat
     var bMau = tao("button", "ttv-nut-phu cd-nut-to", "🔈 " + T("ngheMau"));
     bMau.type = "button";
     bMau.addEventListener("click", function () {

@@ -1,13 +1,13 @@
-# Giọng đọc AI – Luyện nói
+# Giọng đọc VieNeu – Luyện nói
 
-Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) tạo giọng Trâu Con (Google Gemini, giọng **Kore**, miền Bắc) cho 784 câu trong `can-doc.tsv`, lưu thẳng vào đúng thư mục âm thanh của kho. Cách làm giống kho vuihoctiengviet và venhaem.
+Từ 13-12-2026 (CVCEC duyệt), giọng mẫu của trang Luyện nói là **VieNeu-TTS v3 Turbo** (gói `vieneu` 3.8.7, Apache-2.0), thay giọng AI Kore (Google Gemini) cũ. Giọng tạm, dùng tới khi có giọng người thu.
 
-- **Chạy khi nào:** mỗi ngày lúc 08:40 UTC, khi sửa `chay.txt`, hoặc bấm tay ở Actions → "Giọng đọc AI" → Run workflow.
-- **Cần:** secret `GEMINI_API_KEY` (của tổ chức CVCEC hoặc của kho này).
-- **Xem tiến độ:** `trang-thai.md`. Nhật ký lần chạy: `nhat-ky.txt`.
-- **Nghe lại:** `kiem-tra.tsv` ghi điểm giống (0–1) giữa câu cần đọc và điều Whisper nghe được. Câu dưới 0,75 nên nghe kỹ. Với chữ cái, vần và đánh vần, Whisper hay nghe sai nên các câu này luôn cần người nghe.
-- **Đọc lại một câu:** xoá tệp mp3 của câu đó; lần chạy sau robot tạo lại.
-- **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp (cột `tep`) vào `bo.txt`, mỗi dòng một tệp.
-- **Tệp đã có không bị ghi đè**, kể cả bản thu giọng người thật đặt vào sau.
-- Cột `cach` trong `can-doc.tsv`: trống = câu thường · `van` = chữ cái, vần, đánh vần (đọc theo âm) · `truyen` = kể chuyện · `nhip` / `ca-bai` = đồng dao, vè đọc theo nhịp.
-- **Video hoạt hình trang Hoạt động (04-12-2026):** cuối `can-doc.tsv` có các câu nhóm `hoat-dong-video` (tệp `hoat-dong/am-thanh/<slug>-<số>.mp3`, lời nguyên văn tên và các bước trong `hoat-dong/du-lieu.js`). Muốn robot đọc nhóm này trước, ghi `CHI_NHOM=hoat-dong-video` vào `chay.txt`. Khi đã có tệp, chạy `node tools/dung-video-hoat-dong.js` để chèn giọng vào video.
+- **Phân giọng:** lời Trâu Con (dòng `TRÂU CON:` trong hội thoại của `luyen-noi/noi-dung.txt`) → giọng nam **Hải Đăng**; từ, câu, lượt `BẠN:`, Bảng âm, Nghe phân biệt, lời video Hoạt động → giọng nữ **Ngọc Huyền**. Bảng phân giọng: `giong.tsv` (do `tools/phan-giong.js` ghi; cột `ly_do` = `nghi-ngo…` là câu vừa của Trâu Con vừa của bạn, đọc bằng Ngọc Huyền).
+- **Robot:** `.github/workflows/giong-ai.yml` → `tools/giong_vieneu.py`, chạy trên GitHub Actions (CPU, không cần khoá API). Chạy khi sửa `chay.txt`, `can-doc.tsv`, `giong.tsv` hoặc `bo.txt` (nhánh `main`), hoặc bấm tay ở Actions → "Giọng đọc VieNeu" → Run workflow.
+- **Danh sách câu:** `can-doc.tsv` (tạo lại bằng `node tools/tao-can-doc.js` sau khi sửa `noi-dung.txt`). Tệp nằm ở `luyen-noi/audio/kore/<mã>.mp3` – thư mục giữ tên cũ để không đổi đường dẫn; `tools/gan_giong.py` ghi `luyen-noi/giong-elio.js` cho trang.
+- **Sổ tệp đã tạo:** `vieneu.tsv` (giọng, mã chữ, độ dài, độ to). Câu sửa chữ hoặc đổi giọng thì robot tạo lại. Tệp có sẵn mà sổ chưa ghi (ví dụ bản thu người thật thêm sau) thì giữ nguyên.
+- **Nghe kỹ:** `vieneu-kiem-tra.tsv` liệt kê tệp quá ngắn/dài so với số tiếng hoặc nhỏ tiếng. Chữ cái, vần đứng riêng luôn nên có người nghe (vần tắc như "ap", "ach" đọc theo thanh sắc: "áp", "ách").
+- **Đọc lại một câu:** xoá dòng của tệp đó trong `vieneu.tsv` (hoặc xoá tệp), rồi chạy robot.
+- **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp vào `bo.txt`, mỗi dòng một tệp.
+- **Video hoạt hình trang Hoạt động:** câu nhóm `hoat-dong-video` (tệp `hoat-dong/am-thanh/<slug>-<số>.mp3`). Khi đã có tệp, chạy `node tools/dung-video-hoat-dong.js` để chèn giọng vào video (chưa dựng lại trong lượt 13-12-2026).
+- **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.

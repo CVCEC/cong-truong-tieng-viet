@@ -5,7 +5,7 @@
  * Gồm: bảng âm đầu, nguyên âm, nguyên âm đôi, âm đệm, âm cuối, thanh điệu, bảng vần,
  * và phần "Ghép âm vần" (chọn âm đầu + vần + âm cuối + thanh → tiếng, phiên âm IPA, các bước đánh vần).
  *
- * Giọng mẫu: CHỈ dùng tệp giọng Trâu Con (giọng AI Kore do robot giong-ai tạo, window.LUYEN_NOI_GIONG).
+ * Giọng mẫu: CHỈ dùng tệp giọng Trâu Con (giọng VieNeu do robot giong-ai tạo, từ 13-12-2026, window.LUYEN_NOI_GIONG).
  * KHÔNG dùng giọng máy của thiết bị. Câu nào chưa có tệp giọng thì nút loa mờ đi.
  * Danh sách mọi câu cần giọng: BangAm.tatCaAm() (studio.html đọc danh sách này).
  *
@@ -309,7 +309,7 @@
     function chuNN(o) { return o ? (nn() === "en" ? o.en : o.vi) : ""; }
     function tao(the, lop, chu) { var e = doc.createElement(the); if (lop) e.className = lop; if (chu != null) e.textContent = chu; return e; }
 
-    /* ---------- Giọng mẫu (Kore) ---------- */
+    /* ---------- Giọng mẫu (VieNeu) ---------- */
     var dangPhat = null;
     function coGiong(chu) {
       var g = window.LUYEN_NOI_GIONG, ma = maCau(chu);
