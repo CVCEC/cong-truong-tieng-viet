@@ -18,6 +18,23 @@
   var DAU_MOI = { "òa": "oà", "óa": "oá", "ỏa": "oả", "õa": "oã", "ọa": "oạ", "òe": "oè", "óe": "oé", "ỏe": "oẻ", "õe": "oẽ", "ọe": "oẹ",
     "ùy": "uỳ", "úy": "uý", "ủy": "uỷ", "ũy": "uỹ", "ụy": "uỵ" };
 
+  // Tên thanh hiện cạnh phiên âm IPA rút gọn (CVCEC 13-12-2026; giống TEN_THANH của venhaem tools/ipa.js và THANH của
+  // luyen-noi/bang-am.js). Mã số theo trường q của dữ liệu: 0 ngang, 1 huyền, 2 sắc, 3 hỏi, 4 ngã, 5 nặng.
+  var THANH = ["ngang", "huyen", "sac", "hoi", "nga", "nang"];
+  var TEN_THANH = {
+    vi: { ngang: "ngang", huyen: "huyền", sac: "sắc", hoi: "hỏi", nga: "ngã", nang: "nặng" },
+    en: { ngang: "level", huyen: "falling", sac: "rising", hoi: "dipping", nga: "broken rising", nang: "heavy (low, cut off)" },
+    enNgan: { nang: "heavy" }
+  };
+  /** Tên thanh của một mục: ["huyen", "ngang"] → "huyền · ngang" / "falling · level" (một tiếng: tên đầy đủ). */
+  function tenThanh(ds, nn) {
+    var en = nn === "en";
+    return (ds || []).map(function (t) {
+      if (en && ds.length > 1 && TEN_THANH.enNgan[t]) return TEN_THANH.enNgan[t];
+      return TEN_THANH[en ? "en" : "vi"][t] || "";
+    }).join(" · ");
+  }
+
   function nfc(s) { return String(s == null ? "" : s).normalize("NFC"); }
   /** Chuẩn để so: NFC, chữ thường, gộp khoảng trắng, dấu kiểu mới. */
   function chuan(s) {
@@ -36,7 +53,7 @@
 
   /**
    * Dạng gọn → dạng đầy đủ. Mỗi từ: { id, tu, en: [nghĩa ngắn], giai: [câu giải thích], cau: [nghĩa trong câu ca dao],
-   *   chuDe, ipa, tep?, hinh?: "/tu-dien/hinh/<tệp>", vd?: {vi, en, goc, bai:{vi,en}, url}, nguon: [{goc, bai:{vi,en}, url, en, loai}] }.
+   *   chuDe, ipa, thanh: ["huyen", "ngang"], tep?, hinh?: "/tu-dien/hinh/<tệp>", vd?: {vi, en, goc, bai:{vi,en}, url}, nguon: [{goc, bai:{vi,en}, url, en, loai}] }.
    * loai: 0 nghĩa ngắn, 1 câu giải thích, 2 nghĩa trong câu ca dao. Dữ liệu đã ở dạng đầy đủ thì giữ nguyên.
    */
   function moRong(DL) {
@@ -46,6 +63,7 @@
       var l = o.l || "", en = [], giai = [], cau = [];
       o.n.forEach(function (x, i) { var k = l.charAt(i); (k === "1" ? giai : k === "2" ? cau : en).push(x); });
       var m = { id: o.i, tu: o.t, en: en, giai: giai, cau: cau, chuDe: o.c, ipa: o.p,
+        thanh: String(o.q || "").split("").map(function (k) { return THANH[+k]; }).filter(Boolean),
         nguon: o.s.map(function (s) { var b = bai[s[0]]; return { goc: b.goc, bai: b.bai, url: b.url, en: o.n[s[1]], loai: +(l.charAt(s[1]) || 0) }; }) };
       if (o.v) { var bv = bai[o.v[2]]; m.vd = { vi: o.v[0], en: o.v[1] || "", goc: bv.goc, bai: bv.bai, url: bv.url }; }
       if (o.a) m.tep = o.a;
@@ -112,5 +130,6 @@
     return ra.map(function (x) { return x.m; });
   }
 
-  return { chuan: chuan, boDau: boDau, coDau: coDau, diem: diem, tim: tim, moRong: moRong, moiNghia: moiNghia };
+  return { chuan: chuan, boDau: boDau, coDau: coDau, diem: diem, tim: tim, moRong: moRong, moiNghia: moiNghia,
+    tenThanh: tenThanh, TEN_THANH: TEN_THANH, THANH: THANH };
 });

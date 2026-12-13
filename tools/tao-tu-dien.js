@@ -18,11 +18,12 @@
    cho thẻ Khám phá và hướng dẫn trò chơi), trien-lam.
 
    Cách chạy (từ thư mục kho cổng):
-     node tools/tao-tu-dien.js [--goc <thư mục chứa các kho góc>] [--ref origin/main]
+     node tools/tao-tu-dien.js [--goc <thư mục chứa các kho góc>] [--ref origin/main] [--ipa <đường dẫn tools/ipa.js của venhaem>]
    --ref: đọc kho góc bằng "git show <ref>:<tệp>" (không cần checkout). Mặc định đọc tệp trên đĩa, thư mục ../<kho>.
    Ghi mọi từ gom được (bản thử 10-12-2026 chỉ ghi 100 từ).
    Soát ghép sai: xem soatNghiNgo() và bảng SOAT; mục nghi ngờ chưa có quyết định thì BỎ (thà thiếu còn hơn sai).
-   IPA: tools/ipa.js của kho venhaem (giọng Hà Nội, quy ước Wiktionary từ 12-12-2026, cùng Bảng âm luyen-noi/bang-am.js, có ghi ʔ).
+   IPA: tools/ipa.js của kho venhaem (IPA rút gọn từ 13-12-2026, cùng Bảng âm luyen-noi/bang-am.js; không ghi thanh, không ʔ),
+   kèm mã thanh từng tiếng (trường q, ví dụ "10" = huyền · ngang) để trang hiện tên thanh VI/EN cạnh phiên âm.
    Hình minh hoạ (đợt 1, CVCEC 12-12-2026): đọc bảng khớp tools/tu-dien-hinh.tsv (tu, tep, nguon – sinh bằng
    node tools/tao-tu-dien-hinh.js), gắn trường hinh (tệp trong tu-dien/hinh/) cho từ có tệp thật. */
 "use strict";
@@ -32,10 +33,11 @@ const CONG = path.resolve(__dirname, "..");
 
 /* ---------- Đọc tham số ---------- */
 function thamSo(argv) {
-  const o = { goc: path.join(CONG, ".."), ref: null };
+  const o = { goc: path.join(CONG, ".."), ref: null, ipa: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--goc") o.goc = path.resolve(argv[++i]);
     else if (argv[i] === "--ref") o.ref = argv[++i];
+    else if (argv[i] === "--ipa") o.ipa = path.resolve(argv[++i]);
   }
   return o;
 }
@@ -519,8 +521,8 @@ function docHinh() {
 
 /* ================= Gộp ================= */
 function napIpa(o) {
-  const kho = taoKho(path.join(o.goc, "venhaem"), o.ref);
-  const ma = kho.doc("tools/ipa.js");
+  // --ipa <tệp>: dùng bản tools/ipa.js khác (ví dụ nhánh venhaem chưa gộp), mặc định lấy từ kho venhaem theo --ref
+  const ma = o.ipa ? fs.readFileSync(o.ipa, "utf8") : taoKho(path.join(o.goc, "venhaem"), o.ref).doc("tools/ipa.js");
   const m = { exports: {} };
   vm.runInNewContext(ma, { module: m, exports: m.exports, self: undefined }, { filename: "venhaem/tools/ipa.js" });
   return m.exports;
@@ -619,7 +621,7 @@ function gop(o) {
     const tep = (nguon.find(n => n.tep) || {}).tep || null;
     const tieng = khoa(hien).split(" ");
     const chuDe = (tieng.length === 1 && CHU_DE_TU[tieng[0]]) || chinh.chuDe;
-    const m = { id: idCua(hien), tu: hien, nghia: nghia, chuDe: chuDe, ipa: IPA.ipa(hien), nguon: nn };
+    const m = { id: idCua(hien), tu: hien, nghia: nghia, chuDe: chuDe, ipa: IPA.ipa(hien), thanh: IPA.thanh(hien).map(t => IPA.THU_TU_THANH.indexOf(t)).join(""), nguon: nn };
     if (vd) m.vd = { vi: vd.vi, en: vd.en || "", goc: vd.goc, bai: vd.bai, url: vd.url };
     if (tep) m.tep = tep;
     if (HINH.ra.has(k)) m.hinh = HINH.ra.get(k);
@@ -635,7 +637,8 @@ function gop(o) {
 /* ---------- Ghi tệp ----------
    Dạng gọn (giữ chung/tu-dien.js nhỏ): bảng bài dùng chung, mỗi từ trỏ tới bài bằng số thứ tự.
    window.CONG_TU_DIEN = { soTu, chuDe:[{id,vi,en}], goc:{id:{vi,en}}, bai:[[goc, vi, en, url]],
-     tu:[{ i: id, t: từ, n: [nghĩa], l?: "loại từng nghĩa" (0/1/2, bỏ khi toàn 0), c: chủ đề, p: IPA,
+     tu:[{ i: id, t: từ, n: [nghĩa], l?: "loại từng nghĩa" (0/1/2, bỏ khi toàn 0), c: chủ đề, p: IPA rút gọn,
+           q: mã thanh từng tiếng (0 ngang, 1 huyền, 2 sắc, 3 hỏi, 4 ngã, 5 nặng),
            s: [[số bài, số nghĩa]] (nguồn), v?: [câu Việt, câu Anh, số bài] (ví dụ), a?: tệp giọng, h?: tệp hình trong tu-dien/hinh/ }] }
    tu-dien/tim.js (TuDienTim.moRong) đổi về dạng đầy đủ khi trang mở. */
 function ghiDuLieu(kq) {
@@ -652,7 +655,7 @@ function ghiDuLieu(kq) {
     const o = { i: m.id, t: m.tu, n: m.nghia.map(x => x.en) };
     const l = m.nghia.map(x => x.l).join("");
     if (/[12]/.test(l)) o.l = l;
-    o.c = m.chuDe; o.p = m.ipa;
+    o.c = m.chuDe; o.p = m.ipa; o.q = m.thanh;
     o.s = m.nguon.map(n => [layBai(n.goc, n.bai, n.url), n.n]);
     if (m.vd) o.v = [m.vd.vi, m.vd.en, layBai(m.vd.goc, m.vd.bai, m.vd.url)];
     if (m.tep) o.a = m.tep;
@@ -689,7 +692,7 @@ function ghiBang(kq, tk) {
   L.push("- Chỉ gom từ **đã có trong bài** của trường, kèm nghĩa tiếng Anh **đã có trong bài**. Không chép từ điển ngoài, không tự dịch, không viết lại nghĩa.");
   L.push("- Từ có nhiều nghĩa: giữ mọi nghĩa, mỗi nghĩa ghi bài nguồn. Thứ tự: nghĩa ngắn → câu giải thích (để trong phần mở rộng của thẻ) → nghĩa trong câu ca dao (Kho báu, ghi rõ “nghĩa trong câu ca dao” / “as used in this folk verse”).");
   L.push("- Mục nghi ghép sai đã bỏ ra: docs/tu-dien-can-soat.md.");
-  L.push("- Chủ đề do máy gán theo nguồn; IPA giọng Hà Nội sinh bằng tools/ipa.js của venhaem; chữ NFC, dấu kiểu mới (văn bản trích giữ nguyên chữ).", "");
+  L.push("- Chủ đề do máy gán theo nguồn; IPA rút gọn (không ghi thanh; tên thanh hiện cạnh) sinh bằng tools/ipa.js của venhaem; chữ NFC, dấu kiểu mới (văn bản trích giữ nguyên chữ).", "");
   L.push("## Số liệu", "");
   L.push("| | Số |", "|---|---|");
   L.push("| **Từ trong từ điển** (sau khi gộp trùng) | **" + kq.tu.length + "** |");

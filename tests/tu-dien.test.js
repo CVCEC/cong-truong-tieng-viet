@@ -43,19 +43,32 @@ test("mọi chữ là NFC, dấu kiểu mới ở từ (trừ văn bản trích)
   }
 });
 
-// IPA theo Wiktionary (đối chiếu các mục từ Wiktionary ngày 12-12-2026; CVCEC 12-12-2026, chị Trang duyệt "cách 2"): IPA của Từ điển sinh bằng tools/ipa.js của venhaem;
-// phải dùng đúng ký tự IPA và giống Bảng âm (luyen-noi/bang-am.js) ở mọi tiếng Bảng âm ghép được, kể cả ʔ đầu tiếng.
-// Quy ước: README, "Quy ước IPA".
-test("IPA: đúng ký tự IPA, mỗi âm tiết có đúng một chuỗi chữ chỉ thanh", () => {
-  const thanh = ["˦ˀ˥", "˧˨ʔ", "˧˧", "˨˩", "˧˦", "˧˩"];
-  const am = new RegExp("^[acefhijklmnopstuvwxzïɓɗɛɔəɨʊɣŋɲɕʰːʔ\u031A\u031F\u0361]+?(" + thanh.join("|") + ")$", "u");
+// IPA rút gọn (CVCEC 13-12-2026, thay kiểu Wiktionary 12-12-2026): IPA của Từ điển sinh bằng tools/ipa.js của venhaem;
+// chỉ dùng ký tự IPA cơ bản (không ʔ, không dấu phụ ̚ ̟ ͡ ˀ, không chữ chỉ thanh) và giống Bảng âm (luyen-noi/bang-am.js)
+// ở mọi tiếng Bảng âm ghép được. Thanh ghi bằng tên (trường q → m.thanh). Quy ước: README, "Quy ước IPA".
+const CAM = /[ʔ\u031A\u031F\u0361ˀ˥˦˧˨˩]/u;
+test("IPA: chỉ ký tự IPA cơ bản, không còn ʔ ̚ ̟ ͡ ˀ ˥˦˧˨˩", () => {
+  const am = /^[acefhijklmnoprstuvwxzɓɗɛɔəɨɣŋɲʈʂʰː]+$/u;
   for (const m of TD.tu) {
+    assert.doesNotMatch(m.ipa, CAM, m.id + " " + m.ipa);
     assert.doesNotMatch(m.ipa, /[g:'0-9ε\u0261]/u, m.id + " " + m.ipa);
     m.ipa.slice(1, -1).split(" ").forEach(a => assert.match(a, am, m.id + " " + m.ipa));
   }
 });
 
-test("IPA của Từ điển giống Bảng âm (cả ʔ) ở mọi tiếng Bảng âm ghép được", () => {
+test("mỗi tiếng có một thanh (trường q), tên thanh VI/EN", () => {
+  for (const m of TD.tu) {
+    assert.equal(m.thanh.length, m.ipa.slice(1, -1).split(" ").length, m.id + " số thanh = số tiếng");
+    assert.ok(TIM.tenThanh(m.thanh, "vi") && TIM.tenThanh(m.thanh, "en"), m.id);
+  }
+  assert.equal(TIM.tenThanh(["huyen", "ngang"], "vi"), "huyền · ngang");
+  assert.equal(TIM.tenThanh(["huyen", "ngang"], "en"), "falling · level");
+  assert.equal(TIM.tenThanh(["nang"], "en"), "heavy (low, cut off)");
+  const B = require("../luyen-noi/bang-am.js");
+  B.THANH.forEach(t => { assert.equal(TIM.TEN_THANH.vi[t.ma], t.ten); assert.equal(TIM.TEN_THANH.en[t.ma], t.tenEn); });
+});
+
+test("IPA của Từ điển giống Bảng âm ở mọi tiếng Bảng âm ghép được", () => {
   const B = require("../luyen-noi/bang-am.js");
   const khac = [];
   let so = 0;
@@ -68,25 +81,29 @@ test("IPA của Từ điển giống Bảng âm (cả ʔ) ở mọi tiếng Bả
       so++;
       const ref = B.ipaTieng(t.dau, t.van, t.cuoi, t.thanh, "hanoi").replace(/^\/|\/$/g, "");
       if (ipa[i] !== ref) khac.push(w + " " + ipa[i] + " ≠ " + ref);
+      if (m.thanh[i] !== t.thanh) khac.push(w + " thanh " + m.thanh[i] + " ≠ " + t.thanh);
     });
   }
   assert.deepEqual(khac, []);
   assert.ok(so > 1500, "chỉ đối chiếu " + so);
 });
 
-test("IPA bộ mẫu Wiktionary 12-12-2026 (từ có trong Từ điển)", () => {
-  const MAU = { "ma": "/maː˧˧/", "má": "/maː˧˦/", "mà": "/maː˨˩/", "mả": "/maː˧˩/", "mã": "/maː˦ˀ˥/", "mạ": "/maː˧˨ʔ/",
-    "phở": "/fəː˧˩/", "nước": "/nɨək̚˧˦/", "gà": "/ɣaː˨˩/", "trường": "/t͡ɕɨəŋ˨˩/", "việt": "/viət̚˧˨ʔ/", "khoẻ": "/xwɛ˧˩/",
-    "nhà": "/ɲaː˨˩/", "quả": "/kwaː˧˩/", "gì": "/zi˨˩/", "cách": "/kajk̟̚˧˦/", "bánh": "/ʔɓajŋ̟˧˦/", "ông": "/ʔəwŋ͡m˧˧/",
-    "ăn": "/ʔan˧˧/", "bánh mì": "/ʔɓajŋ̟˧˦ mi˨˩/", "việt nam": "/viət̚˧˨ʔ naːm˧˧/" };
+test("IPA bộ mẫu CVCEC 13-12-2026 (từ có trong Từ điển)", () => {
+  const MAU = { "bàn tay": ["/ɓaːn taj/", "huyền · ngang"], "học": ["/hɔk/", "nặng"], "trường": ["/ʈɨəŋ/", "huyền"],
+    "nước": ["/nɨək/", "sắc"], "phở": ["/fəː/", "hỏi"], "khoẻ": ["/xwɛ/", "hỏi"], "nhà": ["/ɲaː/", "huyền"],
+    "xanh": ["/saɲ/", "ngang"], "cách": ["/kac/", "sắc"], "ông": ["/oŋ/", "ngang"], "việt nam": ["/viət naːm/", "nặng · ngang"],
+    "rượu": ["/rɨəw/", "nặng"], "gì": ["/zi/", "huyền"], "quả": ["/kwaː/", "hỏi"], "thích": ["/tʰic/", "sắc"],
+    "ăn": ["/an/", "ngang"], "đẹp": ["/ɗɛp/", "nặng"], "chị": ["/ci/", "nặng"], "uống": ["/uəŋ/", "sắc"],
+    "bánh mì": ["/ɓaɲ mi/", "sắc · huyền"], "ma": ["/maː/", "ngang"], "mã": ["/maː/", "ngã"] };
   let co = 0;
   for (const w in MAU) {
     const m = TD.tu.find(x => TIM.chuan(x.tu) === TIM.chuan(w));
     if (!m) continue;
     co++;
-    assert.equal(m.ipa, MAU[w], w);
+    assert.equal(m.ipa, MAU[w][0], w);
+    assert.equal(TIM.tenThanh(m.thanh, "vi"), MAU[w][1], w);
   }
-  assert.ok(co >= 6, "chỉ thấy " + co + " từ mẫu trong Từ điển");
+  assert.ok(co >= 10, "chỉ thấy " + co + " từ mẫu trong Từ điển");
 });
 
 test("không trùng id, không trùng từ", () => {

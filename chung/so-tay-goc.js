@@ -395,7 +395,7 @@ window.CONG_SO_TAY = {
    },
    "html": {
     "vi": "",
-    "en": "<ul><li>The grey line under each Vietnamese word is its IPA (Hanoi pronunciation), written in the International Phonetic Alphabet. The marks after each syllable show the tone.</li><li>The “say it aloud” game uses your microphone if your browser allows it. If not, you listen and check yourself.</li></ul>"
+    "en": "<ul><li>The grey line under each Vietnamese word is its IPA (International Phonetic Alphabet), written simply, like the pronunciation in an English dictionary. Tones are not written in the IPA line: listen, and read the tone marks on the Vietnamese letters.</li><li>The “say it aloud” game uses your microphone if your browser allows it. If not, you listen and check yourself.</li></ul>"
    }
   }
  ],
