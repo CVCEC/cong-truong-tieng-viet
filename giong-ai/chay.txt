@@ -1,12 +1,4 @@
-# Cài đặt cho robot giọng đọc AI. Sửa và lưu tệp này thì robot chạy ngay một lần.
+# Cài đặt cho robot giọng đọc VieNeu-TTS (tools/giong_vieneu.py). Sửa và lưu tệp này thì robot chạy ngay một lần.
 # Mỗi dòng TÊN=giá trị. Dòng bắt đầu bằng # là ghi chú.
 TEN_GOC=Luyện nói
-GIONG=Kore
-GIONG_VUNG=bac
-LO=20
-LO_CHU=700
-# Trần lượt gọi mỗi ngày của góc này (25-11-2026). Mã API dùng chung khoảng 100 lượt/ngày cho mọi góc;
-# chia trần để góc nào cũng có lượt: Khám phá 30, Luyện nói 25, Tiếng Việt cơ bản 25, Truyện cổ tích 15.
-TOI_DA_LUOT=25
-# 04-12-2026: đọc trước 18 câu video hoạt hình của trang Hoạt động (nhóm hoat-dong-video). Xong thì xoá dòng dưới.
-CHI_NHOM=hoat-dong-video
+# 13-12-2026: thay toàn bộ giọng AI Kore cũ bằng VieNeu (ghi đè tệp có sẵn). Lượt thay đã chạy xong, dòng TAO_LAI=1 đã xoá.
