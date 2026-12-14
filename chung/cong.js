@@ -76,7 +76,7 @@
       tabMoi: "(mở tab mới)",
       cvcecTrangChu: "Về trang chủ CVCEC", cvcecNhan: "Về trang chủ CVCEC – cvcec.org (mở tab mới)",
       canhVanMieu: "Khuê Văn Các – Văn Miếu, Hà Nội", canhHoiAn: "Phố cổ Hội An", canhHoGuom: "Hồ Gươm – Tháp Rùa, Hà Nội",
-      canhHaLong: "Vịnh Hạ Long", canhDinhLang: "Đình làng và cây đa", canhHue: "Cầu Trường Tiền – sông Hương, Huế", canhChoNoi: "Chợ nổi Cái Răng, Cần Thơ", canhLangQue: "Cánh đồng lúa và làng quê"
+      canhHaLong: "Vịnh Hạ Long", canhDinhLang: "Đình làng và cây đa", canhHue: "Cầu Trường Tiền – sông Hương, Huế", canhChoNoi: "Chợ nổi Cái Răng, Cần Thơ", canhLangQue: "Cánh đồng lúa và làng quê", canhLopHoc: "Lớp học tiếng Việt"
     },
     en: {
       menuMucLuc: "Menu",
@@ -93,7 +93,7 @@
       tabMoi: "(opens in a new tab)",
       cvcecTrangChu: "CVCEC home", cvcecNhan: "CVCEC home – cvcec.org (opens in a new tab)",
       canhVanMieu: "Khue Van Cac – Temple of Literature, Hanoi", canhHoiAn: "Hoi An Ancient Town", canhHoGuom: "Hoan Kiem Lake – Turtle Tower, Hanoi",
-      canhHaLong: "Ha Long Bay", canhDinhLang: "Village communal house and banyan tree", canhHue: "Truong Tien Bridge – Perfume River, Hue", canhChoNoi: "Cai Rang Floating Market, Can Tho", canhLangQue: "Rice fields and village"
+      canhHaLong: "Ha Long Bay", canhDinhLang: "Village communal house and banyan tree", canhHue: "Truong Tien Bridge – Perfume River, Hue", canhChoNoi: "Cai Rang Floating Market, Can Tho", canhLangQue: "Rice fields and village", canhLopHoc: "Vietnamese class"
     }
   };
 
@@ -557,6 +557,9 @@
     '<path class="lua-sang" d="M0 22 C160 2 320 4 470 18 C640 34 820 6 980 10 C1080 12 1150 20 1200 16 V60 H0 Z"/>' +
     '<path class="lua" d="M0 38 C200 24 380 30 560 36 C760 42 960 26 1200 32 V60 H0 Z"/>' +
     '<path class="lua-dam" d="M0 52 C260 44 520 50 760 48 C960 46 1100 48 1200 50 V60 H0 Z"/></svg>';
+  // Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): nhãn địa danh theo ảnh ([data-ttv-banner], bộ mẫu chèn ảnh)
+  var TEN_BANNER = { "ho-guom": "canhHoGuom", "dinh-lang": "canhDinhLang", "van-mieu": "canhVanMieu", "hue": "canhHue",
+    "dong-lua": "canhLangQue", "lop-hoc": "canhLopHoc", "hoi-an": "canhHoiAn" };
   function dungCanh() {
     var CANH = window.CONG_CANH || {};
     var ds = document.querySelectorAll("[data-canh]");
@@ -570,7 +573,7 @@
       if (trau && /^[a-z-]+$/.test(trau)) tam.innerHTML += '<img class="canh-trau" src="/assets/trau/' + trau + '.png" alt="" aria-hidden="true" decoding="async">';
       while (tam.lastChild) ds[i].insertBefore(tam.lastChild, ds[i].firstChild);
       ds[i].classList.add("co-canh-phang");
-      themNhanCanh(ds[i], c.ten);
+      themNhanCanh(ds[i], TEN_BANNER[ds[i].getAttribute("data-ttv-banner")] || c.ten);
     }
     var nhanTinh = document.querySelectorAll("[data-canh-ten]");
     for (var j = 0; j < nhanTinh.length; j++) themNhanCanh(nhanTinh[j], nhanTinh[j].getAttribute("data-canh-ten"));

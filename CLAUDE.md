@@ -50,6 +50,7 @@
 
 ## Quy tắc bắt buộc
 1. Logo góc trên-trái hoặc dưới-trái; chỉ dùng ảnh logo và ảnh Trâu Con chính thức, không vẽ lại, không kéo méo. Dòng mờ "Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026" trên mọi trang.
+   - Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): 16 tranh banner (Trâu Con đội nón lá, đeo cặp) ở mau.cvcec.org/v1/banner/ là ảnh chính thức được dùng; gắn bằng `data-ttv-banner="<tên>"` (bộ mẫu chèn ảnh). Cổng: trang chủ và 14 trang con; mỗi góc học một ảnh. Không vẽ lại, không kéo méo.
 2. Link giữa các trang cvcec.org mở cùng tab, không target="_blank". Link ra ngoài (Google Form…) được mở tab mới.
 3. KHÔNG đổi, xoá hay đổi tên khoá localStorage đang có (khobau:, traucon-kc:, ttvce-b…, vhtv:… và các KEY trong mã). Mất khoá là bé mất sao.
 4. Chạy tốt trong khung iframe của cổng: không chặn nhúng khung; âm thanh phát sau khi bé chạm; không phụ thuộc window.top.
