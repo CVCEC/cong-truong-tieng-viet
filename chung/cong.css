@@ -810,3 +810,21 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
   .bdpt-so-the { padding: 12px; }
 }
 @media (max-width: 380px) { .bdpt-the-luoi { grid-template-columns: 1fr; } }
+
+/* ================= Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026) =================
+   Section có data-ttv-banner: bộ mẫu chèn img.ttv-banner-anh (lớp ttv-co-banner). Ảnh ở trên,
+   tên trang trên thẻ trắng đè nhẹ mép dưới ảnh; cảnh SVG cũ ẩn đi (vẫn hiện nếu ảnh không tải được). */
+.trang-dau.co-canh.ttv-co-banner { display: flex; flex-direction: column; min-height: 0; padding: 0 0 8px; background: var(--ttv-nen); }
+.ttv-co-banner > .ttv-banner-anh { order: 0; }
+.ttv-co-banner .canh-trang-svg, .ttv-co-banner .canh-doi, .ttv-co-banner .canh-trau, .tc-banner.ttv-co-banner .vn-hero-canh { display: none !important; }
+.trang-dau.co-canh.ttv-co-banner > .cong-ruot {
+  order: 1; box-sizing: border-box; width: auto; min-width: min(420px, calc(100% - 32px)); max-width: min(760px, calc(100% - 32px)); margin: -40px auto 0;
+  padding: 18px 28px 20px; background: var(--ttv-the); border-radius: var(--ttv-bo-goc); box-shadow: 0 6px 18px rgba(0, 48, 96, .12);
+}
+.trang-dau.co-canh.ttv-co-banner h1 { text-shadow: none; }
+.ttv-co-banner .trang-phu-de { padding: 0; margin-top: 8px; }
+.ttv-co-banner .canh-ten, .tc-banner.ttv-co-banner .canh-ten { position: absolute; top: 12px; right: 12px; bottom: auto; margin: 0; }
+@media (max-width: 640px) {
+  .trang-dau.co-canh.ttv-co-banner > .cong-ruot { margin-top: -20px; padding: 12px 16px 14px; border-radius: 18px; }
+  .ttv-co-banner .canh-ten, .tc-banner.ttv-co-banner .canh-ten { top: 8px; right: 8px; font-size: 11px; }
+}
