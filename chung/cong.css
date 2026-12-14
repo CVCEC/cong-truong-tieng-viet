@@ -610,7 +610,7 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 .usp-the p { margin: 0; }
 .usp-chot { max-width: 44em; margin: 0 auto 18px; font-weight: 700; }
 .usp .cong-nut-nhom { justify-content: center; }
-@media (max-width: 760px) { .usp-the { grid-template-columns: 1fr; } .usp-bac { gap: 5px; } .usp-bac li { padding: 8px 2px; } .usp-bac b { font-size: .95rem; } .usp-bac small { font-size: .7rem; } }
+@media (max-width: 760px) { .usp-the { grid-template-columns: 1fr; } .usp-bac { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } .usp-bac li { padding: 8px 4px; min-height: 0 !important; } .usp-bac b { font-size: .95rem; } .usp-bac small { font-size: .7rem; } }
 
 /* ---------- Tranh sáp màu kiểu bé vẽ (29-11-2026) ---------- */
 .canh-sap .giay { fill: var(--ttv-the); }
