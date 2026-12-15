@@ -1,0 +1,57 @@
+# Robot tạo ảnh minh hoạ bằng Gemini (chị Trang – CVCEC duyệt 16-12-2026, thay Canva).
+# Khoá: secret GEMINI_API_KEY của kho. Ảnh ghi lên nhánh robot/anh-gemini; người làm xem rồi mới gộp vào main.
+name: Robot ảnh Gemini
+on:
+  workflow_dispatch:
+    inputs:
+      loai:
+        description: 'tu-dien, mon, hoặc để trống (cả hai)'
+        default: ''
+      chi:
+        description: 'Chỉ làm các mã này (cách nhau bằng dấu phẩy), để trống là làm hết'
+        default: ''
+      toi_da:
+        description: 'Số ảnh tối đa trong lần chạy'
+        default: '300'
+      mo_hinh:
+        description: 'Tên mô hình Gemini (để trống: tự chọn)'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: anh-gemini
+  cancel-in-progress: false
+jobs:
+  tao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sang nhánh robot/anh-gemini
+        run: |
+          if git ls-remote --exit-code --heads origin robot/anh-gemini >/dev/null; then
+            git checkout -B robot/anh-gemini origin/robot/anh-gemini
+          else
+            git checkout -B robot/anh-gemini
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - name: Tạo ảnh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 tools/anh-gemini/tao-anh.py --loai "${{ inputs.loai }}" --chi "${{ inputs.chi }}" \
+            --toi-da "${{ inputs.toi_da }}" --mo-hinh "${{ inputs.mo_hinh }}"
+      - name: Ghi lên nhánh
+        if: always()
+        run: |
+          git config user.name "robot-anh-gemini"
+          git config user.email "robot-anh-gemini@users.noreply.github.com"
+          git add tu-dien/hinh tools/tu-dien-hinh.tsv tools/anh-gemini
+          git diff --cached --quiet && exit 0
+          git commit -m "Robot ảnh Gemini: thêm $(git diff --cached --name-only | grep -cE '\.(webp|jpg)$') ảnh"
+          git push origin robot/anh-gemini
