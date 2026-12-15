@@ -20,7 +20,7 @@ Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang
 | Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | 192 |
 | Từ chỉ có nghĩa trong câu ca dao | 120 |
 | Từ có tệp giọng của trường | 497 |
-| Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | 424 |
+| Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | 456 |
 
 Theo nguồn (một từ có thể có nhiều nguồn):
 
