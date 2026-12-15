@@ -305,7 +305,7 @@ img { max-width: 100%; }
   .chan-luoi { grid-template-columns: 1fr; }
 }
 
-/* Thanh trên xuống hai hàng khi màn hẹp (8 mục + tài khoản + VI/EN) */
+/* Thanh trên xuống hai hàng khi màn hẹp (9 mục + tài khoản + VI/EN) */
 @media (max-width: 1320px) {
   .cong-dau .cong-ruot { height: auto; flex-wrap: wrap; gap: 0 8px; padding-top: 8px; }
   .cong-dau .cong-logo img { height: 36px; }
@@ -692,9 +692,19 @@ a.tk-nut { text-decoration: none; padding: 0 16px; background: var(--ttv-chu); c
 /* Chân trang: cột "Trang" có thêm các trang chuyển từ menu trên xuống */
 .cong-chan .chan-cot-trang ul { columns: 2; }
 .cong-chan .chan-cot a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
-/* Menu trên 7 mục: màn vừa (iPad 1024px) hai hàng, hàng mục canh giữa, không cuộn ngang */
+/* Menu trên (9 mục từ 15-12-2026): màn vừa (iPad 1024px) hai hàng, hàng mục canh giữa, không cuộn ngang.
+   Màn hẹp hơn mà vẫn không đủ chỗ thì mục xuống dòng (không bị cắt, không mất mục nào). */
 @media (max-width: 1320px) and (min-width: 761px) {
-  .cong-dau-nav > ul { justify-content: center; }
+  .cong-dau-nav > ul { justify-content: center; flex-wrap: wrap; row-gap: 2px; }
+}
+/* Màn rộng (một hàng, khung 1320px): 9 mục + Đăng nhập + VI/EN vừa một hàng nhờ khoảng đệm hẹp hơn */
+@media (min-width: 1321px) {
+  .cong-dau-nav, .cong-dau-nav > ul { gap: 2px; }
+  .cong-dau-nav a { padding: 0 8px; font-size: 15.5px; }
+}
+@media (max-width: 1180px) and (min-width: 761px) {
+  .cong-dau-nav > ul { gap: 2px; }
+  .cong-dau-nav a { padding: 0 9px; font-size: 15.5px; }
 }
 /* Thanh dưới cố định: chỉ trên điện thoại */
 .cong-thanh-duoi { display: none; }
