@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tài nguyên · Trường Tiếng Việt Của Em</title>
+<meta name="description" content="Phiếu bài tập in miễn phí cho lớp học và gia đình: phiếu âm và phiếu đọc của Trường Tiếng Việt Của Em.">
+<!-- Tab "Tài nguyên" (CVCEC duyệt 15-12-2026): chỉ gom phiếu bài tập in được; menu trên ngay sau Hoạt động (cong.js, TRANG). -->
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/trang-tri/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
+<link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
+<link rel="stylesheet" href="/chung/cong.css?v=27">
+<link rel="stylesheet" href="/tai-nguyen/tai-nguyen.css?v=1">
+<script>window.CONG_CHU = {
+  "vi": {
+    "tnTieuDe": "Tài nguyên",
+    "tnPhuDe": "Phiếu bài tập in miễn phí cho lớp học và gia đình.",
+    "tnGhiChu": "Mỗi lần mở, phiếu tự tạo bài tập mới. Bấm “In phiếu bài tập” trên phiếu để in.",
+    "tnONhan": "Tìm phiếu",
+    "tnOGoiY": "Số bài hoặc tên bài",
+    "tnOMeo": "Gõ không dấu cũng được, ví dụ “29” hoặc “van em”.",
+    "tnXoa": "Xoá chữ đã gõ",
+    "tnLoaiNhan": "Loại phiếu",
+    "tnTatCa": "Tất cả",
+    "tnLoaiAm": "Phiếu âm",
+    "tnLoaiDoc": "Phiếu đọc",
+    "tnNhanAm": "Phiếu âm",
+    "tnNhanDoc": "Phiếu đọc",
+    "tnCo": "Có {n} phiếu",
+    "tnKhongCo": "Chưa có phiếu nào khớp. Các bạn thử gõ số bài hoặc tên bài khác nhé.",
+    "tnBai": "Bài {n}",
+    "tnOn": "Ôn tập {n}",
+    "tnMo": "Mở phiếu",
+    "tnMoNhan": "Mở phiếu bài tập {bai}: {ten}"
+  },
+  "en": {
+    "tnTieuDe": "Resources",
+    "tnPhuDe": "Free printable worksheets for classes and families.",
+    "tnGhiChu": "Each time a sheet opens, it makes new exercises. Tap “Print the homework sheet” on the sheet to print it.",
+    "tnONhan": "Find a worksheet",
+    "tnOGoiY": "Lesson number or name",
+    "tnOMeo": "No need for tone marks: try “29” or “van em”.",
+    "tnXoa": "Clear the search",
+    "tnLoaiNhan": "Worksheet type",
+    "tnTatCa": "All",
+    "tnLoaiAm": "Sound sheets",
+    "tnLoaiDoc": "Reading sheets",
+    "tnNhanAm": "Sound sheet",
+    "tnNhanDoc": "Reading sheet",
+    "tnCo": "{n} worksheets",
+    "tnKhongCo": "No worksheet matches yet. Try another lesson number or name.",
+    "tnBai": "Lesson {n}",
+    "tnOn": "Review {n}",
+    "tnMo": "Open sheet",
+    "tnMoNhan": "Open worksheet for {bai}: {ten}"
+  }
+};</script>
+<script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
+<script src="/chung/cong.js?v=23" defer></script>
+<script src="/chung/tai-nguyen.js?v=1" defer></script>
+<script src="/tai-nguyen/tai-nguyen.js?v=1" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=16"></script>
+</head>
+<body class="cong" data-ttv-khong-thanh data-trang="tai-nguyen" data-tieu-de="tnTieuDe">
+  <header class="cong-dau" data-cong-dau></header>
+  <main id="noi-dung">
+    <section class="cong-phan tn-vung" data-ttv-nen="don-gian" aria-labelledby="tieu-de-trang">
+      <div class="cong-ruot">
+        <div class="tn-dau-trang">
+          <img class="tn-trau" src="/assets/trau/pointing.png" width="445" height="400" alt="">
+          <div>
+            <h1 id="tieu-de-trang" data-chu="tnTieuDe">Tài nguyên</h1>
+            <p class="tn-phu-de" data-chu="tnPhuDe">Phiếu bài tập in miễn phí cho lớp học và gia đình.</p>
+          </div>
+        </div>
+        <p class="tn-ghi-chu" data-chu="tnGhiChu">Mỗi lần mở, phiếu tự tạo bài tập mới. Bấm “In phiếu bài tập” trên phiếu để in.</p>
+
+        <form class="tn-tim" role="search" action="#" onsubmit="return false">
+          <label class="tn-o-nhan" for="tn-o" data-chu="tnONhan">Tìm phiếu</label>
+          <div class="tn-o-hang">
+            <span class="tn-o-kinh" data-ttv-bt="kinh-lup" aria-hidden="true"></span>
+            <input id="tn-o" class="tn-o" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   enterkeyhint="search" aria-describedby="tn-o-meo" placeholder="Số bài hoặc tên bài">
+            <button type="button" class="ttv-nut-bieu-tuong tn-xoa" id="tn-xoa" hidden data-nhan="tnXoa" aria-label="Xoá chữ đã gõ"><span data-ttv-bt="dong"></span></button>
+          </div>
+          <p class="tn-meo" id="tn-o-meo" data-chu="tnOMeo">Gõ không dấu cũng được, ví dụ “29” hoặc “van em”.</p>
+        </form>
+
+        <div class="tn-loc" role="group" data-nhan="tnLoaiNhan" aria-label="Loại phiếu">
+          <button type="button" class="tn-chip" data-loai="" aria-pressed="true"><span data-chu="tnTatCa">Tất cả</span></button>
+          <button type="button" class="tn-chip" data-loai="am" aria-pressed="false"><span data-chu="tnLoaiAm">Phiếu âm</span></button>
+          <button type="button" class="tn-chip" data-loai="doc" aria-pressed="false"><span data-chu="tnLoaiDoc">Phiếu đọc</span></button>
+        </div>
+
+        <p class="tn-dem" id="tn-dem" aria-live="polite"></p>
+        <ul class="tn-luoi" id="tn-luoi"></ul>
+        <p class="tn-khong" id="tn-khong" hidden data-chu="tnKhongCo">Chưa có phiếu nào khớp. Các bạn thử gõ số bài hoặc tên bài khác nhé.</p>
+        <noscript><p>Trang Tài nguyên cần bật JavaScript.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="cong-chan" data-cong-chan>
+    <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
+    <div data-ttv-chan></div>
+  </footer>
+</body>
+</html>
