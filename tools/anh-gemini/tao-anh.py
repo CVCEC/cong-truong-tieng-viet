@@ -5,6 +5,7 @@ Chạy trên GitHub Actions (.github/workflows/anh-gemini.yml), khoá ở secret
 Đọc tools/anh-gemini/viec.tsv; mục nào chưa có ảnh thì tạo, có rồi thì bỏ qua (chạy lại được nhiều lần):
   loai tu-dien → tu-dien/hinh/<ma>.webp (vừa khung 320×320, nền trắng, ≤ 30 KB) + dòng trong tools/tu-dien-hinh.tsv
   loai mon     → tools/anh-gemini/mon/<ma>.jpg (1200×900) để chép sang venhaem img/dish/sap-co/
+  loai the-tu  → tools/anh-gemini/the-tu/<ma>.jpg (1024×1024) để chép sang venhaem vao-bep/img/words/ (gan-anh.py)
 Mỗi ảnh ghi một dòng vào tools/anh-gemini/ket-qua.tsv (mã, mô hình, ngày).
 Sau khi chạy: node tools/tao-tu-dien.js --goc <thư mục chứa các kho> --ref origin/main để gắn hình vào Từ điển.
 
@@ -125,6 +126,7 @@ def main():
     nguon = "ảnh AI Gemini %s (CVCEC duyệt 16-12-2026; tools/anh-gemini/viec.tsv)" % mo_hinh
     os.makedirs(os.path.join(GOC, "tu-dien/hinh"), exist_ok=True)
     os.makedirs(os.path.join(GOC, "tools/anh-gemini/mon"), exist_ok=True)
+    os.makedirs(os.path.join(GOC, "tools/anh-gemini/the-tu"), exist_ok=True)
     if not os.path.exists(KQ):
         open(KQ, "w", encoding="utf8").write("ma\tloai\ttu\tmo_hinh\tngay\n")
     lam, het_tien = 0, False
@@ -141,6 +143,10 @@ def main():
                     them_dong_hinh(v["tu"], v["ma"] + ".webp", nguon + ", dùng chung ảnh " + v["chung"])
                     print("chung ", v["ma"], "←", v["chung"])
                 continue
+        elif v["loai"] == "the-tu":  # thẻ từ Vào Bếp (venhaem vao-bep/img/words/), ảnh vuông
+            ra = os.path.join(GOC, "tools/anh-gemini/the-tu", v["ma"] + ".jpg")
+            if os.path.exists(ra):
+                continue
         else:
             ra = os.path.join(GOC, "tools/anh-gemini/mon", v["ma"] + ".jpg")
             if os.path.exists(ra):
@@ -149,7 +155,7 @@ def main():
             break
         print("tạo  ", v["ma"], "(" + v["tu"] + ")")
         try:
-            anh = tao(mo_hinh, v["prompt"], "1:1" if v["loai"] == "tu-dien" else "4:3")
+            anh = tao(mo_hinh, v["prompt"], "4:3" if v["loai"] == "mon" else "1:1")
         except HetTien as e:
             print("::error::HẾT TIỀN Gemini (402) sau %d ảnh: cần nạp thêm tín dụng ở AI Studio. %s" % (lam, e))
             het_tien = True
@@ -159,6 +165,8 @@ def main():
         if v["loai"] == "tu-dien":
             luu_webp(anh, ra)
             them_dong_hinh(v["tu"], v["ma"] + ".webp", nguon)
+        elif v["loai"] == "the-tu":
+            anh.resize((1024, 1024), Image.LANCZOS).save(ra, "JPEG", quality=86, optimize=True)
         else:
             luu_jpg(anh, ra)
         open(KQ, "a", encoding="utf8").write("\t".join([v["ma"], v["loai"], v["tu"], mo_hinh, ngay]) + "\n")

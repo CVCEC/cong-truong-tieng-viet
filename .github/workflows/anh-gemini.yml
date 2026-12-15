@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       loai:
-        description: 'tu-dien, mon, hoặc để trống (cả hai)'
+        description: 'tu-dien, mon, the-tu, hoặc để trống (tất cả)'
         default: ''
       chi:
         description: 'Chỉ làm các mã này (cách nhau bằng dấu phẩy), để trống là làm hết'
