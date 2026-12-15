@@ -13,7 +13,8 @@
  *   node tools/xoa-tai-khoan-cu.js --bao-truoc=bao.csv  # ghi tệp email của tài khoản sắp tới hạn (còn ≤ 30 ngày)
  *                                                       # để CVCEC gửi thư báo trước; tệp này KHÔNG được đưa vào kho
  *   node tools/xoa-tai-khoan-cu.js --nhat-ky=nhat-ky.txt  # ghi thêm nhật ký ra tệp (workflow lưu tệp này 90 ngày)
- *   Tuỳ chọn: --thang=24 (số tháng không dùng), --khong-lich-su (bỏ qua việc xoá lịch sử và kết quả từng câu cũ)
+ *   Tuỳ chọn: --thang=24 (số tháng không dùng), --khong-lich-su (bỏ qua việc xoá lịch sử và kết quả từng câu cũ),
+ *             --khong-khao-sat (bỏ qua việc xoá câu trả lời khảo sát)
  *
  * Khoá quản trị: biến môi trường FIREBASE_SERVICE_ACCOUNT (nội dung JSON của khoá service account) hoặc
  * GOOGLE_APPLICATION_CREDENTIALS (đường dẫn tới tệp khoá). TUYỆT ĐỐI không đưa khoá vào kho.
@@ -23,6 +24,10 @@
  * lần đồng ý điều khoản, lần sửa hồ sơ, lần ghi kết quả học gần nhất. Quản trị viên (admins/{uid}) không bị xoá.
  * Nhật ký chỉ in 6 ký tự đầu của mã tài khoản, không in email, biệt danh hay tên.
  * "Lịch sử cũ" gồm hai bộ sưu tập con của hồ sơ: lichSu (từng lượt chơi) và chiTiet (kết quả từng câu, từ 2026-12-07).
+ *
+ * Phiếu khảo sát ẩn danh (từ 2026-12-16, Chính sách bảo mật mục 4a): câu trả lời gốc khaoSat/{maPhieu}/traLoi xoá
+ * sau thangLuu (24) tháng kể từ ngày đóng phiếu. Ngày đóng khai báo ở khao-sat/phieu.json (dongNgay; null = chưa đóng,
+ * không xoá gì). Số liệu gộp đã công bố không nằm trong Firestore nên không bị ảnh hưởng.
  */
 "use strict";
 
@@ -30,10 +35,11 @@ const DU_AN = "truong-tieng-viet-cvcec";
 const NGAY = 86400000;
 
 function docCo(argv) {
-  const co = { xoa: false, thang: 24, lichSu: true, baoTruoc: null, nhatKy: null };
+  const co = { xoa: false, thang: 24, lichSu: true, khaoSat: true, baoTruoc: null, nhatKy: null };
   for (const a of argv) {
     if (a === "--xoa") co.xoa = true;
     else if (a === "--khong-lich-su") co.lichSu = false;
+    else if (a === "--khong-khao-sat") co.khaoSat = false;
     else if (a.startsWith("--thang=")) co.thang = Math.max(1, parseInt(a.slice(8), 10) || 24);
     else if (a.startsWith("--bao-truoc=")) co.baoTruoc = a.slice(12);
     else if (a.startsWith("--nhat-ky=")) co.nhatKy = a.slice(10);
@@ -141,6 +147,44 @@ async function xoaLichSuCu(db, cat, thatSu, ten = "lichSu", ghi = console.log) {
   return dem;
 }
 
+// ---------- Phiếu khảo sát: xoá câu trả lời gốc sau thangLuu tháng kể từ ngày đóng phiếu ----------
+const TEP_PHIEU = require("path").join(__dirname, "..", "khao-sat", "phieu.json");
+function docCauHinhPhieu(tep = TEP_PHIEU) { return JSON.parse(require("fs").readFileSync(tep, "utf8")); }
+// Ngày hết hạn lưu của một phiếu (mili giây), hoặc null khi phiếu chưa đóng
+function hanXoaPhieu(p, thangLuu) {
+  if (!p || !p.dongNgay) return null;
+  const d = new Date(p.dongNgay + "T00:00:00Z");
+  if (isNaN(d)) throw new Error("dongNgay không hợp lệ ở phiếu " + p.ma + ": " + p.dongNgay);
+  d.setUTCMonth(d.getUTCMonth() + thangLuu);
+  return d.getTime();
+}
+// Các phiếu đã quá hạn lưu tại thời điểm nay
+function phieuQuaHan(cauHinh, nay = new Date()) {
+  const thang = cauHinh.thangLuu || 24;
+  return (cauHinh.phieu || []).filter((p) => { const h = hanXoaPhieu(p, thang); return h != null && nay.getTime() >= h; });
+}
+async function xoaKhaoSatCu(db, thatSu, ghi = console.log, nay = new Date()) {
+  const cauHinh = docCauHinhPhieu();
+  const thang = cauHinh.thangLuu || 24;
+  (cauHinh.phieu || []).forEach((p) => {
+    const h = hanXoaPhieu(p, thang);
+    ghi(`Phiếu khảo sát ${p.ma}: ${h == null ? "chưa đóng, giữ nguyên" : `đóng ${p.dongNgay}, hạn xoá ${new Date(h).toISOString().slice(0, 10)}`}.`);
+  });
+  for (const p of phieuQuaHan(cauHinh, nay)) {
+    const q = db.collection(`khaoSat/${p.ma}/traLoi`);
+    let dem = 0;
+    for (;;) {
+      const s = await q.limit(400).get();
+      if (s.empty) break;
+      dem += s.size;
+      if (!thatSu) break;               // chỉ liệt kê: đếm lô đầu là đủ báo còn dữ liệu
+      const b = db.batch(); s.docs.forEach((d) => b.delete(d.ref)); await b.commit();
+    }
+    ghi(thatSu ? `Đã xoá ${dem} câu trả lời của phiếu ${p.ma} (quá ${thang} tháng sau ngày đóng).`
+      : (dem ? `Phiếu ${p.ma} quá hạn lưu, còn câu trả lời (ít nhất ${dem}); --xoa sẽ xoá.` : `Phiếu ${p.ma} quá hạn lưu, không còn câu trả lời.`));
+  }
+}
+
 async function chay(argv = process.argv.slice(2)) {
   const co = docCo(argv);
   if (co.troGiup) { console.log(require("fs").readFileSync(__filename, "utf8").split("*/")[0]); return; }
@@ -173,10 +217,11 @@ async function chay(argv = process.argv.slice(2)) {
         if (n >= 0) ghi(co.xoa ? `Đã xoá ${n} ${nhan} cũ hơn ${co.thang} tháng.` : (n ? `Có ${nhan} cũ hơn ${co.thang} tháng (ít nhất ${n}); --xoa sẽ xoá.` : `Không có ${nhan} quá hạn.`));
       }
     }
+    if (co.khaoSat) await xoaKhaoSatCu(db, co.xoa, ghi, nay);
     ghi("Xong. Ghi lại ngày chạy và số đã xoá vào sổ lưu giữ (docs/quyen-rieng-tu-ke-hoach.md, mục 3).");
   } catch (e) { ghi("Lỗi: " + e.message); luuNhatKy(); throw e; }
   luuNhatKy();
 }
 
-module.exports = { docCo, ms, lanDungCuoi, mocCat, phanLoai, rutGon, chay, LICH_SU_CU };
+module.exports = { docCo, ms, lanDungCuoi, mocCat, phanLoai, rutGon, chay, LICH_SU_CU, docCauHinhPhieu, hanXoaPhieu, phieuQuaHan };
 if (require.main === module) chay().catch((e) => { console.error("Lỗi:", e.message); process.exit(1); });

@@ -73,6 +73,7 @@ Không ghi email hay mã tài khoản đầy đủ.
 | Tài khoản, hồ sơ, tên gọi, tổng hợp, đồng ý nghiên cứu | Firestore (Toronto) | như trên | như trên (xoá đệ quy `users/{uid}`) |
 | Lịch sử từng lượt chơi | Firestore `…/lichSu` | 24 tháng | `tools/xoa-tai-khoan-cu.js` |
 | Kết quả từng câu (mã câu, đúng/sai, loại lỗi; từ 2026-12-07) | Firestore `…/chiTiet` (chỉ chủ tài khoản đọc) | 24 tháng | người dùng xoá hồ sơ/tài khoản; `tools/xoa-tai-khoan-cu.js` |
+| Câu trả lời phiếu khảo sát ẩn danh (mã lựa chọn, câu tự do; từ 2026-12-16, mục 4a) | Firestore `khaoSat/{maPhieu}/traLoi` (Toronto; chỉ quản trị viên đọc) | 24 tháng sau ngày đóng phiếu (`khao-sat/phieu.json`) | `tools/xoa-tai-khoan-cu.js` |
 | Nhật ký chạy xoá | GitHub Actions (Artifacts) | 90 ngày | GitHub tự xoá |
 | Dòng bảng xếp hạng | Firestore `bangXepHang` | đến khi tắt xếp hạng / xoá | xoá ngay khi tắt; xoá cùng tài khoản |
 | Dữ liệu nghiên cứu đã xuất | máy của nhóm nghiên cứu | theo quyết định của hội đồng đạo đức | nhóm nghiên cứu huỷ, báo CVCEC |

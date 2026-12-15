@@ -1,7 +1,16 @@
 rules_version = '2';
 // Security Rules – Trường Tiếng Việt Của Em (dự án truong-tieng-viet-cvcec)
-// Bản 6 (07-12-2026, Chính sách bảo mật 2026-12-07): tài khoản + hồ sơ học viên + tiến độ học + kết quả từng câu
-// + bảng xếp hạng + đồng ý nghiên cứu. Mặc định chặn tất cả.
+// Bản 7 (16-12-2026, Chính sách bảo mật 2026-12-16): tài khoản + hồ sơ học viên + tiến độ học + kết quả từng câu
+// + bảng xếp hạng + đồng ý nghiên cứu + phiếu khảo sát ẩn danh. Mặc định chặn tất cả.
+// Bản 7 thay đổi (so với bản 6, chỉ thêm một bộ sưu tập; mọi thứ của bản 6 giữ nguyên):
+//  - khaoSat/{maPhieu}/traLoi/{ma}: câu trả lời phiếu khảo sát phụ huynh (Chính sách bảo mật mục 4a).
+//    AI CŨNG TẠO được (không cần đăng nhập) khi: maPhieu nằm trong danh sách phiếu đang mở (hiện chỉ 'phuHuynh-2026'),
+//    dữ liệu đúng khuôn (keys().hasOnly, mỗi câu chọn là MÃ trong danh sách cho phép, câu tự do ≤ 1000 ký tự),
+//    luc == request.time. Không có trường uid hay thông tin trình duyệt.
+//  - CHỈ quản trị viên (laQuanTri) đọc; không ai sửa, không ai xoá từ trang web (xoá sau 24 tháng kể từ ngày đóng phiếu
+//    bằng tools/xoa-tai-khoan-cu.js, khoá service account – không qua rules).
+//  - Mã phải khớp khao-sat/phu-huynh/cau-hoi.js (tests/khao-sat.test.js kiểm). Đóng phiếu: bỏ mã phiếu khỏi
+//    phieuDangMo() rồi dán lại luật; ghi ngày đóng vào khao-sat/phieu.json.
 // Bản 6 thay đổi (so với bản 5, chỉ thêm một bộ sưu tập):
 //  - users/{uid}/hoSo/chinh/chiTiet/{maLuot}: kết quả từng câu của một lượt chơi, ghi CÙNG LƯỢT với dòng
 //    lichSu/{maLuot} (cùng mã). Chỉ 5 trường: thoiDiem, chuongTrinh, bai, hoatDong, cau.
@@ -18,6 +27,8 @@ rules_version = '2';
 //  - Đồng ý của cha mẹ theo nơi ở: dưới 13 mọi nơi; dưới 14 ở Canada; dưới 16 ở EU/EEA/Anh (ô duoiNguong của hồ sơ).
 //    Phải khớp với js/dong-y.js.
 // CVCEC DÁN TỆP NÀY VÀO Firebase Console → Firestore Database → Rules rồi bấm Publish (trang web không tự triển khai luật).
+// Dán bản 7 vào đúng ngày mở phiếu khảo sát. Chưa dán thì trang /khao-sat/phu-huynh/ báo "Phiếu chưa mở" (không lưu gì);
+// mọi phần khác của cổng chạy như bản 6.
 // Cổng vẫn chạy khi chưa dán bản 6: lượt chơi được ghi không kèm kết quả từng câu (js/ghi-ket-qua.js).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -364,6 +375,56 @@ service cloud.firestore {
 
       // Tắt xếp hạng hoặc xoá tài khoản: chủ hồ sơ xoá dòng của mình
       allow delete: if laChu();
+    }
+
+    // ================= Phiếu khảo sát ẩn danh (bản 7, 16-12-2026; Chính sách bảo mật 2026-12-16, mục 4a) =================
+    // Không đăng nhập, không uid, không thông tin trình duyệt. Chỉ MÃ lựa chọn (khao-sat/phu-huynh/cau-hoi.js) và
+    // hai câu tự do ≤ 1000 ký tự. Quản trị viên chỉ đọc; công bố chỉ số liệu gộp, bỏ nhóm dưới 10 phiếu.
+    function phieuDangMo() {
+      return ['phuHuynh-2026'];
+    }
+    function maTrong(v, ds) {
+      return v is string && v in ds;
+    }
+    function dsMa(v, ds, toiDa) {
+      return v is list && v.size() >= 1 && v.size() <= toiDa && v.toSet().size() == v.size() && v.hasOnly(ds);
+    }
+    function hopLeTraLoiPhuHuynh(d) {
+      let mucKyNang = ['chua', 'chut', 'kha', 'tot'];
+      return d.keys().hasOnly(['phienBan', 'luc', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6hieu', 'c6noi', 'c6doc', 'c6viet',
+                               'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15'])
+        && d.keys().hasAll(['phienBan', 'luc', 'c1', 'c2', 'c3', 'c5', 'c6hieu', 'c6noi', 'c6doc', 'c6viet',
+                            'c7', 'c8', 'c9', 'c11', 'c12', 'c13'])
+        && d.phienBan in ['ph-2026-1']
+        && d.luc == request.time
+        && maTrong(d.c1, ['AB', 'BC', 'MB', 'NB', 'NL', 'NS', 'NT', 'NU', 'ON', 'PE', 'QC', 'SK', 'YT'])
+        && maTrong(d.c2, ['k1', 'k2', 'k3', 'k4'])
+        && dsMa(d.c3, ['l-k3', 'l4-6', 'l7-8', 'l9-12'], 4)
+        // Câu 4 (học khu, không bắt buộc) chỉ có khi câu 1 là Ontario
+        && (!('c4' in d) || (d.c1 == 'ON'
+            && maTrong(d.c4, ['TDSB', 'TCDSB', 'YRDSB', 'YCDSB', 'PDSB', 'DPCDSB', 'DDSB', 'HDSB', 'OCDSB', 'OCSB', 'HWDSB', 'WRDSB', 'khac', 'kmtl'])))
+        && dsMa(d.c5, ['vi', 'en', 'fr', 'khac'], 4)
+        && maTrong(d.c6hieu, mucKyNang) && maTrong(d.c6noi, mucKyNang)
+        && maTrong(d.c6doc, mucKyNang) && maTrong(d.c6viet, mucKyNang)
+        && maTrong(d.c7, ['vi', 'lan', 'en', 'fr'])
+        && dsMa(d.c8, ['ile', 'cong-dong', 'mang', 'nha', 'chua'], 5)
+        && (!('chua' in d.c8) || d.c8.size() == 1)
+        && maTrong(d.c9, ['co', 'chua', 'knho'])
+        // Câu 10 có khi và chỉ khi câu 9 là "có"
+        && (('c10' in d) == (d.c9 == 'co'))
+        && (!('c10' in d) || maTrong(d.c10, ['co-vn', 'nhom-lon', 'tu-ghi', 'knho']))
+        && maTrong(d.c11, ['ro', 'co-le-biet', 'co-le-khong', 'khong'])
+        && maTrong(d.c12, ['co', 'co-the', 'khong'])
+        && dsMa(d.c13, ['ong-ba', 'doc-viet', 'van-hoa', 'tu-hao', 'ban'], 2)
+        && (!('c14' in d) || chuoi(d.c14, 1000))
+        && (!('c15' in d) || chuoi(d.c15, 1000));
+    }
+    match /khaoSat/{maPhieu}/traLoi/{ma} {
+      allow read: if laQuanTri();
+      allow create: if maPhieu in phieuDangMo()
+        && maPhieu == 'phuHuynh-2026'
+        && hopLeTraLoiPhuHuynh(request.resource.data);
+      allow update, delete: if false;
     }
 
     // ================= Quản trị viên =================

@@ -45,6 +45,9 @@
   .qt-uid code { padding: 8px 12px; background: var(--ttv-nen); border: 2px solid var(--ttv-vien); border-radius: 10px; font-size: .95rem; word-break: break-all; }
   .qt-buoc { margin: 8px 0 0; padding-left: 22px; }
   .qt-buoc li { margin: 6px 0; }
+  .qt-ks-so { margin: 0 0 6px; color: var(--ttv-chu-phu); font-weight: 700; font-size: .9rem; }
+  .qt-ks-cau .qt-thanh-ds li { grid-template-columns: minmax(110px, 46%) 1fr auto; }
+  .qt-ks-cau .qt-thanh-ds .ten { white-space: normal; }
   .qt-ghi-chu { margin: 28px 0 0; font-size: .9rem; color: var(--ttv-chu-phu); }
   @media (max-width: 900px) { .qt-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qt-hai-cot { grid-template-columns: 1fr; } }
 </style>
@@ -55,6 +58,7 @@
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
 <script src="/chung/cong.js?v=22" defer></script>
+<script src="/khao-sat/phu-huynh/cau-hoi.js?v=1" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=16"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="quan-tri" data-tieu-de="tieuDe">
@@ -83,7 +87,7 @@
 import { db, auth } from "/js/firebase-cvcec.js";
 import { getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { theoDoi } from "/js/tai-khoan.js?v=16";
-import { docTaiKhoanRutGon, docNhieu, TRUONG_HO_SO, TRUONG_TONG_HOP } from "/js/firestore-rest.js?v=1";
+import { docTaiKhoanRutGon, docNhieu, TRUONG_HO_SO, TRUONG_TONG_HOP, docKhaoSat, demCoTruong } from "/js/firestore-rest.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const noiDung = $("noi-dung");
@@ -282,6 +286,7 @@ function veTrang() {
       ${veThanh(T("Số người đã học ở mỗi góc", "Learners in each corner"), gocNguoi, 20)}
       ${veThanh(T("Số lượt chơi ở mỗi góc", "Plays in each corner"), gocLuot, 20)}
     </div>
+    <div id="khao-sat-qt"></div>
     <h2 class="qt-h2">${T("Danh sách người học", "Learner list")}</h2>
     <p class="qt-mo-ta">${T("Chỉ hiện biệt danh và 6 ký tự đầu của mã tài khoản (để tra trong Firebase khi cần hỗ trợ). Không hiện họ tên, email hay tên gọi.", "Only nicknames and the first 6 characters of the account ID are shown (to look up in Firebase when support is needed). No full names, emails or preferred names.")}</p>
     <div class="qt-cong-cu">
@@ -305,13 +310,72 @@ function veTrang() {
     veBang();
   }));
   veBang();
+  veKhaoSat();
+}
+
+// ---------- Khảo sát phụ huynh (rules bản 7, 16-12-2026) ----------
+// Chỉ đọc, chỉ số đếm theo MÃ lựa chọn (khao-sat/phu-huynh/cau-hoi.js). Câu tự do (14, 15) KHÔNG tải về:
+// chỉ đếm số phiếu có ghi (truy vấn đếm trên máy chủ). Dưới 10 phiếu: không hiện số theo câu.
+const NGUONG_KS = 10;
+let ks = { ds: null, coGhi: {}, loi: null };
+async function taiKhaoSat() {
+  const KS = window.KHAO_SAT_PH;
+  if (!KS) { ks = { ds: null, coGhi: {}, loi: "thieu-cau-hoi" }; return; }
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const ds = await docKhaoSat(token, KS.MA_PHIEU);
+    const coGhi = {};
+    if (ds.length >= NGUONG_KS) {
+      for (const k of KS.TRUONG_TU_DO) { try { coGhi[k] = await demCoTruong(token, KS.MA_PHIEU, k); } catch (e) { coGhi[k] = null; } }
+    }
+    ks = { ds, coGhi, loi: null };
+  } catch (e) { console.warn("Khảo sát:", e.code || e.message); ks = { ds: null, coGhi: {}, loi: e.code || "loi" }; }
+}
+function demMa(ds, ma) {
+  const m = new Map();
+  ds.forEach((x) => { const v = x[ma]; (Array.isArray(v) ? v : v == null ? [] : [v]).forEach((k) => m.set(k, (m.get(k) || 0) + 1)); });
+  return m;
+}
+function veThanhKs(tieuDe, chon, dem, soTraLoi) {
+  const max = Math.max(1, ...chon.map((c) => dem.get(c[0]) || 0));
+  return `<div class="qt-the qt-ks-cau"><h3>${tieuDe}</h3><p class="qt-ks-so">${T(`${so(soTraLoi)} phiếu trả lời câu này`, `${so(soTraLoi)} responses to this question`)}</p>
+    <ul class="qt-thanh-ds">${chon.map((c) => { const v = dem.get(c[0]) || 0; const ten = T(c[1], c[2]);
+      return `<li><span class="ten" title="${esc(ten)}">${esc(ten)}</span><span class="qt-thanh"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span><span class="so">${so(v)}</span></li>`; }).join("")}</ul></div>`;
+}
+function veKhaoSat() {
+  const o = $("khao-sat-qt");
+  if (!o) return;
+  const KS = window.KHAO_SAT_PH;
+  let nd;
+  if (!KS || ks.loi) {
+    nd = `<p class="qt-mo-ta">${T("Chưa đọc được phiếu khảo sát", "Could not read the survey")} (${esc(ks.loi || "")}). ${T("Nếu báo \"permission-denied\": CVCEC chưa dán luật bản 7 (docs/firestore.rules).", "If it says \"permission-denied\": rules version 7 (docs/firestore.rules) has not been published yet.")}</p>`;
+  } else if (ks.ds.length < NGUONG_KS) {
+    nd = `<div class="qt-o" style="max-width:420px"><b>${T("Chưa đủ 10 phiếu", "Fewer than 10 responses")}</b><span>${T("Số theo từng câu chỉ hiện khi có từ 10 phiếu trở lên.", "Figures for each question appear once there are at least 10 responses.")}</span></div>`;
+  } else {
+    const ds = ks.ds;
+    const the = [];
+    KS.CAU.forEach((c) => {
+      const tieuDe = `${c.so}. ${T(c.vi, c.en)}`;   // chuỗi cố định trong cau-hoi.js (có <strong>)
+      if (c.kieu === "tuDo") {
+        const n = ks.coGhi[c.ma];
+        the.push(`<div class="qt-the qt-ks-cau"><h3>${tieuDe}</h3><p class="qt-mo-ta" style="margin:0">${T("Số phiếu có ghi:", "Responses with an answer:")} <strong>${n == null ? "—" : so(n)}</strong>. ${T("Nội dung không hiện ở đây.", "The text is not shown here.")}</p></div>`);
+      } else if (c.kieu === "kyNang") {
+        c.kyNang.forEach((k) => the.push(veThanhKs(`${tieuDe} – ${esc(T(k[1], k[2]))}`, c.chon, demMa(ds, k[0]), ds.filter((x) => x[k[0]] != null).length)));
+      } else {
+        the.push(veThanhKs(tieuDe, c.chon, demMa(ds, c.ma), ds.filter((x) => x[c.ma] != null).length));
+      }
+    });
+    nd = `<div class="qt-luoi"><div class="qt-o"><b>${so(ds.length)}</b><span>${T("phiếu đã gửi", "responses")}</span></div></div><div class="qt-hai-cot">${the.join("")}</div>`;
+  }
+  o.innerHTML = `<h2 class="qt-h2">${T("Khảo sát phụ huynh", "Parent survey")}</h2>
+    <p class="qt-mo-ta">${T("Phiếu ẩn danh, không gắn với tài khoản. Chỉ số đếm theo lựa chọn; câu tự do không hiện ở đây. Khi công bố, chỉ dùng số liệu gộp và bỏ nhóm dưới 10 phiếu.", "Anonymous, not linked to accounts. Counts by choice only; open-ended answers are not shown here. When publishing, use combined figures only and leave out any group of fewer than 10 responses.")}</p>${nd}`;
 }
 
 let dangMo = false;
 async function moBang() {
   if (dangMo) return; dangMo = true;
   the(`<div class="bm-the"><p>${T("Đang tải số liệu…", "Loading data…")}</p></div>`);
-  try { duLieu = await taiDuLieu(); capNhatLuc = new Date(); hien(veTrang); }
+  try { [duLieu] = await Promise.all([taiDuLieu(), taiKhaoSat()]); capNhatLuc = new Date(); hien(veTrang); }
   catch (e) {
     console.error(e);
     const ma = esc(e.code || e.message || T("lỗi", "error"));

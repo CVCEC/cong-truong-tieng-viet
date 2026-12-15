@@ -5,6 +5,8 @@ Chính sách bảo mật bản **2026-12-07** (mục 10) hứa:
 - xoá tài khoản (cùng hồ sơ, tên gọi, tiến độ, lịch sử, kết quả từng câu, các dòng bảng xếp hạng và tài khoản đăng nhập) khi **24 tháng** không dùng;
 - xoá **lịch sử từng lượt chơi** (`lichSu`) và **kết quả từng câu** (`chiTiet`) cũ hơn 24 tháng (bản tổng hợp số bài, số sao vẫn giữ khi tài khoản còn dùng).
 
+Chính sách bảo mật bản **2026-12-16** (mục 4a) hứa thêm: **câu trả lời gốc của phiếu khảo sát ẩn danh** (`khaoSat/{maPhieu}/traLoi`) xoá **24 tháng sau ngày đóng phiếu**. Khi đóng một phiếu, CVCEC điền ngày đóng vào `khao-sat/phieu.json` (trường `dongNgay`, dạng `YYYY-MM-DD`; `null` = chưa đóng) và bỏ mã phiếu khỏi `phieuDangMo()` trong `docs/firestore.rules` rồi dán lại luật. Cùng công cụ dưới đây tự xoá khi tới hạn (cờ `--khong-khao-sat` để bỏ qua). Số liệu gộp đã công bố không nằm trong Firestore nên không bị ảnh hưởng.
+
 Dự án Firebase dùng gói Spark nên không có Cloud Functions chạy theo lịch. Việc này chạy trên **GitHub Actions**:
 
 - **Tự chạy ngày 3 hằng tháng** ở chế độ chỉ liệt kê (chạy thử): không xoá gì, chỉ ghi nhật ký để CVCEC đọc.

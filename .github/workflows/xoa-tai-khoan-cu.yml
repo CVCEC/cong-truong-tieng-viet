@@ -1,7 +1,8 @@
 name: Xoá tài khoản không dùng
 
 # Chính sách bảo mật 2026-12-07, mục 10: xoá tài khoản không dùng quá 24 tháng; xoá lịch sử từng lượt chơi
-# và kết quả từng câu cũ hơn 24 tháng.
+# và kết quả từng câu cũ hơn 24 tháng. Từ 2026-12-16 (mục 4a): xoá câu trả lời gốc của phiếu khảo sát ẩn danh
+# 24 tháng sau ngày đóng phiếu (ngày đóng khai báo ở khao-sat/phieu.json; null = chưa đóng, không xoá).
 # - TỰ CHẠY ngày 3 hằng tháng ở chế độ CHỈ LIỆT KÊ (chạy thử, không xoá gì); nhật ký lưu 90 ngày ở mục Artifacts của lần chạy.
 #   Khi chưa có secret, lần tự chạy chỉ in lời nhắc và kết thúc xanh (không báo lỗi).
 # - XOÁ THẬT chỉ khi CVCEC bấm tay: Actions → "Xoá tài khoản không dùng" → Run workflow → chọn "xoa".

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Khảo sát phụ huynh · Trường Tiếng Việt Của Em</title>
+<meta name="description" content="Phiếu khảo sát ẩn danh của CVCEC dành cho cha mẹ, người giám hộ của học sinh gốc Việt ở Canada.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/trang-tri/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/trang-tri/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/trang-tri/apple-touch-icon.png">
+<link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
+<link rel="stylesheet" href="/chung/cong.css?v=26">
+<style>
+  /* Phiếu khảo sát phụ huynh (CVCEC duyệt 15-12-2026). Màu, phông chỉ từ biến --ttv-* của bộ mẫu. */
+  .ks-phieu { max-width: 760px; }
+  .ks-gioi-thieu p { margin: 0 0 12px; line-height: 1.6; }
+  .ks-gioi-thieu a { color: var(--ttv-chu); font-weight: 800; }
+  .ks-nhom { margin: 28px 0 12px; padding-top: 18px; border-top: 2px solid var(--ttv-vien); font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--ttv-chu); text-align: left; }
+  .ks-cau { margin: 0 0 22px; padding: 0 0 0 12px; border-left: 4px solid transparent; }
+  .ks-cau > legend { font-size: 1.02rem; line-height: 1.45; margin-bottom: 10px; }
+  .ks-cau legend strong { font-weight: 800; }
+  .ks-so { color: var(--ttv-chu-phu); }
+  .ks-cach { display: block; margin: 2px 0 0; color: var(--ttv-chu-phu); font-weight: 700; font-size: .9rem; }
+  .ks-cau .bm-chon label { max-width: 100%; box-sizing: border-box; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; }
+  .ks-ky { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+  .ks-ky > legend { padding: 0; margin: 0 0 6px; font-weight: 800; color: var(--ttv-chu); }
+  .ks-cau select { box-sizing: border-box; width: 100%; max-width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--ttv-vien); border-radius: 14px; background: var(--ttv-the); color: var(--ttv-chu); font: 600 1rem var(--ttv-phong); }
+  .ks-cau textarea { box-sizing: border-box; width: 100%; min-height: 140px; padding: 12px 14px; border: 2px solid var(--ttv-vien); border-radius: 14px; background: var(--ttv-the); color: var(--ttv-chu); font: 500 1rem/1.5 var(--ttv-phong); resize: vertical; }
+  .ks-cau select:focus-visible, .ks-cau textarea:focus-visible { outline: 3px solid var(--ttv-chu); outline-offset: 2px; }
+  .ks-dem { margin: 4px 0 0; text-align: right; color: var(--ttv-chu-phu); font-size: .88rem; font-weight: 700; }
+  .ks-cau.ks-thieu { border-left-color: var(--ttv-sai); }
+  .ks-phieu .bm-dong-y { font-weight: 700; }
+  .ks-cam-on { text-align: left; }
+  .ks-cam-on a { color: var(--ttv-chu); font-weight: 800; }
+  @media (max-width: 640px) { .ks-cau { padding-left: 8px; } }
+</style>
+<script>window.CONG_CHU = {
+ "vi": {
+  "tieuDe": "Khảo sát phụ huynh",
+  "ksPhuDe": "Phiếu ẩn danh, 15 câu, khoảng 7 phút.",
+  "ksGioiThieu": "<p>Phiếu này của CVCEC (Canada Vietnam Cultural &amp; Educational Council), tổ chức phi lợi nhuận. Chúng tôi muốn hiểu việc học tiếng Việt của học sinh gốc Việt ở Canada, và các em có được nhà trường ghi nhận hay không. Phiếu không hỏi tên, email hay tên trường. Kết quả chỉ công bố dưới dạng số liệu gộp, không công bố nhóm dưới 10 người. Chi tiết ở mục 4a Chính sách bảo mật: <a href=\"/bao-mat/#khao-sat\">vietclass.cvcec.org/bao-mat/</a>. Câu hỏi: <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>.</p>",
+  "ksDongY": "Tôi từ 18 tuổi, là cha mẹ hoặc người giám hộ, và đồng ý tham gia.",
+  "ksMoCau": "Đánh dấu ô đồng ý ở trên để mở các câu hỏi.",
+  "ksChon": "Chọn…",
+  "ksChonMot": "chọn một",
+  "ksChonNhieu": "chọn nhiều",
+  "ksToiDa2": "chọn tối đa 2",
+  "ksNhacTen": "Xin đừng ghi tên người, email hay số điện thoại.",
+  "ksKyTu": "ký tự",
+  "ksGui": "Gửi phiếu",
+  "ksDangGui": "Đang gửi…",
+  "ksThieu": "Còn thiếu câu: ",
+  "ksCanDongY": "Xin đánh dấu ô đồng ý trước khi gửi.",
+  "ksCoLienLac": "Câu 14–15 hình như có email, số điện thoại hoặc đường link. Xin bỏ phần đó rồi gửi lại.",
+  "ksChuaMo": "Phiếu chưa mở, xin quay lại sau. Câu trả lời của anh chị chưa được gửi.",
+  "ksLoiMang": "Chưa gửi được phiếu. Anh chị kiểm tra mạng rồi bấm “Gửi phiếu” lại nhé.",
+  "ksCham": "Mạng đang chậm. Anh chị cứ để trang mở; phiếu sẽ tự gửi khi có mạng.",
+  "ksCamOnTieuDe": "Cảm ơn anh chị đã trả lời!",
+  "ksCamOn": "Phiếu đã được gửi. Câu trả lời không gắn với tên hay email của anh chị.",
+  "ksCuoiPhieu": "Muốn nhận tin khi có lớp, xin gửi email tới <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>. Email này không gắn với câu trả lời trong phiếu."
+ },
+ "en": {
+  "tieuDe": "Parent survey",
+  "ksPhuDe": "Anonymous, 15 questions, about 7 minutes.",
+  "ksGioiThieu": "<p>This survey is run by CVCEC, a Canadian non-profit. We want to understand how Vietnamese-heritage students in Canada learn Vietnamese, and whether schools recognise them. We do not ask for names, email or school names. Results are published only as combined figures, never for a group of fewer than 10 people. Details: <a href=\"/bao-mat/#khao-sat\">section 4a of our Privacy Policy</a>. Questions: <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>.</p>",
+  "ksDongY": "I am 18 or older, a parent or guardian, and I agree to take part.",
+  "ksMoCau": "Tick the consent box above to show the questions.",
+  "ksChon": "Choose…",
+  "ksChonMot": "choose one",
+  "ksChonNhieu": "choose all that apply",
+  "ksToiDa2": "choose up to 2",
+  "ksNhacTen": "Please do not write anyone's name, email or phone number.",
+  "ksKyTu": "characters",
+  "ksGui": "Submit",
+  "ksDangGui": "Sending…",
+  "ksThieu": "Please answer question(s): ",
+  "ksCanDongY": "Please tick the consent box before submitting.",
+  "ksCoLienLac": "Questions 14–15 seem to contain an email, phone number or link. Please remove it and submit again.",
+  "ksChuaMo": "The survey is not open yet. Please come back later. Your answers have not been sent.",
+  "ksLoiMang": "Your answers could not be sent. Please check your connection and press “Submit” again.",
+  "ksCham": "The connection is slow. Please keep this page open; your answers will be sent once you are back online.",
+  "ksCamOnTieuDe": "Thank you for your answers!",
+  "ksCamOn": "Your survey has been sent. Your answers are not linked to your name or email.",
+  "ksCuoiPhieu": "To hear about classes, email <a href=\"mailto:contact@cvcec.org\">contact@cvcec.org</a>. Your email is not linked to your survey answers."
+ }
+};</script>
+<script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
+<script src="/chung/canh.js?v=10" defer></script>
+<script src="/chung/cong.js?v=22" defer></script>
+<script src="/khao-sat/phu-huynh/cau-hoi.js?v=1" defer></script>
+<script src="/khao-sat/phu-huynh/phieu.js?v=1" defer></script>
+<script type="module" src="/js/tai-khoan.js?v=16"></script>
+</head>
+<body class="cong" data-ttv-khong-thanh data-trang="khao-sat" data-tieu-de="tieuDe">
+  <header class="cong-dau" data-cong-dau></header>
+  <main>
+    <section class="trang-dau co-canh" data-canh="lang-que" aria-labelledby="tieu-de-trang">
+      <div class="cong-ruot">
+        <h1 id="tieu-de-trang" data-chu="tieuDe">Khảo sát phụ huynh</h1>
+        <p class="trang-phu-de" data-chu="ksPhuDe">Phiếu ẩn danh, 15 câu, khoảng 7 phút.</p>
+      </div>
+    </section>
+    <section class="cong-phan trang-than">
+      <div class="cong-ruot">
+        <form class="bm-the ks-phieu" id="phieu" novalidate>
+          <div class="ks-gioi-thieu" data-chu-html="ksGioiThieu"></div>
+          <label class="bm-dong-y"><input type="checkbox" id="dong-y" aria-describedby="mo-cau"><span data-chu="ksDongY">Tôi từ 18 tuổi, là cha mẹ hoặc người giám hộ, và đồng ý tham gia.</span></label>
+          <p class="bm-goi-y" id="mo-cau" data-chu="ksMoCau">Đánh dấu ô đồng ý ở trên để mở các câu hỏi.</p>
+          <div id="cau-hoi" hidden></div>
+          <div class="bm-tin sai" id="tin" role="alert" hidden></div>
+          <div class="bm-nut-nhom" id="nhom-gui" hidden>
+            <button type="submit" class="ttv-nut" id="nut-gui" data-chu="ksGui">Gửi phiếu</button>
+          </div>
+        </form>
+        <div class="bm-the ks-cam-on" id="cam-on" tabindex="-1" hidden>
+          <h2 data-chu="ksCamOnTieuDe">Cảm ơn anh chị đã trả lời!</h2>
+          <p data-chu="ksCamOn">Phiếu đã được gửi.</p>
+          <p data-chu-html="ksCuoiPhieu"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="cong-chan" data-cong-chan>
+    <!-- cong.js dựng phần trên; bộ mẫu điền dòng bản quyền mờ và liên hệ vào đây -->
+    <div data-ttv-chan></div>
+  </footer>
+</body>
+</html>

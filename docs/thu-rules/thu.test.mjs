@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { test, before, after, beforeEach } from 'node:test';
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, writeBatch, serverTimestamp, query, orderBy, limit } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, addDoc, writeBatch, serverTimestamp, query, orderBy, limit, where, getCountFromServer } from 'firebase/firestore';
 
 let env;
 const RULES = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
@@ -467,4 +467,65 @@ test('kết quả từng câu: chặn chữ tự do, trường thừa, quá dài
   // Không gửi cau thì không có dòng chiTiet
   const ct = await getDocs(collection(a, 'users/a/hoSo/chinh/chiTiet'));
   if (!ct.empty) throw new Error('không gửi cau mà vẫn có chiTiet');
+});
+
+// ---------------- Bản 7: phiếu khảo sát phụ huynh ẩn danh (16-12-2026) ----------------
+// Giống đúng những gì khao-sat/phu-huynh/phieu.js gửi lên (chỉ mã, luc do máy chủ ghi, không uid)
+const phieu = (o = {}) => ({ phienBan: 'ph-2026-1', luc: serverTimestamp(), c1: 'ON', c2: 'k2', c3: ['l-k3', 'l7-8'], c4: 'TDSB', c5: ['vi', 'en'],
+  c6hieu: 'kha', c6noi: 'chut', c6doc: 'chua', c6viet: 'chua', c7: 'lan', c8: ['cong-dong', 'nha'], c9: 'co', c10: 'nhom-lon',
+  c11: 'co-le-khong', c12: 'co', c13: ['ong-ba', 'tu-hao'], c14: 'Ở trường con hay bị hỏi là người Trung Quốc.', ...o });
+const boTruong = (o, ...k) => { const x = { ...o }; k.forEach((t) => delete x[t]); return x; };
+const traLoi = (db, ma = 'phuHuynh-2026') => collection(db, 'khaoSat', ma, 'traLoi');
+
+test('bản 7: khách (không đăng nhập) gửi được phiếu đúng khuôn; người đăng nhập cũng gửi được', async () => {
+  const khach = env.unauthenticatedContext().firestore();
+  await assertSucceeds(addDoc(traLoi(khach), phieu()));
+  await assertSucceeds(addDoc(traLoi(khach), boTruong(phieu({ c1: 'QC', c9: 'chua' }), 'c4', 'c10', 'c14')));   // không có câu 4, 10, 14
+  await assertSucceeds(addDoc(traLoi(khach), phieu({ c8: ['chua'], c15: 'x'.repeat(1000), c4: 'kmtl' })));
+  await assertSucceeds(addDoc(traLoi(nguoi('a', 'a@x.org')), phieu()));
+});
+
+test('bản 7: phiếu sai khuôn bị chặn', async () => {
+  const k = env.unauthenticatedContext().firestore();
+  await assertFails(addDoc(traLoi(k), phieu({ uid: 'abc' })));                         // trường thừa
+  await assertFails(addDoc(traLoi(k), phieu({ trinhDuyet: 'Safari' })));
+  await assertFails(addDoc(traLoi(k), phieu({ c1: 'Ontario' })));                      // chữ hiển thị thay vì mã
+  await assertFails(addDoc(traLoi(k), phieu({ c1: 'BC' })));                           // có học khu mà không ở Ontario
+  await assertFails(addDoc(traLoi(k), phieu({ c4: 'Trường Lê Lợi' })));                 // học khu lạ
+  await assertFails(addDoc(traLoi(k), boTruong(phieu(), 'c10')));                      // câu 9 "có" mà thiếu câu 10
+  await assertFails(addDoc(traLoi(k), phieu({ c9: 'chua' })));                          // câu 9 "chưa" mà có câu 10
+  await assertFails(addDoc(traLoi(k), phieu({ c13: ['ong-ba', 'tu-hao', 'ban'] })));    // quá 2 lựa chọn
+  await assertFails(addDoc(traLoi(k), phieu({ c13: ['ban', 'ban'] })));                // lặp
+  await assertFails(addDoc(traLoi(k), phieu({ c3: [] })));
+  await assertFails(addDoc(traLoi(k), phieu({ c3: 'l-k3' })));                          // phải là danh sách
+  await assertFails(addDoc(traLoi(k), phieu({ c8: ['chua', 'nha'] })));                // "chưa học" đi cùng lựa chọn khác
+  await assertFails(addDoc(traLoi(k), phieu({ c6doc: 3 })));
+  await assertFails(addDoc(traLoi(k), boTruong(phieu(), 'c12')));                      // thiếu câu bắt buộc
+  await assertFails(addDoc(traLoi(k), phieu({ c14: 'x'.repeat(1001) })));              // quá 1000 ký tự
+  await assertFails(addDoc(traLoi(k), phieu({ c15: '' })));                            // chuỗi rỗng không lưu
+  await assertFails(addDoc(traLoi(k), phieu({ luc: new Date() })));                    // thời điểm phải do máy chủ ghi
+  await assertFails(addDoc(traLoi(k), phieu({ phienBan: 'ph-9' })));
+  await assertFails(addDoc(traLoi(k, 'phieuKhac-2026'), phieu()));                     // phiếu chưa mở
+  await assertFails(setDoc(doc(k, 'khaoSat', 'phuHuynh-2026'), { ten: 'x' }));         // không ghi tài liệu gốc
+});
+
+test('bản 7: chỉ quản trị viên đọc; không ai sửa, không ai xoá', async () => {
+  const k = env.unauthenticatedContext().firestore();
+  const ref = await addDoc(traLoi(k), phieu());
+  await assertFails(getDoc(ref));
+  await assertFails(getDocs(traLoi(k)));
+  const a = nguoi('a', 'a@x.org');
+  await assertFails(getDoc(doc(a, ref.path)));
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'admins', 'qt'), { ten: 'Quản trị' }); });
+  const qt = nguoi('qt', 'qt@x.org');
+  await assertSucceeds(getDoc(doc(qt, ref.path)));
+  await assertSucceeds(getDocs(traLoi(qt)));
+  // Bảng theo dõi đếm số phiếu có ghi câu tự do mà không tải chữ về
+  const dem = await assertSucceeds(getCountFromServer(query(traLoi(qt), where('c14', '!=', null))));
+  if (dem.data().count !== 1) throw new Error('đếm câu 14 sai');
+  await assertFails(updateDoc(doc(qt, ref.path), { c2: 'k1' }));
+  await assertFails(deleteDoc(doc(qt, ref.path)));
+  await assertFails(updateDoc(doc(k, ref.path), { c2: 'k1' }));
+  await assertFails(deleteDoc(doc(k, ref.path)));
+  await assertFails(setDoc(doc(k, ref.path), phieu()));                                // ghi đè = sửa
 });

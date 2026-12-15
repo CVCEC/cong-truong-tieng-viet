@@ -1,0 +1,7 @@
+{
+  "_ghiChu": "Danh sách phiếu khảo sát ẩn danh (Chính sách bảo mật 2026-12-16, mục 4a). dongNgay = ngày đóng phiếu (YYYY-MM-DD), null = chưa đóng. tools/xoa-tai-khoan-cu.js xoá câu trả lời gốc khi đã quá thangLuu tháng kể từ dongNgay. Đóng phiếu: điền dongNgay ở đây và bỏ mã phiếu khỏi phieuDangMo() trong docs/firestore.rules.",
+  "thangLuu": 24,
+  "phieu": [
+    { "ma": "phuHuynh-2026", "ten": "Khảo sát phụ huynh 2026", "moNgay": null, "dongNgay": null }
+  ]
+}

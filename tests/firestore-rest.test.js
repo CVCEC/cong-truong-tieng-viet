@@ -50,3 +50,18 @@ test("gửi token, gom lô 100, bỏ tài liệu thiếu; lỗi quyền trả m�
   const loi = async () => ({ ok: false, status: 403, json: async () => ({ error: { status: "PERMISSION_DENIED" } }) });
   await assert.rejects(R.docTaiKhoanRutGon("T", loi), (e) => e.code === "permission-denied");
 });
+
+test("phiếu khảo sát: chỉ tải mã, không tải câu tự do; đếm câu tự do trên máy chủ", async () => {
+  const R = await nap();
+  assert.ok(!R.TRUONG_KHAO_SAT.includes("c14") && !R.TRUONG_KHAO_SAT.includes("c15"));
+  assert.deepEqual(R.thanTruyVanKhaoSat().structuredQuery.select.fields.map((f) => f.fieldPath), R.TRUONG_KHAO_SAT);
+  const goiDa = [];
+  const gia = async (url, o) => { goiDa.push([url, JSON.parse(o.body)]); return { ok: true, json: async () => url.endsWith(":runQuery")
+    ? [{ document: { name: "x", fields: { c1: { stringValue: "ON" }, c3: { arrayValue: { values: [{ stringValue: "l-k3" }] } } } } }, { readTime: "t" }]
+    : [{ result: { aggregateFields: { n: { integerValue: "4" } } }, readTime: "t" }] }; };
+  const ds = await R.docKhaoSat("tk", "phuHuynh-2026", gia);
+  assert.deepEqual(ds, [{ c1: "ON", c3: ["l-k3"] }]);
+  assert.equal(await R.demCoTruong("tk", "phuHuynh-2026", "c14", gia), 4);
+  assert.ok(goiDa[0][0].endsWith("/documents/khaoSat/phuHuynh-2026:runQuery"));
+  assert.equal(goiDa[1][1].structuredAggregationQuery.structuredQuery.where.unaryFilter.field.fieldPath, "c14");
+});
