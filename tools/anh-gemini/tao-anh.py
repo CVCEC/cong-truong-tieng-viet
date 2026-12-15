@@ -22,6 +22,10 @@ API = "https://generativelanguage.googleapis.com/v1beta/"
 UU_TIEN = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-3-pro-image-preview"]
 
 
+class HetTien(Exception):
+    pass
+
+
 def goi(duong, du_lieu=None):
     req = urllib.request.Request(API + duong, data=None if du_lieu is None else json.dumps(du_lieu).encode(),
                                  headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"})
@@ -57,6 +61,8 @@ def tao(mo_hinh, prompt, ti_le):
             return None
         except urllib.error.HTTPError as e:
             loi = e.read().decode()[:300]
+            if e.code == 402:  # hết tiền trả trước: dừng ngay, quy trình báo lỗi để người làm nhắc CVCEC nạp thêm
+                raise HetTien(loi)
             if e.code in (429, 500, 503) and lan < 5:
                 cho = 20 * (lan + 1)
                 print("  lỗi %d, chờ %ds rồi thử lại" % (e.code, cho))
@@ -121,7 +127,7 @@ def main():
     os.makedirs(os.path.join(GOC, "tools/anh-gemini/mon"), exist_ok=True)
     if not os.path.exists(KQ):
         open(KQ, "w", encoding="utf8").write("ma\tloai\ttu\tmo_hinh\tngay\n")
-    lam = 0
+    lam, het_tien = 0, False
     # Mục dùng chung ảnh làm sau, để ảnh gốc đã có.
     for v in sorted(viec, key=lambda v: bool(v["chung"])):
         if v["loai"] == "tu-dien":
@@ -142,7 +148,12 @@ def main():
         if lam >= a.toi_da:
             break
         print("tạo  ", v["ma"], "(" + v["tu"] + ")")
-        anh = tao(mo_hinh, v["prompt"], "1:1" if v["loai"] == "tu-dien" else "4:3")
+        try:
+            anh = tao(mo_hinh, v["prompt"], "1:1" if v["loai"] == "tu-dien" else "4:3")
+        except HetTien as e:
+            print("::error::HẾT TIỀN Gemini (402) sau %d ảnh: cần nạp thêm tín dụng ở AI Studio. %s" % (lam, e))
+            het_tien = True
+            break
         if anh is None:
             continue
         if v["loai"] == "tu-dien":
@@ -154,6 +165,8 @@ def main():
         lam += 1
         time.sleep(4)
     print("Đã tạo", lam, "ảnh.")
+    if het_tien:
+        sys.exit(3)
 
 
 if __name__ == "__main__":
