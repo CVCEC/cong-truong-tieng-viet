@@ -36,6 +36,8 @@ jobs:
           else
             git checkout -B robot/anh-gemini
           fi
+          # Luôn dùng robot và danh sách việc mới nhất của main
+          git checkout origin/main -- tools/anh-gemini/tao-anh.py tools/anh-gemini/viec.tsv .github/workflows/anh-gemini.yml
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
