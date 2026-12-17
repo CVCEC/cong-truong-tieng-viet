@@ -94,6 +94,9 @@ def am_mot_tieng(tieng):
         van = g2p().convert('tiếng t' + t[len(d0):]).split()[-1].rstrip('.')
         if van.startswith('t̪'):
             ra = dau + van[2:]
+    m0 = TIENG_VIET.match(bo_dau_thanh(t))
+    if m0 and m0.group(2) in ('o', 'oo') and 'ɔ' not in ra:   # "on" bị đổi thành "ơn": trả lại o (ɔ)
+        ra = ra.replace('əː', 'ɔ').replace('ˈo', 'ˈɔ')
     if thanh_cua(t) == 'ngang':                    # "tiếng un" → ˈu2n: bỏ dấu thanh lạc
         ra = re.sub('[2456ɜ]', '', ra)
     return ra

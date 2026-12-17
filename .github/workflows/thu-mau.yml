@@ -1,0 +1,23 @@
+name: Thử mẫu giọng (tạm)
+on:
+  push:
+    branches: [claude/thu-am-mau]
+    paths: ['tools/thu_mau.py', '.github/workflows/thu-mau.yml']
+permissions:
+  contents: write
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          pip install --upgrade pip -q
+          pip install -q vieneu==3.8.7 "tokenizers<1" imageio-ffmpeg librosa
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - run: KHONG_LUU=1 PYTHONDONTWRITEBYTECODE=1 python tools/thu_mau.py
+      - run: |
+          git config user.name "robot-giong" && git config user.email "robot-giong@users.noreply.github.com"
+          git add thu-mau && git commit -m "Mẫu thử giọng" && git push origin HEAD:claude/thu-am-mau
