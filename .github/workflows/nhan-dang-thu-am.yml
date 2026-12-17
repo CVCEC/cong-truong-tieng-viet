@@ -1,0 +1,24 @@
+name: nhan-dang-thu-am
+on:
+  push:
+    branches: [claude/nhan-dang-thu-am]
+    paths: [thu-am-goc/**, tools/nhan_dang_thu_am.py, .github/workflows/nhan-dang-thu-am.yml]
+permissions:
+  contents: write
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/nhan-dang-thu-am }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q faster-whisper==1.1.1
+      - run: PYTHONDONTWRITEBYTECODE=1 python tools/nhan_dang_thu_am.py
+      - run: |
+          git config user.name "robot-nhan-dang"
+          git config user.email "robot@cvcec.org"
+          git add thu-am-goc/ket-qua.json
+          git commit -m "Kết quả nhận dạng bản thu" && git push
