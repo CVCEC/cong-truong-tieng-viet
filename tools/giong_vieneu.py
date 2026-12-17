@@ -208,7 +208,8 @@ def keo_cham():
     if CO_RUBBERBAND is None:
         CO_RUBBERBAND = ' rubberband ' in subprocess.run([FF, '-hide_banner', '-filters'], capture_output=True, text=True).stdout
     if CO_RUBBERBAND:
-        return ('rubberband=tempo=0.6:transients=smooth:smoothing=on:formant=preserved:pitchq=quality:window=long')
+        # không dùng smoothing=on / window=long: hai tuỳ chọn này sinh tiếng "tách" ở cuối tệp (đo 17-12-2026)
+        return 'rubberband=tempo=0.6:transients=smooth:formant=preserved:pitchq=quality'
     return 'atempo=0.6'
 
 
@@ -218,7 +219,7 @@ def xuat_mp3(wav, out, cham=False):
            'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,')
     if cham:
         loc += ('afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5:LRA=11,apad=pad_dur=0.05,' + keo_cham() +
-                ',areverse,afade=t=in:d=0.12,areverse,volume=-3dB,alimiter=limit=0.7:level=false,apad=pad_dur=0.25')
+                ',areverse,afade=t=in:d=0.12,areverse,alimiter=limit=0.7:level=false,apad=pad_dur=0.25')
     else:
         loc += 'afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5:LRA=11'
     ff('-loglevel', 'error', '-i', str(wav), '-af', loc,
@@ -233,6 +234,35 @@ def do_tep(mp3):
     tb = re.search(r'mean_volume: (-?[\d.]+) dB', e)
     ln = re.search(r'max_volume: (-?[\d.]+) dB', e)
     return giay, float(tb.group(1)) if tb else -99.0, float(ln.group(1)) if ln else -99.0
+
+
+def so_doan(mp3):
+    """Số đoạn có tiếng (cách nhau ≥ 0,2 giây lặng). Tiếng đứng riêng mà ra 2 đoạn trở lên là robot đọc lặp ("e… e")."""
+    try:
+        import numpy as np
+        raw = subprocess.run([FF, '-v', 'error', '-i', str(mp3), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                             capture_output=True, check=True).stdout
+        y = np.frombuffer(raw, dtype=np.float32)
+        k = 320   # 20 ms
+        db = [20 * np.log10(np.sqrt(np.mean(y[i:i + k] ** 2)) + 1e-9) for i in range(0, len(y) - k, k)]
+        doan, dang, tu, lang = [], False, 0, 0
+        for i, d in enumerate(db):
+            if d > -45:
+                if not dang:
+                    if doan and i - doan[-1][1] < 10:      # lặng dưới 0,2 giây: vẫn cùng một đoạn
+                        tu = doan.pop()[0]
+                    else:
+                        tu = i
+                    dang = True
+            elif dang:
+                doan.append((tu, i))
+                dang = False
+        if dang:
+            doan.append((tu, len(db)))
+        doan = [d for d in doan if d[1] - d[0] >= 3]       # bỏ tiếng động ngắn dưới 60 ms
+        return len(doan)
+    except Exception:
+        return 1
 
 
 def danh_gia(giay, tb, ln, n):
@@ -383,6 +413,8 @@ def main():
                 ghi(f"Không dựng được âm cho: {r['doc'][:60]} ({type(e).__name__})")
         r['ma'] = ma_chu(r['doc'] + ('|ph:' + r['ph'] if r['ph'] else '') + ('|' + AM.PHIEN_BAN if r['tieng'] else ''), r['giong'])
 
+    kiem_lap = {}
+
     def can_tao(r):
         if r['tep'] in bo or r['cach'] in BO_CACH or not r['doc']:
             return False
@@ -391,7 +423,10 @@ def main():
             return True
         s = so.get(r['tep'])
         if s:
-            return s[1] != r['ma']
+            if s[1] == r['ma'] and r['tieng'] and r['tep'] not in kiem_lap:
+                # tiếng đứng riêng dài bất thường: xem có bị đọc lặp không, lặp thì làm lại (CVCEC 17-12-2026)
+                kiem_lap[r['tep']] = float(s[2] or 0) > 1.6 and so_doan(p) > 1
+            return s[1] != r['ma'] or kiem_lap.get(r['tep'], False)
         return TAO_LAI
 
     # gỡ cờ "thanh chưa chắc" đặt nhầm (bản đo cũ đo tệp wav chưa cắt lặng): đo lại tệp đã có, đúng thanh thì gỡ
@@ -459,6 +494,8 @@ def main():
                     xuat_mp3(wav, out, cham=bool(r['tieng']))
                     giay, tb, ln = do_tep(out)
                     ly_do = danh_gia(giay, tb, ln, n)
+                    if r['tieng'] and not ly_do and so_doan(out) > 1:
+                        ly_do = 'đọc lặp tiếng'
                     if r['tieng']:
                         # một tiếng đứng riêng: đo thanh, giữ lần tốt nhất (đủ chuẩn trước, rồi đúng thanh, rồi điểm)
                         ok, diem = kiem_thanh(r['tieng'], out)
