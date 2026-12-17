@@ -375,6 +375,8 @@ def main():
             try:
                 md = am_md(r['doc']) if am_md else ''
                 r['ph'] = AM.phien_am(r['doc'], md)
+                if r['ph'] and md and r['ph'].strip() == md.strip():
+                    r['ph'] = None   # âm mặc định đã đúng: đọc bằng chữ như cũ (đưa thẳng chuỗi âm làm thanh sắc, ngã kém – đo 17-12-2026)
                 r['tieng'] = AM.tieng_rieng(r['doc'])
                 r['anh'] = bool(md) and AM.con_tieng_anh(r['doc'], r['ph'] or md)
             except Exception as e:
