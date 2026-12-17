@@ -445,7 +445,7 @@ def main():
             so_lan = 4 if r['tieng'] else 3
             try:
                 for lan in range(so_lan):
-                    tham = {'temperature': 0.6} if r['tieng'] else {}   # tiếng đứng riêng: bớt chao giọng
+                    tham = {}   # giữ temperature mặc định: hạ xuống làm thanh sắc, ngã đọc phẳng (đã thử 17-12-2026)
                     if r['ph']:
                         am = tts.infer(r['ph'], voice=GIONG[r['giong']], skip_phonemize=True, **tham)
                     else:

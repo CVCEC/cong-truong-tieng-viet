@@ -13,7 +13,7 @@ Giọng máy vẫn là giọng tạm; bản thu người thật luôn được �
 import re
 import unicodedata
 
-PHIEN_BAN = 'am-tv-2'   # am-tv-2 (17-12-2026): tiếng đứng riêng luôn đọc theo âm tiếng Việt, kéo chậm cho rõ
+PHIEN_BAN = 'am-tv-3'   # am-tv-3 (17-12-2026): tiếng đứng riêng luôn đọc theo âm tiếng Việt, kéo chậm cho rõ (am-tv-2 đọc phẳng thanh sắc, ngã – bỏ)
 # (am-tv-1: 17-12-2026 sáng, chỉ đổi câu bị đọc sang tiếng Anh.) Đổi PHIEN_BAN khi đổi cách đọc: robot tạo lại các tiếng đứng riêng.
 
 NGUYEN_AM = 'aăâeêioôơuưy'
