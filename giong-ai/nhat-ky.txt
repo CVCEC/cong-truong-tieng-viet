@@ -1,2 +1,26 @@
-Luyện nói: 943 câu · cần tạo 0 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Không còn câu nào cần tạo.
+Luyện nói: 2976 câu · cần tạo 2365 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 5.9 giây; backend=onnx
+  pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
+  OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
+1/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | cơm
+2/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | nước
+3/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | đắt
+4/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | rẻ
+5/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | bờ
+6/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | cờ
+7/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | chờ
+8/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | dờ
+9/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | đờ
+10/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | gờ
+11/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | giờ
+12/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | hờ
+13/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | khờ
+14/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | lờ
+15/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | mờ
+16/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | nờ
+17/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | ngờ
+18/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | nhờ
+19/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | phờ
+20/2365 LỖI AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode' | quờ
+Lần này: Hải Đăng 0, Ngọc Huyền 0.
