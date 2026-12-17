@@ -13,7 +13,8 @@ Giọng máy vẫn là giọng tạm; bản thu người thật luôn được �
 import re
 import unicodedata
 
-PHIEN_BAN = 'am-tv-1'   # đổi khi đổi cách đọc dưới đây: robot tạo lại các tiếng đứng riêng
+PHIEN_BAN = 'am-tv-2'   # am-tv-2 (17-12-2026): tiếng đứng riêng luôn đọc theo âm tiếng Việt, kéo chậm cho rõ
+# (am-tv-1: 17-12-2026 sáng, chỉ đổi câu bị đọc sang tiếng Anh.) Đổi PHIEN_BAN khi đổi cách đọc: robot tạo lại các tiếng đứng riêng.
 
 NGUYEN_AM = 'aăâeêioôơuưy'
 SAC = {'a': 'á', 'ă': 'ắ', 'â': 'ấ', 'e': 'é', 'ê': 'ế', 'i': 'í', 'o': 'ó', 'ô': 'ố', 'ơ': 'ớ', 'u': 'ú', 'ư': 'ứ', 'y': 'ý'}
@@ -101,10 +102,14 @@ def am_mot_tieng(tieng):
 def can_doi(doc, am_mac_dinh):
     """Câu ngắn (≤ 4 tiếng, toàn tiếng Việt viết đúng) mà bộ đổi âm mặc định đọc sai."""
     tieng = [x for x in CHIA.findall(doc) if x.strip() and not re.fullmatch(r'[,;:–—.!?…-]+', x)]
-    if not tieng or len(tieng) > 4 or any(not la_tieng_viet(x) for x in tieng):
+    if not tieng or any(not la_tieng_viet(x) for x in tieng):
         return False
-    if TIENG_ANH.search(am_mac_dinh or ''):
+    if len(tieng) == 1:                            # tiếng đứng riêng: luôn dựng âm tiếng Việt (CVCEC 17-12-2026)
         return True
+    if TIENG_ANH.search(am_mac_dinh or ''):        # câu tiếng Việt (dài ngắn gì) bị đọc lẫn tiếng Anh: "vần ât" → "a circumflex"
+        return True
+    if len(tieng) > 4:
+        return False
     for x in tieng:
         k = nfc(x).lower()
         if k == 'o' or k in DOI or (la_tac(k) and thanh_cua(k) == 'ngang'):
@@ -183,3 +188,9 @@ def hop_thanh(tieng, d):
     if th == 'nang':
         return doc <= 0.5, -doc
     return True, 0.0
+
+
+def con_tieng_anh(doc, am):
+    """Câu viết toàn tiếng Việt mà chuỗi âm sẽ đọc vẫn còn âm tiếng Anh: robot ghi lại để người nghe."""
+    tieng = [x for x in CHIA.findall(doc) if x.strip() and not re.fullmatch(r'[,;:–—.!?…-]+', x)]
+    return bool(tieng) and all(la_tieng_viet(x) for x in tieng) and bool(TIENG_ANH.search(am or ''))

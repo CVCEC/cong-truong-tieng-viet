@@ -18,4 +18,5 @@ Theo góp ý của giáo viên: bộ đổi chữ → âm của VieNeu đọc nh
 - Câu chỉ có một tiếng: đọc tối đa 4 lần, đo đường cao độ (librosa) để chọn lần đúng thanh. Không lần nào chắc chắn thì ghi `vieneu-kiem-tra.tsv` "thanh chưa chắc – cần người nghe".
 - Tên âm "gi" đọc là "giờ" (trước là "di").
 - Luyện thanh: robot đọc sẵn mọi tiếng mở (không âm cuối) đủ các thanh (nhóm `luyen-thanh` trong `can-doc.tsv`, khoảng 2.000 tiếng), để không phải dùng giọng máy của thiết bị.
+- Tiếng đứng riêng (chữ, vần, tiếng) luôn đọc theo âm tiếng Việt và được kéo chậm khoảng 1,7 lần, tắt dần, nghỉ 0,25 giây cho rõ âm (CVCEC chọn mẫu "chậm hẳn" 17-12-2026). Câu dài nhắc vần (ví dụ "vần ac, ăc, âc") cũng được dựng âm tiếng Việt; câu nào vẫn còn âm tiếng Anh được ghi `vieneu-kiem-tra.tsv` "còn âm tiếng Anh – cần người nghe".
 - Giọng người thu vẫn luôn được ưu tiên: tệp trong `bo.txt` không bị ghi đè.

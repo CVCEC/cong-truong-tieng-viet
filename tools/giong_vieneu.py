@@ -30,6 +30,10 @@ vieneu-kiem-tra.tsv "thanh chưa chắc – cần người nghe".
 Khi nào tạo một câu: chưa có tệp; hoặc sổ ghi khác chữ/khác giọng (câu đã sửa). Tệp có sẵn mà sổ chưa ghi
 (giọng AI cũ hoặc bản thu người thật thêm sau) thì GIỮ, trừ khi TAO_LAI=1 (lần thay giọng toàn bộ 13-12-2026).
 
+Tiếng đứng riêng còn được kéo chậm khoảng 1,7 lần (giữ cao độ, bộ lọc rubberband của ffmpeg), tắt dần và nghỉ 0,25 giây
+cho rõ âm (CVCEC chọn mẫu "chậm hẳn" 17-12-2026). Câu viết toàn tiếng Việt mà vẫn còn âm tiếng Anh được ghi
+"còn âm tiếng Anh – cần người nghe".
+
 Biến môi trường (đặt trong giong-ai/chay.txt):
   TAO_LAI      1 = ghi đè cả tệp có sẵn chưa có trong sổ (thay giọng AI cũ). Xong lần thay thì xoá dòng này.
   BO_CACH      cột cach không đọc bằng VieNeu, ví dụ "en" (câu tiếng Anh; VieNeu chỉ đọc tiếng Việt)
@@ -195,11 +199,29 @@ def ff(*a, bat=False):
     return p.stderr
 
 
-def xuat_mp3(wav, out):
-    ff('-loglevel', 'error', '-i', str(wav), '-af',
-       'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
-       'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,'
-       'afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5:LRA=11',
+CO_RUBBERBAND = None
+
+
+def keo_cham():
+    """Bộ lọc kéo chậm giữ nguyên cao độ (CVCEC chọn mẫu "chậm hẳn" 17-12-2026): ưu tiên rubberband, không có thì atempo."""
+    global CO_RUBBERBAND
+    if CO_RUBBERBAND is None:
+        CO_RUBBERBAND = ' rubberband ' in subprocess.run([FF, '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+    if CO_RUBBERBAND:
+        return ('rubberband=tempo=0.6:transients=smooth:smoothing=on:formant=preserved:pitchq=quality:window=long')
+    return 'atempo=0.6'
+
+
+def xuat_mp3(wav, out, cham=False):
+    """cham=True (tiếng đứng riêng: chữ, vần, tiếng): kéo chậm khoảng 1,7 lần cho rõ âm, bớt rung, tắt dần rồi nghỉ 0,25 giây."""
+    loc = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,'
+           'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse,')
+    if cham:
+        loc += ('afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5:LRA=11,apad=pad_dur=0.05,' + keo_cham() +
+                ',areverse,afade=t=in:d=0.12,areverse,volume=-3dB,alimiter=limit=0.7:level=false,apad=pad_dur=0.25')
+    else:
+        loc += 'afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5:LRA=11'
+    ff('-loglevel', 'error', '-i', str(wav), '-af', loc,
        '-ar', '24000', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', str(out))
 
 
@@ -348,11 +370,13 @@ def main():
         if r['giong'] not in GIONG:
             r['giong'] = 'ngoc-huyen'
         r['doc'] = chu_cho_may(r['chu'], r['cach'])
-        r['ph'], r['tieng'] = None, None
+        r['ph'], r['tieng'], r['anh'] = None, None, False
         if AM and r['doc'] and r['cach'] not in BO_CACH:
             try:
-                r['ph'] = AM.phien_am(r['doc'], am_md(r['doc']) if am_md else '')
+                md = am_md(r['doc']) if am_md else ''
+                r['ph'] = AM.phien_am(r['doc'], md)
                 r['tieng'] = AM.tieng_rieng(r['doc'])
+                r['anh'] = bool(md) and AM.con_tieng_anh(r['doc'], r['ph'] or md)
             except Exception as e:
                 ghi(f"Không dựng được âm cho: {r['doc'][:60]} ({type(e).__name__})")
         r['ma'] = ma_chu(r['doc'] + ('|ph:' + r['ph'] if r['ph'] else '') + ('|' + AM.PHIEN_BAN if r['tieng'] else ''), r['giong'])
@@ -421,15 +445,16 @@ def main():
             so_lan = 4 if r['tieng'] else 3
             try:
                 for lan in range(so_lan):
+                    tham = {'temperature': 0.6} if r['tieng'] else {}   # tiếng đứng riêng: bớt chao giọng
                     if r['ph']:
-                        am = tts.infer(r['ph'], voice=GIONG[r['giong']], skip_phonemize=True)
+                        am = tts.infer(r['ph'], voice=GIONG[r['giong']], skip_phonemize=True, **tham)
                     else:
-                        am = tts.infer(r['doc'], voice=GIONG[r['giong']])
+                        am = tts.infer(r['doc'], voice=GIONG[r['giong']], **tham)
                     am = np.asarray(am, dtype=np.float32).reshape(-1)
                     wav = tmp / 'a.wav'
                     tts.save(am, str(wav))
                     out = tmp / 'a.mp3'
-                    xuat_mp3(wav, out)
+                    xuat_mp3(wav, out, cham=bool(r['tieng']))
                     giay, tb, ln = do_tep(out)
                     ly_do = danh_gia(giay, tb, ln, n)
                     if r['tieng']:
@@ -459,6 +484,8 @@ def main():
             giay, tb, ln, lan, ly_do, _ = tot
             if r['tieng'] and not ly_do and thanh_ok is False:
                 ly_do = 'thanh chưa chắc – cần người nghe'
+            if r['anh'] and not ly_do:
+                ly_do = 'còn âm tiếng Anh – cần người nghe'
             dich = ROOT / r['tep']
             dich.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(tmp / 'tot.mp3'), str(dich))
