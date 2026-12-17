@@ -409,6 +409,9 @@ def main():
                     bo.add(c if '/' in c or not THU_MUC else f'{THU_MUC}/{c}')
     so = doc_bang(SO, 5)
     kt = doc_bang(KT, 4)
+    # giong-ai/lam-lai.txt: tệp cần đọc lại kỹ hơn (rà soát thấy sai thanh, lặp, ngắn) – đọc lại một lần, tối đa 10 lần thử
+    pl = OUT / 'lam-lai.txt'
+    lam_lai = set(x.strip() for x in pl.read_text(encoding='utf-8').split() if x.strip()) if pl.exists() else set()
 
     am_md = am_mac_dinh()
     for r in rows:
@@ -427,7 +430,8 @@ def main():
                 r['anh'] = bool(md) and AM.con_tieng_anh(r['doc'], r['ph'] or md)
             except Exception as e:
                 ghi(f"Không dựng được âm cho: {r['doc'][:60]} ({type(e).__name__})")
-        r['ma'] = ma_chu(r['doc'] + ('|ph:' + r['ph'] if r['ph'] else '') + ('|' + AM.PHIEN_BAN if r['tieng'] else ''), r['giong'])
+        r['ma'] = ma_chu(r['doc'] + ('|ph:' + r['ph'] if r['ph'] else '') + ('|' + AM.PHIEN_BAN if r['tieng'] else '')
+                         + ('|lam-lai-1' if r['tep'] in lam_lai else ''), r['giong'])
 
     kiem_lap = {}
 
@@ -495,7 +499,7 @@ def main():
             n = max(1, so_tieng(r['doc']))
             tot = None
             thanh_ok = None
-            so_lan = 4 if r['tieng'] else 3
+            so_lan = 10 if r['tep'] in lam_lai else (4 if r['tieng'] else 3)
             try:
                 for lan in range(so_lan):
                     tham = {}   # giữ temperature mặc định: hạ xuống làm thanh sắc, ngã đọc phẳng (đã thử 17-12-2026)
@@ -510,10 +514,12 @@ def main():
                     xuat_mp3(wav, out, cham=bool(r['tieng']))
                     giay, tb, ln = do_tep(out)
                     ly_do = danh_gia(giay, tb, ln, n)
+                    da_cat = False
                     if r['tieng'] and not ly_do and so_doan(out) > 1:
                         cat = tmp / 'cat.mp3'
                         if giu_doan_dau(out, cat) and so_doan(cat) == 1:
                             shutil.move(str(cat), str(out))     # giữ lần đọc đầu
+                            da_cat = True
                             giay, tb, ln = do_tep(out)
                             ly_do = danh_gia(giay, tb, ln, n)
                         else:
@@ -521,12 +527,12 @@ def main():
                     if r['tieng']:
                         # một tiếng đứng riêng: đo thanh, giữ lần tốt nhất (đủ chuẩn trước, rồi đúng thanh, rồi điểm)
                         ok, diem = kiem_thanh(r['tieng'], out)
-                        hang = (not ly_do, ok, diem)
+                        hang = (not ly_do, ok, not da_cat and giay >= 0.7, diem)   # ưu tiên lần không phải cắt, đủ chậm
                         if tot is None or hang > tot[5]:
                             shutil.copy(out, tmp / 'tot.mp3')
                             tot = (giay, tb, ln, lan, ly_do, hang)
                             thanh_ok = ok
-                        if not ly_do and ok:
+                        if not ly_do and ok and not da_cat and giay >= 0.7:
                             break
                         continue
                     if tot is None or (tot[4] and not ly_do):
