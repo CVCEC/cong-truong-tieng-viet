@@ -236,31 +236,47 @@ def do_tep(mp3):
     return giay, float(tb.group(1)) if tb else -99.0, float(ln.group(1)) if ln else -99.0
 
 
+def cac_doan(mp3):
+    """Các đoạn có tiếng [(giây đầu, giây cuối)], cách nhau ≥ 0,2 giây lặng, bỏ tiếng động dưới 60 ms."""
+    import numpy as np
+    raw = subprocess.run([FF, '-v', 'error', '-i', str(mp3), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, dtype=np.float32)
+    k = 320   # 20 ms
+    db = [20 * np.log10(np.sqrt(np.mean(y[i:i + k] ** 2)) + 1e-9) for i in range(0, len(y) - k, k)]
+    doan, dang, tu = [], False, 0
+    for i, d in enumerate(db):
+        if d > -45:
+            if not dang:
+                if doan and i - doan[-1][1] < 10:
+                    tu = doan.pop()[0]
+                else:
+                    tu = i
+                dang = True
+        elif dang:
+            doan.append((tu, i))
+            dang = False
+    if dang:
+        doan.append((tu, len(db)))
+    return [(a * 0.02, b * 0.02) for a, b in doan if b - a >= 3]
+
+
+def giu_doan_dau(mp3, out):
+    """Tiếng đứng riêng bị đọc lặp ("cân… cân"): giữ lần đọc đầu, tắt dần, nghỉ 0,25 giây."""
+    d = cac_doan(mp3)
+    if len(d) < 2:
+        return False
+    cuoi = d[0][1] + 0.06
+    ff('-loglevel', 'error', '-i', str(mp3), '-af',
+       f'atrim=0:{cuoi:.3f},areverse,afade=t=in:d=0.08,areverse,apad=pad_dur=0.25',
+       '-ar', '24000', '-ac', '1', '-codec:a', 'libmp3lame', '-b:a', '64k', str(out))
+    return True
+
+
 def so_doan(mp3):
-    """Số đoạn có tiếng (cách nhau ≥ 0,2 giây lặng). Tiếng đứng riêng mà ra 2 đoạn trở lên là robot đọc lặp ("e… e")."""
+    """Số đoạn có tiếng. Tiếng đứng riêng mà ra 2 đoạn trở lên là robot đọc lặp ("e… e")."""
     try:
-        import numpy as np
-        raw = subprocess.run([FF, '-v', 'error', '-i', str(mp3), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
-                             capture_output=True, check=True).stdout
-        y = np.frombuffer(raw, dtype=np.float32)
-        k = 320   # 20 ms
-        db = [20 * np.log10(np.sqrt(np.mean(y[i:i + k] ** 2)) + 1e-9) for i in range(0, len(y) - k, k)]
-        doan, dang, tu, lang = [], False, 0, 0
-        for i, d in enumerate(db):
-            if d > -45:
-                if not dang:
-                    if doan and i - doan[-1][1] < 10:      # lặng dưới 0,2 giây: vẫn cùng một đoạn
-                        tu = doan.pop()[0]
-                    else:
-                        tu = i
-                    dang = True
-            elif dang:
-                doan.append((tu, i))
-                dang = False
-        if dang:
-            doan.append((tu, len(db)))
-        doan = [d for d in doan if d[1] - d[0] >= 3]       # bỏ tiếng động ngắn dưới 60 ms
-        return len(doan)
+        return len(cac_doan(mp3))
     except Exception:
         return 1
 
@@ -495,7 +511,13 @@ def main():
                     giay, tb, ln = do_tep(out)
                     ly_do = danh_gia(giay, tb, ln, n)
                     if r['tieng'] and not ly_do and so_doan(out) > 1:
-                        ly_do = 'đọc lặp tiếng'
+                        cat = tmp / 'cat.mp3'
+                        if giu_doan_dau(out, cat) and so_doan(cat) == 1:
+                            shutil.move(str(cat), str(out))     # giữ lần đọc đầu
+                            giay, tb, ln = do_tep(out)
+                            ly_do = danh_gia(giay, tb, ln, n)
+                        else:
+                            ly_do = 'đọc lặp tiếng'
                     if r['tieng']:
                         # một tiếng đứng riêng: đo thanh, giữ lần tốt nhất (đủ chuẩn trước, rồi đúng thanh, rồi điểm)
                         ok, diem = kiem_thanh(r['tieng'], out)
