@@ -313,12 +313,14 @@ def am_mac_dinh():
         return None
 
 
-def kiem_thanh(tieng, wav):
-    """(đúng thanh?, điểm) của một tiếng đọc riêng; không đo được thì coi như đúng."""
+def kiem_thanh(tieng, mp3):
+    """(đúng thanh?, điểm) của một tiếng đọc riêng, đo trên tệp mp3 đã cắt lặng (đúng tệp người học nghe).
+    Không đo được thì coi như đúng."""
     try:
-        import librosa
-        y, sr = librosa.load(str(wav), sr=16000)
-        return AM.hop_thanh(tieng, AM.dac_trung(y, sr))
+        import numpy as np
+        raw = subprocess.run([FF, '-v', 'error', '-i', str(mp3), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                             capture_output=True, check=True).stdout
+        return AM.hop_thanh(tieng, AM.dac_trung(np.frombuffer(raw, dtype=np.float32), 16000))
     except Exception:
         return True, 0.0
 
@@ -365,6 +367,14 @@ def main():
         if s:
             return s[1] != r['ma']
         return TAO_LAI
+
+    # gỡ cờ "thanh chưa chắc" đặt nhầm (bản đo cũ đo tệp wav chưa cắt lặng): đo lại tệp đã có, đúng thanh thì gỡ
+    if AM:
+        for r in rows:
+            k = kt.get(r['tep'])
+            if k and r['tieng'] and 'thanh chưa chắc' in k[1] and (ROOT / r['tep']).exists() and not can_tao(r):
+                if kiem_thanh(r['tieng'], ROOT / r['tep'])[0]:
+                    kt.pop(r['tep'], None)
 
     viec = [r for r in rows if can_tao(r) and (not CHI or r['nhom'] in CHI)]
     giu = [r for r in rows if r['tep'] not in so and (ROOT / r['tep']).exists() and not can_tao(r) and r['tep'] not in bo]
@@ -424,7 +434,7 @@ def main():
                     ly_do = danh_gia(giay, tb, ln, n)
                     if r['tieng']:
                         # một tiếng đứng riêng: đo thanh, giữ lần tốt nhất (đủ chuẩn trước, rồi đúng thanh, rồi điểm)
-                        ok, diem = kiem_thanh(r['tieng'], wav)
+                        ok, diem = kiem_thanh(r['tieng'], out)
                         hang = (not ly_do, ok, diem)
                         if tot is None or hang > tot[5]:
                             shutil.copy(out, tmp / 'tot.mp3')
