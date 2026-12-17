@@ -95,7 +95,7 @@ test("tách tiếng ví dụ ra âm đầu, vần, âm cuối, thanh", () => {
 test("danh sách câu cần giọng mẫu: có âm đọc theo âm, mã khớp cách tính của trang", () => {
   const ds = B.tatCaAm();
   const chu = ds.map(x => x.chu);
-  for (const w of ["bờ", "cờ", "dờ", "di", "a", "á", "ớ", "huyền", "thanh ngang", "bà", "an", "oc"]) assert.ok(chu.includes(w), w);
+  for (const w of ["bờ", "cờ", "dờ", "giờ", "a", "á", "ớ", "huyền", "thanh ngang", "bà", "an", "oc"]) assert.ok(chu.includes(w), w);
   for (const x of ds) assert.equal(x.ma, ChamCau.maCau(x.chu));
   assert.equal(new Set(ds.map(x => x.ma)).size, ds.length);
 });

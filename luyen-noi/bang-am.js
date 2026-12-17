@@ -38,7 +38,7 @@
     { ma: "d", chu: "d", ipa: "z", sg: "j", doc: "dờ", vd: ["dê"] },
     { ma: "đ", chu: "đ", ipa: "ɗ", doc: "đờ", vd: ["đỏ"] },
     { ma: "g", chu: "g · gh", ipa: "ɣ", doc: "gờ", vd: ["gà", "ghế"], ghiChu: { vi: "gh trước e, ê, i", en: "gh before e, ê, i" } },
-    { ma: "gi", chu: "gi", ipa: "z", sg: "j", doc: "di", vd: ["giỏ"] },
+    { ma: "gi", chu: "gi", ipa: "z", sg: "j", doc: "giờ", vd: ["giỏ"] },
     { ma: "h", chu: "h", ipa: "h", doc: "hờ", vd: ["hoa"] },
     { ma: "kh", chu: "kh", ipa: "x", doc: "khờ", vd: ["khế"] },
     { ma: "l", chu: "l", ipa: "l", doc: "lờ", vd: ["lá"] },

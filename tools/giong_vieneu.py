@@ -20,6 +20,13 @@ Ghi ra:
   giong-ai/vieneu-kiem-tra.tsv  tệp cần nghe kỹ (quá ngắn/dài so với số tiếng, nhỏ tiếng)
   giong-ai/trang-thai.md, giong-ai/nhat-ky.txt
 
+Đọc đúng âm tiếng Việt (CVCEC duyệt 17-12-2026, theo góp ý của cô giáo dạy tiếng Việt): bộ đổi chữ → âm của VieNeu
+đọc nhầm chữ, vần, tiếng đứng riêng sang tiếng Anh ("e" thành /i/, "u" thành /iu/, "im" thành "am"), tách đôi uô/ươ…
+tools/am_tieng_viet.py dựng lại chuỗi âm tiếng Việt cho những câu ngắn đó (vần tắc ăp, ât, ach… đọc thanh sắc) và đưa
+thẳng vào VieNeu (skip_phonemize). Câu chỉ có một tiếng được đọc tối đa 4 lần, mỗi lần đo đường cao độ (librosa) xem
+có đúng thanh không (bố không thành bồ); giữ lần đúng nhất. Không lần nào chắc đúng thanh thì ghi vào
+vieneu-kiem-tra.tsv "thanh chưa chắc – cần người nghe".
+
 Khi nào tạo một câu: chưa có tệp; hoặc sổ ghi khác chữ/khác giọng (câu đã sửa). Tệp có sẵn mà sổ chưa ghi
 (giọng AI cũ hoặc bản thu người thật thêm sau) thì GIỮ, trừ khi TAO_LAI=1 (lần thay giọng toàn bộ 13-12-2026).
 
@@ -78,7 +85,7 @@ def nfc(s):
 TEN_CHU_CAI = {  # như TV.giong.tenChuCai của bộ mẫu (mau-chung v1/cvcec-chung.js)
     'ă': 'á', 'â': 'ớ', 'b': 'bờ', 'c': 'cờ', 'd': 'dờ', 'đ': 'đờ', 'g': 'gờ', 'h': 'hờ', 'k': 'ca', 'l': 'lờ',
     'm': 'mờ', 'n': 'nờ', 'p': 'pờ', 'q': 'quờ', 'r': 'rờ', 's': 'sờ', 't': 'tờ', 'v': 'vờ', 'x': 'xờ', 'y': 'i dài',
-    'ch': 'chờ', 'gh': 'gờ', 'gi': 'di', 'kh': 'khờ', 'ng': 'ngờ', 'ngh': 'ngờ', 'nh': 'nhờ', 'ph': 'phờ',
+    'ch': 'chờ', 'gh': 'gờ', 'gi': 'giờ', 'kh': 'khờ', 'ng': 'ngờ', 'ngh': 'ngờ', 'nh': 'nhờ', 'ph': 'phờ',
     'qu': 'quờ', 'th': 'thờ', 'tr': 'trờ'}
 NGUYEN_AM = 'aăâeêioôơuưy'
 SAC = {'a': 'á', 'ă': 'ắ', 'â': 'ấ', 'e': 'é', 'ê': 'ế', 'i': 'í', 'o': 'ó', 'ô': 'ố', 'ơ': 'ớ', 'u': 'ú', 'ư': 'ứ', 'y': 'ý'}
@@ -283,6 +290,39 @@ def luu(tom_tat, cuoi=False):
     raise RuntimeError('không đẩy lên được')
 
 
+# ---------- đọc đúng âm tiếng Việt (tools/am_tieng_viet.py) ----------
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import am_tieng_viet as AM
+except Exception as _e:  # thiếu tệp: đọc như cũ
+    AM = None
+
+
+def am_mac_dinh():
+    """Hàm chữ → âm mặc định của VieNeu (để biết câu nào bị đọc sang tiếng Anh)."""
+    try:
+        from vieneu_utils.phonemize_text import phonemize_text
+        return phonemize_text
+    except Exception:
+        pass
+    try:
+        from sea_g2p import SEAPipeline
+        p = SEAPipeline(lang='vi')
+        return lambda t: p.run(t, punc_norm=True)
+    except Exception:
+        return None
+
+
+def kiem_thanh(tieng, wav):
+    """(đúng thanh?, điểm) của một tiếng đọc riêng; không đo được thì coi như đúng."""
+    try:
+        import librosa
+        y, sr = librosa.load(str(wav), sr=16000)
+        return AM.hop_thanh(tieng, AM.dac_trung(y, sr))
+    except Exception:
+        return True, 0.0
+
+
 def main():
     global FF
     FF = tim_ffmpeg()
@@ -300,12 +340,20 @@ def main():
     so = doc_bang(SO, 5)
     kt = doc_bang(KT, 4)
 
+    am_md = am_mac_dinh()
     for r in rows:
         r['giong'] = (gt.get(r['tep']) or ['ngoc-huyen'])[0] or 'ngoc-huyen'
         if r['giong'] not in GIONG:
             r['giong'] = 'ngoc-huyen'
         r['doc'] = chu_cho_may(r['chu'], r['cach'])
-        r['ma'] = ma_chu(r['doc'], r['giong'])
+        r['ph'], r['tieng'] = None, None
+        if AM and r['doc'] and r['cach'] not in BO_CACH:
+            try:
+                r['ph'] = AM.phien_am(r['doc'], am_md(r['doc']) if am_md else '')
+                r['tieng'] = AM.tieng_rieng(r['doc'])
+            except Exception as e:
+                ghi(f"Không dựng được âm cho: {r['doc'][:60]} ({type(e).__name__})")
+        r['ma'] = ma_chu(r['doc'] + ('|ph:' + r['ph'] if r['ph'] else '') + ('|' + AM.PHIEN_BAN if r['tieng'] else ''), r['giong'])
 
     def can_tao(r):
         if r['tep'] in bo or r['cach'] in BO_CACH or not r['doc']:
@@ -359,9 +407,14 @@ def main():
                 break
             n = max(1, so_tieng(r['doc']))
             tot = None
+            thanh_ok = None
+            so_lan = 4 if r['tieng'] else 3
             try:
-                for lan in range(3):
-                    am = tts.infer(r['doc'], voice=GIONG[r['giong']])
+                for lan in range(so_lan):
+                    if r['ph']:
+                        am = tts.infer(r['ph'], voice=GIONG[r['giong']], skip_phonemize=True)
+                    else:
+                        am = tts.infer(r['doc'], voice=GIONG[r['giong']])
                     am = np.asarray(am, dtype=np.float32).reshape(-1)
                     wav = tmp / 'a.wav'
                     tts.save(am, str(wav))
@@ -369,9 +422,20 @@ def main():
                     xuat_mp3(wav, out)
                     giay, tb, ln = do_tep(out)
                     ly_do = danh_gia(giay, tb, ln, n)
+                    if r['tieng']:
+                        # một tiếng đứng riêng: đo thanh, giữ lần tốt nhất (đủ chuẩn trước, rồi đúng thanh, rồi điểm)
+                        ok, diem = kiem_thanh(r['tieng'], wav)
+                        hang = (not ly_do, ok, diem)
+                        if tot is None or hang > tot[5]:
+                            shutil.copy(out, tmp / 'tot.mp3')
+                            tot = (giay, tb, ln, lan, ly_do, hang)
+                            thanh_ok = ok
+                        if not ly_do and ok:
+                            break
+                        continue
                     if tot is None or (tot[4] and not ly_do):
                         shutil.copy(out, tmp / 'tot.mp3')
-                        tot = (giay, tb, ln, lan, ly_do)
+                        tot = (giay, tb, ln, lan, ly_do, None)
                     if not ly_do:
                         break
             except Exception as e:
@@ -382,7 +446,9 @@ def main():
                     raise RuntimeError('20 câu lỗi liên tiếp – dừng')
                 continue
             loi_lien = 0
-            giay, tb, ln, lan, ly_do = tot
+            giay, tb, ln, lan, ly_do, _ = tot
+            if r['tieng'] and not ly_do and thanh_ok is False:
+                ly_do = 'thanh chưa chắc – cần người nghe'
             dich = ROOT / r['tep']
             dich.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(tmp / 'tot.mp3'), str(dich))

@@ -11,3 +11,11 @@ Từ 13-12-2026 (CVCEC duyệt), giọng mẫu của trang Luyện nói là **Vi
 - **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp vào `bo.txt`, mỗi dòng một tệp.
 - **Video hoạt hình trang Hoạt động:** câu nhóm `hoat-dong-video` (tệp `hoat-dong/am-thanh/<slug>-<số>.mp3`). Khi đã có tệp, chạy `node tools/dung-video-hoat-dong.js` để chèn giọng vào video (chưa dựng lại trong lượt 13-12-2026).
 - **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.
+
+## Đọc đúng âm tiếng Việt (CVCEC duyệt 17-12-2026)
+Theo góp ý của giáo viên: bộ đổi chữ → âm của VieNeu đọc nhầm chữ, vần, tiếng đứng riêng sang tiếng Anh ("e" thành /i/, "u" thành /iu/, "im" thành "am"), tách đôi uô/ươ, và có khi sai thanh (bố thành bồ).
+- `tools/am_tieng_viet.py` dựng lại chuỗi âm tiếng Việt cho câu ngắn (tối đa 4 tiếng) bị đọc sai, đưa thẳng vào VieNeu; vần tắc (ăp, ât, ach…) đọc thanh sắc.
+- Câu chỉ có một tiếng: đọc tối đa 4 lần, đo đường cao độ (librosa) để chọn lần đúng thanh. Không lần nào chắc chắn thì ghi `vieneu-kiem-tra.tsv` "thanh chưa chắc – cần người nghe".
+- Tên âm "gi" đọc là "giờ" (trước là "di").
+- Luyện thanh: robot đọc sẵn mọi tiếng mở (không âm cuối) đủ các thanh (nhóm `luyen-thanh` trong `can-doc.tsv`, khoảng 2.000 tiếng), để không phải dùng giọng máy của thiết bị.
+- Giọng người thu vẫn luôn được ưu tiên: tệp trong `bo.txt` không bị ghi đè.

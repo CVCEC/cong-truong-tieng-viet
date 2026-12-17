@@ -31,6 +31,18 @@ function them(ma, chu, nhom, cach) {
 // cach "van" = đọc theo âm (chữ cái, vần, đánh vần); từ trùng với một mục Bảng âm cũng đọc theo cách đó
 ChamCau.tatCaCau(nd).forEach(function (x) { them(x.ma, x.chu, x.chuDe, laAm[x.ma] ? "van" : ""); });
 am.forEach(function (x) { them(x.ma, x.chu, "bang-am", "van"); });
+// Luyện thanh (CVCEC 17-12-2026): mọi tiếng mở (không âm cuối) ghép được, đủ các thanh, đọc sẵn bằng giọng trường
+// để không phải dùng giọng máy của thiết bị (giọng máy iPhone/iPad không có tiếng Việt đọc "ghẽ" thành tiếng Anh).
+// Đọc như một tiếng (cach ""), không đọc theo tên chữ cái.
+var GhepTieng = require(path.join(GOC, "luyen-noi/ghep-tieng.js"));
+GhepTieng.AM_DAU.forEach(function (d) {
+  GhepTieng.VAN.forEach(function (v) {
+    GhepTieng.THANH.forEach(function (t) {
+      var g = GhepTieng.ghep(d.ma, v.ma, "", t);
+      if (g.hopLe && g.chu) them(ChamCau.maCau(g.chu), g.chu, "luyen-thanh", "");
+    });
+  });
+});
 // Nghe phân biệt: mỗi tiếng đọc riêng, rõ, như đọc một từ (không đánh vần)
 NghePhanBiet.tatCaTieng().forEach(function (chu) { them(ChamCau.maCau(chu), chu, "nghe-phan-biet", ""); });
 
