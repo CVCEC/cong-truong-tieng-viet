@@ -76,7 +76,7 @@
       truoc: "Trước", sau: "Sau", denTrang: "Đến trang ",
       saoChep: "Sao chép", daChep: "Đã sao chép: ", khongChep: "Không sao chép được, các bạn chép tay giúp nhé.",
       tabMoi: "(mở tab mới)",
-      cvcecTrangChu: "Về trang chủ CVCEC", cvcecNhan: "Về trang chủ CVCEC – cvcec.org (mở tab mới)",
+      cvcecTrangChu: "Về trang chủ CVCEC", cvcecNhan: "Về trang chủ CVCEC – cvcec.org",
       canhVanMieu: "Khuê Văn Các – Văn Miếu, Hà Nội", canhHoiAn: "Phố cổ Hội An", canhHoGuom: "Hồ Gươm – Tháp Rùa, Hà Nội",
       canhHaLong: "Vịnh Hạ Long", canhDinhLang: "Đình làng và cây đa", canhHue: "Cầu Trường Tiền – sông Hương, Huế", canhChoNoi: "Chợ nổi Cái Răng, Cần Thơ", canhLangQue: "Cánh đồng lúa và làng quê", canhLopHoc: "Lớp học tiếng Việt"
     },
@@ -93,7 +93,7 @@
       truoc: "Previous", sau: "Next", denTrang: "Go to page ",
       saoChep: "Copy", daChep: "Copied: ", khongChep: "Couldn't copy. Please copy it by hand.",
       tabMoi: "(opens in a new tab)",
-      cvcecTrangChu: "CVCEC home", cvcecNhan: "CVCEC home – cvcec.org (opens in a new tab)",
+      cvcecTrangChu: "CVCEC home", cvcecNhan: "CVCEC home – cvcec.org",
       canhVanMieu: "Khue Van Cac – Temple of Literature, Hanoi", canhHoiAn: "Hoi An Ancient Town", canhHoGuom: "Hoan Kiem Lake – Turtle Tower, Hanoi",
       canhHaLong: "Ha Long Bay", canhDinhLang: "Village communal house and banyan tree", canhHue: "Truong Tien Bridge – Perfume River, Hue", canhChoNoi: "Cai Rang Floating Market, Can Tho", canhLangQue: "Rice fields and village", canhLopHoc: "Vietnamese class"
     }
@@ -106,16 +106,14 @@
     { ten: "WhatsApp", href: "https://api.whatsapp.com/send?phone=16478972358", d: "M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 8 4.42zm8.03-17.47A11.33 11.33 0 0 0 12.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.25 0 11.35-5.1 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z" }
   ];
 
-  // Đợt 5 (CVCEC 04-12-2026): nút "Về trang chủ CVCEC" – link ra ngoài, mở tab mới (quy tắc 2 cho phép).
+  // Đợt 5 (CVCEC 04-12-2026): nút "Về trang chủ CVCEC". Từ 20-12-2026 (CVCEC) mở cùng tab như mọi link cvcec.org (quy tắc 2).
   var CVCEC_URL = "https://cvcec.org";
-  var ICON_NGOAI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   function taoNutCvcec(lop) {
     var a = tao("a", lop);
-    a.href = CVCEC_URL; a.target = "_blank"; a.rel = "noopener";
+    a.href = CVCEC_URL;
     a.setAttribute("data-nhan", "cvcecNhan");
     var chu = tao("span", "", CHU.vi.cvcecTrangChu); chu.setAttribute("data-chu", "cvcecTrangChu");
     a.appendChild(chu);
-    a.insertAdjacentHTML("beforeend", ICON_NGOAI);
     return a;
   }
 

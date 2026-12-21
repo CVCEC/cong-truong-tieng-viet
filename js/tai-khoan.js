@@ -3,7 +3,7 @@
  * - Nút "Đăng nhập" / con vật + biệt danh ở góc phải thanh trên, kèm menu.
  * - Danh mục chọn (con vật, nhóm tuổi, đối tượng, nước), kiểm tra biệt danh.
  * - Đọc tài khoản và hồ sơ; bật/tắt bảng xếp hạng; tải dữ liệu; xoá hồ sơ, xoá tài khoản.
- * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=16"></script>
+ * Nạp SAU /chung/cong.js:  <script type="module" src="/js/tai-khoan.js?v=17"></script>
  * Mỗi tài khoản (một email) có đúng 1 hồ sơ học viên: users/{uid}/hoSo/chinh. Xem docs/firestore.rules.
  * Quyền riêng tư (03-12-2026): Firestore KHÔNG lưu họ tên, email (email chỉ nằm ở Firebase Authentication).
  * Tên gọi (không bắt buộc) nằm riêng ở users/{uid}/rieng/caNhan, chỉ chủ tài khoản đọc được; quản trị viên không đọc được.
@@ -402,13 +402,11 @@ function veNutTaiKhoan(tt) {
       a.appendChild(document.createTextNode(chuTk(k)));
       li.appendChild(a); menu.appendChild(li);
     });
-    // Đợt 5 (CVCEC 04-12-2026): "Về trang chủ CVCEC" – link ra ngoài, mở tab mới
+    // Đợt 5 (CVCEC 04-12-2026): "Về trang chủ CVCEC"; từ 20-12-2026 mở cùng tab (quy tắc 2)
     const liCv = document.createElement("li"), cv2 = document.createElement("a");
-    cv2.href = "https://cvcec.org"; cv2.target = "_blank"; cv2.rel = "noopener"; cv2.className = "tk-cvcec";
+    cv2.href = "https://cvcec.org"; cv2.className = "tk-cvcec";
     cv2.innerHTML = '<span aria-hidden="true">🏠</span>';
     cv2.appendChild(document.createTextNode(chuTk("tkCvcec")));
-    const anTab = document.createElement("span"); anTab.className = "bdpt-an"; anTab.textContent = " " + chuTk("tkTabMoi");
-    cv2.appendChild(anTab);
     liCv.appendChild(cv2); menu.appendChild(liCv);
     const li = document.createElement("li"), ra = document.createElement("button");
     ra.type = "button";
