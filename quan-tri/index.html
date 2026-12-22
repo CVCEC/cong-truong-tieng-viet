@@ -46,6 +46,16 @@
   .qt-buoc { margin: 8px 0 0; padding-left: 22px; }
   .qt-buoc li { margin: 6px 0; }
   .qt-ghi-chu { margin: 28px 0 0; font-size: .9rem; color: var(--ttv-chu-phu); }
+  /* Lượt xem theo ngày (22-12-2026): 30 cột hẹp, nhãn ngày thưa để vừa màn 390px */
+  .qt-cot-ngay { display: flex; align-items: flex-end; gap: 2px; height: 170px; padding: 10px 0 0; }
+  .qt-cot-ngay div { flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 0; position: relative; }
+  .qt-cot-ngay i { display: block; width: 80%; background: var(--ttv-lua); border-radius: 4px 4px 0 0; min-height: 2px; }
+  .qt-cot-ngay div.hom-nay i { background: var(--ttv-lua-dam); }
+  .qt-cot-ngay small { display: block; height: 1.4em; padding-top: 4px; font-size: .7rem; color: var(--ttv-chu-phu); font-weight: 700; white-space: nowrap; overflow: visible; }
+  .qt-luot-tong { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; color: var(--ttv-chu-phu); font-weight: 700; font-size: .92rem; }
+  .qt-luot-tong b { color: var(--ttv-chu); }
+  .qt-bang.qt-bang-gon { min-width: 0; }
+  .qt-bang th.so { text-align: right; }
   @media (max-width: 900px) { .qt-luoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qt-hai-cot { grid-template-columns: 1fr; } }
 </style>
 <script>window.CONG_CHU = {
@@ -54,7 +64,7 @@
 };</script>
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="/chung/canh.js?v=10" defer></script>
-<script src="/chung/cong.js?v=24" defer></script>
+<script src="/chung/cong.js?v=25" defer></script>
 <script type="module" src="/js/tai-khoan.js?v=17"></script>
 </head>
 <body class="cong" data-ttv-khong-thanh data-trang="quan-tri" data-tieu-de="tieuDe">
@@ -77,13 +87,15 @@
 <script type="module">
 // Bảng theo dõi CVCEC (29-11-2026). Chỉ tài khoản có trong admins/{uid} đọc được dữ liệu (rules bản 3: laQuanTri()).
 // Quy tắc riêng tư: KHÔNG hiện họ tên, email, tên gọi; chỉ biệt danh, mã rút gọn và số liệu học tập.
-// Chỉ đọc, không ghi gì vào Firestore. Mỗi lần tải: 1 lượt đọc danh sách users + 2 lượt đọc cho mỗi người học.
+// Chỉ đọc, không ghi gì vào Firestore. Mỗi lần tải: 1 lượt đọc danh sách users + 2 lượt đọc cho mỗi người học
+// + tối đa 30 tài liệu luotXem (lượt xem ẩn danh theo ngày, từ 22-12-2026). Trang quản trị không tự đếm lượt xem.
 // Từ 03-12-2026: đọc qua REST với field mask (js/firestore-rest.js), máy quản trị viên chỉ nhận các ô cần cho bảng.
 // Họ tên, email không còn trong Firestore; tên gọi nằm ở users/{uid}/rieng/caNhan, rules không cho quản trị viên đọc.
 import { db, auth } from "/js/firebase-cvcec.js";
-import { getDoc, doc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+import { getDoc, doc, getDocs, collection, query, where, documentId } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import { theoDoi } from "/js/tai-khoan.js?v=17";
 import { docTaiKhoanRutGon, docNhieu, TRUONG_HO_SO, TRUONG_TONG_HOP } from "/js/firestore-rest.js?v=1";
+import { tongHopLuotXem, ngayUTC, MA_CONG } from "/js/luot-xem.js?v=1";
 
 const $ = (id) => document.getElementById(id);
 const noiDung = $("noi-dung");
@@ -167,6 +179,41 @@ async function taiDuLieu() {
   });
 }
 
+// Lượt xem ẩn danh (22-12-2026): luotXem/{YYYY-MM-DD} (ngày UTC) = { mã góc: số lượt }. Rules bản 7: chỉ quản trị viên đọc.
+// Đọc 30 tài liệu gần nhất. Chưa dán rules bản 7 thì báo "chưa có số liệu", các phần khác vẫn chạy.
+async function taiLuotXem() {
+  const homNay = ngayUTC();
+  const tu = ngayUTC(new Date(Date.parse(homNay + "T00:00:00Z") - 29 * 86400000));
+  try {
+    const snap = await getDocs(query(collection(db, "luotXem"), where(documentId(), ">=", tu)));
+    const ds = snap.docs.map((d) => ({ ngay: d.id, dem: d.data() }));
+    return { ok: true, ...tongHopLuotXem(ds, homNay, 30) };
+  } catch (e) {
+    console.warn("luotXem", e && e.code);
+    return { ok: false, ...tongHopLuotXem([], homNay, 30) };
+  }
+}
+const tenGocLuot = (ma) => (ma === MA_CONG ? T("Trang của cổng (vietclass.cvcec.org)", "Portal pages (vietclass.cvcec.org)") : tenGoc(ma));
+function nhanNgay(n) { const [y, m, d] = n.split("-").map(Number); return laEn() ? new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "UTC" }) : `${d}/${m}`; }
+
+function veLuotXem(lx) {
+  const ghiChu = `<p class="qt-mo-ta">${T("Đếm ẩn danh: không lưu địa chỉ IP, không cookie, không mã người dùng. Mỗi phiên trình duyệt tính tối đa 1 lượt cho mỗi góc mỗi ngày.", "Anonymous count: no IP address, no cookies, no user ID is stored. Each browser session counts at most 1 view per corner per day.")} ${T("Ngày theo giờ UTC; tính cả khách chưa đăng nhập.", "Days are in UTC; visitors who are not signed in are included.")}</p>`;
+  if (!lx.ok) return ghiChu + `<div class="qt-the"><p class="qt-mo-ta" style="margin:0">${T("Chưa đọc được số liệu lượt xem. Nếu vừa bật bộ đếm, CVCEC cần dán Security Rules bản 7 (docs/firestore.rules) vào Firebase Console.", "Page-view figures could not be read. If the counter was just added, CVCEC needs to publish Security Rules version 7 (docs/firestore.rules) in the Firebase Console.")}</p></div>`;
+  const cot = lx.ngay, cao = Math.max(0, ...cot.map((x) => x.tong)), max = Math.max(1, cao);
+  const t7 = cot.slice(-7).reduce((s, x) => s + x.tong, 0), t30 = cot.reduce((s, x) => s + x.tong, 0);
+  const moTa = T(`Tổng lượt xem 30 ngày gần đây: ${so(t30)}`, `Total views, last 30 days: ${so(t30)}`);
+  const bieuDo = `<div class="qt-the"><h3>${T("Tổng lượt xem mỗi ngày, 30 ngày gần đây", "Total views per day, last 30 days")}</h3>
+    <div class="qt-cot-ngay" role="img" aria-label="${esc(moTa)}">${cot.map((x, i) =>
+      `<div${i === cot.length - 1 ? ' class="hom-nay"' : ""} title="${esc(x.ngay + ": " + so(x.tong))}"><i style="height:${(x.tong / max * 100).toFixed(1)}%"></i><small>${i % 5 === 4 ? esc(nhanNgay(x.ngay)) : ""}</small></div>`).join("")}</div>
+    <p class="qt-luot-tong"><span>${T("7 ngày", "7 days")}: <b>${so(t7)}</b></span><span>${T("30 ngày", "30 days")}: <b>${so(t30)}</b></span><span>${T("Hôm nay", "Today")}: <b>${so(cot[cot.length - 1].tong)}</b></span><span>${T("Cao nhất", "Highest")}: <b>${so(cao)}</b></span></p></div>`;
+  const hang = [...lx.goc.entries()].sort((a, b) => b[1].n30 - a[1].n30 || b[1].n7 - a[1].n7);
+  const bang = `<div class="qt-cuon"><table class="qt-bang qt-bang-gon" aria-label="${esc(T("Lượt xem theo góc học", "Views by learning corner"))}">
+    <thead><tr><th scope="col">${T("Góc học", "Learning corner")}</th><th scope="col" class="so">${T("7 ngày", "7 days")}</th><th scope="col" class="so">${T("30 ngày", "30 days")}</th></tr></thead>
+    <tbody>${hang.map(([ma, g]) => `<tr><td>${esc(tenGocLuot(ma))}</td><td class="so">${so(g.n7)}</td><td class="so">${so(g.n30)}</td></tr>`).join("")
+      || `<tr><td colspan="3">${T("Chưa có lượt xem nào.", "No views yet.")}</td></tr>`}</tbody></table></div>`;
+  return ghiChu + bieuDo + `<h3 class="qt-h2" style="font-size:1.15rem;margin-top:18px">${T("Theo góc học", "By learning corner")}</h3>` + bang;
+}
+
 function demTheo(ds, khoa, nhan) {
   const m = new Map();
   ds.forEach((x) => { const k = x[khoa] || CHUA_CO; m.set(k, (m.get(k) || 0) + 1); });
@@ -198,7 +245,7 @@ function dangKyTheoTuan(ds, soTuan = 12) {
   return cot;
 }
 
-let duLieu = [], sapXep = { khoa: "ngayHocCuoi", giam: true };
+let duLieu = [], luotXem = null, sapXep = { khoa: "ngayHocCuoi", giam: true };
 
 function veBang() {
   const loc = ($("loc") && $("loc").value.trim().toLowerCase()) || "";
@@ -218,11 +265,19 @@ function veBang() {
 
 function xuatCSV() {
   // Chỉ xuất số liệu TỔNG HỢP (không có biệt danh, không có mã người học). Khi công bố, bỏ nhóm dưới 10 người.
-  const dong = [["muc", "nhom", "so_nguoi"]];
+  // Lượt xem ẩn danh (22-12-2026): cột riêng so_luot_xem (không phải số người).
+  const dong = [["muc", "nhom", "so_nguoi", "so_luot_xem"]];
   const hs = duLieu.filter((x) => x.coHoSo);
-  demTheo(hs, "nhomTuoi", (k) => nhan(NHOM_TUOI, k)).forEach(([k, v]) => dong.push(["nhom_tuoi", k, v]));
-  demTheo(hs, "doiTuong", (k) => nhan(DOI_TUONG, k)).forEach(([k, v]) => dong.push(["doi_tuong", k, v]));
-  demTheo(hs, "nuoc", (k) => tenNuoc(k)).forEach(([k, v]) => dong.push(["nuoc", k, v]));
+  demTheo(hs, "nhomTuoi", (k) => nhan(NHOM_TUOI, k)).forEach(([k, v]) => dong.push(["nhom_tuoi", k, v, ""]));
+  demTheo(hs, "doiTuong", (k) => nhan(DOI_TUONG, k)).forEach(([k, v]) => dong.push(["doi_tuong", k, v, ""]));
+  demTheo(hs, "nuoc", (k) => tenNuoc(k)).forEach(([k, v]) => dong.push(["nuoc", k, v, ""]));
+  if (luotXem && luotXem.ok) {
+    luotXem.ngay.forEach((x) => dong.push(["luot_xem_ngay_utc", x.ngay, "", x.tong]));
+    [...luotXem.goc.entries()].sort((a, b) => b[1].n30 - a[1].n30).forEach(([ma, g]) => {
+      dong.push(["luot_xem_goc_7_ngay", tenGocLuot(ma), "", g.n7]);
+      dong.push(["luot_xem_goc_30_ngay", tenGocLuot(ma), "", g.n30]);
+    });
+  }
   const csv = dong.map((r) => r.map((o) => `"${String(o).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
@@ -270,6 +325,8 @@ function veTrang() {
     </div>
     <h2 class="qt-h2">${T("Đăng ký theo tuần", "Sign-ups by week")}</h2>
     ${veCot(T("Số tài khoản mới, 12 tuần gần đây (tính từ thứ Hai)", "New accounts, last 12 weeks (weeks start on Monday)"), dangKyTheoTuan(ds))}
+    <h2 class="qt-h2">${T("Lượt xem theo ngày", "Page views by day")}</h2>
+    ${veLuotXem(luotXem || { ok: false })}
     <h2 class="qt-h2">${T("Người học là ai", "Who the learners are")}</h2>
     <div class="qt-hai-cot">
       ${veThanh(T("Theo nhóm tuổi", "By age group"), demTheo(hs, "nhomTuoi", (k) => nhan(NHOM_TUOI, k)))}
@@ -311,7 +368,7 @@ let dangMo = false;
 async function moBang() {
   if (dangMo) return; dangMo = true;
   the(`<div class="bm-the"><p>${T("Đang tải số liệu…", "Loading data…")}</p></div>`);
-  try { duLieu = await taiDuLieu(); capNhatLuc = new Date(); hien(veTrang); }
+  try { [duLieu, luotXem] = await Promise.all([taiDuLieu(), taiLuotXem()]); capNhatLuc = new Date(); hien(veTrang); }
   catch (e) {
     console.error(e);
     const ma = esc(e.code || e.message || T("lỗi", "error"));

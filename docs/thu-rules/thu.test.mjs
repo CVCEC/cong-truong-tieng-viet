@@ -468,3 +468,50 @@ test('kết quả từng câu: chặn chữ tự do, trường thừa, quá dài
   const ct = await getDocs(collection(a, 'users/a/hoSo/chinh/chiTiet'));
   if (!ct.empty) throw new Error('không gửi cau mà vẫn có chiTiet');
 });
+
+// ---------------- Bộ đếm lượt xem ẩn danh (bản 7, 22-12-2026) ----------------
+const ngayUTC = (lech = 0) => new Date(Date.now() + lech * 86400000).toISOString().slice(0, 10);
+test('lượt xem: khách chưa đăng nhập cộng 1 được; chỉ tăng đúng 1, đúng 1 trường; không xoá; chỉ quản trị viên đọc', async () => {
+  const { increment } = await import('firebase/firestore');
+  const khach = env.unauthenticatedContext().firestore();
+  const ngay = ngayUTC();
+  const ref = doc(khach, 'luotXem', ngay);
+  await assertSucceeds(setDoc(ref, { cong: increment(1) }, { merge: true }));          // tạo mới = 1
+  await assertSucceeds(setDoc(ref, { cong: increment(1) }, { merge: true }));          // 2
+  await assertSucceeds(setDoc(ref, { baihoc: increment(1) }, { merge: true }));        // trường mới = 1
+  await assertSucceeds(setDoc(ref, { 'van-hoa-2': increment(1) }, { merge: true }));   // gạch ngang, số
+  const a = nguoi('a', 'a@x.org');
+  await assertSucceeds(setDoc(doc(a, 'luotXem', ngay), { venhaem: increment(1) }, { merge: true })); // người đã đăng nhập cũng vậy
+  // Gian lận
+  await assertFails(setDoc(ref, { cong: increment(2) }, { merge: true }));             // +2
+  await assertFails(setDoc(ref, { cong: increment(-1) }, { merge: true }));            // giảm
+  await assertFails(setDoc(ref, { cong: 100 }, { merge: true }));                      // ghi đè số
+  await assertFails(setDoc(ref, { cong: increment(1), baihoc: increment(1) }, { merge: true })); // 2 trường một lần
+  await assertFails(setDoc(ref, { Cong: increment(1) }, { merge: true }));             // chữ hoa
+  await assertFails(setDoc(ref, { ip: '1.2.3.4' }, { merge: true }));                  // không phải số
+  await assertFails(setDoc(ref, { cong: increment(0.5) }, { merge: true }));           // cộng nửa lượt
+  await assertFails(setDoc(ref, { ['a'.repeat(31)]: increment(1) }, { merge: true }));   // tên quá dài
+  await assertFails(setDoc(ref, { cong: 3 }));                                         // ghi đè bỏ trường khác
+  await assertFails(deleteDoc(ref));                                                   // không xoá
+  await assertFails(deleteDoc(doc(a, 'luotXem', ngay)));
+  await assertFails(setDoc(doc(khach, 'luotXem', ngay + '-x'), { cong: increment(1) })); // mã ngày sai
+  await assertFails(setDoc(doc(khach, 'luotXem', '2020-01-01'), { cong: increment(1) })); // ngày xa
+  await assertFails(setDoc(doc(khach, 'luotXem', ngayUTC(5)), { cong: increment(1) }));  // ngày tương lai
+  await assertSucceeds(setDoc(doc(khach, 'luotXem', ngayUTC(-1)), { cong: increment(1) }, { merge: true })); // hôm qua (lệch giờ)
+  await assertFails(setDoc(doc(khach, 'luotXem', ngayUTC(1) + 'x'), { cong: 1 }));
+  await assertFails(setDoc(doc(khach, 'luotXemKhac', ngay), { cong: 1 }));             // bộ sưu tập khác: chặn
+  // Tối đa 30 trường (đã có 4 + 26 = 30)
+  for (let i = 0; i < 26; i++) await assertSucceeds(setDoc(ref, { ['g' + i]: increment(1) }, { merge: true }));
+  await assertFails(setDoc(ref, { thua: increment(1) }, { merge: true }));             // trường thứ 31
+  await assertSucceeds(setDoc(ref, { cong: increment(1) }, { merge: true }));          // trường cũ vẫn cộng được
+  // Đọc: khách, người học không đọc được; quản trị viên đọc được
+  await assertFails(getDoc(ref));
+  await assertFails(getDoc(doc(a, 'luotXem', ngay)));
+  await assertFails(getDocs(collection(a, 'luotXem')));
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'admins', 'qt'), { ten: 'Quản trị' }); });
+  const qt = nguoi('qt', 'qt@x.org');
+  const d = (await assertSucceeds(getDoc(doc(qt, 'luotXem', ngay)))).data();
+  if (d.cong !== 3 || d.baihoc !== 1 || d.venhaem !== 1) throw new Error('đếm sai: ' + JSON.stringify(d));
+  await assertSucceeds(getDocs(collection(qt, 'luotXem')));
+  await assertFails(deleteDoc(doc(qt, 'luotXem', ngay)));                             // quản trị viên cũng không xoá
+});
