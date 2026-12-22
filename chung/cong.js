@@ -579,6 +579,22 @@
     for (var j = 0; j < nhanTinh.length; j++) themNhanCanh(nhanTinh[j], nhanTinh[j].getAttribute("data-canh-ten"));
   }
 
+  /* ---------- Bộ đếm lượt xem ẩn danh (CVCEC duyệt 22-12-2026) ---------- */
+  // Mỗi trang của cổng tính 1 lượt cho "cong"; trang riêng của một góc học tính cho mã góc đó.
+  // Góc mở trong khung ở trang chủ: trang chủ gọi CONG.demLuotXem(mã góc). Chi tiết: js/luot-xem.js.
+  // Không lưu IP, uid, user agent, cookie; mỗi phiên tối đa 1 lượt cho mỗi góc mỗi ngày (sessionStorage "cvcec-luot-xem").
+  var LUOT_XEM_THEO_TRANG = { "/luyen-noi/": "luyennoi", "/trien-lam/": "trienlam" };
+  var KHONG_DEM_LUOT_XEM = /^\/(quan-tri|thu-dang-nhap)\//; // trang quản trị, trang thử: không đếm
+  var napLuotXem = null;
+  function demLuotXem(ma) {
+    if (typeof ma !== "string" || !/^[a-z0-9-]{1,30}$/.test(ma)) return;
+    try {
+      // import() động, bọc trong Function để trình duyệt cũ không lỗi cú pháp cả tệp này
+      if (!napLuotXem) napLuotXem = (new Function("u", "return import(u)"))("/js/luot-xem.js?v=1");
+      napLuotXem.then(function (m) { m.demLuotXem(ma); }, function () {});
+    } catch (e) {}
+  }
+
   /* ---------- Khởi động ---------- */
   function khoiDong() {
     if (window.CONG_CHU) them(window.CONG_CHU); // chữ riêng của trang, khai báo trước khi nạp tệp này
@@ -599,6 +615,7 @@
     khoiSaoChep();
     khoiChamChac();
     khoiKiemTra();
+    if (!KHONG_DEM_LUOT_XEM.test(duongTrang)) demLuotXem(LUOT_XEM_THEO_TRANG[duongTrang] || "cong");
 
     document.addEventListener("ttv-ngon-ngu", function (e) {
       var ma = e && e.detail && e.detail.ngonNgu;
@@ -628,7 +645,8 @@
     khiDoiChu: function (fn) { mocDoiChu.push(fn); },
     khoiTruot: khoiTruot,
     veLaiTruot: veLaiTruot,
-    khoiSaoChep: khoiSaoChep
+    khoiSaoChep: khoiSaoChep,
+    demLuotXem: demLuotXem   // bộ đếm lượt xem ẩn danh: CONG.demLuotXem("baihoc")
   };
 
   // N1 (bình duyệt 01-12-2026): nếu sau khoảng 6 giây vẫn chưa biết trạng thái đăng nhập (không tải được Firebase:
