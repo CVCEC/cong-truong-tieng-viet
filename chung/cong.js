@@ -82,7 +82,7 @@
     },
     en: {
       menuMucLuc: "Menu",
-      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTaiNguyen: "Resources", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Donate", navGiaoVien: "Teachers", navTuDien: "Vietnamese – English dictionary", navTuDienNgan: "Dictionary",
+      navTrangChu: "Home", navHocTap: "Learning", navLoTrinh: "Learning path", navHoatDong: "Activities", navTaiNguyen: "Resources", navTinTuc: "News", navGioiThieu: "About", navTrienLam: "Exhibition", navChungTay: "Join hands", navGiaoVien: "Teachers", navTuDien: "Vietnamese – English dictionary", navTuDienNgan: "Dictionary",
       navChoiHoc: "Play & learn", navHocBac: "Learn by level", navVanHoa: "Vietnamese culture", navGuide: "Guide book",
       duoiChoiHoc: "Play", duoiHocBac: "Levels", duoiVanHoa: "Culture", duoiGuide: "Guide", duoiNhan: "Quick links",
       navChao: "Main navigation", ngonNgu: "Language", veCong: "Back to the Trường Tiếng Việt Của Em home page",

@@ -53,15 +53,13 @@
         id: "hoc-vien",
         tieuDe_vi: "Học viên các lớp CVCEC",
         tieuDe_en: "Learners in CVCEC classes",
-        ghiChu_vi: "Số học viên lớp trực tiếp và trực tuyến theo nơi học. Toronto: khoá đầu, tháng 12-2026.",
-        ghiChu_en: "In-person and online class participants by location. Toronto = first intake, December 2026.",
+        ghiChu_vi: "Số học viên lớp trực tiếp và trực tuyến theo nơi học.",
+        ghiChu_en: "In-person and online class participants by location.",
         // Trang nguồn trích: "Source: CVCEC Annual Report 2025–2026."
         nguon: { ten: "leadingurbanchange.cvcec.org (CVCEC Annual Report 2025–2026)", url: LUC.url, ngayLay: "04-12-2026" },
         hangMuc: [
           { vi: "PEI · Charlottetown (học trực tiếp)", en: "PEI · Charlottetown (in person)", giaTri: 24 },
-          { vi: "PEI · Summerside (trực tuyến)", en: "PEI · Summerside (online)", giaTri: 7 },
-          { vi: "Toronto · trẻ em", en: "Toronto · children", giaTri: 6 },
-          { vi: "Toronto · người lớn", en: "Toronto · adults", giaTri: 10 }
+          { vi: "PEI · Summerside (trực tuyến)", en: "PEI · Summerside (online)", giaTri: 7 }
         ]
       }
     ],
@@ -71,8 +69,7 @@
       { ngay: "19-04-2026", vi: "CVCEC ra mắt Viet Youth Readiness Hub (Nhóm Tuổi trẻ Việt) và Lớp tiếng Việt cộng đồng cho trẻ em", en: "CVCEC launches the Viet Youth Readiness Hub and a community Vietnamese class for children",
         nguon: { ten: "Báo ảnh Việt Nam", url: "https://vietnam.vnanet.vn/vietnamese/tin-van/ton-vinh-tieng-viet-boi-dap-coi-nguon-cho-the-he-tre-nguoi-viet-tai-canada-441338.html" } },
       { ngay: "Xuân 2026", ngay_en: "Spring 2026", vi: "Được chọn vào Leading Urban Change (1/15 dự án, 16 người tham gia); hoàn thành chương trình 12 tuần vào tháng 6", en: "Selected for Leading Urban Change (1 of 15 projects, 16 participants); 12-week program completed in June", nguon: LUC },
-      { ngay: "01-06-2026", vi: "Các lớp ở PEI gia nhập CVCEC: 31 em từ 5 đến 14 tuổi", en: "PEI classes join CVCEC — 31 children aged 5–14", nguon: LUC },
-      { ngay: "12-2026", ngay_en: "December 2026", vi: "Lớp học trực tiếp đầu tiên tại North York Central Library: 6 trẻ em và 10 người lớn ở khoá đầu", en: "First in-person classes at North York Central Library — 6 children and 10 adults in the first intake", nguon: LUC }
+      { ngay: "01-06-2026", vi: "Các lớp ở PEI gia nhập CVCEC: 31 em từ 5 đến 14 tuổi", en: "PEI classes join CVCEC — 31 children aged 5–14", nguon: LUC }
     ]
   };
 })();
