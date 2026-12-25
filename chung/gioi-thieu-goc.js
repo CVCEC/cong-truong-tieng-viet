@@ -102,7 +102,7 @@ window.CONG_GT = {
     thu: { url: "https://vietnam.cvcec.org/", duong: ["/"], baiThu: "lung-cu", ten: { vi: "Trạm 1: Lũng Cú – Điểm cực Bắc", en: "Stop 1: Lũng Cú, the northern tip" } }
   },
   venhaem: {
-    gioiThieu: { vi: "Ẩm thực Việt: học tiếng Việt qua 8 món ăn. Nghe giới thiệu món, học từ, vào bếp nấu từng bước cùng Trâu Con rồi chơi trò ôn từ.", en: "Vietnamese Food: learn Vietnamese through 8 dishes. Hear about each dish, learn its words, cook step by step with Trâu Con, then play word games." },
+    gioiThieu: { vi: "Ẩm thực Việt: học tiếng Việt qua 18 món ăn. Nghe giới thiệu món, học từ, vào bếp nấu từng bước cùng Trâu Con rồi chơi trò ôn từ.", en: "Vietnamese Food: learn Vietnamese through 18 dishes. Hear about each dish, learn its words, cook step by step with Trâu Con, then play word games." },
     buoc: [
       { e: "👂", vi: "Nghe giới thiệu món ăn", en: "Listen to the dish's introduction" },
       { e: "🔤", vi: "Học từ của món", en: "Learn the dish's words" },
@@ -111,11 +111,12 @@ window.CONG_GT = {
       { e: "🎲", vi: "Chơi trò ôn từ", en: "Play word games" }
     ],
     tongQuan: [
-      { so: "8", vi: "món ăn Việt", en: "Vietnamese dishes" }
+      { so: "18", vi: "món ăn Việt", en: "Vietnamese dishes" }
     ],
     phan: [
-      { vi: "Nem rán · Bún mọc · Phở gà · Cơm gà Hội An", en: "Nem rán · Bún mọc · Phở gà · Cơm gà Hội An" },
-      { vi: "Phở cuốn · Bò lá lốt · Mâm cơm chay · Bánh xèo chay", en: "Phở cuốn · Bò lá lốt · Mâm cơm chay · Bánh xèo chay" }
+      { vi: "Miền Bắc: Phở bò · Phở gà · Bún chả · Nem rán · Bún mọc · Phở cuốn · Mâm cơm chay · Xôi gấc", en: "The North: Phở bò · Phở gà · Bún chả · Nem rán · Bún mọc · Phở cuốn · Mâm cơm chay · Xôi gấc" },
+      { vi: "Miền Trung: Bún bò Huế · Mì Quảng · Chè bắp · Cơm gà Hội An · Bánh xèo chay", en: "The Centre: Bún bò Huế · Mì Quảng · Chè bắp · Cơm gà Hội An · Bánh xèo chay" },
+      { vi: "Miền Nam: Bánh mì · Gỏi cuốn · Cơm tấm · Canh chua cá · Bò lá lốt", en: "The South: Bánh mì · Gỏi cuốn · Cơm tấm · Canh chua cá · Bò lá lốt" }
     ],
     vaoThang: true, // 29-11-2026: góc Ẩm thực Việt của Làng; trang chủ là phần học qua món ăn
     thu: { url: "https://venhaem.cvcec.org/", duong: ["/", "/vao-bep/"], baiThu: "nem", ten: { vi: "Món 1: Nem rán", en: "Dish 1: Nem rán (crispy fried spring rolls)" } }
@@ -255,7 +256,7 @@ window.CONG_GT = {
     ],
     tongQuan: [
       { so: "4", vi: "mức, từ dưới 6 tuổi tới 13 tuổi trở lên", en: "levels, from under 6 to 13 and older" },
-      { so: "24", vi: "chủ đề", en: "topics" },
+      { so: "30", vi: "chủ đề", en: "topics" },
       { so: "6", vi: "nhân vật dấu thanh trên đường đi học", en: "tone-mark characters on the road to school" }
     ],
     phan: [

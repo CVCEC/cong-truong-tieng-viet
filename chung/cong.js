@@ -72,7 +72,6 @@
       chanCau: "Nền tảng học tiếng Việt dành cho mọi đối tượng yêu tiếng Việt.",
       chanDong: "Một chương trình của Canada Vietnam Cultural & Educational Council (CVCEC)",
       chanHocTap: "Học tập", chanTrang: "Cổng trường", chanDieuKhoan: "Điều khoản sử dụng", chanBaoMat: "Chính sách bảo mật",
-      chanUyBan: "Ủy ban Nhà nước về người Việt Nam ở nước ngoài – Bộ Ngoại giao",
       truoc: "Trước", sau: "Sau", denTrang: "Đến trang ",
       saoChep: "Sao chép", daChep: "Đã sao chép: ", khongChep: "Không sao chép được, các bạn chép tay giúp nhé.",
       tabMoi: "(mở tab mới)",
@@ -89,7 +88,6 @@
       chanCau: "A Vietnamese learning platform for everyone who loves the Vietnamese language.",
       chanDong: "A program of the Canada Vietnam Cultural & Educational Council (CVCEC)",
       chanHocTap: "Learning", chanTrang: "School portal", chanDieuKhoan: "Terms of use", chanBaoMat: "Privacy policy",
-      chanUyBan: "State Committee for Overseas Vietnamese Affairs – Ministry of Foreign Affairs",
       truoc: "Previous", sau: "Next", denTrang: "Go to page ",
       saoChep: "Copy", daChep: "Copied: ", khongChep: "Couldn't copy. Please copy it by hand.",
       tabMoi: "(opens in a new tab)",
@@ -240,11 +238,9 @@
     trai.appendChild(taoNutCvcec("chan-cvcec"));
     trai.appendChild(mxh);
     var dt = tao("div", "chan-doi-tac");
-    var uy = tao("img"); uy.src = "/assets/doi-tac/uy-ban.png"; uy.width = 503; uy.height = 496; uy.loading = "lazy";
-    uy.setAttribute("data-alt", "chanUyBan");
     var cv = tao("img"); cv.src = "/assets/doi-tac/cvcec.jpg"; cv.width = 1200; cv.height = 1200; cv.loading = "lazy";
     cv.alt = "Canada Vietnam Cultural & Educational Council (CVCEC)";
-    dt.appendChild(uy); dt.appendChild(cv);
+    dt.appendChild(cv);
     trai.appendChild(dt);
     ruot.appendChild(trai);
 
