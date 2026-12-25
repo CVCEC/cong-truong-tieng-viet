@@ -12,7 +12,7 @@
  * Lấy ngày 04-12-2026 từ:
  *   https://leadingurbanchange.cvcec.org/ (Final report · Leading Urban Change 2026)
  *   https://www.cvcec.org/programs/viet-youth-readiness-hub
- * CVCEC xác nhận 04-12-2026: "1 trong 15 dự án" là đúng (có dự án hai người chung); số bài học dùng 508 (đếm lại 25-12-2026, thay 436)
+ * CVCEC xác nhận 04-12-2026: ghi "1 trong 16 dự án" (Chủ tịch quyết 25-12-2026); số bài học dùng 508 (đếm lại 25-12-2026, thay 436)
  * (tổng bài học và hoạt động trên các góc, theo cvcec.org) thay cho số 70 của báo cáo Leading Urban Change.
  */
 (function () {
@@ -28,7 +28,7 @@
         ten: "Leading Urban Change 2026",
         nguon: LUC,
         the: [
-          { so: "1/15", vi: "dự án (16 người tham gia) trong khoá Leading Urban Change 2026", en: "1 of 15 projects (16 participants) in the Leading Urban Change 2026 cohort" },
+          { so: "1/16", vi: "dự án trong khoá Leading Urban Change 2026", en: "1 of 16 projects in the Leading Urban Change 2026 cohort" },
           { so: "300+", vi: "học sinh, thanh niên và phụ huynh được tiếp cận qua cẩm nang định hướng", en: "students, youth and parents reached with orientation guides" },
           { so: "508", vi: "bài học và hoạt động miễn phí trên các góc học của Trường Tiếng Việt Của Em", en: "free lessons and activities across the corners of Trường Tiếng Việt Của Em", nguon: { ten: "cvcec.org", url: "https://www.cvcec.org/", ngayLay: "25-12-2026" } },
           { so: "15+", vi: "thủ lĩnh thanh niên được tập huấn trực tiếp", en: "youth leaders trained in person" },
@@ -68,7 +68,7 @@
       { ngay: "06-12-2024", vi: "CVCEC được thành lập, là tổ chức phi lợi nhuận liên bang", en: "CVCEC incorporated as a federal not-for-profit", nguon: LUC },
       { ngay: "19-04-2026", vi: "CVCEC ra mắt Viet Youth Readiness Hub (Nhóm Tuổi trẻ Việt) và Lớp tiếng Việt cộng đồng cho trẻ em", en: "CVCEC launches the Viet Youth Readiness Hub and a community Vietnamese class for children",
         nguon: { ten: "Báo ảnh Việt Nam", url: "https://vietnam.vnanet.vn/vietnamese/tin-van/ton-vinh-tieng-viet-boi-dap-coi-nguon-cho-the-he-tre-nguoi-viet-tai-canada-441338.html" } },
-      { ngay: "Xuân 2026", ngay_en: "Spring 2026", vi: "Được chọn vào Leading Urban Change (1/15 dự án, 16 người tham gia); hoàn thành chương trình 12 tuần vào tháng 6", en: "Selected for Leading Urban Change (1 of 15 projects, 16 participants); 12-week program completed in June", nguon: LUC },
+      { ngay: "Xuân 2026", ngay_en: "Spring 2026", vi: "Được chọn vào Leading Urban Change (1/16 dự án); hoàn thành chương trình 12 tuần vào tháng 6", en: "Selected for Leading Urban Change (1 of 16 projects); 12-week program completed in June", nguon: LUC },
       { ngay: "01-06-2026", vi: "Các lớp ở PEI gia nhập CVCEC: 31 em từ 5 đến 14 tuổi", en: "PEI classes join CVCEC — 31 children aged 5–14", nguon: LUC }
     ]
   };
