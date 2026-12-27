@@ -1405,7 +1405,7 @@ var HOAT_DONG = [
     ],
     dung_kem: [
       { goc: "baihoc", ghi: "Lấy chủ đề của bài đang học làm thẻ câu hỏi." },
-      { goc: "venhaem", ghi: "Người học 15+: dùng câu hỏi về gia đình, nhà cửa của bài Về Nhà Em." }
+      { goc: "venhaem", ghi: "Người học 15+: dùng câu hỏi về bữa cơm gia đình trong góc Ẩm thực Việt." }
     ],
     gia_tri: "Chai quay tạo hồi hộp cho những câu hỏi rất đơn giản. Ai cũng lắng nghe vì có thể đến lượt mình, và câu trả lời mang tính cá nhân nên cả lớp hiểu thêm về nhau. Hoạt động luyện cặp \"thích … gì nhất?\" và câu kể lại với \"bạn ấy\", hai mẫu câu người mới học dùng hằng ngày.",
     cac_buoc: [
@@ -1545,7 +1545,7 @@ var HOAT_DONG = [
     ],
     dung_kem: [
       { goc: "nguphap", ghi: "Ôn \"đã … chưa?\", \"đã từng\", \"chưa bao giờ\"." },
-      { goc: "venhaem", ghi: "Người học 15+: viết câu về nhà cửa, gia đình theo bài Về Nhà Em." }
+      { goc: "venhaem", ghi: "Người học 15+: viết câu về bữa cơm gia đình theo góc Ẩm thực Việt." }
     ],
     gia_tri: "Học viên viết ba câu về bản thân, một câu sai. Các bạn phải hỏi và lắng nghe kỹ mới tìm ra câu giả, nên việc luyện ngữ pháp trở nên cá nhân và thú vị. Tiếng Việt có hai kiểu câu hỏi có/không rất hay nhầm: \"có … không?\" cho hiện tại và \"đã … chưa?\" cho kinh nghiệm, kèm cách trả lời \"rồi\" hay \"chưa\". Trò chơi buộc học viên dùng đúng từng kiểu.",
     cac_buoc: [

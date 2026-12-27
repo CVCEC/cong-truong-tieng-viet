@@ -339,8 +339,8 @@ window.CONG_SO_TAY = {
     "en": ""
    },
    "html": {
-    "vi": "<p>Cùng Trâu Con nghe tên món, học từ, rồi vào bếp nấu từng bước. Tám món ngon từ khắp Việt Nam đang chờ các bạn!</p>",
-    "en": "<p>Hear each dish's name, learn its words, then cook step by step with Trâu Con. Eight tasty dishes from all over Vietnam are waiting for you!</p>"
+    "vi": "<p>Cùng Trâu Con nghe tên món, học từ, rồi vào bếp nấu từng bước. Mười tám món ngon từ khắp Việt Nam đang chờ các bạn!</p>",
+    "en": "<p>Hear each dish's name, learn its words, then cook step by step with Trâu Con. Eighteen tasty dishes from all over Vietnam are waiting for you!</p>"
    }
   },
   {

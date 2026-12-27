@@ -329,7 +329,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | bài tập 🔊 | exercise | Luyện nói – Luyện thanh |
 | bớt | *to lower the price a little* | Tiếng Việt theo bậc |
 | cá 🔊 | fish | Tiếng Việt theo bậc, Ẩm thực Việt, Kho báu ca dao, tục ngữ |
-| cà 🔊 | aubergine (as in cà phê = coffee) | Tiếng Việt theo bậc |
+| cà 🔊 | aubergine, eggplant | Tiếng Việt theo bậc |
 | cái bút 🔊 | pen | Luyện nói – Luyện thanh |
 | cân / ký | *one kilogram (South: ký)* | Tiếng Việt theo bậc |
 | câu hỏi 🔊 | question | Luyện nói – Luyện thanh |

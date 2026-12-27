@@ -145,7 +145,7 @@
       matDay: "For teachers",
       tvTieuDe: "Activity library",
       tvMoTa: "Filter by what your lesson needs. Adapted activities include a 2D video, a lesson plan and links to the 6-level Vietnamese proficiency framework; original-library activities include steps, preparation, rationale and a pro-tip.",
-      ghiChu: "For teachers of Vietnamese in in-person classes, for heritage and non-Vietnamese learners. All activities come from ",
+      ghiChu: "For teachers of Vietnamese in in-person classes, for learners from Vietnamese families and non-Vietnamese learners. All activities come from ",
       ghiChuTen: "Khơi nguồn sáng tạo hoạt động ESL",
       ghiChuSau: ", Phan Thị Quỳnh Trang's ESL activity library.",
       tabMoi: "(opens in a new tab)",
@@ -184,7 +184,7 @@
       buoc: "Step ",
       mucTieu: "Learning goals", tieuChi: "Success criteria",
       khoiDong: "Warm-up", chinh: "Main activity", cungCo: "Wrap-up",
-      phanHoa: "Differentiation", moi: "New learners", kha: "Stronger learners and fluent heritage speakers",
+      phanHoa: "Differentiation", moi: "New learners", kha: "Stronger learners and learners who already speak Vietnamese at home",
       danhGia: "Assessment", dgVi: "Assessment for learning", dgLa: "Assessment as learning", dgKq: "Assessment of learning",
       taiLieu: "Materials to prepare",
       meoNhan: "Pro-tip", meoAi: "— Phan Thị Quỳnh Trang",
@@ -215,7 +215,7 @@
       ldY: [
         ["Class time is for talking and doing together", "Asking a partner, moving, group work and hearing real speech are hard to get when learning alone."],
         ["More speaking time for every learner", "Pairs, groups and teams mean each learner speaks many times in a few minutes instead of waiting for a turn."],
-        ["One class, many levels", "Vietnamese classes often mix fluent heritage speakers with complete beginners. Every activity can be made easier or harder."],
+        ["One class, many levels", "Vietnamese classes often mix learners who speak Vietnamese at home with complete beginners. Every activity can be made easier or harder."],
         ["Simple preparation", "Paper cards, a board and classroom objects are enough for most activities. Filter by duration, class size and equipment."]
       ],
       ldCach: "The library has two parts: activities already adapted for Vietnamese classes (2D video, lesson plan, 6-level framework links) and her complete original library (steps, preparation, rationale and pro-tips in Vietnamese).",

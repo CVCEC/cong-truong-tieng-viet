@@ -543,7 +543,17 @@ function gomTho(o) {
 // Câu ví dụ: ưu tiên câu trong chính bài nguồn (có bản tiếng Anh, ngắn, nguồn ưu tiên cao);
 // không có thì lấy câu của bài khác (Luyện nói, Tiếng Việt theo bậc, Ẩm thực Việt) – ví dụ ghi kèm bài của câu đó.
 const BO_CAU = /^(hôm nay (tôi|mình) học|mình làm được|đúng rồi|thử lại)/i;
+// Câu có chữ ấy nhưng dùng nghĩa khác, hoặc không hợp với trẻ em: không lấy làm ví dụ cho từ này (CVCEC duyệt 27-12-2026).
+const KHONG_LAY_CAU = {
+  "cà": /cà (phê|chua|rốt|kheo|ri|vạt|ra)/iu,
+  "năm": /thứ năm|^năm |(ngón|năm) (tay|con|người|cái|bạn)/iu,
+  "thư": /thư (viện|ký|giãn|pháp)/iu,
+  "vần": /đánh vần/iu,
+  "chớ": /bắt đàn bà/iu
+};
 function diemCau(c, tu) {
+  const kl = KHONG_LAY_CAU[khoa(tu)];
+  if (kl && c.vi && kl.test(c.vi)) return null;
   if (!c.vi || BO_CAU.test(c.vi) || khoa(c.vi) === khoa(tu) || !coTu(c.vi, tu)) return null;
   return (c.en ? 1000 : 0) + (c.vd ? 300 : 0) - (c.trich ? 1500 : 0) - (c.uu || 0) * 120 - GOC[c.goc].uuTien * 40 - Math.min(c.vi.length, 200);
 }
