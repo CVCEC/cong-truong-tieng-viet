@@ -59,3 +59,24 @@ test("danh sách NUOC_16 khớp với nuoc16() trong docs/firestore.rules", asyn
   const trongRules = m[1].match(/'([A-Z]{2})'/g).map((x) => x.slice(1, 3)).sort();
   assert.deepEqual(trongRules, [...D.NUOC_16].sort());
 });
+
+test("hỏi tuổi trước khi tạo tài khoản: chỉ mở khi đã trả lời đủ", async () => {
+  const { buocTuoiDangKy: b } = await nap();
+  assert.equal(b(null, "CA", null), "chua");
+  assert.equal(b("duoi-13", "US", null), "duoi-13");
+  assert.equal(b("18+", "CA", null), "duoc");
+  assert.equal(b("13-17", "US", null), "duoc");
+  for (const n of ["CA", "FR", "GB"]) {
+    assert.equal(b("13-17", n, null), "chua", n);
+    assert.equal(b("13-17", n, "co"), "duoi-nguong", n);
+    assert.equal(b("13-17", n, "khong"), "duoc", n);
+  }
+});
+
+test("trang đăng nhập: mọi cách tạo tài khoản đều đi sau câu hỏi tuổi", () => {
+  const html = require("node:fs").readFileSync(path.join(__dirname, "../dang-nhap/index.html"), "utf8");
+  const tao = html.indexOf("await createUserWithEmailAndPassword(");
+  assert.ok(html.lastIndexOf('if (buocKy() !== "duoc") return;', tao) > html.indexOf('$("form-email")'), "email");
+  assert.ok(html.includes('if (buocKy() === "duoc") await signInWithPopup(auth, p); return;'), "Google ở thẻ Đăng ký");
+  assert.ok(/isNewUser\)\s*\{\s*try \{ await deleteUser\(kq\.user\)/.test(html), "Google ở thẻ Đăng nhập: người mới được gỡ và hỏi tuổi");
+});

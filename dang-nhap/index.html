@@ -27,6 +27,9 @@
   "nutKy": "Tạo tài khoản",
   "quenMatKhau": "Quên mật khẩu?",
   "hoiTuoi": "Bạn bao nhiêu tuổi?",
+  "hoiTuoiGoiY": "Bạn trả lời câu này trước, rồi mới tạo tài khoản. CVCEC không hỏi ngày sinh.",
+  "nuocKy": "Bạn đang sống ở nước nào?",
+  "googleChuaCo": "Tài khoản Google này chưa đăng ký ở trường, nên mình chưa tạo gì cả. Bạn cho biết tuổi trước, rồi bấm \"Tiếp tục với Google\" nhé.",
   "tuoiDuoi13": "Dưới 13 tuổi",
   "tuoi13": "13–17 tuổi",
   "tuoi18": "18 tuổi trở lên",
@@ -129,6 +132,9 @@
   "nutKy": "Create account",
   "quenMatKhau": "Forgot password?",
   "hoiTuoi": "How old are you?",
+  "hoiTuoiGoiY": "Please answer this first; your account is created after that. CVCEC does not ask for a date of birth.",
+  "nuocKy": "Which country do you live in?",
+  "googleChuaCo": "This Google account is not signed up here yet, so nothing has been created. Please tell us your age first, then choose \"Continue with Google\".",
   "tuoiDuoi13": "Under 13",
   "tuoi13": "13–17",
   "tuoi18": "18 or older",
@@ -260,8 +266,19 @@
               <label><input type="radio" name="tuoiKy" value="13-17"><span data-chu="tuoi13">13–17 tuổi</span></label>
               <label><input type="radio" name="tuoiKy" value="18+"><span data-chu="tuoi18">18 tuổi trở lên</span></label>
             </div>
+            <p class="bm-goi-y" data-chu="hoiTuoiGoiY">Bạn trả lời câu này trước, rồi mới tạo tài khoản. CVCEC không hỏi ngày sinh.</p>
+          </fieldset>
+          <!-- 30-12-2026: 13–17 tuổi trả lời đủ (nước, dưới 14/16) TRƯỚC khi tạo tài khoản đăng nhập -->
+          <div class="bm-o" id="o-nuoc-ky" hidden><label for="nuoc-ky" data-chu="nuocKy">Bạn đang sống ở nước nào?</label><select id="nuoc-ky"></select></div>
+          <fieldset class="bm-o" id="o-nguong-ky" hidden><legend id="hoi-nguong-ky"></legend>
+            <div class="bm-chon">
+              <label><input type="radio" name="duoiNguongKy" value="co"><span data-chu="co">Có</span></label>
+              <label><input type="radio" name="duoiNguongKy" value="khong"><span data-chu="khong">Không</span></label>
+            </div>
+            <p class="bm-goi-y" id="goi-y-nguong-ky"></p>
           </fieldset>
           <div class="bm-trau" id="chan-duoi-13" hidden><img src="/assets/trau/thinking.png" width="333" height="340" alt=""><p data-chu="trauDuoi13"></p></div>
+          <div class="bm-trau" id="chan-duoi-nguong" hidden><img src="/assets/trau/thinking.png" width="333" height="340" alt=""><p id="trau-nguong-ky"></p></div>
           <div id="cach-vao">
             <button type="button" class="ttv-nut-phu dn-rong" id="nut-google"><svg viewBox="0 0 48 48" aria-hidden="true" width="22" height="22"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span data-chu="nutGoogle">Tiếp tục với Google</span></button>
             <p class="dn-hoac" data-chu="hoac">hoặc dùng email</p>
@@ -352,13 +369,15 @@
 import { auth, db } from "/js/firebase-cvcec.js";
 import {
   GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged
+  sendEmailVerification, sendPasswordResetEmail, onAuthStateChanged,
+  getAdditionalUserInfo, deleteUser, signOut
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, PHIEN_BAN_DIEU_KHOAN, nhan, dsNuoc, doanNuoc,
   kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu, luuHoSo, dangXuat, luuTam, luuDongYNghienCuu, bietDanhTuDong,
   nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "/js/tai-khoan.js?v=17";
+import { buocTuoiDangKy } from "/js/dong-y.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const KHOA_TUOI = "cvcec-dk-tuoi";   // sessionStorage: nhóm tuổi chọn ở bước đăng ký
@@ -366,6 +385,8 @@ const KHOA_NHAP = "cvcec-dk-nhap";   // sessionStorage: điền dở form tài k
 const c = () => window.CONG.chu();
 const dien = (m, t) => String(m).replace(/\{(\w+)\}/g, (_, k) => (t && t[k] != null ? t[k] : ""));
 let cheDo = "vao", nguoiDung = null, taiKhoan = null, hoSo = null, dangChay = false;
+let dangKiemGoogle = false;          // đang xem tài khoản Google là cũ hay mới: chưa cho bước sau chạy
+let daTraLoiKy = null;               // {nuoc} khi người 13–17 trả lời "không dưới ngưỡng" trước lúc tạo tài khoản; chỉ giữ trong trang, không lưu
 
 function ve() { window.CONG.capNhat(); }
 function bao(noiDung, loai = "sai") {
@@ -410,6 +431,7 @@ function dungNuoc(id, chon) {
 function veDanhMuc() {
   dungNuoc("nuoc", taiKhoan && taiKhoan.nuoc || doanNuoc());
   dungNuoc("nuoc-hs", ($("nuoc").value) || doanNuoc());
+  dungNuoc("nuoc-ky", doanNuoc());
   const giu = { vaiTro: radio("vaiTro"), conVat: radio("conVat"), nhomTuoi: radio("nhomTuoi"), doiTuong: radio("doiTuong") };
   dungRadio("chon-vai-tro", "vaiTro", VAI_TRO);
   dungRadio("chon-con-vat", "conVat", CON_VAT, true);
@@ -431,25 +453,51 @@ function datCheDo(m) {
   $("mat-khau").autocomplete = m === "vao" ? "current-password" : "new-password";
   capNhatCachVao(); ve();
 }
+// Trả lời tuổi xong mới hiện cách tạo tài khoản (quy tắc ở js/dong-y.js: buocTuoiDangKy)
+function buocKy() { return buocTuoiDangKy(radio("tuoiKy"), $("nuoc-ky").value, radio("duoiNguongKy")); }
 function capNhatCachVao() {
-  const t = radio("tuoiKy");
-  const chan = cheDo === "ky" && t === "duoi-13";
-  $("chan-duoi-13").hidden = !chan;
-  $("cach-vao").hidden = chan || (cheDo === "ky" && !t);
-  if (cheDo === "ky" && t && t !== "duoi-13") { try { sessionStorage.setItem(KHOA_TUOI, t); } catch (e) {} }
+  const t = radio("tuoiKy"), ky = cheDo === "ky", buoc = ky ? buocKy() : "duoc";
+  const nuoc = $("nuoc-ky").value, n = nguongDongY(nuoc), hoi = ky && canHoiTuoiNguoiDangKy(t, nuoc);
+  $("o-nuoc-ky").hidden = !(ky && t === "13-17");
+  $("o-nguong-ky").hidden = !hoi;
+  $("hoi-nguong-ky").textContent = dien(c().hoiNguongTk, { n });
+  $("goi-y-nguong-ky").textContent = dien(c().goiYNguong, { n });
+  $("trau-nguong-ky").textContent = dien(c().trauDuoiNguong, { n });
+  $("chan-duoi-13").hidden = buoc !== "duoi-13";
+  $("chan-duoi-nguong").hidden = buoc !== "duoi-nguong";
+  $("cach-vao").hidden = buoc !== "duoc";
+  daTraLoiKy = ky && buoc === "duoc" && hoi ? { nuoc } : null;
+  if (ky && buoc === "duoc") { try { sessionStorage.setItem(KHOA_TUOI, t); } catch (e) {} }
 }
 $("tab-vao").addEventListener("click", () => datCheDo("vao"));
 $("tab-ky").addEventListener("click", () => datCheDo("ky"));
-document.querySelectorAll('input[name="tuoiKy"]').forEach((r) => r.addEventListener("change", capNhatCachVao));
+document.querySelectorAll('input[name="tuoiKy"], input[name="duoiNguongKy"]').forEach((r) => r.addEventListener("change", capNhatCachVao));
+$("nuoc-ky").addEventListener("change", () => {
+  document.querySelectorAll('input[name="duoiNguongKy"]').forEach((r) => { r.checked = false; });   // đổi nước: ngưỡng có thể khác, hỏi lại
+  capNhatCachVao();
+});
 $("nut-google").addEventListener("click", () => ban($("nut-google"), async () => {
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
-  await signInWithPopup(auth, p);
+  if (cheDo === "ky") { if (buocKy() === "duoc") await signInWithPopup(auth, p); return; }
+  // Ở thẻ Đăng nhập: Google tự tạo tài khoản cho người mới. Người mới chưa trả lời tuổi thì gỡ ngay tài khoản
+  // vừa tạo (chưa có gì trong đó) và chuyển sang Đăng ký để hỏi tuổi trước.
+  dangKiemGoogle = true;
+  try {
+    const kq = await signInWithPopup(auth, p), tt = getAdditionalUserInfo(kq);
+    if (tt && tt.isNewUser) {
+      try { await deleteUser(kq.user); } catch (e) { console.warn(e); await signOut(auth); }
+      hien("vao"); datCheDo("ky"); bao(c().googleChuaCo, "thuong");
+      return;
+    }
+    await nhanNguoiDung(kq.user);
+  } finally { dangKiemGoogle = false; }
 }));
 $("form-email").addEventListener("submit", (e) => {
   e.preventDefault();
   ban($("nut-email"), async () => {
     const email = $("email").value.trim(), mk = $("mat-khau").value;
     if (cheDo === "ky") {
+      if (buocKy() !== "duoc") return;   // chưa trả lời tuổi: không tạo tài khoản
       let kq;
       try { kq = await createUserWithEmailAndPassword(auth, email, mk); }
       catch (e) {
@@ -485,6 +533,8 @@ function moFormTk() {
   let tuoi = nhap.nhomTuoiTk || (taiKhoan && taiKhoan.nhomTuoi);
   if (!tuoi) { try { tuoi = sessionStorage.getItem(KHOA_TUOI); } catch (e) {} }
   if (tuoi) chonRadio("nhomTuoiTk", tuoi);
+  // Đã trả lời trước khi tạo tài khoản: không hỏi lại (đổi nước thì hỏi lại)
+  if (daTraLoiKy && !nhap.nuoc) { $("nuoc").value = daTraLoiKy.nuoc; chonRadio("duoiNguongTk", "khong"); }
   capNhatTuoiTk();
 }
 // 13–17 tuổi ở Canada (ngưỡng 14) hoặc EU/EEA/Anh (ngưỡng 16): hỏi thêm có/không, không hỏi ngày sinh, không lưu câu trả lời
@@ -503,7 +553,10 @@ function capNhatTuoiTk() {
 }
 document.querySelectorAll('input[name="nhomTuoiTk"]').forEach((r) => r.addEventListener("change", () => { capNhatTuoiTk(); luuNhap(); }));
 document.querySelectorAll('input[name="duoiNguongTk"]').forEach((r) => r.addEventListener("change", capNhatTuoiTk));
-$("nuoc").addEventListener("change", () => { capNhatTuoiTk(); luuNhap(); });
+$("nuoc").addEventListener("change", () => {
+  document.querySelectorAll('input[name="duoiNguongTk"]').forEach((r) => { r.checked = false; });   // đổi nước: hỏi lại
+  capNhatTuoiTk(); luuNhap();
+});
 $("chon-vai-tro").addEventListener("change", luuNhap);
 $("khung-tk").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -627,20 +680,21 @@ async function tiepTuc() {
   luuTam(nguoiDung.uid, hoSo);
   moXong();
 }
+async function nhanNguoiDung(u) {
+  nguoiDung = u;
+  if (!u) { taiKhoan = null; hoSo = null; hien("vao"); return; }
+  hien("tai");
+  try { [taiKhoan, hoSo] = await Promise.all([docTaiKhoan(u.uid), docHoSo(u.uid)]); }
+  catch (e) { baoLoi(e); }
+  veDanhMuc();
+  await tiepTuc();
+  ve();
+}
 document.addEventListener("DOMContentLoaded", () => {
   veDanhMuc();
-  window.CONG.khiDoiChu(() => { veDanhMuc(); if (!$("khung-tk").hidden) capNhatTuoiTk(); if (hoSo && !$("khung-xong").hidden) $("xong-trau").textContent = dien(c().xongTrau, { ten: hoSo.bietDanh }); });
+  window.CONG.khiDoiChu(() => { veDanhMuc(); capNhatCachVao(); if (!$("khung-tk").hidden) capNhatTuoiTk(); if (hoSo && !$("khung-xong").hidden) $("xong-trau").textContent = dien(c().xongTrau, { ten: hoSo.bietDanh }); });
   datCheDo(new URLSearchParams(location.search).get("che-do") === "ky" ? "ky" : "vao");
-  onAuthStateChanged(auth, async (u) => {
-    nguoiDung = u;
-    if (!u) { taiKhoan = null; hoSo = null; hien("vao"); return; }
-    hien("tai");
-    try { [taiKhoan, hoSo] = await Promise.all([docTaiKhoan(u.uid), docHoSo(u.uid)]); }
-    catch (e) { baoLoi(e); }
-    veDanhMuc();
-    await tiepTuc();
-    ve();
-  });
+  onAuthStateChanged(auth, (u) => { if (!dangKiemGoogle) return nhanNguoiDung(u); });
 });
 </script>
 </body>

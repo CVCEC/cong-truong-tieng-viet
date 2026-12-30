@@ -45,3 +45,14 @@ export function canChaMeDongY(hs) {
 export function canHoiTuoiNguoiDangKy(nhomTuoi, nuoc) {
   return nhomTuoi === "13-17" && nguongDongY(nuoc) > 13;
 }
+
+// Bước hỏi tuổi TRƯỚC khi tạo tài khoản đăng nhập (30-12-2026). Trả về:
+//  "chua" (chưa trả lời đủ) · "duoi-13" · "duoi-nguong" (nhờ cha mẹ đăng ký) · "duoc" (được tạo tài khoản).
+export function buocTuoiDangKy(nhomTuoi, nuoc, duoiNguong) {
+  if (nhomTuoi === "duoi-13") return "duoi-13";
+  if (nhomTuoi === "18+") return "duoc";
+  if (nhomTuoi !== "13-17") return "chua";
+  if (!canHoiTuoiNguoiDangKy(nhomTuoi, nuoc)) return "duoc";
+  if (duoiNguong === "co") return "duoi-nguong";
+  return duoiNguong === "khong" ? "duoc" : "chua";
+}
