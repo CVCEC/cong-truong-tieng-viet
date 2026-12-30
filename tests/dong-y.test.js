@@ -66,6 +66,7 @@ test("hỏi tuổi trước khi tạo tài khoản: chỉ mở khi đã trả l�
   assert.equal(b("duoi-13", "US", null), "duoi-13");
   assert.equal(b("18+", "CA", null), "duoc");
   assert.equal(b("13-17", "US", null), "duoc");
+  assert.equal(b("13-17", "", null), "chua", "chưa chọn nước");
   for (const n of ["CA", "FR", "GB"]) {
     assert.equal(b("13-17", n, null), "chua", n);
     assert.equal(b("13-17", n, "co"), "duoi-nguong", n);

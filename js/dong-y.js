@@ -51,7 +51,7 @@ export function canHoiTuoiNguoiDangKy(nhomTuoi, nuoc) {
 export function buocTuoiDangKy(nhomTuoi, nuoc, duoiNguong) {
   if (nhomTuoi === "duoi-13") return "duoi-13";
   if (nhomTuoi === "18+") return "duoc";
-  if (nhomTuoi !== "13-17") return "chua";
+  if (nhomTuoi !== "13-17" || !nuoc) return "chua";
   if (!canHoiTuoiNguoiDangKy(nhomTuoi, nuoc)) return "duoc";
   if (duoiNguong === "co") return "duoi-nguong";
   return duoiNguong === "khong" ? "duoc" : "chua";

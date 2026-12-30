@@ -28,7 +28,7 @@
   "quenMatKhau": "Quên mật khẩu?",
   "hoiTuoi": "Bạn bao nhiêu tuổi?",
   "hoiTuoiGoiY": "Bạn trả lời câu này trước, rồi mới tạo tài khoản. CVCEC không hỏi ngày sinh.",
-  "nuocKy": "Bạn đang sống ở nước nào?",
+  "nuocKy": "Bạn đang sống ở nước nào?", "chonNuoc": "Chọn nước",
   "googleChuaCo": "Tài khoản Google này chưa đăng ký ở trường, nên mình chưa tạo gì cả. Bạn cho biết tuổi trước, rồi bấm \"Tiếp tục với Google\" nhé.",
   "tuoiDuoi13": "Dưới 13 tuổi",
   "tuoi13": "13–17 tuổi",
@@ -133,7 +133,7 @@
   "quenMatKhau": "Forgot password?",
   "hoiTuoi": "How old are you?",
   "hoiTuoiGoiY": "Please answer this first; your account is created after that. CVCEC does not ask for a date of birth.",
-  "nuocKy": "Which country do you live in?",
+  "nuocKy": "Which country do you live in?", "chonNuoc": "Choose a country",
   "googleChuaCo": "This Google account is not signed up here yet, so nothing has been created. Please tell us your age first, then choose \"Continue with Google\".",
   "tuoiDuoi13": "Under 13",
   "tuoi13": "13–17",
@@ -377,7 +377,7 @@ import {
   CON_VAT, NHOM_TUOI, DUOI_13, DOI_TUONG, VAI_TRO, PHIEN_BAN_DIEU_KHOAN, nhan, dsNuoc, doanNuoc,
   kiemTraBietDanh, docTaiKhoan, docHoSo, taiKhoanDu, luuHoSo, dangXuat, luuTam, luuDongYNghienCuu, bietDanhTuDong,
   nguongDongY, canHoiTuoi, canChaMeDongY, canHoiTuoiNguoiDangKy } from "/js/tai-khoan.js?v=17";
-import { buocTuoiDangKy } from "/js/dong-y.js?v=2";
+import { buocTuoiDangKy } from "/js/dong-y.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 const KHOA_TUOI = "cvcec-dk-tuoi";   // sessionStorage: nhóm tuổi chọn ở bước đăng ký
@@ -431,7 +431,9 @@ function dungNuoc(id, chon) {
 function veDanhMuc() {
   dungNuoc("nuoc", taiKhoan && taiKhoan.nuoc || doanNuoc());
   dungNuoc("nuoc-hs", ($("nuoc").value) || doanNuoc());
-  dungNuoc("nuoc-ky", doanNuoc());
+  // Câu hỏi tuổi: không đoán nước theo ngôn ngữ máy (đoán sai thì bỏ sót câu "dưới 14/16"), để người học tự chọn
+  const nk = $("nuoc-ky"), nuocKy = nk.value; dungNuoc("nuoc-ky", "CA");
+  nk.prepend(new Option(c().chonNuoc, "")); nk.value = nuocKy;
   const giu = { vaiTro: radio("vaiTro"), conVat: radio("conVat"), nhomTuoi: radio("nhomTuoi"), doiTuong: radio("doiTuong") };
   dungRadio("chon-vai-tro", "vaiTro", VAI_TRO);
   dungRadio("chon-con-vat", "conVat", CON_VAT, true);
@@ -466,7 +468,7 @@ function capNhatCachVao() {
   $("chan-duoi-13").hidden = buoc !== "duoi-13";
   $("chan-duoi-nguong").hidden = buoc !== "duoi-nguong";
   $("cach-vao").hidden = buoc !== "duoc";
-  daTraLoiKy = ky && buoc === "duoc" && hoi ? { nuoc } : null;
+  daTraLoiKy = ky && buoc === "duoc" && t === "13-17" ? { nuoc } : null;
   if (ky && buoc === "duoc") { try { sessionStorage.setItem(KHOA_TUOI, t); } catch (e) {} }
 }
 $("tab-vao").addEventListener("click", () => datCheDo("vao"));
