@@ -17,7 +17,7 @@ Sinh tự động bằng `node tools/tao-tu-dien.js` – không sửa tay. Trang
 | Bỏ: không phải một mục từ (dòng bảng chính tả, nhóm nhiều từ…) | 34 |
 | Bỏ: nghĩa nghi ghép sai (docs/tu-dien-can-soat.md) | 6 |
 | Bỏ: không chuyển được IPA (tên riêng, chữ cái lẻ…) | 0 |
-| Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | 192 |
+| Từ có câu giải thích dài thay cho nghĩa ngắn (chỉ hiện khi mở thẻ) | 193 |
 | Từ chỉ có nghĩa trong câu ca dao | 120 |
 | Từ có tệp giọng của trường | 497 |
 | Từ có hình minh hoạ (tools/tu-dien-hinh.tsv; đợt 2: docs/tu-dien-hinh-dot-2.md) | 458 |
@@ -689,7 +689,6 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | áo chăn | clothes and blankets | Bài học cuộc sống |
 | áo giáp | armour | Truyện cổ tích |
 | ập | *suddenly, very fast (the hand snaps shut)* | Hát cùng Trâu Con |
-| âu yếm | tenderly, lovingly | Truyện cổ tích |
 | áy náy | uneasy, worried | Bài học cuộc sống |
 | ba ba | a soft-shell turtle | Hát cùng Trâu Con |
 | ba vương ngũ đế | *kings and emperors of ancient stories (three kings, five emperors)* | Hát cùng Trâu Con |
@@ -947,6 +946,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | già | old (ca dao) | Kho báu ca dao, tục ngữ |
 | giả nghĩa | to repay a kindness | Bài học cuộc sống |
 | gia tài | inheritance; all one's possessions | Tiếng Việt theo bậc, Truyện cổ tích |
+| giận dỗi | sulky, in a huff | Truyện cổ tích |
 | gian xảo | cunning, deceitful | Truyện cổ tích |
 | giăng tơ | to spin a web | Hát cùng Trâu Con |
 | giếng | well (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1276,6 +1276,7 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | tấc dạ | *your heart, your inner thoughts* | Bài học cuộc sống |
 | tai | ear (ca dao) | Kho báu ca dao, tục ngữ |
 | tài đức | talent and goodness; talent and virtue | Bài học cuộc sống |
+| tán lá | *leafy top of a tree* | Truyện cổ tích |
 | tập tầm vó | *fun sounds, changed a little to rhyme* | Hát cùng Trâu Con |
 | tập tầm vông | *fun sounds that start the hand-guessing game* | Hát cùng Trâu Con |
 | tàu | stable (ca dao) | Kho báu ca dao, tục ngữ |
@@ -1419,7 +1420,6 @@ Nghĩa *nghiêng* = câu giải thích; (ca dao) = nghĩa trong câu ca dao. �
 | vui lòng | to make someone happy | Bài học cuộc sống |
 | vung | pot lid | Truyện cổ tích |
 | vững hay | sure to do well | Bài học cuộc sống |
-| vùng vằng | sulky, in a huff | Truyện cổ tích |
 | vùng vẫy | to struggle to get free | Truyện cổ tích |
 | vụng về | clumsy | Truyện cổ tích |
 | vượt qua | to get past, overcome | Truyện cổ tích |

@@ -1,6 +1,6 @@
 /* Tự sinh bằng tools/tao-tai-nguyen.js từ kho baihoc (CVCEC/truong-tieng-viet). KHÔNG sửa tay. */
 window.CONG_TAI_NGUYEN = {
-  capNhat: "2026-12-15",
+  capNhat: "2026-12-30",
   phieu: [
     {"thuMuc":"bai-3","so":3,"on":false,"ten":"Âm b, c","tenEn":"Sounds b, c","loai":"am"},
     {"thuMuc":"bai-4","so":4,"on":false,"ten":"Âm d, đ","tenEn":"Sounds d, đ","loai":"am"},
@@ -100,8 +100,8 @@ window.CONG_TAI_NGUYEN = {
     {"thuMuc":"bai-86","so":86,"on":false,"ten":"Tết Đoan Ngọ","tenEn":"The Đoan Ngọ Festival","loai":"doc"},
     {"thuMuc":"bai-87","so":87,"on":false,"ten":"Ngày Gia đình Việt Nam","tenEn":"Vietnamese Family Day","loai":"doc"},
     {"thuMuc":"bai-88","so":88,"on":false,"ten":"Tình anh em","tenEn":"Brotherly love","loai":"doc"},
-    {"thuMuc":"bai-89","so":89,"on":false,"ten":"Chú bộ đội","tenEn":"Soldiers","loai":"doc"},
-    {"thuMuc":"bai-90","so":90,"on":false,"ten":"Ngày thành lập Quân đội nhân dân Việt Nam","tenEn":"Vietnam People's Army Day","loai":"doc"},
+    {"thuMuc":"bai-89","so":89,"on":false,"ten":"Làng nghề Việt Nam","tenEn":"Craft villages of Vietnam","loai":"doc"},
+    {"thuMuc":"bai-90","so":90,"on":false,"ten":"Cây tre làng em","tenEn":"The bamboo of my village","loai":"doc"},
     {"thuMuc":"bai-91","so":91,"on":false,"ten":"Chào hỏi","tenEn":"Greetings","loai":"doc"},
     {"thuMuc":"bai-92","so":92,"on":false,"ten":"Ca dao, tục ngữ Việt Nam","tenEn":"Vietnamese folk verses and proverbs","loai":"doc"},
     {"thuMuc":"bai-93","so":93,"on":false,"ten":"Tìm hiểu mùa hè ở Việt Nam","tenEn":"Summer in Vietnam","loai":"doc"},
