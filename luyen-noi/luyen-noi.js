@@ -415,7 +415,7 @@
     var buoc = BA.danhVan(dau, van, cuoi, thanh);
     if (!buoc.length) return null;
     var vanChu = "", tenDau = "";
-    buoc.forEach(function (b) { if (b.loai === "van" && !vanChu) vanChu = b.chu; if (b.loai === "dau") tenDau = b.chu; });
+    buoc.forEach(function (b) { if (b.loai === "van" && !vanChu) vanChu = b.viet || b.chu; if (b.loai === "dau") tenDau = b.chu; });
     var ngang = GhepTieng.ghep(dau, van, cuoi, "ngang").chu || "";
     var dauChu = "";
     if (dau) {

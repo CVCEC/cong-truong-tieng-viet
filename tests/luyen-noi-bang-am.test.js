@@ -11,7 +11,9 @@ const dv = (d, v, c, t) => B.danhVan(d, v, c, t).map(x => x.chu).join(" – ");
 test("đánh vần theo cách của lớp tiếng Việt", () => {
   assert.equal(dv("b", "a", "", "huyen"), "bờ – a – ba – huyền – bà");
   assert.equal(dv("b", "a", "n", "huyen"), "bờ – an – ban – huyền – bàn");
-  assert.equal(dv("h", "o", "c", "nang"), "hờ – oc – hoc – nặng – học");
+  assert.equal(dv("h", "o", "c", "nang"), "hờ – óc – nặng – học");
+  assert.equal(dv("th", "a", "ch", "sac"), "thờ – ách – sắc – thách");
+  assert.equal(dv("s", "a", "ch", "sac"), "sờ – ách – sắc – sách");
   assert.equal(dv("c", "oa", "", "huyen"), "quờ – a – qua – huyền – quà");
   assert.equal(dv("ng", "ươ", "i", "huyen"), "ngờ – ươi – ngươi – huyền – người");
   assert.equal(dv("m", "a", "", "ngang"), "mờ – a – ma");

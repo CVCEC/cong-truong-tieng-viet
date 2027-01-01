@@ -176,9 +176,16 @@
       vanChu = vanChu.slice(1); // bỏ âm đệm u/o: "oa" → "a", "uy" → "y"
     }
     if (am && dau !== "") buoc.push({ chu: am.doc, loai: "am" });
-    buoc.push({ chu: vanChu, loai: "van" });
+    // Vần tắc (-p, -t, -c, -ch) không có thanh ngang: đánh vần đọc vần theo thanh sắc và bỏ tiếng ngang không có thật
+    // (thờ – ách – sắc – thách; hờ – óc – nặng – học – CVCEC 01-01-2027). "viet" giữ cách viết vần cho công thức ghép.
+    var tac = GhepTieng.laTac && GhepTieng.laTac(cuoi);
+    if (tac) {
+      var vanSac = GhepTieng.ghep("", van, cuoi, "sac").chu || vanChu;
+      if (laQu) vanSac = vanSac.slice(1);
+      buoc.push({ chu: vanSac, loai: "van", viet: vanChu });
+    } else buoc.push({ chu: vanChu, loai: "van" });
     var ngang = GhepTieng.ghep(dau, van, cuoi, "ngang").chu;
-    if (dau !== "" || thanh !== "ngang") buoc.push({ chu: ngang, loai: "tieng" });
+    if (!tac && (dau !== "" || thanh !== "ngang")) buoc.push({ chu: ngang, loai: "tieng" });
     if (thanh && thanh !== "ngang") {
       var th = null;
       for (var k = 0; k < THANH.length; k++) if (THANH[k].ma === thanh) th = THANH[k];
