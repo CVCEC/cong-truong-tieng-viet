@@ -357,6 +357,12 @@
   }
   function phatMot(chu) {
     dungLoa();
+    // Vần tắc đọc thanh sắc trong đánh vần (ách, óc…): chưa có tệp riêng thì dùng tệp vần đã thu (ach, oc…),
+    // vì chị Trang đọc vần tắc vốn đã theo thanh sắc (rà soát 01-01-2027) – tránh lẫn giọng máy giữa câu đánh vần.
+    if (!coGiongMau(chu)) {
+      var bo = String(chu).normalize("NFD").replace(/\u0301/g, "").normalize("NFC");
+      if (bo !== chu && /^[aăâeêioôơuưy]+(c|ch|p|t)$/i.test(bo) && coGiongMau(bo)) chu = bo;
+    }
     if (coGiongMau(chu)) {
       var g = window.LUYEN_NOI_GIONG, f = g.files[maGiong(chu)];
       return new Promise(function (xong) {
